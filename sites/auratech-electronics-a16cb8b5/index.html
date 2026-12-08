@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraTech — Премиальный интернет-магазин электроники</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-bolt"></i>
+                <span>AuraTech</span>
+            </a>
+            
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Поиск гаджетов, смартфонов, ноутбуков...">
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#catalog">Каталог</a>
+                <a href="#categories">Категории</a>
+                <a href="#features">Преимущества</a>
+                <a href="#promo">Акции</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="action-btn" id="wishlistBtn" title="Избранное">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+                <button class="action-btn" id="cartBtn" title="Корзина">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-bolt"></i>
+                <span>AuraTech</span>
+            </a>
+            <button class="close-menu" id="closeMenu" aria-label="Закрыть меню"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="mobile-search">
+            <input type="text" id="mobileSearchInput" placeholder="Поиск гаджетов...">
+        </div>
+        <nav class="mobile-nav">
+            <a href="#catalog" class="mob-link">Каталог</a>
+            <a href="#categories" class="mob-link">Категории</a>
+            <a href="#features" class="mob-link">Преимущества</a>
+            <a href="#promo" class="mob-link">Акции</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-glow-1"></div>
+        <div class="hero-glow-2"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    Лимитированная серия 2025
+                </div>
+                <h1 class="hero-title">Будущее технологий <br>уже здесь</h1>
+                <p class="hero-desc">Погрузитесь в мир безупречного звука, футуристического дизайна и запредельной производительности с новыми флагманскими гаджетами AuraTech.</p>
+                <div class="hero-buttons">
+                    <a href="#catalog" class="btn btn-primary">
+                        <span>Смотреть каталог</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#features" class="btn btn-outline">
+                        <span>Узнать больше</span>
+                    </a>
+                </div>
+                <div class="hero-features-list">
+                    <div class="hf-item">
+                        <i class="fa-solid fa-shield-check"></i>
+                        <span>Официальная гарантия 2 года</span>
+                    </div>
+                    <div class="hf-item">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span>Экспресс-доставка за 2 часа</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="floating-badge fb-1">
+                    <i class="fa-solid fa-headphones"></i>
+                    <div>
+                        <strong>Hi-Res Audio</strong>
+                        <span>Без потерь качества</span>
+                    </div>
+                </div>
+                <div class="floating-badge fb-2">
+                    <i class="fa-solid fa-battery-full"></i>
+                    <div>
+                        <strong>40 часов</strong>
+                        <span>Автономной работы</span>
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Премиум наушники AuraTech" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Популярные категории</h2>
+                <p>Выберите устройство под ваши задачи и стиль жизни</p>
+            </div>
+            <div class="categories-grid">
+                <div class="cat-card" data-category="smartphones">
+                    <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="cat-content">
+                        <h3>Смартфоны</h3>
+                        <p>Флагманы и камерофоны</p>
+                        <span class="cat-link">Смотреть <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+                <div class="cat-card" data-category="laptops">
+                    <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="cat-content">
+                        <h3>Ноутбуки</h3>
+                        <p>Для работы и киберспорта</p>
+                        <span class="cat-link">Смотреть <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+                <div class="cat-card" data-category="audio">
+                    <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="cat-content">
+                        <h3>Аудио</h3>
+                        <p>Наушники и колонки</p>
+                        <span class="cat-link">Смотреть <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+                <div class="cat-card" data-category="smart">
+                    <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="cat-content">
+                        <h3>Умный дом</h3>
+                        <p>Экосистема будущего</p>
+                        <span class="cat-link">Смотреть <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog section" id="catalog">
+        <div class="container">
+            <div class="section-header">
+                <h2>Каталог техники</h2>
+                <p>Передовые технологии с доставкой по всему миру</p>
+            </div>
+            
+            <div class="catalog-tabs">
+                <button class="tab-btn active" data-filter="all">Все товары</button>
+                <button class="tab-btn" data-filter="new">Новинки</button>
+                <button class="tab-btn" data-filter="hit">Хиты продаж</button>
+                <button class="tab-btn" data-filter="sale">Скидки</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="promo section" id="promo">
+        <div class="container">
+            <div class="promo-banner">
+                <div class="promo-content">
+                    <span class="promo-tag">Кибер Распродажа</span>
+                    <h2>Скидки до 35% на флагманские экосистемы</h2>
+                    <p>Успейте приобрести устройства лимитированной серии по специальной цене. Количество товара ограничено.</p>
+                    <div class="countdown">
+                        <div class="time-box"><span id="days">02</span>д</div>
+                        <div class="time-box"><span id="hours">14</span>ч</div>
+                        <div class="time-box"><span id="minutes">45</span>м</div>
+                        <div class="time-box"><span id="seconds">30</span>с</div>
+                    </div>
+                    <a href="#catalog" class="btn btn-primary">Активировать скидку</a>
+                </div>
+                <div class="promo-image">
+                    <img src="https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=700&q=80" alt="Кибер распродажа">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Почему выбирают AuraTech</h2>
+                <p>Мы создаем лучший опыт покупки и сервисного обслуживания</p>
+            </div>
+            <div class="features-grid">
+                <div class="feat-card">
+                    <div class="feat-icon"><i class="fa-solid fa-lock"></i></div>
+                    <h3>Безопасная оплата</h3>
+                    <p>Защищенные транзакции и оплата при получении после проверки.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon"><i class="fa-solid fa-percent"></i></div>
+                    <h3>Рассрочка 0-0-24</h3>
+                    <p>Покупайте передовые гаджеты без переплаты и первоначального взноса.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon"><i class="fa-solid fa-coins"></i></div>
+                    <h3>Кешбэк бонусами</h3>
+                    <p>Возвращаем до 10% от каждой покупки на ваш бонусный счет.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon"><i class="fa-solid fa-headset"></i></div>
+                    <h3>Поддержка 24/7</h3>
+                    <p>Экспертная техническая помощь в любое время дня и ночи.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Отзывы покупателей</h2>
+                <p>Что говорят те, кто уже оценил качество AuraTech</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="test-card">
+                    <div class="test-rating">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="test-text">"Заказывал игровой ноутбук Nebula Pro. Доставили за полтора часа! Упаковка премиальная, сам аппарат просто зверь. Очень доволен сервисом."</p>
+                    <div class="test-user">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Александр">
+                        <div>
+                            <strong>Александр Смирнов</strong>
+                            <span>Москва</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <div class="test-rating">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="test-text">"Наушники AuraSound Max превзошли все ожидания. Активное шумоподавление работает великолепно в метро, а бас плотный и чистый."</p>
+                    <div class="test-user">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80" alt="Елена">
+                        <div>
+                            <strong>Елена Васильева</strong>
+                            <span>Санкт-Петербург</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <div class="test-rating">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="test-text">"Отличный магазин. Брал умные часы Titan X. Настроил экосистему мгновенно, батарею держат заявленные 7 дней. Рекомендую однозначно!"</p>
+                    <div class="test-user">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Дмитрий">
+                        <div>
+                            <strong>Дмитрий Ковалев</strong>
+                            <span>Екатеринбург</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>AuraTech</span>
+                    </a>
+                    <p class="footer-desc">Премиальный интернет-магазин потребительской электроники нового поколения. Инновации в каждом устройстве.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" aria-label="VK"><i class="fa-brands fa-vk"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Каталог</h4>
+                    <ul>
+                        <li><a href="#catalog" onclick="filterByCategory('smartphones')">Смартфоны</a></li>
+                        <li><a href="#catalog" onclick="filterByCategory('laptops')">Ноутбуки</a></li>
+                        <li><a href="#catalog" onclick="filterByCategory('audio')">Аудиосистемы</a></li>
+                        <li><a href="#catalog" onclick="filterByCategory('smart')">Умный дом</a></li>
+                        <li><a href="#catalog">Аксессуары</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Покупателям</h4>
+                    <ul>
+                        <li><a href="#">Доставка и оплата</a></li>
+                        <li><a href="#">Гарантия и возврат</a></li>
+                        <li><a href="#">Рассрочка и кредит</a></li>
+                        <li><a href="#">Бонусная программа</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Рассылка новостей</h4>
+                    <p>Подпишитесь, чтобы первыми узнавать о новинках и закрытых распродажах.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Ваш email адрес" required>
+                        <button type="submit" aria-label="Подписаться"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AuraTech. Все права защищены.</p>
+                <div class="footer-links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Корзина товаров</h3>
+                <button class="close-modal" id="closeCart" aria-label="Закрыть корзину"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="cartItemsList">
+                <!-- Cart items added dynamically -->
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <span>Итого:</span>
+                    <strong id="cartTotalPrice">0 ₽</strong>
+                </div>
+                <button class="btn btn-primary btn-block" id="checkoutBtn">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div class="modal" id="wishlistModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Избранные товары</h3>
+                <button class="close-modal" id="closeWishlist" aria-label="Закрыть избранное"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="wishlistItemsList">
+                <!-- Wishlist items added dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toastNotification">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">Товар добавлен в корзину</span>
+    </div>
+
+    <!-- Sticky Mobile Bottom Bar -->
+    <div class="mobile-sticky-bar">
+        <a href="#catalog" class="mob-bar-item">
+            <i class="fa-solid fa-shop"></i>
+            <span>Каталог</span>
+        </a>
+        <a href="#categories" class="mob-bar-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Категории</span>
+        </a>
+        <button class="mob-bar-item" id="mobileWishlistTrigger">
+            <i class="fa-regular fa-heart"></i>
+            <span>Избранное</span>
+            <span class="badge" id="mobileWishlistCount">0</span>
+        </button>
+        <button class="mob-bar-item" id="mobileCartTrigger">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>Корзина</span>
+            <span class="badge" id="mobileCartCount">0</span>
+        </button>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
