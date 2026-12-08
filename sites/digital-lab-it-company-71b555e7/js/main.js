@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             setTimeout(() => {
                 btn.innerHTML = '<i class="fa-solid fa-check"></i> Заявка отправлена!';
-                btn.style.background = '#27C93F';
+                btn.style.background = '#10B981';
                 contactForm.reset();
                 
                 setTimeout(() => {
@@ -90,10 +90,10 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
         const header = document.querySelector('.header');
         if (window.scrollY > 40) {
-            header.style.background = 'rgba(8, 13, 26, 0.95)';
-            header.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+            header.style.background = 'rgba(10, 12, 20, 0.95)';
+            header.style.boxShadow = '0 10px 30px rgba(0,0,0,0.6)';
         } else {
-            header.style.background = 'rgba(8, 13, 26, 0.8)';
+            header.style.background = 'rgba(10, 12, 20, 0.8)';
             header.style.boxShadow = 'none';
         }
     });
