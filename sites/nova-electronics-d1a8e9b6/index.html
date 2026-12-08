@@ -3,44 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOVA — Премиальный магазин электроники и гаджетов</title>
+    <title>APEX WEALTH — Глобальный брокер нового поколения</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Фоновые неоновые эффекты -->
+    <!-- Фоновые неоновые свечения -->
     <div class="ambient-glow glow-1"></div>
     <div class="ambient-glow glow-2"></div>
+
+    <!-- Живой тикер котировок -->
+    <div class="market-ticker">
+        <div class="ticker-track" id="tickerTrack">
+            <div class="ticker-item"><span>BTC/USD</span> <strong>$91,420.50</strong> <i class="fa-solid fa-arrow-trend-up positive">+4.2%</i></div>
+            <div class="ticker-item"><span>ETH/USD</span> <strong>$3,380.10</strong> <i class="fa-solid fa-arrow-trend-up positive">+2.8%</i></div>
+            <div class="ticker-item"><span>EUR/USD</span> <strong>1.0842</strong> <i class="fa-solid fa-arrow-trend-down negative">-0.15%</i></div>
+            <div class="ticker-item"><span>S&P 500</span> <strong>$5,230.15</strong> <i class="fa-solid fa-arrow-trend-up positive">+0.85%</i></div>
+            <div class="ticker-item"><span>GOLD</span> <strong>$2,345.80</strong> <i class="fa-solid fa-arrow-trend-up positive">+1.12%</i></div>
+            <div class="ticker-item"><span>NASDAQ</span> <strong>$18,410.00</strong> <i class="fa-solid fa-arrow-trend-up positive">+1.45%</i></div>
+        </div>
+    </div>
 
     <!-- Шапка сайта -->
     <header class="header">
         <div class="container nav-container">
             <a href="#" class="logo">
-                <i class="fa-solid fa-microchip"></i>
-                <span>NOVA</span>
+                <i class="fa-solid fa-chart-line"></i>
+                <span>APEX<span>WEALTH</span></span>
             </a>
             
-            <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="searchInput" placeholder="Поиск гаджетов, смартфонов, ноутбуков...">
-            </div>
-
             <nav class="nav-menu" aria-label="Основное меню">
-                <a href="#catalog" class="nav-link">Каталог</a>
-                <a href="#features" class="nav-link">Преимущества</a>
-                <a href="#reviews" class="nav-link">Отзывы</a>
+                <a href="#markets" class="nav-link">Рынки</a>
+                <a href="#terminal" class="nav-link">Терминал</a>
+                <a href="#advantages" class="nav-link">Преимущества</a>
+                <a href="#pricing" class="nav-link">Тарифы</a>
             </nav>
 
             <div class="nav-actions">
-                <button class="action-btn" id="wishlistBtn" aria-label="Избранное">
-                    <i class="fa-regular fa-heart"></i>
-                    <span class="badge" id="wishlistCount">0</span>
-                </button>
-                <button class="action-btn" id="cartToggleBtn" aria-label="Корзина">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                    <span class="badge" id="cartCount">0</span>
-                </button>
+                <button class="btn btn-secondary" id="loginBtn">Войти</button>
+                <button class="btn btn-primary" id="openAccountBtn">Открыть счет</button>
                 <button class="hamburger" id="hamburgerBtn" aria-label="Мобильное меню">
                     <span></span>
                     <span></span>
@@ -54,22 +56,23 @@
     <div class="mobile-menu" id="mobileMenu">
         <div class="mobile-menu-header">
             <a href="#" class="logo">
-                <i class="fa-solid fa-microchip"></i>
-                <span>NOVA</span>
+                <i class="fa-solid fa-chart-line"></i>
+                <span>APEX WEALTH</span>
             </a>
             <button class="close-mobile-menu" id="closeMobileMenuBtn" aria-label="Закрыть">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
-        <div class="mobile-search">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="mobileSearchInput" placeholder="Поиск гаджетов...">
-        </div>
         <nav class="mobile-nav-links">
-            <a href="#catalog" class="mobile-nav-link">Каталог</a>
-            <a href="#features" class="mobile-nav-link">Преимущества</a>
-            <a href="#reviews" class="mobile-nav-link">Отзывы</a>
+            <a href="#markets" class="mobile-nav-link">Рынки</a>
+            <a href="#terminal" class="mobile-nav-link">Терминал</a>
+            <a href="#advantages" class="mobile-nav-link">Преимущества</a>
+            <a href="#pricing" class="mobile-nav-link">Тарифы</a>
         </nav>
+        <div class="mobile-actions">
+            <button class="btn btn-secondary btn-full" id="mobileLoginBtn">Войти</button>
+            <button class="btn btn-primary btn-full" id="mobileOpenBtn">Открыть счет</button>
+        </div>
     </div>
 
     <!-- Hero Секция -->
@@ -77,186 +80,269 @@
         <div class="container hero-grid">
             <div class="hero-content">
                 <div class="hero-badge">
-                    <i class="fa-solid fa-bolt"></i> Новинка 2026 • Nova CyberX Pro
+                    <i class="fa-solid fa-shield-halved"></i> Лицензированный брокер Tier-1 • Исполнение от 12мс
                 </div>
                 <h1 class="hero-title">
-                    Технологии <span class="gradient-text">будущего</span> уже здесь
+                    Торговля без границ на <span class="gradient-text">глобальных рынках</span>
                 </h1>
                 <p class="hero-desc">
-                    Флагманские смартфоны, ультрапроизводительные ноутбуки и инновационные гаджеты с нейропроцессорами нового поколения. Почувствуй абсолютную скорость.
+                    Инвестируйте в акции, криптовалюту, индексы и сырьевые товары с ультранизкими комиссиями от 0.01% через высокопроизводительный нео-терминал будущего.
                 </p>
                 <div class="hero-buttons">
-                    <a href="#catalog" class="btn btn-primary">
-                        <span>В каталог</span>
+                    <a href="#terminal" class="btn btn-primary">
+                        <span>Начать торговлю</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
-                    <button class="btn btn-secondary" id="heroQuickBuy">
-                        <span>Купить флагман</span>
-                    </button>
+                    <a href="#markets" class="btn btn-secondary">
+                        <span>Обзор рынков</span>
+                    </a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat-item">
-                        <strong>16 ГБ</strong>
-                        <span>ОЗУ Neural</span>
+                        <strong>$45B+</strong>
+                        <span>Объем торгов 24ч</span>
                     </div>
                     <div class="stat-item">
-                        <strong>120 Гц</strong>
-                        <span>AMOLED дисплей</span>
+                        <strong>150K+</strong>
+                        <span>Активных трейдеров</span>
                     </div>
                     <div class="stat-item">
-                        <strong>0.1 сек</strong>
-                        <span>Быстрая доставка</span>
+                        <strong>100+</strong>
+                        <span>Инструментов</span>
                     </div>
                 </div>
             </div>
             <div class="hero-visual">
-                <div class="hero-glow-circle"></div>
-                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000&auto=format&fit=crop" alt="Nova CyberX Pro" class="hero-img">
+                <div class="terminal-mockup">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="terminal-title">APEX Pro Terminal // LIVE</div>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-row">
+                            <span>BTC/USDT (Perp)</span>
+                            <span class="positive">$91,420.50 (+4.2%)</span>
+                        </div>
+                        <div class="terminal-chart-box">
+                            <svg class="live-chart-svg" viewBox="0 0 400 120">
+                                <path d="M0,100 Q50,80 100,90 T200,40 T300,60 T400,10" fill="none" stroke="#00FF66" stroke-width="3" />
+                                <path d="M0,120 L0,100 Q50,80 100,90 T200,40 T300,60 T400,10 L400,120 Z" fill="rgba(0,255,102,0.1)" />
+                            </svg>
+                        </div>
+                        <div class="terminal-actions">
+                            <button class="btn-term buy" onclick="quickTrade('BTC/USD')">BUY / LONG</button>
+                            <button class="btn-term sell" onclick="quickTrade('BTC/USD')">SELL / SHORT</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция рынков и котировок -->
+    <section class="markets-section" id="markets">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">Ликвидность 24/7</span>
+                    <h2 class="section-title">Популярные активы</h2>
+                </div>
+                <div class="market-tabs">
+                    <button class="market-tab active" data-market="all">Все</button>
+                    <button class="market-tab" data-market="crypto">Крипто</button>
+                    <button class="market-tab" data-market="stocks">Акции</button>
+                    <button class="market-tab" data-market="forex">Форекс</button>
+                </div>
+            </div>
+
+            <div class="market-grid" id="marketGrid">
+                <!-- Динамический рендеринг активов -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция интерактивного терминала -->
+    <section class="terminal-showcase" id="terminal">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">Нео-терминал</span>
+                <h2 class="section-title">Инструменты институционального уровня</h2>
+            </div>
+            <div class="terminal-dashboard">
+                <div class="dashboard-sidebar">
+                    <h3>Торговые пары</h3>
+                    <div class="pair-list">
+                        <div class="pair-row active" data-pair="BTC">
+                            <span>BTC/USD</span>
+                            <span class="positive">$91,420</span>
+                        </div>
+                        <div class="pair-row" data-pair="ETH">
+                            <span>ETH/USD</span>
+                            <span class="positive">$3,380</span>
+                        </div>
+                        <div class="pair-row" data-pair="SOL">
+                            <span>SOL/USD</span>
+                            <span class="positive">$185.40</span>
+                        </div>
+                        <div class="pair-row" data-pair="AAPL">
+                            <span>AAPL (Stock)</span>
+                            <span class="positive">$178.20</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-main">
+                    <div class="dashboard-toolbar">
+                        <div class="pair-heading">
+                            <strong id="activePairTitle">BTC/USD</strong>
+                            <span id="activePairPrice">$91,420.50</span>
+                        </div>
+                        <div class="timeframes">
+                            <button class="tf-btn active">1H</button>
+                            <button class="tf-btn">4H</button>
+                            <button class="tf-btn">1D</button>
+                            <button class="tf-btn">1W</button>
+                        </div>
+                    </div>
+                    <div class="dashboard-screen">
+                        <div class="chart-container-sim">
+                            <div class="candlestick-simulation">
+                                <div class="candle" style="height: 60%"></div>
+                                <div class="candle" style="height: 75%"></div>
+                                <div class="candle down" style="height: 50%"></div>
+                                <div class="candle" style="height: 85%"></div>
+                                <div class="candle" style="height: 90%"></div>
+                                <div class="candle down" style="height: 70%"></div>
+                                <div class="candle" style="height: 95%"></div>
+                                <div class="candle" style="height: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="order-panel">
+                            <h4>Быстрый ордер</h4>
+                            <div class="input-group">
+                                <label for="orderAmount">Объем (Lots / Units)</label>
+                                <input type="number" id="orderAmount" value="1.0" min="0.01" step="0.01">
+                            </div>
+                            <div class="order-buttons-grid">
+                                <button class="btn btn-primary" id="buyOrderBtn" style="background: #00FF66; color: #050B08;">КУПИТЬ</button>
+                                <button class="btn btn-secondary" id="sellOrderBtn" style="border-color: #FF3366; color: #FF3366;">ПРОДАТЬ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Секция преимуществ -->
-    <section class="features-section" id="features">
-        <div class="container features-grid">
-            <div class="feature-card">
-                <i class="fa-solid fa-rocket"></i>
-                <h3>Молниеносная доставка</h3>
-                <p>Доставим ваш заказ курьером в день покупки или бесплатно по всему миру.</p>
-            </div>
-            <div class="feature-card">
-                <i class="fa-solid fa-shield-halved"></i>
-                <h3>Официальная гарантия</h3>
-                <p>2 года полной гарантии с правом моментальной замены устройства.</p>
-            </div>
-            <div class="feature-card">
-                <i class="fa-solid fa-headset"></i>
-                <h3>Поддержка 24/7</h3>
-                <p>Эксперты техподдержки на связи в чате и по телефону в любое время.</p>
-            </div>
-            <div class="feature-card">
-                <i class="fa-solid fa-credit-card"></i>
-                <h3>Удобная оплата</h3>
-                <p>Банковские карты, криптовалюта, рассрочка 0% без переплат.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Каталог товаров -->
-    <section class="catalog-section" id="catalog">
-        <div class="container">
-            <div class="section-header">
-                <div>
-                    <span class="section-tag">Каталог техники</span>
-                    <h2 class="section-title">Инновационные гаджеты</h2>
-                </div>
-                <div class="filter-tabs">
-                    <button class="filter-btn active" data-filter="all">Все товары</button>
-                    <button class="filter-btn" data-filter="smartphones">Смартфоны</button>
-                    <button class="filter-btn" data-filter="laptops">Ноутбуки</button>
-                    <button class="filter-btn" data-filter="audio">Аудио</button>
-                    <button class="filter-btn" data-filter="accessories">Аксессуары</button>
-                </div>
-            </div>
-
-            <!-- Сетка товаров -->
-            <div class="product-grid" id="productGrid">
-                <!-- Динамический рендеринг через JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Отзывы -->
-    <section class="reviews-section" id="reviews">
+    <section class="advantages-section" id="advantages">
         <div class="container">
             <div class="section-header text-center">
-                <span class="section-tag">Отзывы покупателей</span>
-                <h2 class="section-title">Что говорят наши клиенты</h2>
+                <span class="section-tag">Почему Apex Wealth</span>
+                <h2 class="section-title">Преимущества для профессионалов</h2>
             </div>
-            <div class="reviews-grid">
-                <div class="review-card">
-                    <div class="review-stars">
-                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                    </div>
-                    <p>«Заказывал смартфон Nova CyberX Pro. Доставили за 3 часа прямо к двери! Телефон работает невероятно быстро, камера снимает космос.»</p>
-                    <div class="reviewer">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" alt="Александр">
-                        <div>
-                            <strong>Александр Петров</strong>
-                            <span>UI/UX Дизайнер</span>
-                        </div>
-                    </div>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h3>Молниеносное исполнение</h3>
+                    <p>Средняя скорость исполнения ордеров составляет менее 12 миллисекунд без реквот.</p>
                 </div>
-                <div class="review-card">
-                    <div class="review-stars">
-                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                    </div>
-                    <p>«Ноутбук NovaBook Ultra тянет тяжелейший софт для видеомонтажа и 3D-графики без шума и нагрева. Прекрасный IPS экран и стильный корпус.»</p>
-                    <div class="reviewer">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" alt="Максим">
-                        <div>
-                            <strong>Максим Смирнов</strong>
-                            <span>Motion Designer</span>
-                        </div>
-                    </div>
+                <div class="advantage-card">
+                    <i class="fa-solid fa-vault"></i>
+                    <h3>Безопасность Tier-1</h3>
+                    <p>Сегрегированные счета в ведущих европейских банках и страхование депозитов.</p>
                 </div>
-                <div class="review-card">
-                    <div class="review-stars">
-                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                    </div>
-                    <p>«Беспроводные наушники SoundNova выдают чистейший звук с глубоким басом. Активное шумоподавление спасает в метро и шумном офисе.»</p>
-                    <div class="reviewer">
-                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=200&auto=format&fit=crop" alt="Елена">
-                        <div>
-                            <strong>Елена Васильева</strong>
-                            <span>Музыкант</span>
-                        </div>
-                    </div>
+                <div class="advantage-card">
+                    <i class="fa-solid fa-brain"></i>
+                    <h3>AI Аналитика</h3>
+                    <p>Встроенные нейросети прогнозируют волатильность и тренды в режиме реального времени.</p>
+                </div>
+                <div class="advantage-card">
+                    <i class="fa-solid fa-headset"></i>
+                    <h3>Поддержка 24/7</h3>
+                    <p>Персональные финансовые эксперты и VIP-менеджеры на связи каждую секунду.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Корзина (Drawer) -->
-    <div class="cart-overlay" id="cartOverlay"></div>
-    <div class="cart-drawer" id="cartDrawer">
-        <div class="cart-header">
-            <h3>Ваша корзина</h3>
-            <button class="close-cart" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="cart-items" id="cartItemsList">
-            <!-- Список товаров в корзине -->
-        </div>
-        <div class="cart-footer">
-            <div class="cart-total">
-                <span>Итого:</span>
-                <strong id="cartTotalPrice">$0</strong>
+    <!-- Тарифные планы -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">Условия торговли</span>
+                <h2 class="section-title">Выберите ваш уровень счета</h2>
             </div>
-            <button class="btn btn-primary btn-full" id="checkoutBtn">Оформить заказ</button>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">Starter</div>
+                    <div class="pricing-price">$250 <span>мин. депозит</span></div>
+                    <ul class="pricing-list">
+                        <li><i class="fa-solid fa-check"></i> Спреды от 1.2 пункта</li>
+                        <li><i class="fa-solid fa-check"></i> Кредитное плечо до 1:100</li>
+                        <li><i class="fa-solid fa-check"></i> Базовый терминал WebTrader</li>
+                        <li><i class="fa-solid fa-xmark" style="color: #6B8E7B;"></i> Персональный аналитик</li>
+                    </ul>
+                    <button class="btn btn-secondary btn-full" onclick="openModal('Starter')">Выбрать Starter</button>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Хит выбора</div>
+                    <div class="pricing-name">Professional Pro</div>
+                    <div class="pricing-price">$5,000 <span>мин. депозит</span></div>
+                    <ul class="pricing-list">
+                        <li><i class="fa-solid fa-check"></i> Спреды от 0.0 пунктов</li>
+                        <li><i class="fa-solid fa-check"></i> Кредитное плечо до 1:500</li>
+                        <li><i class="fa-solid fa-check"></i> Продвинутый AI терминал</li>
+                        <li><i class="fa-solid fa-check"></i> Персональный VIP-менеджер</li>
+                    </ul>
+                    <button class="btn btn-primary btn-full" onclick="openModal('Professional Pro')">Выбрать Pro</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-name">Institutional</div>
+                    <div class="pricing-price">$50,000 <span>мин. депозит</span></div>
+                    <ul class="pricing-list">
+                        <li><i class="fa-solid fa-check"></i> Прямой доступ DMA / STP</li>
+                        <li><i class="fa-solid fa-check"></i> Индивидуальное плечо</li>
+                        <li><i class="fa-solid fa-check"></i> API торговля (FIX protocol)</li>
+                        <li><i class="fa-solid fa-check"></i> Выделенный сервер в дата-центре</li>
+                    </ul>
+                    <button class="btn btn-secondary btn-full" onclick="openModal('Institutional')">Связаться с нами</button>
+                </div>
+            </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Модальное окно избранного -->
-    <div class="modal" id="wishlistModal">
+    <!-- Модальное окно открытия счета / входа -->
+    <div class="modal" id="authModal">
         <div class="modal-content">
-            <button class="modal-close" id="closeWishlistModalBtn"><i class="fa-solid fa-xmark"></i></button>
-            <h3>Избранные товары</h3>
-            <div class="wishlist-items-list" id="wishlistItemsList">
-                <!-- Список избранного -->
-            </div>
+            <button class="modal-close" id="closeModalBtn" aria-label="Закрыть модальное окно"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="modalTitle">Открытие торгового счета</h3>
+            <p id="modalDesc">Заполните данные для создания защищенного аккаунта в Apex Wealth.</p>
+            <form id="authForm">
+                <div class="form-group">
+                    <label for="authEmail">Ваш Email</label>
+                    <input type="email" id="authEmail" placeholder="trader@apexwealth.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="authPhone">Телефон / Telegram</label>
+                    <input type="text" id="authPhone" placeholder="+7 (999) 000-00-00" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Создать аккаунт</button>
+            </form>
         </div>
     </div>
 
-    <!-- Модальное окно успешного заказа -->
+    <!-- Модальное окно успешного ордера -->
     <div class="modal" id="orderModal">
         <div class="modal-content text-center">
-            <button class="modal-close" id="closeOrderModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            <button class="modal-close" id="closeOrderModalBtn" aria-label="Закрыть окно ордера"><i class="fa-solid fa-xmark"></i></button>
             <div class="success-icon">
                 <i class="fa-solid fa-circle-check"></i>
             </div>
-            <h3>Заказ успешно оформлен!</h3>
-            <p>Спасибо за покупку в NOVA. Номер вашего заказа: <strong id="orderNumber">#NV-7842</strong>. Менеджер свяжется с вами в ближайшее время.</p>
-            <button class="btn btn-primary btn-full" id="modalOkBtn">Продолжить покупки</button>
+            <h3>Ордер успешно исполнен!</h3>
+            <p>Сделка успешно зарегистрирована в системе STP. Номер транзакции: <strong id="txHash">#APX-982410</strong></p>
+            <button class="btn btn-primary btn-full" id="closeOrderOk">Продолжить торговлю</button>
         </div>
     </div>
 
@@ -265,43 +351,41 @@
 
     <!-- Футер -->
     <footer class="footer">
-        <div class="container footer-grid">
-            <div class="footer-col">
-                <div class="logo">
-                    <i class="fa-solid fa-microchip"></i>
-                    <span>NOVA</span>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>APEX<span>WEALTH</span></span>
+                    </a>
+                    <p class="footer-desc">Ведущий международный брокер для институциональных и частных инвесторов. Передовые технологии трейдинга и максимальная безопасность.</p>
                 </div>
-                <p class="footer-desc">Премиальный интернет-магазин электроники нового поколения. Передовые технологии, футуристичный дизайн и абсолютное качество.</p>
+                <div class="footer-col">
+                    <h4>Рынки</h4>
+                    <a href="#markets">Криптовалюты</a>
+                    <a href="#markets">Акции США и ЕС</a>
+                    <a href="#markets">Валютные пары Forex</a>
+                    <a href="#markets">Сырье и металлы</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Компания</h4>
+                    <a href="#">О регуляторе</a>
+                    <a href="#">Лицензии Tier-1</a>
+                    <a href="#">Партнерская программа</a>
+                    <a href="#">Контакты</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Безопасность и Риски</h4>
+                    <p class="footer-desc">Торговля финансовыми инструментами сопряжена с высоким уровнем риска потери капитала. Убедитесь, что вы осознаете все риски.</p>
+                </div>
             </div>
-            <div class="footer-col">
-                <h4>Каталог</h4>
-                <a href="#catalog">Смартфоны</a>
-                <a href="#catalog">Ноутбуки</a>
-                <a href="#catalog">Аудиосистемы</a>
-                <a href="#catalog">Аксессуары</a>
-            </div>
-            <div class="footer-col">
-                <h4>Компания</h4>
-                <a href="#">О бренде</a>
-                <a href="#">Партнерам</a>
-                <a href="#">Вакансии</a>
-                <a href="#">Контакты</a>
-            </div>
-            <div class="footer-col">
-                <h4>Рассылка новинок</h4>
-                <p class="footer-desc">Получайте секретные промокоды и первыми узнавайте о релизах гаджетов.</p>
-                <form class="newsletter-form" id="newsletterForm">
-                    <input type="email" placeholder="ваш@email.com" required>
-                    <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
-                </form>
-            </div>
-        </div>
-        <div class="container footer-bottom">
-            <p>&copy; 2026 NOVA Electronics. Все права защищены.</p>
-            <div class="social-links">
-                <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
-                <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <div class="footer-bottom">
+                <p>&copy; 2026 APEX WEALTH BROKER LTD. Все права защищены.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
             </div>
         </div>
     </footer>

@@ -1,106 +1,70 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Каталог товаров
-    const products = [
-        {
-            id: 1,
-            title: 'Nova CyberX Pro',
-            category: 'smartphones',
-            price: 1299,
-            rating: 4.9,
-            reviewsCount: 142,
-            image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=600&auto=format&fit=crop'
-        },
-        {
-            id: 2,
-            title: 'NovaBook Ultra 16',
-            category: 'laptops',
-            price: 2499,
-            rating: 5.0,
-            reviewsCount: 98,
-            image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=600&auto=format&fit=crop'
-        },
-        {
-            id: 3,
-            title: 'SoundNova Pro Max',
-            category: 'audio',
-            price: 449,
-            rating: 4.8,
-            reviewsCount: 230,
-            image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=600&auto=format&fit=crop'
-        },
-        {
-            id: 4,
-            title: 'NovaWatch CyberGen',
-            category: 'accessories',
-            price: 349,
-            rating: 4.7,
-            reviewsCount: 75,
-            image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=600&auto=format&fit=crop'
-        },
-        {
-            id: 5,
-            title: 'Nova Horizon X',
-            category: 'smartphones',
-            price: 999,
-            rating: 4.8,
-            reviewsCount: 64,
-            image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=600&auto=format&fit=crop'
-        },
-        {
-            id: 6,
-            title: 'NovaBook Air 14',
-            category: 'laptops',
-            price: 1699,
-            rating: 4.9,
-            reviewsCount: 110,
-            image: 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=600&auto=format&fit=crop'
-        },
-        {
-            id: 7,
-            title: 'SoundNova Buds 3',
-            category: 'audio',
-            price: 199,
-            rating: 4.6,
-            reviewsCount: 312,
-            image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?q=80&w=600&auto=format&fit=crop'
-        },
-        {
-            id: 8,
-            title: 'Nova PowerHub 140W',
-            category: 'accessories',
-            price: 119,
-            rating: 4.9,
-            reviewsCount: 165,
-            image: 'https://images.unsplash.com/photo-1609592424104-97d4c42e185a?q=80&w=600&auto=format&fit=crop'
-        }
+    // Данные рынков
+    const marketsData = [
+        { id: 1, symbol: 'BTC/USD', category: 'crypto', price: '91,420.50', change: '+4.20%', positive: true },
+        { id: 2, symbol: 'ETH/USD', category: 'crypto', price: '3,380.10', change: '+2.80%', positive: true },
+        { id: 3, symbol: 'SOL/USD', category: 'crypto', price: '185.40', change: '+7.15%', positive: true },
+        { id: 4, symbol: 'AAPL', category: 'stocks', price: '178.20', change: '+1.15%', positive: true },
+        { id: 5, symbol: 'TSLA', category: 'stocks', price: '212.50', change: '-1.40%', positive: false },
+        { id: 6, symbol: 'EUR/USD', category: 'forex', price: '1.0842', change: '-0.15%', positive: false },
+        { id: 7, symbol: 'GBP/USD', category: 'forex', price: '1.2650', change: '+0.25%', positive: true },
+        { id: 8, symbol: 'GOLD', category: 'stocks', price: '2,345.80', change: '+1.12%', positive: true }
     ];
 
-    let cart = [];
-    let wishlist = [];
+    const marketGrid = document.getElementById('marketGrid');
+    const marketTabs = document.querySelectorAll('.market-tab');
 
-    // DOM Элементы
-    const productGrid = document.getElementById('productGrid');
-    const cartDrawer = document.getElementById('cartDrawer');
-    const cartOverlay = document.getElementById('cartOverlay');
-    const cartToggleBtn = document.getElementById('cartToggleBtn');
-    const closeCartBtn = document.getElementById('closeCartBtn');
-    const cartItemsList = document.getElementById('cartItemsList');
-    const cartCount = document.getElementById('cartCount');
-    const cartTotalPrice = document.getElementById('cartTotalPrice');
-    const wishlistCount = document.getElementById('wishlistCount');
-    const wishlistBtn = document.getElementById('wishlistBtn');
-    const wishlistModal = document.getElementById('wishlistModal');
-    const closeWishlistModalBtn = document.getElementById('closeWishlistModalBtn');
-    const wishlistItemsList = document.getElementById('wishlistItemsList');
-    const checkoutBtn = document.getElementById('checkoutBtn');
-    const orderModal = document.getElementById('orderModal');
-    const closeOrderModalBtn = document.getElementById('closeOrderModalBtn');
-    const modalOkBtn = document.getElementById('modalOkBtn');
-    const orderNumber = document.getElementById('orderNumber');
-    const searchInput = document.getElementById('searchInput');
-    const mobileSearchInput = document.getElementById('mobileSearchInput');
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const toastContainer = document.getElementById('toastContainer');
+    function renderMarkets(items) {
+        if (!marketGrid) return;
+        marketGrid.innerHTML = '';
+        items.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'market-card';
+            card.innerHTML = `
+                <div class="market-card-header">
+                    <span class="market-symbol">${item.symbol}</span>
+                    <span class="market-badge">${item.category.toUpperCase()}</span>
+                </div>
+                <div class="market-price">$${item.price}</div>
+                <div class="market-change ${item.positive ? 'positive' : 'negative'}">
+                    <i class="fa-solid fa-arrow-trend-${item.positive ? 'up' : 'down'}"></i> ${item.change}
+                </div>
+                <button class="btn btn-secondary btn-full" onclick="quickTrade('${item.symbol}')">Торговать</button>
+            `;
+            marketGrid.appendChild(card);
+        });
+    }
+
+    marketTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            marketTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const filter = tab.getAttribute('data-market');
+            if (filter === 'all') {
+                renderMarkets(marketsData);
+            } else {
+                renderMarkets(marketsData.filter(m => m.category === filter));
+            }
+        });
+    });
+
+    renderMarkets(marketsData);
+
+    // Симуляция живого обновления котировок в тиере и карточках
+    setInterval(() => {
+        marketsData.forEach(item => {
+            const delta = (Math.random() * 2 - 1) * 5;
+            let currentNum = parseFloat(item.price.replace(/,/g, ''));
+            currentNum += delta;
+            item.price = currentNum.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        });
+        const activeTab = document.querySelector('.market-tab.active');
+        if (activeTab) {
+            const filter = activeTab.getAttribute('data-market');
+            if (filter === 'all') renderMarkets(marketsData);
+            else renderMarkets(marketsData.filter(m => m.category === filter));
+        }
+    }, 4000);
 
     // Мобильное меню
     const hamburgerBtn = document.getElementById('hamburgerBtn');
@@ -108,327 +72,112 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
 
     if (hamburgerBtn && mobileMenu && closeMobileMenuBtn) {
-        hamburgerBtn.addEventListener('click', () => {
-            mobileMenu.classList.add('active');
-            cartOverlay.classList.add('active');
-        });
+        hamburgerBtn.addEventListener('click', () => mobileMenu.classList.add('active'));
+        closeMobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('active'));
+    }
 
-        closeMobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.remove('active');
-            cartOverlay.classList.remove('active');
+    // Закрытие мобильного меню при клике на ссылки
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+    mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (mobileMenu) mobileMenu.classList.remove('active');
+        });
+    });
+
+    // Модальные окна
+    const authModal = document.getElementById('authModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const loginBtn = document.getElementById('loginBtn');
+    const openAccountBtn = document.getElementById('openAccountBtn');
+    const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+    const mobileOpenBtn = document.getElementById('mobileOpenBtn');
+    const modalTitle = document.getElementById('modalTitle');
+
+    function openAuthModal(titleText) {
+        if (modalTitle) modalTitle.textContent = titleText;
+        if (authModal) authModal.classList.add('active');
+        if (mobileMenu) mobileMenu.classList.remove('active');
+    }
+
+    if (loginBtn) loginBtn.addEventListener('click', () => openAuthModal('Вход в торговый кабинет'));
+    if (openAccountBtn) openAccountBtn.addEventListener('click', () => openAuthModal('Открытие счета'));
+    if (mobileLoginBtn) mobileLoginBtn.addEventListener('click', () => openAuthModal('Вход в торговый кабинет'));
+    if (mobileOpenBtn) mobileOpenBtn.addEventListener('click', () => openAuthModal('Открытие счета'));
+
+    window.openModal = function(planName) {
+        openAuthModal(`Регистрация тарифа: ${planName}`);
+    };
+
+    if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', () => authModal.classList.remove('active'));
+    }
+
+    // Закрытие модальных окон по клику на фон
+    window.addEventListener('click', (e) => {
+        if (e.target === authModal) authModal.classList.remove('active');
+        if (e.target === document.getElementById('orderModal')) document.getElementById('orderModal').classList.remove('active');
+    });
+
+    // Модалка ордера
+    const orderModal = document.getElementById('orderModal');
+    const closeOrderModalBtn = document.getElementById('closeOrderModalBtn');
+    const closeOrderOk = document.getElementById('closeOrderOk');
+    const buyOrderBtn = document.getElementById('buyOrderBtn');
+    const sellOrderBtn = document.getElementById('sellOrderBtn');
+    const txHash = document.getElementById('txHash');
+
+    function executeOrder() {
+        const randomHash = '#APX-' + Math.floor(100000 + Math.random() * 900000);
+        if (txHash) txHash.textContent = randomHash;
+        if (orderModal) orderModal.classList.add('active');
+    }
+
+    if (buyOrderBtn) buyOrderBtn.addEventListener('click', executeOrder);
+    if (sellOrderBtn) sellOrderBtn.addEventListener('click', executeOrder);
+
+    window.quickTrade = function(symbol) {
+        showToast(`Ордер по инструменту ${symbol} подготовлен`);
+        executeOrder();
+    };
+
+    if (closeOrderModalBtn) closeOrderModalBtn.addEventListener('click', () => orderModal.classList.remove('active'));
+    if (closeOrderOk) closeOrderOk.addEventListener('click', () => orderModal.classList.remove('active'));
+
+    // Обработка формы
+    const authForm = document.getElementById('authForm');
+    if (authForm) {
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            authModal.classList.remove('active');
+            showToast('Аккаунт успешно создан! Данные отправлены на ваш Email.');
+            authForm.reset();
         });
     }
 
     // Toast уведомления
     function showToast(message) {
+        const toastContainer = document.getElementById('toastContainer');
+        if (!toastContainer) return;
         const toast = document.createElement('div');
         toast.className = 'toast';
         toast.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${message}</span>`;
         toastContainer.appendChild(toast);
-        setTimeout(() => {
-            toast.remove();
-        }, 3000);
+        setTimeout(() => toast.remove(), 3000);
     }
 
-    // Рендер каталога
-    function renderProducts(items) {
-        if (!productGrid) return;
-        productGrid.innerHTML = '';
-        
-        if (items.length === 0) {
-            productGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--muted); padding: 40px;">Товары не найдены</p>';
-            return;
-        }
+    // Переключение пар в терминале
+    const pairRows = document.querySelectorAll('.pair-row');
+    const activePairTitle = document.getElementById('activePairTitle');
+    const activePairPrice = document.getElementById('activePairPrice');
 
-        items.forEach(product => {
-            const isWishlisted = wishlist.some(item => item.id === product.id);
-            const card = document.createElement('div');
-            card.className = 'product-card';
-            card.innerHTML = `
-                <div class="product-img-box">
-                    <img src="${product.image}" alt="${product.title}" loading="lazy">
-                    <button class="wishlist-card-btn ${isWishlisted ? 'active' : ''}" data-id="${product.id}" aria-label="В избранное">
-                        <i class="fa-${isWishlisted ? 'solid' : 'regular'} fa-heart"></i>
-                    </button>
-                </div>
-                <div class="product-content">
-                    <span class="product-category">${getCategoryName(product.category)}</span>
-                    <h3 class="product-title">${product.title}</h3>
-                    <div class="product-rating">
-                        <i class="fa-solid fa-star"></i> <strong>${product.rating}</strong> <span>(${product.reviewsCount})</span>
-                    </div>
-                    <div class="product-footer">
-                        <span class="product-price">$${product.price}</span>
-                        <button class="add-to-cart-btn" data-id="${product.id}" aria-label="В корзину">
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
-                    </div>
-                </div>
-            `;
-            productGrid.appendChild(card);
-        });
-
-        attachCardListeners();
-    }
-
-    function getCategoryName(cat) {
-        const map = {
-            smartphones: 'Смартфоны',
-            laptops: 'Ноутбуки',
-            audio: 'Аудио',
-            accessories: 'Аксессуары'
-        };
-        return map[cat] || cat;
-    }
-
-    // Фильтрация
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const filter = btn.getAttribute('data-filter');
-            
-            if (filter === 'all') {
-                renderProducts(products);
-            } else {
-                const filtered = products.filter(p => p.category === filter);
-                renderProducts(filtered);
-            }
+    pairRows.forEach(row => {
+        row.addEventListener('click', () => {
+            pairRows.forEach(r => r.classList.remove('active'));
+            row.classList.add('active');
+            const pairName = row.getAttribute('data-pair');
+            const priceText = row.querySelector('span:nth-child(2)').textContent;
+            if (activePairTitle) activePairTitle.textContent = pairName + '/USD';
+            if (activePairPrice) activePairPrice.textContent = priceText;
         });
     });
-
-    // Поиск
-    function handleSearch(query) {
-        const filtered = products.filter(p => p.title.toLowerCase().includes(query.toLowerCase()));
-        renderProducts(filtered);
-    }
-
-    if (searchInput) {
-        searchInput.addEventListener('input', (e) => handleSearch(e.target.value));
-    }
-
-    if (mobileSearchInput) {
-        mobileSearchInput.addEventListener('input', (e) => handleSearch(e.target.value));
-    }
-
-    // Обработчики карточек
-    function attachCardListeners() {
-        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const id = parseInt(btn.getAttribute('data-id'));
-                addToCart(id);
-            });
-        });
-
-        document.querySelectorAll('.wishlist-card-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const id = parseInt(btn.getAttribute('data-id'));
-                toggleWishlist(id, btn);
-            });
-        });
-    }
-
-    // Корзина
-    function addToCart(id) {
-        const product = products.find(p => p.id === id);
-        const existing = cart.find(item => item.id === id);
-
-        if (existing) {
-            existing.qty += 1;
-        } else {
-            cart.push({ ...product, qty: 1 });
-        }
-
-        updateCartUI();
-        showToast(`Товар «${product.title}» добавлен в корзину`);
-    }
-
-    function updateCartUI() {
-        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-        cartCount.textContent = totalQty;
-
-        if (cart.length === 0) {
-            cartItemsList.innerHTML = '<p style="text-align: center; color: var(--muted); margin-top: 40px;">Корзина пуста</p>';
-            cartTotalPrice.textContent = '$0';
-            return;
-        }
-
-        cartItemsList.innerHTML = '';
-        let totalPrice = 0;
-
-        cart.forEach(item => {
-            totalPrice += item.price * item.qty;
-            const div = document.createElement('div');
-            div.className = 'cart-item';
-            div.innerHTML = `
-                <img src="${item.image}" alt="${item.title}">
-                <div class="cart-item-info">
-                    <div class="cart-item-title">${item.title}</div>
-                    <div class="cart-item-price">$${item.price}</div>
-                    <div class="cart-item-controls">
-                        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-                        <span>${item.qty}</span>
-                        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-                    </div>
-                </div>
-                <button class="remove-item" onclick="removeFromCart(${item.id})"><i class="fa-solid fa-trash-can"></i></button>
-            `;
-            cartItemsList.appendChild(div);
-        });
-
-        cartTotalPrice.textContent = `$${totalPrice}`;
-    }
-
-    window.changeQty = function(id, delta) {
-        const item = cart.find(i => i.id === id);
-        if (item) {
-            item.qty += delta;
-            if (item.qty <= 0) {
-                cart = cart.filter(i => i.id !== id);
-            }
-            updateCartUI();
-        }
-    };
-
-    window.removeFromCart = function(id) {
-        cart = cart.filter(i => i.id !== id);
-        updateCartUI();
-        showToast('Товар удален из корзины');
-    };
-
-    // Избранное
-    function toggleWishlist(id, btnElement) {
-        const product = products.find(p => p.id === id);
-        const index = wishlist.findIndex(item => item.id === id);
-
-        if (index > -1) {
-            wishlist.splice(index, 1);
-            if (btnElement) {
-                btnElement.classList.remove('active');
-                btnElement.innerHTML = '<i class="fa-regular fa-heart"></i>';
-            }
-            showToast('Товар удален из избранного');
-        } else {
-            wishlist.push(product);
-            if (btnElement) {
-                btnElement.classList.add('active');
-                btnElement.innerHTML = '<i class="fa-solid fa-heart"></i>';
-            }
-            showToast('Товар добавлен в избранное');
-        }
-        wishlistCount.textContent = wishlist.length;
-        renderWishlistModal();
-        renderProducts(products);
-    }
-
-    function renderWishlistModal() {
-        if (!wishlistItemsList) return;
-        if (wishlist.length === 0) {
-            wishlistItemsList.innerHTML = '<p style="color: var(--muted); text-align: center; padding: 20px;">Избранное пусто</p>';
-            return;
-        }
-        wishlistItemsList.innerHTML = '';
-        wishlist.forEach(item => {
-            const div = document.createElement('div');
-            div.className = 'cart-item';
-            div.innerHTML = `
-                <img src="${item.image}" alt="${item.title}">
-                <div class="cart-item-info">
-                    <div class="cart-item-title">${item.title}</div>
-                    <div class="cart-item-price">$${item.price}</div>
-                </div>
-                <button class="btn btn-primary" style="padding: 8px 12px; font-size: 12px;" onclick="addToCartFromWishlist(${item.id})">В корзину</button>
-                <button class="remove-item" onclick="removeFromWishlist(${item.id})"><i class="fa-solid fa-trash-can"></i></button>
-            `;
-            wishlistItemsList.appendChild(div);
-        });
-    }
-
-    window.addToCartFromWishlist = function(id) {
-        addToCart(id);
-    };
-
-    window.removeFromWishlist = function(id) {
-        toggleWishlist(id, null);
-    };
-
-    if (wishlistBtn && wishlistModal && closeWishlistModalBtn) {
-        wishlistBtn.addEventListener('click', () => {
-            renderWishlistModal();
-            wishlistModal.classList.add('active');
-        });
-
-        closeWishlistModalBtn.addEventListener('click', () => {
-            wishlistModal.classList.remove('active');
-        });
-    }
-
-    // Управление корзиной Drawer
-    cartToggleBtn.addEventListener('click', () => {
-        cartDrawer.classList.add('active');
-        cartOverlay.classList.add('active');
-    });
-
-    closeCartBtn.addEventListener('click', () => {
-        cartDrawer.classList.remove('active');
-        cartOverlay.classList.remove('active');
-        mobileMenu.classList.remove('active');
-    });
-
-    cartOverlay.addEventListener('click', () => {
-        cartDrawer.classList.remove('active');
-        cartOverlay.classList.remove('active');
-        mobileMenu.classList.remove('active');
-        wishlistModal.classList.remove('active');
-        orderModal.classList.remove('active');
-    });
-
-    // Оформление заказа
-    checkoutBtn.addEventListener('click', () => {
-        if (cart.length === 0) {
-            showToast('Корзина пуста!');
-            return;
-        }
-        cartDrawer.classList.remove('active');
-        cartOverlay.classList.remove('active');
-        
-        const randomId = '#NV-' + Math.floor(1000 + Math.random() * 9000);
-        orderNumber.textContent = randomId;
-        orderModal.classList.add('active');
-        
-        cart = [];
-        updateCartUI();
-    });
-
-    closeOrderModalBtn.addEventListener('click', () => {
-        orderModal.classList.remove('active');
-    });
-
-    modalOkBtn.addEventListener('click', () => {
-        orderModal.classList.remove('active');
-    });
-
-    // Быстрый заказ в Hero
-    const heroQuickBuy = document.getElementById('heroQuickBuy');
-    if (heroQuickBuy) {
-        heroQuickBuy.addEventListener('click', () => {
-            addToCart(1);
-            cartDrawer.classList.add('active');
-            cartOverlay.classList.add('active');
-        });
-    }
-
-    // Форма подписки
-    const newsletterForm = document.getElementById('newsletterForm');
-    if (newsletterForm) {
-        newsletterForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            showToast('Спасибо за подписку на секретные релизы!');
-            newsletterForm.reset();
-        });
-    }
-
-    // Инициализация
-    renderProducts(products);
-    updateCartUI();
 });
