@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Lab — Разработка сложных цифровых продуктов и AI-решений</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Фоновые световые эффекты -->
+    <div class="glow-sphere glow-1"></div>
+    <div class="glow-sphere glow-2"></div>
+    <div class="glow-sphere glow-3"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">Digital Lab</span>
+            </a>
+            <nav class="nav">
+                <a href="#services" class="nav-link">Услуги</a>
+                <a href="#portfolio" class="nav-link">Кейсы</a>
+                <a href="#workflow" class="nav-link">Процесс</a>
+                <a href="#about" class="nav-link">О нас</a>
+                <a href="#contacts" class="nav-link">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <a href="#contacts" class="btn btn-secondary">Обсудить проект</a>
+                <button class="hamburger" id="hamburger" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <nav class="mobile-nav">
+            <a href="#services" class="mobile-link">Услуги</a>
+            <a href="#portfolio" class="mobile-link">Кейсы</a>
+            <a href="#workflow" class="mobile-link">Процесс</a>
+            <a href="#about" class="mobile-link">О нас</a>
+            <a href="#contacts" class="mobile-link">Контакты</a>
+            <a href="#contacts" class="btn btn-primary mobile-cta">Обсудить проект</a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        Инновационный IT-партнер вашего бизнеса
+                    </div>
+                    <h1 class="hero-title">
+                        Создаем <span class="gradient-text">цифровые продукты</span> будущего
+                    </h1>
+                    <p class="hero-description">
+                        Разрабатываем высоконагруженные веб-приложения, мобильные экосистемы и интегрируем искусственный интеллект для ускорения вашего роста.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#contacts" class="btn btn-primary">
+                            Начать проект
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                        <a href="#portfolio" class="btn btn-outline">Смотреть кейсы</a>
+                    </div>
+                    <div class="hero-clients">
+                        <div class="client-avatars">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Client">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="Client">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="Client">
+                        </div>
+                        <div class="client-text">
+                            <strong>40+ компаний</strong> доверили нам разработку своих ключевых продуктов
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="dashboard-card">
+                        <div class="dashboard-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="dashboard-title">analytics_core.ai</span>
+                        </div>
+                        <div class="dashboard-body">
+                            <div class="metric-box">
+                                <span class="metric-label">Производительность системы</span>
+                                <span class="metric-value">99.98%</span>
+                                <div class="progress-bar"><div class="progress-fill" style="width: 98%"></div></div>
+                            </div>
+                            <div class="metric-grid">
+                                <div class="mini-card">
+                                    <span>Запросы / сек</span>
+                                    <strong>45.2K</strong>
+                                </div>
+                                <div class="mini-card">
+                                    <span>Время отклика</span>
+                                    <strong>14ms</strong>
+                                </div>
+                            </div>
+                            <div class="code-snippet">
+                                <code><span class="keyword">import</span> ai_core<br><span class="keyword">from</span> digital <span class="keyword">import</span> Lab<br><br>app = Lab.init(secure=<span class="boolean">True</span>)<br>app.deploy_cluster()</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container stats-grid">
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Успешных IT-продуктов</p>
+                </div>
+                <div class="stat-item">
+                    <h3>98%</h3>
+                    <p>Довольных клиентов</p>
+                </div>
+                <div class="stat-item">
+                    <h3>5 лет</h3>
+                    <p>На рынке разработки</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Поддержка и мониторинг</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Наши компетенции</span>
+                    <h2 class="section-title">Технологические решения для роста вашего бизнеса</h2>
+                    <p class="section-desc">Мы закрываем полный цикл разработки от концепции и архитектуры до масштабирования и технической поддержки.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">💻</div>
+                        <h3>Web & Mobile Dev</h3>
+                        <p>Создание масштабируемых веб-приложений на React, Node.js, Python и кроссплатформенных мобильных приложений.</p>
+                        <ul class="service-list">
+                            <li>SPA & PWA приложения</li>
+                            <li>Высоконагруженный Backend</li>
+                            <li>iOS & Android (Flutter / Native)</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🧠</div>
+                        <h3>AI & Machine Learning</h3>
+                        <p>Внедрение генеративного искусственного интеллекта, нейросетей, чат-ботов и систем предиктивной аналитики.</p>
+                        <ul class="service-list">
+                            <li>Интеграция LLM & RAG</li>
+                            <li>Компьютерное зрение</li>
+                            <li>Автоматизация бизнес-процессов</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">☁️</div>
+                        <h3>Cloud Architecture</h3>
+                        <p>Проектирование отказоустойчивой облачной инфраструктуры в AWS, Yandex Cloud, Google Cloud.</p>
+                        <ul class="service-list">
+                            <li>Микросервисная архитектура</li>
+                            <li>Kubernetes & Docker</li>
+                            <li>DevOps & CI/CD процессы</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🎨</div>
+                        <h3>UI/UX Product Design</h3>
+                        <p>Проектирование интуитивно понятных интерфейсов, проведение пользовательских исследований и создание дизайн-систем.</p>
+                        <ul class="service-list">
+                            <li>UX-аудит продуктов</li>
+                            <li>Интерактивные прототипы</li>
+                            <li>Масштабируемые дизайн-системы</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🔒</div>
+                        <h3>Cyber Security</h3>
+                        <p>Аудит безопасности кода, защита от атак, шифрование данных и соответствие стандартам защиты персональных данных.</p>
+                        <ul class="service-list">
+                            <li>Penetration Testing</li>
+                            <li>Безопасность API</li>
+                            <li>Мониторинг угроз</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🚀</div>
+                        <h3>CTO as a Service</h3>
+                        <p>Экспертное управление разработкой, наем сильной IT-команды, технический аудит и стратегическое планирование.</p>
+                        <ul class="service-list">
+                            <li>Технический аудит стартапов</li>
+                            <li>Формирование процессов</li>
+                            <li>Менторство разработчиков</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="portfolio">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Портфолио</span>
+                    <h2 class="section-title">Избранные кейсы нашей команды</h2>
+                    <p class="section-desc">Посмотрите на реализованные проекты, которые приносят бизнесу измеримую ценность.</p>
+                </div>
+                <div class="portfolio-grid">
+                    <div class="portfolio-card">
+                        <div class="portfolio-img">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80" alt="Fintech SaaS Platform" loading="lazy">
+                            <span class="portfolio-tag">FinTech</span>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Платформа для автоматизации инвестиций</h3>
+                            <p>Разработали отказоустойчивый бэкенд и личный кабинет инвестора с анализом портфеля в реальном времени.</p>
+                            <div class="tech-tags">
+                                <span>React</span>
+                                <span>Python</span>
+                                <span>PostgreSQL</span>
+                                <span>AWS</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card">
+                        <div class="portfolio-img">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop&q=80" alt="AI Logistics Dashboard" loading="lazy">
+                            <span class="portfolio-tag">Logistics AI</span>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Интеллектуальная логистическая система</h3>
+                            <p>Внедрили алгоритмы машинного обучения для оптимизации маршрутов доставки в 12 регионах страны.</p>
+                            <div class="tech-tags">
+                                <span>Vue.js</span>
+                                <span>FastAPI</span>
+                                <span>Docker</span>
+                                <span>AI Models</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card">
+                        <div class="portfolio-img">
+                            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=80" alt="MedTech Mobile App" loading="lazy">
+                            <span class="portfolio-tag">MedTech</span>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3>Мобильное приложение телемедицины</h3>
+                            <p>Создали защищенное кроссплатформенное приложение с видеоконсультациями и историей болезни.</p>
+                            <div class="tech-tags">
+                                <span>Flutter</span>
+                                <span>Node.js</span>
+                                <span>WebRTC</span>
+                                <span>Encrypted DB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workflow Section -->
+        <section id="workflow" class="workflow">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Как мы работаем</span>
+                    <h2 class="section-title">Прозрачный процесс от идеи до релиза</h2>
+                    <p class="section-desc">Четкая методология управления проектами гарантирует сдачу точно в срок без перерасхода бюджета.</p>
+                </div>
+                <div class="workflow-grid">
+                    <div class="workflow-step">
+                        <div class="step-number">01</div>
+                        <h3>Аналитика & Дизайн</h3>
+                        <p>Изучаем ваш бизнес, целевую аудиторию, формируем требования, создаем интерактивные прототипы и дизайн-концепцию.</p>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">02</div>
+                        <h3>Архитектура & Спринты</h3>
+                        <p>Проектируем надежную архитектуру, настраиваем инфраструктуру и ведем разработку короткими итерациями с демо.</p>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">03</div>
+                        <h3>Тестирование & QA</h3>
+                        <p>Проводим автоматизированное и ручное тестирование на нагрузку, безопасность, кроссбраузерность и удобство использования.</p>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">04</div>
+                        <h3>Запуск & Поддержка</h3>
+                        <p>Безопасно выкатываем проект на продакшн, обучаем вашу команду и обеспечиваем непрерывный мониторинг 24/7.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Team -->
+        <section id="about" class="about">
+            <div class="container about-grid">
+                <div class="about-content">
+                    <span class="section-tag">О компании</span>
+                    <h2>Экспертная команда инженеров и продуктологов</h2>
+                    <p>Digital Lab основана в 2019 году инженерами из ведущих технологических компаний. Мы не просто пишем код, мы глубоко погружаемся в бизнес-модель каждого клиента и создаем решения, которые увеличивают конверсию и сокращают операционные издержки.</p>
+                    <div class="about-stats-row">
+                        <div class="about-stat">
+                            <strong>35+</strong>
+                            <span>Инженеров в штате</span>
+                        </div>
+                        <div class="about-stat">
+                            <strong>12</strong>
+                            <span>Стран присутствия клиентов</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=80" alt="Команда Digital Lab" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacts / CTA Section -->
+        <section id="contacts" class="cta-section">
+            <div class="container">
+                <div class="cta-box">
+                    <div class="cta-content">
+                        <span class="section-tag">Свяжитесь с нами</span>
+                        <h2>Готовы обсудить ваш следующий проект?</h2>
+                        <p>Оставьте заявку, и наш технический директор свяжется с вами в течение 30 минут для бесплатной консультации и оценки.</p>
+                        <div class="contact-direct">
+                            <a href="mailto:hello@digitallab.io" class="contact-link">
+                                <span>✉️</span> hello@digitallab.io
+                            </a>
+                            <a href="tel:+78005553535" class="contact-link">
+                                <span>📞</span> +7 (800) 555-35-35
+                            </a>
+                        </div>
+                    </div>
+                    <div class="cta-form-wrapper">
+                        <form id="contactForm" class="cta-form">
+                            <div class="form-group">
+                                <label for="name">Ваше имя</label>
+                                <input type="text" id="name" placeholder="Иван Петров" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact">Телефон или Email</label>
+                                <input type="text" id="contact" placeholder="+7 (999) 000-00-00" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">О проекте</label>
+                                <textarea id="message" rows="3" placeholder="Расскажите в двух словах о вашей задаче..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary form-submit">Отправить заявку</button>
+                            <div id="formSuccess" class="form-success-msg">
+                                Спасибо! Ваша заявка успешно отправлена. Мы свяжемся с вами в ближайшее время.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="#" class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">Digital Lab</span>
+                </a>
+                <p class="footer-desc">Разработка программного обеспечения мирового уровня для амбициозных компаний и стартапов.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Услуги</h4>
+                <ul>
+                    <li><a href="#services">Web & Mobile Dev</a></li>
+                    <li><a href="#services">AI & Machine Learning</a></li>
+                    <li><a href="#services">Cloud Architecture</a></li>
+                    <li><a href="#services">UI/UX Design</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Компания</h4>
+                <ul>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#portfolio">Кейсы</a></li>
+                    <li><a href="#workflow">Процесс работы</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <p>Москва, Пресненская наб., 12<br>Москва-Сити, башня Федерация</p>
+                <p class="footer-phone">+7 (800) 555-35-35</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2025 Digital Lab. Все права защищены.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Telegram">TG</a>
+                <a href="#" aria-label="GitHub">GH</a>
+                <a href="#" aria-label="LinkedIn">IN</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
