@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avito Clone — Доска объявлений</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Хэдер -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="header-left">
+                <a href="#" class="logo">
+                    <span class="logo-avito">avito</span><span class="logo-dot">.</span>
+                </a>
+                <button class="btn-city" id="cityBtn">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span id="currentCity">Москва</span>
+                </button>
+            </div>
+
+            <div class="header-nav">
+                <a href="#" class="nav-link">Авито Доставка</a>
+                <a href="#" class="nav-link">Помощь</a>
+                <a href="#" class="nav-link">Бизнес</a>
+            </div>
+
+            <div class="header-actions">
+                <button class="action-btn" id="favoritesBtn" title="Избранное">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="favCount">0</span>
+                </button>
+                <button class="action-btn" id="messagesBtn" title="Сообщения">
+                    <i class="fa-regular fa-message"></i>
+                </button>
+                <button class="btn btn-primary" id="addAdBtn">
+                    <i class="fa-solid fa-plus"></i> Разместить объявление
+                </button>
+            </div>
+
+            <button class="mobile-menu-toggle" id="mobileToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Поисковый блок -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-bar">
+                <div class="search-input-group">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Поиск по объявлениям (например, iPhone, диван, авто...)">
+                </div>
+                <div class="search-category-select">
+                    <select id="categorySelect">
+                        <option value="all">Все категории</option>
+                        <option value="electronics">Электроника</option>
+                        <option value="auto">Автомобили</option>
+                        <option value="realty">Недвижимость</option>
+                        <option value="services">Услуги</option>
+                        <option value="clothing">Одежда и обувь</option>
+                        <option value="home">Для дома и дачи</option>
+                    </select>
+                </div>
+                <button class="btn btn-accent" id="searchBtn">
+                    Найти
+                </button>
+            </div>
+            <div class="popular-tags">
+                <span>Часто ищут:</span>
+                <button class="tag-btn" data-tag="iPhone">iPhone</button>
+                <button class="tag-btn" data-tag="Квартира">Квартира в аренду</button>
+                <button class="tag-btn" data-tag="Ноутбук">Ноутбук</button>
+                <button class="tag-btn" data-tag="Велосипед">Велосипед</button>
+                <button class="tag-btn" data-tag="Диван">Диван</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основной контент -->
+    <main class="main-content container">
+        <!-- Категории -->
+        <section class="categories-section">
+            <h2>Категории</h2>
+            <div class="categories-grid" id="categoriesGrid">
+                <div class="category-card" data-cat="electronics">
+                    <div class="category-icon" style="background: #e3f2fd; color: #1e88e5;">
+                        <i class="fa-solid fa-laptop"></i>
+                    </div>
+                    <span>Электроника</span>
+                </div>
+                <div class="category-card" data-cat="auto">
+                    <div class="category-icon" style="background: #e8f5e9; color: #43a047;">
+                        <i class="fa-solid fa-car"></i>
+                    </div>
+                    <span>Автомобили</span>
+                </div>
+                <div class="category-card" data-cat="realty">
+                    <div class="category-icon" style="background: #fff8e1; color: #ffb300;">
+                        <i class="fa-solid fa-house"></i>
+                    </div>
+                    <span>Недвижимость</span>
+                </div>
+                <div class="category-card" data-cat="services">
+                    <div class="category-icon" style="background: #fce4ec; color: #d81b60;">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <span>Услуги</span>
+                </div>
+                <div class="category-card" data-cat="clothing">
+                    <div class="category-icon" style="background: #f3e5f5; color: #8e24aa;">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+                    <span>Одежда</span>
+                </div>
+                <div class="category-card" data-cat="home">
+                    <div class="category-icon" style="background: #efebe9; color: #6d4c41;">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+                    <span>Для дома</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Рекомендации -->
+        <section class="products-section">
+            <div class="section-header">
+                <h2>Рекомендации для вас</h2>
+                <div class="filter-sort">
+                    <select id="sortSelect">
+                        <option value="default">По умолчанию</option>
+                        <option value="cheap">Сначала дешевле</option>
+                        <option value="expensive">Сначала дороже</option>
+                        <option value="new">Новые объявления</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Сетка товаров -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Карточки будут добавлены через JavaScript -->
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section class="benefits-section">
+            <div class="benefit-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Безопасная сделка</h3>
+                <p>Деньги перечисляются продавцу только после того, как вы проверите товар в пункте выдачи.</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h3>Удобная доставка</h3>
+                <p>Доставляем заказы по всей стране в пункты выдачи или курьером до двери.</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fa-solid fa-user-check"></i>
+                <h3>Проверенные продавцы</h3>
+                <p>Читайте реальные отзывы и выбирайте надежных продавцов с высоким рейтингом.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Мобильная нижняя навигация -->
+    <nav class="mobile-nav">
+        <a href="#" class="mobile-nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Главная</span>
+        </a>
+        <a href="#" class="mobile-nav-item" id="mobSearch">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Поиск</span>
+        </a>
+        <a href="#" class="mobile-nav-item" id="mobAdd">
+            <i class="fa-solid fa-circle-plus" style="color: var(--primary); font-size: 24px;"></i>
+            <span>Подать</span>
+        </a>
+        <a href="#" class="mobile-nav-item" id="mobFav">
+            <i class="fa-regular fa-heart"></i>
+            <span>Избранное</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="fa-regular fa-user"></i>
+            <span>Профиль</span>
+        </a>
+    </nav>
+
+    <!-- Модальное окно подачи объявления -->
+    <div class="modal" id="adModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h2>Новое объявление</h2>
+            <form id="adForm">
+                <div class="form-group">
+                    <label>Название товара</label>
+                    <input type="text" id="adTitle" required placeholder="Например, Смартфон Apple iPhone 14">
+                </div>
+                <div class="form-group">
+                    <label>Категория</label>
+                    <select id="adCategory">
+                        <option value="electronics">Электроника</option>
+                        <option value="auto">Автомобили</option>
+                        <option value="realty">Недвижимость</option>
+                        <option value="services">Услуги</option>
+                        <option value="clothing">Одежда и обувь</option>
+                        <option value="home">Для дома и дачи</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Цена (₽)</label>
+                    <input type="number" id="adPrice" required placeholder="50000">
+                </div>
+                <div class="form-group">
+                    <label>Город</label>
+                    <input type="text" id="adCity" required value="Москва">
+                </div>
+                <div class="form-group">
+                    <label>Ссылка на фото (URL)</label>
+                    <input type="url" id="adImage" required placeholder="https://images.unsplash.com/...">
+                </div>
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea id="adDesc" rows="4" placeholder="Расскажите о состоянии товара, комплектации..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Опубликовать</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h4>Авито Клон</h4>
+                <a href="#">О компании</a>
+                <a href="#">Карьера</a>
+                <a href="#">Пресс-центр</a>
+                <a href="#">Реклама</a>
+            </div>
+            <div class="footer-col">
+                <h4>Покупателям</h4>
+                <a href="#">Как покупать безопасно</a>
+                <a href="#">Авито Доставка</a>
+                <a href="#">Кошелек</a>
+                <a href="#">Помощь</a>
+            </div>
+            <div class="footer-col">
+                <h4>Продавцам</h4>
+                <a href="#">Как продавать быстрее</a>
+                <a href="#">Тарифы</a>
+                <a href="#">Бизнес-профиль</a>
+                <a href="#">Услуги продвижения</a>
+            </div>
+            <div class="footer-col">
+                <h4>Приложение</h4>
+                <p class="footer-desc">Всегда под рукой в вашем телефоне</p>
+                <div class="app-badges">
+                    <div class="app-badge"><i class="fa-brands fa-apple"></i> App Store</div>
+                    <div class="app-badge"><i class="fa-brands fa-google-play"></i> Google Play</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2025 Avito Clone. Учебный проект в стиле Авито.</p>
+            <div class="socials">
+                <a href="#"><i class="fa-brands fa-vk"></i></a>
+                <a href="#"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
