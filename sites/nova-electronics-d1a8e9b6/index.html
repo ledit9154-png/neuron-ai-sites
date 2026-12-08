@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA — Премиальный магазин электроники и гаджетов</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Фоновые неоновые эффекты -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-microchip"></i>
+                <span>NOVA</span>
+            </a>
+            
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Поиск гаджетов, смартфонов, ноутбуков...">
+            </div>
+
+            <nav class="nav-menu" aria-label="Основное меню">
+                <a href="#catalog" class="nav-link">Каталог</a>
+                <a href="#features" class="nav-link">Преимущества</a>
+                <a href="#reviews" class="nav-link">Отзывы</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="action-btn" id="wishlistBtn" aria-label="Избранное">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+                <button class="action-btn" id="cartToggleBtn" aria-label="Корзина">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Мобильное меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-microchip"></i>
+                <span>NOVA</span>
+            </a>
+            <button class="close-mobile-menu" id="closeMobileMenuBtn" aria-label="Закрыть">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="mobile-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="mobileSearchInput" placeholder="Поиск гаджетов...">
+        </div>
+        <nav class="mobile-nav-links">
+            <a href="#catalog" class="mobile-nav-link">Каталог</a>
+            <a href="#features" class="mobile-nav-link">Преимущества</a>
+            <a href="#reviews" class="mobile-nav-link">Отзывы</a>
+        </nav>
+    </div>
+
+    <!-- Hero Секция -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-bolt"></i> Новинка 2026 • Nova CyberX Pro
+                </div>
+                <h1 class="hero-title">
+                    Технологии <span class="gradient-text">будущего</span> уже здесь
+                </h1>
+                <p class="hero-desc">
+                    Флагманские смартфоны, ультрапроизводительные ноутбуки и инновационные гаджеты с нейропроцессорами нового поколения. Почувствуй абсолютную скорость.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#catalog" class="btn btn-primary">
+                        <span>В каталог</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <button class="btn btn-secondary" id="heroQuickBuy">
+                        <span>Купить флагман</span>
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>16 ГБ</strong>
+                        <span>ОЗУ Neural</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>120 Гц</strong>
+                        <span>AMOLED дисплей</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>0.1 сек</strong>
+                        <span>Быстрая доставка</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-glow-circle"></div>
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000&auto=format&fit=crop" alt="Nova CyberX Pro" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция преимуществ -->
+    <section class="features-section" id="features">
+        <div class="container features-grid">
+            <div class="feature-card">
+                <i class="fa-solid fa-rocket"></i>
+                <h3>Молниеносная доставка</h3>
+                <p>Доставим ваш заказ курьером в день покупки или бесплатно по всему миру.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Официальная гарантия</h3>
+                <p>2 года полной гарантии с правом моментальной замены устройства.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-headset"></i>
+                <h3>Поддержка 24/7</h3>
+                <p>Эксперты техподдержки на связи в чате и по телефону в любое время.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-credit-card"></i>
+                <h3>Удобная оплата</h3>
+                <p>Банковские карты, криптовалюта, рассрочка 0% без переплат.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Каталог товаров -->
+    <section class="catalog-section" id="catalog">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">Каталог техники</span>
+                    <h2 class="section-title">Инновационные гаджеты</h2>
+                </div>
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">Все товары</button>
+                    <button class="filter-btn" data-filter="smartphones">Смартфоны</button>
+                    <button class="filter-btn" data-filter="laptops">Ноутбуки</button>
+                    <button class="filter-btn" data-filter="audio">Аудио</button>
+                    <button class="filter-btn" data-filter="accessories">Аксессуары</button>
+                </div>
+            </div>
+
+            <!-- Сетка товаров -->
+            <div class="product-grid" id="productGrid">
+                <!-- Динамический рендеринг через JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">Отзывы покупателей</span>
+                <h2 class="section-title">Что говорят наши клиенты</h2>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>«Заказывал смартфон Nova CyberX Pro. Доставили за 3 часа прямо к двери! Телефон работает невероятно быстро, камера снимает космос.»</p>
+                    <div class="reviewer">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" alt="Александр">
+                        <div>
+                            <strong>Александр Петров</strong>
+                            <span>UI/UX Дизайнер</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>«Ноутбук NovaBook Ultra тянет тяжелейший софт для видеомонтажа и 3D-графики без шума и нагрева. Прекрасный IPS экран и стильный корпус.»</p>
+                    <div class="reviewer">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" alt="Максим">
+                        <div>
+                            <strong>Максим Смирнов</strong>
+                            <span>Motion Designer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>«Беспроводные наушники SoundNova выдают чистейший звук с глубоким басом. Активное шумоподавление спасает в метро и шумном офисе.»</p>
+                    <div class="reviewer">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=200&auto=format&fit=crop" alt="Елена">
+                        <div>
+                            <strong>Елена Васильева</strong>
+                            <span>Музыкант</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Корзина (Drawer) -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Ваша корзина</h3>
+            <button class="close-cart" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItemsList">
+            <!-- Список товаров в корзине -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Итого:</span>
+                <strong id="cartTotalPrice">$0</strong>
+            </div>
+            <button class="btn btn-primary btn-full" id="checkoutBtn">Оформить заказ</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно избранного -->
+    <div class="modal" id="wishlistModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeWishlistModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            <h3>Избранные товары</h3>
+            <div class="wishlist-items-list" id="wishlistItemsList">
+                <!-- Список избранного -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно успешного заказа -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content text-center">
+            <button class="modal-close" id="closeOrderModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="success-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3>Заказ успешно оформлен!</h3>
+            <p>Спасибо за покупку в NOVA. Номер вашего заказа: <strong id="orderNumber">#NV-7842</strong>. Менеджер свяжется с вами в ближайшее время.</p>
+            <button class="btn btn-primary btn-full" id="modalOkBtn">Продолжить покупки</button>
+        </div>
+    </div>
+
+    <!-- Контейнер для уведомлений (Toast) -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>NOVA</span>
+                </div>
+                <p class="footer-desc">Премиальный интернет-магазин электроники нового поколения. Передовые технологии, футуристичный дизайн и абсолютное качество.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Каталог</h4>
+                <a href="#catalog">Смартфоны</a>
+                <a href="#catalog">Ноутбуки</a>
+                <a href="#catalog">Аудиосистемы</a>
+                <a href="#catalog">Аксессуары</a>
+            </div>
+            <div class="footer-col">
+                <h4>Компания</h4>
+                <a href="#">О бренде</a>
+                <a href="#">Партнерам</a>
+                <a href="#">Вакансии</a>
+                <a href="#">Контакты</a>
+            </div>
+            <div class="footer-col">
+                <h4>Рассылка новинок</h4>
+                <p class="footer-desc">Получайте секретные промокоды и первыми узнавайте о релизах гаджетов.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="ваш@email.com" required>
+                    <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 NOVA Electronics. Все права защищены.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
