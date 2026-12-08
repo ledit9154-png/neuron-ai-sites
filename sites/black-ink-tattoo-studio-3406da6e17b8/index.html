@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACK INK — Премиум тату-студия</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">BLACK<span>INK</span></a>
+            <nav class="nav">
+                <a href="#masters" class="nav-link">Мастера</a>
+                <a href="#calculator" class="nav-link">Калькулятор</a>
+                <a href="#gallery" class="nav-link">Галерея</a>
+                <a href="#safety" class="nav-link">Безопасность</a>
+                <a href="#reviews" class="nav-link">Отзывы</a>
+            </nav>
+            <a href="#calculator" class="btn btn-primary">Записаться</a>
+            <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#masters" class="mobile-link">Мастера</a>
+        <a href="#calculator" class="mobile-link">Калькулятор</a>
+        <a href="#gallery" class="mobile-link">Галерея</a>
+        <a href="#safety" class="mobile-link">Безопасность</a>
+        <a href="#reviews" class="mobile-link">Отзывы</a>
+        <a href="#calculator" class="btn btn-primary mobile-cta">Записаться на сеанс</a>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="badge">Dark Luxury Studio</div>
+                    <h1 class="hero-title">ИСКУССТВО<br><span class="accent-text">ТВОЕГО ТЕЛА</span></h1>
+                    <p class="hero-desc">Премиальная тату-студия с уникальным стилем, элитными мастерами и абсолютной стерильностью. Воплощаем твои самые смелые идеи в чернилах.</p>
+                    <div class="hero-buttons">
+                        <a href="#calculator" class="btn btn-primary">Рассчитать стоимость</a>
+                        <a href="#masters" class="btn btn-outline">Наши резиденты</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num">10+</span>
+                            <span class="stat-label">Лет опыта</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">4500+</span>
+                            <span class="stat-label">Татуировок</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">100%</span>
+                            <span class="stat-label">Стерильность</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-slider">
+                        <div class="slide active">
+                            <img src="https://images.unsplash.com/photo-1598371839624-9a8db3b5dcb8?auto=format&fit=crop&w=800&q=80" alt="Трансформация стиля">
+                            <div class="slide-badge">Realism / Blackwork</div>
+                        </div>
+                    </div>
+                    <div class="rating-badge">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.99 Рейтинг студии</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Masters Section -->
+        <section id="masters" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">НАШИ <span class="accent-text">РЕЗИДЕНТЫ</span></h2>
+                    <p class="section-subtitle">Профессионалы своего дела с многолетним опытом и признанием в мировом тату-сообществе.</p>
+                </div>
+                <div class="masters-grid">
+                    <div class="master-card">
+                        <div class="master-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Алексей Мраков" loading="lazy">
+                            <span class="master-style">Blackwork / Neo-traditional</span>
+                        </div>
+                        <div class="master-info">
+                            <h3>Алексей Мраков</h3>
+                            <p>Топ-мастер студии. Масштабные проекты, темная эстетика и плотный черный покрас.</p>
+                            <a href="#calculator" class="btn-link">Записаться к мастеру →</a>
+                        </div>
+                    </div>
+                    <div class="master-card">
+                        <div class="master-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Илья Тень" loading="lazy">
+                            <span class="master-style">Realism / Portrait</span>
+                        </div>
+                        <div class="master-info">
+                            <h3>Илья Тень</h3>
+                            <p>Мастер гиперреализма. Перенесет любое фото или идею на вашу кожу с ювелирной точностью.</p>
+                            <a href="#calculator" class="btn-link">Записаться к мастеру →</a>
+                        </div>
+                    </div>
+                    <div class="master-card">
+                        <div class="master-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&q=80" alt="Кирилл График" loading="lazy">
+                            <span class="master-style">Graphic / Dotwork</span>
+                        </div>
+                        <div class="master-info">
+                            <h3>Кирилл График</h3>
+                            <p>Специалист по графике, гравюрам, дотворку и сложным геометрическим орнаментам.</p>
+                            <a href="#calculator" class="btn-link">Записаться к мастеру →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section id="calculator" class="section calculator-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">ОНЛАЙН <span class="accent-text">КАЛЬКУЛЯТОР</span></h2>
+                    <p class="section-subtitle">Рассчитайте ориентировочную стоимость и забронируйте сеанс за 1 минуту.</p>
+                </div>
+                <div class="calc-wrapper">
+                    <form id="calcForm" class="calc-form">
+                        <div class="calc-step">
+                            <label class="calc-label">1. Выберите зону нанесения:</label>
+                            <div class="calc-options" data-group="zone">
+                                <div class="calc-opt active" data-value="5000" data-name="Рука/Предплечье">Предплечье / Плечо</div>
+                                <div class="calc-opt" data-value="8000" data-name="Рука полностью">Рука полностью</div>
+                                <div class="calc-opt" data-value="12000" data-name="Спина / Грудь">Спина / Грудь</div>
+                                <div class="calc-opt" data-value="4000" data-name="Нога / Икра">Нога / Икра</div>
+                            </div>
+                        </div>
+
+                        <div class="calc-step">
+                            <label class="calc-label">2. Выберите размер татуировки:</label>
+                            <div class="calc-options" data-group="size">
+                                <div class="calc-opt active" data-value="1.0" data-name="Маленькая (до 15 см)">Маленькая (до 15 см)</div>
+                                <div class="calc-opt" data-value="1.8" data-name="Средняя (15–25 см)">Средняя (15–25 см)</div>
+                                <div class="calc-opt" data-value="3.0" data-name="Большая (рукав/спина)">Большая (рукав / спина)</div>
+                            </div>
+                        </div>
+
+                        <div class="calc-step">
+                            <label class="calc-label">3. Стиль работы:</label>
+                            <div class="calc-options" data-group="style">
+                                <div class="calc-opt active" data-value="1.1" data-name="Blackwork">Blackwork</div>
+                                <div class="calc-opt" data-value="1.3" data-name="Realism">Realism</div>
+                                <div class="calc-opt" data-value="1.2" data-name="Graphic">Graphic</div>
+                                <div class="calc-opt" data-value="1.1" data-name="Neo-traditional">Neo-traditional</div>
+                            </div>
+                        </div>
+
+                        <div class="calc-total-box">
+                            <div class="calc-total-text">
+                                <span>Ориентировочная стоимость:</span>
+                                <span class="calc-price" id="totalPrice">5 500 ₽</span>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg">Записаться по расчету</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">ГАЛЕРЕЯ <span class="accent-text">РАБОТ</span></h2>
+                    <p class="section-subtitle">Наши зажившие и свежие работы. Каждая татуировка уникальна и создана в единственном экземпляре.</p>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">Все работы</button>
+                        <button class="filter-btn" data-filter="realism">Реализм</button>
+                        <button class="filter-btn" data-filter="blackwork">Блэкворк</button>
+                        <button class="filter-btn" data-filter="graphic">Графика</button>
+                    </div>
+                </div>
+                <div class="masonry-grid">
+                    <div class="masonry-item" data-category="blackwork">
+                        <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=700&q=80" alt="Работа тату 1" loading="lazy">
+                        <div class="masonry-overlay"><span>Blackwork Sleeve</span></div>
+                    </div>
+                    <div class="masonry-item" data-category="realism">
+                        <img src="https://images.unsplash.com/photo-1598371839624-9a8db3b5dcb8?auto=format&fit=crop&w=700&q=80" alt="Работа тату 2" loading="lazy">
+                        <div class="masonry-overlay"><span>Realism Portrait</span></div>
+                    </div>
+                    <div class="masonry-item" data-category="graphic">
+                        <img src="https://images.unsplash.com/photo-1562965933-60567b233044?auto=format&fit=crop&w=700&q=80" alt="Работа тату 3" loading="lazy">
+                        <div class="masonry-overlay"><span>Graphic Geometry</span></div>
+                    </div>
+                    <div class="masonry-item" data-category="blackwork">
+                        <img src="https://images.unsplash.com/photo-1568515054350-137c68778401?auto=format&fit=crop&w=700&q=80" alt="Работа тату 4" loading="lazy">
+                        <div class="masonry-overlay"><span>Dark Ornamental</span></div>
+                    </div>
+                    <div class="masonry-item" data-category="realism">
+                        <img src="https://images.unsplash.com/photo-1542382257-80dedb725088?auto=format&fit=crop&w=700&q=80" alt="Работа тату 5" loading="lazy">
+                        <div class="masonry-overlay"><span>Animal Realism</span></div>
+                    </div>
+                    <div class="masonry-item" data-category="graphic">
+                        <img src="https://images.unsplash.com/photo-1512290900722-9a707b82b9db?auto=format&fit=crop&w=700&q=80" alt="Работа тату 6" loading="lazy">
+                        <div class="masonry-overlay"><span>Linework Art</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safety Section -->
+        <section id="safety" class="section safety-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">БЕЗОПАСНОСТЬ <span class="accent-text">& СТЕРИЛЬНОСТЬ</span></h2>
+                    <p class="section-subtitle">Здоровье и комфорт клиентов — наш главный приоритет. Строжайшие медицинские стандарты.</p>
+                </div>
+                <div class="safety-grid">
+                    <div class="safety-card">
+                        <div class="safety-icon">🛡️</div>
+                        <h3>Медицинская стерилизация</h3>
+                        <p>Используем профессиональные автоклавы класса B для полной стерилизации многоразового инструментария.</p>
+                    </div>
+                    <div class="safety-card">
+                        <div class="safety-icon">⚡</div>
+                        <h3>Одноразовые расходники</h3>
+                        <p>Иглы, держатели, колпачки и барьерная защита распаковываются исключительно в вашем присутствии.</p>
+                    </div>
+                    <div class="safety-card">
+                        <div class="safety-icon">🌿</div>
+                        <h3>Премиальные пигменты</h3>
+                        <p>Гипоаллергенные сертифицированные чернила США и Европы (Dynamic, Eternal, Intenze), не теряющие глубину цвета.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">ОТЗЫВЫ <span class="accent-text">КЛИЕНТОВ</span></h2>
+                    <p class="section-subtitle">Что говорят те, кто уже доверил нам свою кожу.</p>
+                </div>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <span class="review-name">Артур Смирнов</span>
+                            <span class="review-stars">★★★★★</span>
+                        </div>
+                        <p class="review-text">«Делал рукав у Алексея Мракова. Атмосфера просто бомба, студия выглядит безумно стильно в черных тонах. Всё стерильно, мастер профессионал высшей лиги. Обязательно вернусь за второй рукой!»</p>
+                        <span class="review-date">2 недели назад</span>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <span class="review-name">Екатерина Васильева</span>
+                            <span class="review-stars">★★★★★</span>
+                        </div>
+                        <p class="review-text">«Долго искала мастера по реализму и нашла Илью Тень. Портрет получился невероятно детализированным, как живой! Спасибо всей команде BLACK INK за комфорт и крутой результат.»</p>
+                        <span class="review-date">Месяц назад</span>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <span class="review-name">Максим Орлов</span>
+                            <span class="review-stars">★★★★★</span>
+                        </div>
+                        <p class="review-text">«Лучшая тату-студия в городе! Уютно, крутая музыка, чай/кофе и мастера, которые реально понимают в искусстве. Цены полностью оправданы качеством работы.»</p>
+                        <span class="review-date">Месяц назад</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo footer-logo">BLACK<span>INK</span></a>
+                <p class="footer-desc">Премиальная тату-студия в темном стиле. Профессионализм, стерильность и бескомпромиссное качество.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="#masters">Мастера</a>
+                <a href="#calculator">Калькулятор</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#safety">Стерильность</a>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <p>📍 г. Москва, ул. Арбат, 28</p>
+                <p>📞 +7 (495) 666-00-22</p>
+                <p>⏰ Ежедневно с 11:00 до 21:00</p>
+            </div>
+            <div class="footer-col">
+                <h4>Мы в соцсетях</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Telegram">Telegram</a>
+                    <a href="#" aria-label="VK">VKontakte</a>
+                    <a href="#" aria-label="Instagram">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2026 BLACK INK Tattoo Studio. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal / Success Notification -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-icon">🔥</div>
+            <h3>Заявка принята!</h3>
+            <p id="modalText">Мы свяжемся с вами в течение 10 минут для подтверждения сеанса и деталей эскиза.</p>
+            <button class="btn btn-primary" id="modalBtn">Отлично</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
