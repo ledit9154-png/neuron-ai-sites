@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova — Цифровые решения и IT-инновации</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Фоновые эффекты -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#hero" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-cube"></i></div>
+                <span>TechNova</span>
+            </a>
+            <nav class="nav-menu" aria-label="Основная навигация">
+                <a href="#hero" class="nav-link active">Главная</a>
+                <a href="#services" class="nav-link">Услуги</a>
+                <a href="#expertise" class="nav-link">Экспертиза</a>
+                <a href="#cases" class="nav-link">Кейсы</a>
+                <a href="#contact" class="nav-link cta-nav">Связаться</a>
+            </nav>
+            <button class="hamburger" aria-label="Меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="badge">Enterprise IT & Consulting</span>
+                <h1 class="hero-title">
+                    Архитектура <span class="gradient-text">будущего</span> для вашего бизнеса
+                </h1>
+                <p class="hero-desc">
+                    Разрабатываем отказоустойчивые программные экосистемы, внедряем искусственный интеллект и проектируем облачные инфраструктуры высочайшего уровня.
+                </p>
+                <div class="hero-btns">
+                    <a href="#contact" class="btn btn-primary">
+                        <span>Обсудить задачу</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#services" class="btn btn-secondary">
+                        <span>Наши услуги</span>
+                    </a>
+                </div>
+                <div class="hero-metrics">
+                    <div class="metric">
+                        <strong>150+</strong>
+                        <span>Проектов за 8 лет</span>
+                    </div>
+                    <div class="metric">
+                        <strong>99.9%</strong>
+                        <span>SLA стабильность</span>
+                    </div>
+                    <div class="metric">
+                        <strong>45+</strong>
+                        <span>Экспертов в штате</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="card-title">technova_core_v4.system</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="pulse-node">
+                            <i class="fa-solid fa-microchip-ai"></i>
+                            <div>
+                                <strong>Neural Cluster Active</strong>
+                                <p>Latency: 4ms • Secure SSL</p>
+                            </div>
+                        </div>
+                        <div class="mini-chart">
+                            <div class="bar" style="height: 40%"></div>
+                            <div class="bar" style="height: 70%"></div>
+                            <div class="bar active" style="height: 95%"></div>
+                            <div class="bar" style="height: 60%"></div>
+                            <div class="bar" style="height: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Наши компетенции</span>
+                <h2 class="section-title">Комплексные IT-услуги под ключ</h2>
+                <p class="section-desc">Помогаем компаниям масштабировать бизнес через инновационные технологические продукты.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+                    <h3>Разработка ПО</h3>
+                    <p>Создание кастомных веб и мобильных приложений на базе современных стеков (React, Node.js, Python, Go) с акцентом на высокую производительность.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h3>AI & Machine Learning</h3>
+                    <p>Интеграция языковых моделей (LLM), компьютерного зрения и предиктивной аналитики для автоматизации бизнес-процессов любой сложности.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <h3>Облачная архитектура</h3>
+                    <p>Проектирование отказоустойчивой инфраструктуры в AWS, Yandex Cloud и Kubernetes с гарантией безопасности данных.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Кибербезопасность</h3>
+                    <p>Аудит кода, защита от DDoS-атак, построение защищенных периметров и полное соответствие стандартам защиты персональных данных.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise / Process Section -->
+    <section id="expertise" class="expertise">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Как мы работаем</span>
+                <h2 class="section-title">Прозрачный процесс разработки</h2>
+                <p class="section-desc">От первой идеи до релиза и технической поддержки по стандартам Agile/Scrum.</p>
+            </div>
+            <div class="expertise-grid">
+                <div class="exp-item">
+                    <span class="exp-num">01</span>
+                    <h3>Аудит и стратегия</h3>
+                    <p>Изучаем ваши бизнес-цели, формируем архитектуру и точную смету проекта.</p>
+                </div>
+                <div class="exp-item">
+                    <span class="exp-num">02</span>
+                    <h3>Прототип и Дизайн</h3>
+                    <p>Проектируем интуитивный интерфейс с глубоким вниманием к UX/UI.</p>
+                </div>
+                <div class="exp-item">
+                    <span class="exp-num">03</span>
+                    <h3>Разработка & QA</h3>
+                    <p>Пишем чистый код, проводим автоматизированное и ручное тестирование.</p>
+                </div>
+                <div class="exp-item">
+                    <span class="exp-num">04</span>
+                    <h3>Запуск и Scale</h3>
+                    <p>Выкатываем продукт в продакшн и обеспечиваем постоянную поддержку.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cases Section -->
+    <section id="cases" class="cases">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Портфолио</span>
+                <h2 class="section-title">Реализованные кейсы</h2>
+                <p class="section-desc">Продукты, которые мы создали для лидеров рынка в Fintech, MedTech и E-commerce.</p>
+            </div>
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="case-tag">Fintech</div>
+                    <h3>PayFlow Global</h3>
+                    <p>Высоконагруженный мультивалютный процессинг с обработкой до 40,000 транзакций в секунду.</p>
+                    <div class="case-footer">
+                        <span>Срок: 3 месяца</span>
+                        <a href="#contact" class="case-link">Подробнее <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-tag">MedTech</div>
+                    <h3>MedAI Assistant</h3>
+                    <p>Диагностический комплекс на базе искусственного интеллекта для анализа медицинских снимков.</p>
+                    <div class="case-footer">
+                        <span>Точность: 99.4%</span>
+                        <a href="#contact" class="case-link">Подробнее <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-box">
+                <div class="contact-info">
+                    <span class="section-tag">Свяжитесь с нами</span>
+                    <h2>Готовы обсудить проект?</h2>
+                    <p>Оставьте свои контакты, и наш технический директор перезвонит вам в течение 15 минут для бесплатной консультации.</p>
+                    <div class="contact-details">
+                        <div><i class="fa-solid fa-envelope"></i> hello@technova.io</div>
+                        <div><i class="fa-solid fa-phone"></i> +7 (495) 123-45-67</div>
+                        <div><i class="fa-solid fa-location-dot"></i> Москва, Пресненская наб., 10 (Москва-Сити)</div>
+                    </div>
+                </div>
+                <form id="contactForm" class="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name" class="sr-only">Ваше имя</label>
+                        <input type="text" id="name" placeholder="Ваше имя" required>
+                        <span class="error-msg">Пожалуйста, введите имя</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactField" class="sr-only">Email или Telegram</label>
+                        <input type="text" id="contactField" placeholder="Email или Telegram (@username)" required>
+                        <span class="error-msg">Укажите контакт для связи</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="sr-only">Сообщение</label>
+                        <textarea id="message" rows="4" placeholder="Расскажите кратко о вашей задаче..." required></textarea>
+                        <span class="error-msg">Напишите пару слов о проекте</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit">
+                        <span>Отправить заявку</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-cube"></i></div>
+                <span>TechNova</span>
+            </div>
+            <p>&copy; 2026 TechNova IT Company. Все права защищены.</p>
+            <div class="socials">
+                <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
