@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Lab — AI & Next-Gen Software Solutions</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Фоновые световые переливы -->
+    <div class="ambient-glow glow-1" aria-hidden="true"></div>
+    <div class="ambient-glow glow-2" aria-hidden="true"></div>
+    <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#hero" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-atom"></i></div>
+                <span>Digital<b>Lab</b></span>
+            </a>
+            <nav class="nav-menu" aria-label="Основная навигация">
+                <a href="#hero" class="nav-link">Главная</a>
+                <a href="#features" class="nav-link">Технологии</a>
+                <a href="#services" class="nav-link">Услуги</a>
+                <a href="#pricing" class="nav-link">Тарифы</a>
+                <a href="#contact" class="nav-link cta-nav">Связаться</a>
+            </nav>
+            <button class="hamburger" aria-label="Открыть меню" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-tag">
+                    <span class="pulse-dot"></span> v2.0 AI-Core Released
+                </div>
+                <h1 class="hero-title">
+                    Создаем <span class="gradient-text">цифровой разум</span> для вашего бизнеса
+                </h1>
+                <p class="hero-desc">
+                    Инновационная разработка высоконагруженных платформ, интеграция генеративного ИИ и создание интерфейсов нового поколения.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        <span>Попробовать бесплатно</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#services" class="btn btn-outline">Смотреть кейсы</a>
+                </div>
+                <div class="hero-metrics">
+                    <div class="metric">
+                        <strong>99.98%</strong>
+                        <span> uptime систем</span>
+                    </div>
+                    <div class="metric">
+                        <strong>x3.5</strong>
+                        <span> рост конверсии</span>
+                    </div>
+                    <div class="metric">
+                        <strong>24/7</strong>
+                        <span> ИИ-поддержка</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="cyber-card">
+                    <div class="cyber-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="cyber-title">neural_core_v2.ai</span>
+                    </div>
+                    <div class="cyber-body">
+                        <div class="ai-pulse-ring"></div>
+                        <div class="code-block">
+                            <code><span class="kw">import</span> neuron_ai <span class="kw">as</span> ai<br><br>model = ai.load(<span class="str">"enterprise-v2"</span>)<br>result = model.optimize_workflow(speed=100)<br><span class="cmt"># Status: Success (12ms)</span></code>
+                        </div>
+                        <div class="ai-status-badge">
+                            <i class="fa-solid fa-brain"></i> ИИ Активен & Обучен
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bento Box Features Grid -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Возможности</span>
+                <h2 class="section-title">Архитектура будущего в каждом решении</h2>
+                <p class="section-desc">Мы объединяем передовые алгоритмы машинного обучения и безупречный UI/UX дизайн.</p>
+            </div>
+            <div class="bento-grid">
+                <div class="bento-card bento-large">
+                    <div class="bento-icon cyan"><i class="fa-solid fa-microchip"></i></div>
+                    <h3>Генеративный ИИ и LLM</h3>
+                    <p>Внедряем кастомные языковые модели и нейросети для автоматизации поддержки, генерации контента и анализа больших данных в реальном времени.</p>
+                    <div class="bento-mini-visual">
+                        <div class="mini-bar" style="height: 40%"></div>
+                        <div class="mini-bar" style="height: 80%"></div>
+                        <div class="mini-bar" style="height: 60%"></div>
+                        <div class="mini-bar" style="height: 95%"></div>
+                        <div class="mini-bar" style="height: 70%"></div>
+                    </div>
+                </div>
+                <div class="bento-card">
+                    <div class="bento-icon pink"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Кибербезопасность</h3>
+                    <p>Многоуровневое шифрование, защита от DDoS и сквозной аудит кода.</p>
+                </div>
+                <div class="bento-card">
+                    <div class="bento-icon purple"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Cloud Scalability</h3>
+                    <p>Отказоустойчивые кластеры с мгновенным масштабированием под нагрузки.</p>
+                </div>
+                <div class="bento-card bento-large">
+                    <div class="bento-icon cyan"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Интерфейсы нового поколения</h3>
+                    <p>Проектируем иммерсивные веб-приложения с плавной анимацией, микроинтеракциями и мгновенным откликом интерфейса (SPA/PWA).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Услуги</span>
+                <h2 class="section-title">Комплексная разработка под ключ</h2>
+                <p class="section-desc">Полный цикл создания цифровых продуктов от идеи до релиза и поддержки.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+                    <h3>Fullstack Web Dev</h3>
+                    <p>Разработка веб-сервисов любой сложности на React, Next.js, Node.js и Python с безупречным быстродействием.</p>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i> Высокая скорость загрузки</li>
+                        <li><i class="fa-solid fa-check"></i> SEO-оптимизация</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h3>Mobile Ecosystems</h3>
+                    <p>Кроссплатформенные мобильные приложения для iOS и Android с нативным пользовательским опытом.</p>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i> Flutter & React Native</li>
+                        <li><i class="fa-solid fa-check"></i> Плавные анимации 120fps</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Product Strategy & CTO</h3>
+                    <p>Технический аудит, проектирование архитектуры, найм команды и управление разработкой продукта.</p>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i> Снижение костов на 40%</li>
+                        <li><i class="fa-solid fa-check"></i> Масштабируемый код</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Тарифы</span>
+                <h2 class="section-title">Прозрачные условия сотрудничества</h2>
+                <p class="section-desc">Выберите подходящий формат работы для вашего стартапа или бизнеса.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>MVP Старт</h3>
+                    <div class="price">$4,900</div>
+                    <p>Идеально для проверки гипотез и быстрого запуска продукта.</p>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> UI/UX Дизайн</li>
+                        <li><i class="fa-solid fa-check"></i> Базовый Web/Mobile Frontend</li>
+                        <li><i class="fa-solid fa-check"></i> Готовый бэкенд</li>
+                        <li><i class="fa-solid fa-check"></i> Срок: 3-4 недели</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline pricing-btn">Выбрать план</a>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Хит продаж</div>
+                    <h3>Enterprise AI</h3>
+                    <div class="price">$12,500</div>
+                    <p>Полномасштабная разработка с интеграцией нейросетей.</p>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Продвинутый дизайн-систем</li>
+                        <li><i class="fa-solid fa-check"></i> Интеграция LLM & AI агентов</li>
+                        <li><i class="fa-solid fa-check"></i> Высоконагруженный бэкенд</li>
+                        <li><i class="fa-solid fa-check"></i> Поддержка 24/7</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary pricing-btn">Выбрать план</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Dedicated Team</h3>
+                    <div class="price">custom</div>
+                    <p>Выделенная команда сильных инженеров под вашу задачу.</p>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Senior разработчики</li>
+                        <li><i class="fa-solid fa-check"></i> Выделенный тимлид / CTO</li>
+                        <li><i class="fa-solid fa-check"></i> Гибкое управление спринтами</li>
+                        <li><i class="fa-solid fa-check"></i> Гарантия результата</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline pricing-btn">Обсудить</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & CTA Banner -->
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <div class="cta-content">
+                    <span class="section-tag">Начать проект</span>
+                    <h2>Готовы создать продукт нового поколения?</h2>
+                    <p>Оставьте свои контакты, и наш технический директор свяжется с вами в течение 15 минут для бесплатной консультации.</p>
+                    <div class="contact-direct">
+                        <div><i class="fa-solid fa-envelope"></i> <a href="mailto:hello@digitallab.ai" class="contact-link">hello@digitallab.ai</a></div>
+                        <div><i class="fa-solid fa-phone"></i> <a href="tel:+79991234567" class="contact-link">+7 (999) 123-45-67</a></div>
+                    </div>
+                </div>
+                <form class="cta-form" id="contactForm" novalidate>
+                    <div class="form-group">
+                        <input type="text" id="userName" placeholder="Ваше имя" required>
+                        <span class="error-message" id="nameError">Пожалуйста, введите имя</span>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="userContact" placeholder="Email или Telegram" required>
+                        <span class="error-message" id="contactError">Укажите корректный Email или Telegram</span>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="userMessage" placeholder="Расскажите в двух словах о вашем проекте..." rows="3" required></textarea>
+                        <span class="error-message" id="messageError">Расскажите немного о проекте</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary cta-submit-btn">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="#hero" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-atom"></i></div>
+                <span>Digital<b>Lab</b></span>
+            </a>
+            <p>&copy; 2026 Digital Lab. Все права защищены. Cyber-Organic Design System.</p>
+            <div class="socials">
+                <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
