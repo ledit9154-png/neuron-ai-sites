@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APEX WEALTH — Глобальный брокер нового поколения</title>
+    <title>ЛИМОН ФИНАНС — Финтех-платформа нового поколения</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Фоновые неоновые свечения -->
     <div class="ambient-glow glow-1"></div>
     <div class="ambient-glow glow-2"></div>
 
-    <!-- Живой тикер котировок -->
+    <!-- Живой тикер рынков -->
     <div class="market-ticker">
         <div class="ticker-track" id="tickerTrack">
             <div class="ticker-item"><span>BTC/USD</span> <strong>$91,420.50</strong> <i class="fa-solid fa-arrow-trend-up positive">+4.2%</i></div>
+            <div class="ticker-item"><span>Кредитная ставка</span> <strong>от 4.9%</strong> <i class="fa-solid fa-bolt citrus">Мгновенно</i></div>
+            <div class="ticker-item"><span>Вклад «Цитрус»</span> <strong>до 21.5%</strong> <i class="fa-solid fa-arrow-trend-up positive">APY</i></div>
             <div class="ticker-item"><span>ETH/USD</span> <strong>$3,380.10</strong> <i class="fa-solid fa-arrow-trend-up positive">+2.8%</i></div>
-            <div class="ticker-item"><span>EUR/USD</span> <strong>1.0842</strong> <i class="fa-solid fa-arrow-trend-down negative">-0.15%</i></div>
-            <div class="ticker-item"><span>S&P 500</span> <strong>$5,230.15</strong> <i class="fa-solid fa-arrow-trend-up positive">+0.85%</i></div>
+            <div class="ticker-item"><span>Кэшбэк на всё</span> <strong>до 15%</strong> <i class="fa-solid fa-star citrus">Lemon Club</i></div>
             <div class="ticker-item"><span>GOLD</span> <strong>$2,345.80</strong> <i class="fa-solid fa-arrow-trend-up positive">+1.12%</i></div>
-            <div class="ticker-item"><span>NASDAQ</span> <strong>$18,410.00</strong> <i class="fa-solid fa-arrow-trend-up positive">+1.45%</i></div>
         </div>
     </div>
 
@@ -29,20 +29,22 @@
     <header class="header">
         <div class="container nav-container">
             <a href="#" class="logo">
-                <i class="fa-solid fa-chart-line"></i>
-                <span>APEX<span>WEALTH</span></span>
+                <div class="logo-icon">
+                    <i class="fa-solid fa-lemon"></i>
+                </div>
+                <span>ЛИМОН<span class="citrus-text">ФИНАНС</span></span>
             </a>
             
             <nav class="nav-menu" aria-label="Основное меню">
-                <a href="#markets" class="nav-link">Рынки</a>
-                <a href="#terminal" class="nav-link">Терминал</a>
+                <a href="#services" class="nav-link">Продукты</a>
+                <a href="#calculator" class="nav-link">Калькулятор</a>
                 <a href="#advantages" class="nav-link">Преимущества</a>
-                <a href="#pricing" class="nav-link">Тарифы</a>
+                <a href="#app" class="nav-link">Приложение</a>
             </nav>
 
             <div class="nav-actions">
                 <button class="btn btn-secondary" id="loginBtn">Войти</button>
-                <button class="btn btn-primary" id="openAccountBtn">Открыть счет</button>
+                <button class="btn btn-primary" id="openAccountBtn">Открыть карту</button>
                 <button class="hamburger" id="hamburgerBtn" aria-label="Мобильное меню">
                     <span></span>
                     <span></span>
@@ -56,22 +58,24 @@
     <div class="mobile-menu" id="mobileMenu">
         <div class="mobile-menu-header">
             <a href="#" class="logo">
-                <i class="fa-solid fa-chart-line"></i>
-                <span>APEX WEALTH</span>
+                <div class="logo-icon">
+                    <i class="fa-solid fa-lemon"></i>
+                </div>
+                <span>ЛИМОН<span class="citrus-text">ФИНАНС</span></span>
             </a>
             <button class="close-mobile-menu" id="closeMobileMenuBtn" aria-label="Закрыть">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
         <nav class="mobile-nav-links">
-            <a href="#markets" class="mobile-nav-link">Рынки</a>
-            <a href="#terminal" class="mobile-nav-link">Терминал</a>
+            <a href="#services" class="mobile-nav-link">Продукты</a>
+            <a href="#calculator" class="mobile-nav-link">Калькулятор</a>
             <a href="#advantages" class="mobile-nav-link">Преимущества</a>
-            <a href="#pricing" class="mobile-nav-link">Тарифы</a>
+            <a href="#app" class="mobile-nav-link">Приложение</a>
         </nav>
         <div class="mobile-actions">
             <button class="btn btn-secondary btn-full" id="mobileLoginBtn">Войти</button>
-            <button class="btn btn-primary btn-full" id="mobileOpenBtn">Открыть счет</button>
+            <button class="btn btn-primary btn-full" id="mobileOpenBtn">Открыть карту</button>
         </div>
     </div>
 
@@ -80,60 +84,58 @@
         <div class="container hero-grid">
             <div class="hero-content">
                 <div class="hero-badge">
-                    <i class="fa-solid fa-shield-halved"></i> Лицензированный брокер Tier-1 • Исполнение от 12мс
+                    <i class="fa-solid fa-bolt"></i> Финтех нового поколения • Запуск счета за 2 минуты
                 </div>
                 <h1 class="hero-title">
-                    Торговля без границ на <span class="gradient-text">глобальных рынках</span>
+                    Финансы с <span class="gradient-text">ярким вкусом</span> и пользой
                 </h1>
                 <p class="hero-desc">
-                    Инвестируйте в акции, криптовалюту, индексы и сырьевые товары с ультранизкими комиссиями от 0.01% через высокопроизводительный нео-терминал будущего.
+                    Инвестируйте, получайте выгодные займы, оформляйте депозиты под высокий процент и управляйте деньгами через ультрабыстрое приложение с сочным кэшбэком.
                 </p>
                 <div class="hero-buttons">
-                    <a href="#terminal" class="btn btn-primary">
-                        <span>Начать торговлю</span>
+                    <a href="#calculator" class="btn btn-primary">
+                        <span>Рассчитать вклад</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
-                    <a href="#markets" class="btn btn-secondary">
-                        <span>Обзор рынков</span>
+                    <a href="#services" class="btn btn-secondary">
+                        <span>Все продукты</span>
                     </a>
                 </div>
                 <div class="hero-stats">
                     <div class="stat-item">
-                        <strong>$45B+</strong>
-                        <span>Объем торгов 24ч</span>
+                        <strong>$12.5B+</strong>
+                        <span>Активов под управлением</span>
                     </div>
                     <div class="stat-item">
-                        <strong>150K+</strong>
-                        <span>Активных трейдеров</span>
+                        <strong>850K+</strong>
+                        <span>Довольных клиентов</span>
                     </div>
                     <div class="stat-item">
-                        <strong>100+</strong>
-                        <span>Инструментов</span>
+                        <strong>21.5%</strong>
+                        <span>Максимальный APY</span>
                     </div>
                 </div>
             </div>
             <div class="hero-visual">
-                <div class="terminal-mockup">
-                    <div class="terminal-header">
-                        <div class="terminal-dots">
-                            <span></span><span></span><span></span>
+                <div class="card-3d-wrapper">
+                    <div class="lemon-card">
+                        <div class="card-chip">
+                            <i class="fa-solid fa-sim-card"></i>
+                            <i class="fa-solid fa-wifi" style="transform: rotate(90deg); margin-left: 10px;"></i>
                         </div>
-                        <div class="terminal-title">APEX Pro Terminal // LIVE</div>
-                    </div>
-                    <div class="terminal-body">
-                        <div class="terminal-row">
-                            <span>BTC/USDT (Perp)</span>
-                            <span class="positive">$91,420.50 (+4.2%)</span>
+                        <div class="card-number">•••• •••• •••• 8821</div>
+                        <div class="card-footer-info">
+                            <div>
+                                <span class="card-label">Владелец</span>
+                                <span class="card-value">ALEXANDER LEMONOV</span>
+                            </div>
+                            <div>
+                                <span class="card-label">Баланс</span>
+                                <span class="card-value citrus-text">$142,850.00</span>
+                            </div>
                         </div>
-                        <div class="terminal-chart-box">
-                            <svg class="live-chart-svg" viewBox="0 0 400 120">
-                                <path d="M0,100 Q50,80 100,90 T200,40 T300,60 T400,10" fill="none" stroke="#00FF66" stroke-width="3" />
-                                <path d="M0,120 L0,100 Q50,80 100,90 T200,40 T300,60 T400,10 L400,120 Z" fill="rgba(0,255,102,0.1)" />
-                            </svg>
-                        </div>
-                        <div class="terminal-actions">
-                            <button class="btn-term buy" onclick="quickTrade('BTC/USD')">BUY / LONG</button>
-                            <button class="btn-term sell" onclick="quickTrade('BTC/USD')">SELL / SHORT</button>
+                        <div class="card-brand">
+                            <i class="fa-solid fa-lemon"></i> LEMON BLACK
                         </div>
                     </div>
                 </div>
@@ -141,208 +143,184 @@
         </div>
     </section>
 
-    <!-- Секция рынков и котировок -->
-    <section class="markets-section" id="markets">
-        <div class="container">
-            <div class="section-header">
-                <div>
-                    <span class="section-tag">Ликвидность 24/7</span>
-                    <h2 class="section-title">Популярные активы</h2>
-                </div>
-                <div class="market-tabs">
-                    <button class="market-tab active" data-market="all">Все</button>
-                    <button class="market-tab" data-market="crypto">Крипто</button>
-                    <button class="market-tab" data-market="stocks">Акции</button>
-                    <button class="market-tab" data-market="forex">Форекс</button>
-                </div>
-            </div>
-
-            <div class="market-grid" id="marketGrid">
-                <!-- Динамический рендеринг активов -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Секция интерактивного терминала -->
-    <section class="terminal-showcase" id="terminal">
+    <!-- Секция продуктов и услуг -->
+    <section class="services-section" id="services">
         <div class="container">
             <div class="section-header text-center">
-                <span class="section-tag">Нео-терминал</span>
-                <h2 class="section-title">Инструменты институционального уровня</h2>
+                <span class="section-tag">Экосистема Лимон Финанс</span>
+                <h2 class="section-title">Финансовые продукты для вашей выгоды</h2>
             </div>
-            <div class="terminal-dashboard">
-                <div class="dashboard-sidebar">
-                    <h3>Торговые пары</h3>
-                    <div class="pair-list">
-                        <div class="pair-row active" data-pair="BTC">
-                            <span>BTC/USD</span>
-                            <span class="positive">$91,420</span>
-                        </div>
-                        <div class="pair-row" data-pair="ETH">
-                            <span>ETH/USD</span>
-                            <span class="positive">$3,380</span>
-                        </div>
-                        <div class="pair-row" data-pair="SOL">
-                            <span>SOL/USD</span>
-                            <span class="positive">$185.40</span>
-                        </div>
-                        <div class="pair-row" data-pair="AAPL">
-                            <span>AAPL (Stock)</span>
-                            <span class="positive">$178.20</span>
-                        </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-piggy-bank"></i>
                     </div>
+                    <h3>Вклад «Цитрус»</h3>
+                    <p>Доходность до 21.5% годовых с ежемесячной выплатой процентов и возможностью пополнения.</p>
+                    <div class="service-perk"><span>Ставка</span> <strong>до 21.5% APY</strong></div>
+                    <button class="btn btn-secondary btn-full" onclick="openModal('Вклад Цитрус')">Открыть вклад</button>
                 </div>
-                <div class="dashboard-main">
-                    <div class="dashboard-toolbar">
-                        <div class="pair-heading">
-                            <strong id="activePairTitle">BTC/USD</strong>
-                            <span id="activePairPrice">$91,420.50</span>
-                        </div>
-                        <div class="timeframes">
-                            <button class="tf-btn active">1H</button>
-                            <button class="tf-btn">4H</button>
-                            <button class="tf-btn">1D</button>
-                            <button class="tf-btn">1W</button>
-                        </div>
+
+                <div class="service-card popular">
+                    <div class="popular-badge">Хит сезона</div>
+                    <div class="service-icon">
+                        <i class="fa-solid fa-bolt"></i>
                     </div>
-                    <div class="dashboard-screen">
-                        <div class="chart-container-sim">
-                            <div class="candlestick-simulation">
-                                <div class="candle" style="height: 60%"></div>
-                                <div class="candle" style="height: 75%"></div>
-                                <div class="candle down" style="height: 50%"></div>
-                                <div class="candle" style="height: 85%"></div>
-                                <div class="candle" style="height: 90%"></div>
-                                <div class="candle down" style="height: 70%"></div>
-                                <div class="candle" style="height: 95%"></div>
-                                <div class="candle" style="height: 100%"></div>
-                            </div>
-                        </div>
-                        <div class="order-panel">
-                            <h4>Быстрый ордер</h4>
-                            <div class="input-group">
-                                <label for="orderAmount">Объем (Lots / Units)</label>
-                                <input type="number" id="orderAmount" value="1.0" min="0.01" step="0.01">
-                            </div>
-                            <div class="order-buttons-grid">
-                                <button class="btn btn-primary" id="buyOrderBtn" style="background: #00FF66; color: #050B08;">КУПИТЬ</button>
-                                <button class="btn btn-secondary" id="sellOrderBtn" style="border-color: #FF3366; color: #FF3366;">ПРОДАТЬ</button>
-                            </div>
-                        </div>
+                    <h3>Экспресс Займ</h3>
+                    <p>Мгновенное одобрение за 1 минуту без справок и поручителей прямо на карту Лимон.</p>
+                    <div class="service-perk"><span>Ставка</span> <strong>от 4.9% годовых</strong></div>
+                    <button class="btn btn-primary btn-full" onclick="openModal('Экспресс Займ')">Получить займ</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-chart-line"></i>
                     </div>
+                    <h3>Lemon Invest</h3>
+                    <p>Доступ к акциям мировых гигантов, криптовалютам и сырьевым активам с нулевой комиссией.</p>
+                    <div class="service-perk"><span>Комиссия</span> <strong>от 0.0%</strong></div>
+                    <button class="btn btn-secondary btn-full" onclick="openModal('Lemon Invest')">Начать инвестировать</button>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <h3>Lemon Black Card</h3>
+                    <p>Премиальная металлическая карта с кэшбэком до 15% во всех категориях и бесплатным консьержем.</p>
+                    <div class="service-perk"><span>Кэшбэк</span> <strong>до 15%</strong></div>
+                    <button class="btn btn-secondary btn-full" onclick="openModal('Lemon Black Card')">Заказать карту</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Секция преимуществ -->
+    <!-- Секция интерактивного калькулятора -->
+    <section class="calculator-section" id="calculator">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">Умный расчёт</span>
+                <h2 class="section-title">Калькулятор вклада и доходности</h2>
+            </div>
+            <div class="calculator-box">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <div class="label-flex">
+                            <label for="depositSum">Сумма вклада</label>
+                            <strong id="depositSumVal" class="citrus-text">500 000 ₽</strong>
+                        </div>
+                        <input type="range" id="depositSum" min="50000" max="10000000" step="50000" value="500000">
+                    </div>
+                    <div class="input-group">
+                        <div class="label-flex">
+                            <label for="depositTerm">Срок размещения</label>
+                            <strong id="depositTermVal" class="citrus-text">12 месяцев</strong>
+                        </div>
+                        <input type="range" id="depositTerm" min="3" max="36" step="1" value="12">
+                    </div>
+                </div>
+                <div class="calc-results">
+                    <div class="calc-result-item">
+                        <span>Ставка по вкладу:</span>
+                        <strong class="citrus-text">18.5% APY</strong>
+                    </div>
+                    <div class="calc-result-item">
+                        <span>Итоговая сумма через срок:</span>
+                        <h3 id="totalEarned">592 500 ₽</h3>
+                    </div>
+                    <div class="calc-result-item">
+                        <span>Ваш чистый доход:</span>
+                        <strong class="positive" id="netProfit">+92 500 ₽</strong>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="openModal('Калькулятор Вклада')">Оформить под эту ставку</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция преимуществ (Bento Grid) -->
     <section class="advantages-section" id="advantages">
         <div class="container">
             <div class="section-header text-center">
-                <span class="section-tag">Почему Apex Wealth</span>
-                <h2 class="section-title">Преимущества для профессионалов</h2>
+                <span class="section-tag">Почему выбирают нас</span>
+                <h2 class="section-title">Преимущества Лимон Финанс</h2>
             </div>
             <div class="advantages-grid">
                 <div class="advantage-card">
                     <i class="fa-solid fa-bolt"></i>
-                    <h3>Молниеносное исполнение</h3>
-                    <p>Средняя скорость исполнения ордеров составляет менее 12 миллисекунд без реквот.</p>
+                    <h3>Молниеносные переводы</h3>
+                    <p>Мгновенные переводы по номеру телефона и на карты любых банков без комиссий 24/7.</p>
                 </div>
                 <div class="advantage-card">
-                    <i class="fa-solid fa-vault"></i>
-                    <h3>Безопасность Tier-1</h3>
-                    <p>Сегрегированные счета в ведущих европейских банках и страхование депозитов.</p>
-                </div>
-                <div class="advantage-card">
-                    <i class="fa-solid fa-brain"></i>
-                    <h3>AI Аналитика</h3>
-                    <p>Встроенные нейросети прогнозируют волатильность и тренды в режиме реального времени.</p>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Максимальная защита</h3>
+                    <p>Многофакторная биометрическая аутентификация и страхование средств по стандартам Tier-1.</p>
                 </div>
                 <div class="advantage-card">
                     <i class="fa-solid fa-headset"></i>
-                    <h3>Поддержка 24/7</h3>
-                    <p>Персональные финансовые эксперты и VIP-менеджеры на связи каждую секунду.</p>
+                    <h3>Забота 24/7</h3>
+                    <p>Персональные финансовые помощники и поддержка в чате за 15 секунд в любое время суток.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Тарифные планы -->
-    <section class="pricing-section" id="pricing">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="section-tag">Условия торговли</span>
-                <h2 class="section-title">Выберите ваш уровень счета</h2>
+    <!-- Секция мобильного приложения -->
+    <section class="app-promo-section" id="app">
+        <div class="container app-promo-grid">
+            <div class="app-content">
+                <span class="section-tag">Мобильный банк</span>
+                <h2 class="section-title">Все финансы в вашем смартфоне</h2>
+                <p class="hero-desc">
+                    Управляйте счетами, инвестируйте в один клик, настраивайте лимиты и получайте мгновенные уведомления о каждой транзакции в красивом и понятном приложении.
+                </p>
+                <div class="app-badges">
+                    <a href="#" class="store-btn"><i class="fa-brands fa-apple"></i> App Store</a>
+                    <a href="#" class="store-btn"><i class="fa-brands fa-google-play"></i> Google Play</a>
+                    <a href="#" class="store-btn"><i class="fa-brands fa-rust"></i> RuStore</a>
+                </div>
             </div>
-            <div class="pricing-grid">
-                <div class="pricing-card">
-                    <div class="pricing-name">Starter</div>
-                    <div class="pricing-price">$250 <span>мин. депозит</span></div>
-                    <ul class="pricing-list">
-                        <li><i class="fa-solid fa-check"></i> Спреды от 1.2 пункта</li>
-                        <li><i class="fa-solid fa-check"></i> Кредитное плечо до 1:100</li>
-                        <li><i class="fa-solid fa-check"></i> Базовый терминал WebTrader</li>
-                        <li><i class="fa-solid fa-xmark" style="color: #6B8E7B;"></i> Персональный аналитик</li>
-                    </ul>
-                    <button class="btn btn-secondary btn-full" onclick="openModal('Starter')">Выбрать Starter</button>
-                </div>
-                <div class="pricing-card popular">
-                    <div class="popular-badge">Хит выбора</div>
-                    <div class="pricing-name">Professional Pro</div>
-                    <div class="pricing-price">$5,000 <span>мин. депозит</span></div>
-                    <ul class="pricing-list">
-                        <li><i class="fa-solid fa-check"></i> Спреды от 0.0 пунктов</li>
-                        <li><i class="fa-solid fa-check"></i> Кредитное плечо до 1:500</li>
-                        <li><i class="fa-solid fa-check"></i> Продвинутый AI терминал</li>
-                        <li><i class="fa-solid fa-check"></i> Персональный VIP-менеджер</li>
-                    </ul>
-                    <button class="btn btn-primary btn-full" onclick="openModal('Professional Pro')">Выбрать Pro</button>
-                </div>
-                <div class="pricing-card">
-                    <div class="pricing-name">Institutional</div>
-                    <div class="pricing-price">$50,000 <span>мин. депозит</span></div>
-                    <ul class="pricing-list">
-                        <li><i class="fa-solid fa-check"></i> Прямой доступ DMA / STP</li>
-                        <li><i class="fa-solid fa-check"></i> Индивидуальное плечо</li>
-                        <li><i class="fa-solid fa-check"></i> API торговля (FIX protocol)</li>
-                        <li><i class="fa-solid fa-check"></i> Выделенный сервер в дата-центре</li>
-                    </ul>
-                    <button class="btn btn-secondary btn-full" onclick="openModal('Institutional')">Связаться с нами</button>
+            <div class="app-visual text-center">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="phone-top-bar">
+                            <span>9:41</span>
+                            <span>5G <i class="fa-solid fa-battery-full"></i></span>
+                        </div>
+                        <div class="phone-balance-widget">
+                            <span>Общий баланс</span>
+                            <h2>$142,850.00</h2>
+                            <span class="positive">+ $3,420.00 (Сегодня)</span>
+                        </div>
+                        <div class="phone-actions-row">
+                            <div class="p-act"><i class="fa-solid fa-arrow-up"></i><span>Перевод</span></div>
+                            <div class="p-act"><i class="fa-solid fa-plus"></i><span>Пополнить</span></div>
+                            <div class="p-act"><i class="fa-solid fa-qrcode"></i><span>QR код</span></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Модальное окно открытия счета / входа -->
+    <!-- Модальное окно -->
     <div class="modal" id="authModal">
         <div class="modal-content">
             <button class="modal-close" id="closeModalBtn" aria-label="Закрыть модальное окно"><i class="fa-solid fa-xmark"></i></button>
-            <h3 id="modalTitle">Открытие торгового счета</h3>
-            <p id="modalDesc">Заполните данные для создания защищенного аккаунта в Apex Wealth.</p>
+            <h3 id="modalTitle">Личный кабинет Лимон Финанс</h3>
+            <p id="modalDesc">Введите номер телефона для авторизации или создания защищенного счета.</p>
             <form id="authForm">
                 <div class="form-group">
-                    <label for="authEmail">Ваш Email</label>
-                    <input type="email" id="authEmail" placeholder="trader@apexwealth.com" required>
+                    <label for="authPhone">Номер телефона</label>
+                    <input type="tel" id="authPhone" placeholder="+7 (999) 000-00-00" required>
                 </div>
                 <div class="form-group">
-                    <label for="authPhone">Телефон / Telegram</label>
-                    <input type="text" id="authPhone" placeholder="+7 (999) 000-00-00" required>
+                    <label for="authEmail">Ваш Email</label>
+                    <input type="email" id="authEmail" placeholder="client@lemonfinance.ru" required>
                 </div>
-                <button type="submit" class="btn btn-primary btn-full">Создать аккаунт</button>
+                <button type="submit" class="btn btn-primary btn-full">Продолжить</button>
             </form>
-        </div>
-    </div>
-
-    <!-- Модальное окно успешного ордера -->
-    <div class="modal" id="orderModal">
-        <div class="modal-content text-center">
-            <button class="modal-close" id="closeOrderModalBtn" aria-label="Закрыть окно ордера"><i class="fa-solid fa-xmark"></i></button>
-            <div class="success-icon">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-            <h3>Ордер успешно исполнен!</h3>
-            <p>Сделка успешно зарегистрирована в системе STP. Номер транзакции: <strong id="txHash">#APX-982410</strong></p>
-            <button class="btn btn-primary btn-full" id="closeOrderOk">Продолжить торговлю</button>
         </div>
     </div>
 
@@ -355,35 +333,37 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <a href="#" class="logo">
-                        <i class="fa-solid fa-chart-line"></i>
-                        <span>APEX<span>WEALTH</span></span>
+                        <div class="logo-icon">
+                            <i class="fa-solid fa-lemon"></i>
+                        </div>
+                        <span>ЛИМОН<span class="citrus-text">ФИНАНС</span></span>
                     </a>
-                    <p class="footer-desc">Ведущий международный брокер для институциональных и частных инвесторов. Передовые технологии трейдинга и максимальная безопасность.</p>
+                    <p class="footer-desc">Современная цифровая финтех-платформа нового поколения. Быстрые займы, выгодные вклады и инвестиции с сочным подходом.</p>
                 </div>
                 <div class="footer-col">
-                    <h4>Рынки</h4>
-                    <a href="#markets">Криптовалюты</a>
-                    <a href="#markets">Акции США и ЕС</a>
-                    <a href="#markets">Валютные пары Forex</a>
-                    <a href="#markets">Сырье и металлы</a>
+                    <h4>Продукты</h4>
+                    <a href="#services">Вклад «Цитрус»</a>
+                    <a href="#services">Экспресс займ</a>
+                    <a href="#services">Lemon Invest</a>
+                    <a href="#services">Lemon Black Card</a>
                 </div>
                 <div class="footer-col">
                     <h4>Компания</h4>
-                    <a href="#">О регуляторе</a>
-                    <a href="#">Лицензии Tier-1</a>
-                    <a href="#">Партнерская программа</a>
+                    <a href="#">О нас</a>
+                    <a href="#">Лицензии ЦБ</a>
+                    <a href="#">Карьера</a>
                     <a href="#">Контакты</a>
                 </div>
                 <div class="footer-col">
-                    <h4>Безопасность и Риски</h4>
-                    <p class="footer-desc">Торговля финансовыми инструментами сопряжена с высоким уровнем риска потери капитала. Убедитесь, что вы осознаете все риски.</p>
+                    <h4>Безопасность</h4>
+                    <p class="footer-desc">Все операции защищены сквозным шифрованием. Депозиты застрахованы государственной системой страхования вкладов.</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 APEX WEALTH BROKER LTD. Все права защищены.</p>
+                <p>&copy; 2026 ЛИМОН ФИНАНС (АО «ЛИМОН-БАНК»). Лицензия ЦБ РФ № 2841.</p>
                 <div class="social-links">
                     <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="VK"><i class="fa-brands fa-vk"></i></a>
                     <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
                 </div>
             </div>

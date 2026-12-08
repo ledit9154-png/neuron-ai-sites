@@ -1,71 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Данные рынков
-    const marketsData = [
-        { id: 1, symbol: 'BTC/USD', category: 'crypto', price: '91,420.50', change: '+4.20%', positive: true },
-        { id: 2, symbol: 'ETH/USD', category: 'crypto', price: '3,380.10', change: '+2.80%', positive: true },
-        { id: 3, symbol: 'SOL/USD', category: 'crypto', price: '185.40', change: '+7.15%', positive: true },
-        { id: 4, symbol: 'AAPL', category: 'stocks', price: '178.20', change: '+1.15%', positive: true },
-        { id: 5, symbol: 'TSLA', category: 'stocks', price: '212.50', change: '-1.40%', positive: false },
-        { id: 6, symbol: 'EUR/USD', category: 'forex', price: '1.0842', change: '-0.15%', positive: false },
-        { id: 7, symbol: 'GBP/USD', category: 'forex', price: '1.2650', change: '+0.25%', positive: true },
-        { id: 8, symbol: 'GOLD', category: 'stocks', price: '2,345.80', change: '+1.12%', positive: true }
-    ];
-
-    const marketGrid = document.getElementById('marketGrid');
-    const marketTabs = document.querySelectorAll('.market-tab');
-
-    function renderMarkets(items) {
-        if (!marketGrid) return;
-        marketGrid.innerHTML = '';
-        items.forEach(item => {
-            const card = document.createElement('div');
-            card.className = 'market-card';
-            card.innerHTML = `
-                <div class="market-card-header">
-                    <span class="market-symbol">${item.symbol}</span>
-                    <span class="market-badge">${item.category.toUpperCase()}</span>
-                </div>
-                <div class="market-price">$${item.price}</div>
-                <div class="market-change ${item.positive ? 'positive' : 'negative'}">
-                    <i class="fa-solid fa-arrow-trend-${item.positive ? 'up' : 'down'}"></i> ${item.change}
-                </div>
-                <button class="btn btn-secondary btn-full" onclick="quickTrade('${item.symbol}')">Торговать</button>
-            `;
-            marketGrid.appendChild(card);
-        });
-    }
-
-    marketTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            marketTabs.forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-            const filter = tab.getAttribute('data-market');
-            if (filter === 'all') {
-                renderMarkets(marketsData);
-            } else {
-                renderMarkets(marketsData.filter(m => m.category === filter));
-            }
-        });
-    });
-
-    renderMarkets(marketsData);
-
-    // Симуляция живого обновления котировок в тиере и карточках
-    setInterval(() => {
-        marketsData.forEach(item => {
-            const delta = (Math.random() * 2 - 1) * 5;
-            let currentNum = parseFloat(item.price.replace(/,/g, ''));
-            currentNum += delta;
-            item.price = currentNum.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        });
-        const activeTab = document.querySelector('.market-tab.active');
-        if (activeTab) {
-            const filter = activeTab.getAttribute('data-market');
-            if (filter === 'all') renderMarkets(marketsData);
-            else renderMarkets(marketsData.filter(m => m.category === filter));
-        }
-    }, 4000);
-
     // Мобильное меню
     const hamburgerBtn = document.getElementById('hamburgerBtn');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -76,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
         closeMobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('active'));
     }
 
-    // Закрытие мобильного меню при клике на ссылки
     const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
     mobileNavLinks.forEach(link => {
         link.addEventListener('click', () => {
@@ -99,49 +31,22 @@ document.addEventListener('DOMContentLoaded', () => {
         if (mobileMenu) mobileMenu.classList.remove('active');
     }
 
-    if (loginBtn) loginBtn.addEventListener('click', () => openAuthModal('Вход в торговый кабинет'));
-    if (openAccountBtn) openAccountBtn.addEventListener('click', () => openAuthModal('Открытие счета'));
-    if (mobileLoginBtn) mobileLoginBtn.addEventListener('click', () => openAuthModal('Вход в торговый кабинет'));
-    if (mobileOpenBtn) mobileOpenBtn.addEventListener('click', () => openAuthModal('Открытие счета'));
+    if (loginBtn) loginBtn.addEventListener('click', () => openAuthModal('Вход в Лимон Финанс'));
+    if (openAccountBtn) openAccountBtn.addEventListener('click', () => openAuthModal('Открытие карты Лимон Black'));
+    if (mobileLoginBtn) mobileLoginBtn.addEventListener('click', () => openAuthModal('Вход в Лимон Финанс'));
+    if (mobileOpenBtn) mobileOpenBtn.addEventListener('click', () => openAuthModal('Открытие карты Лимон Black'));
 
-    window.openModal = function(planName) {
-        openAuthModal(`Регистрация тарифа: ${planName}`);
+    window.openModal = function(serviceName) {
+        openAuthModal(`Заявка на продукт: ${serviceName}`);
     };
 
     if (closeModalBtn) {
         closeModalBtn.addEventListener('click', () => authModal.classList.remove('active'));
     }
 
-    // Закрытие модальных окон по клику на фон
     window.addEventListener('click', (e) => {
         if (e.target === authModal) authModal.classList.remove('active');
-        if (e.target === document.getElementById('orderModal')) document.getElementById('orderModal').classList.remove('active');
     });
-
-    // Модалка ордера
-    const orderModal = document.getElementById('orderModal');
-    const closeOrderModalBtn = document.getElementById('closeOrderModalBtn');
-    const closeOrderOk = document.getElementById('closeOrderOk');
-    const buyOrderBtn = document.getElementById('buyOrderBtn');
-    const sellOrderBtn = document.getElementById('sellOrderBtn');
-    const txHash = document.getElementById('txHash');
-
-    function executeOrder() {
-        const randomHash = '#APX-' + Math.floor(100000 + Math.random() * 900000);
-        if (txHash) txHash.textContent = randomHash;
-        if (orderModal) orderModal.classList.add('active');
-    }
-
-    if (buyOrderBtn) buyOrderBtn.addEventListener('click', executeOrder);
-    if (sellOrderBtn) sellOrderBtn.addEventListener('click', executeOrder);
-
-    window.quickTrade = function(symbol) {
-        showToast(`Ордер по инструменту ${symbol} подготовлен`);
-        executeOrder();
-    };
-
-    if (closeOrderModalBtn) closeOrderModalBtn.addEventListener('click', () => orderModal.classList.remove('active'));
-    if (closeOrderOk) closeOrderOk.addEventListener('click', () => orderModal.classList.remove('active'));
 
     // Обработка формы
     const authForm = document.getElementById('authForm');
@@ -149,9 +54,40 @@ document.addEventListener('DOMContentLoaded', () => {
         authForm.addEventListener('submit', (e) => {
             e.preventDefault();
             authModal.classList.remove('active');
-            showToast('Аккаунт успешно создан! Данные отправлены на ваш Email.');
+            showToast('Заявка успешно отправлена! Ожидайте SMS с подтверждением.');
             authForm.reset();
         });
+    }
+
+    // Интерактивный калькулятор вклада
+    const depositSumRange = document.getElementById('depositSum');
+    const depositTermRange = document.getElementById('depositTerm');
+    const depositSumVal = document.getElementById('depositSumVal');
+    const depositTermVal = document.getElementById('depositTermVal');
+    const totalEarned = document.getElementById('totalEarned');
+    const netProfit = document.getElementById('netProfit');
+
+    function calculateDeposit() {
+        if (!depositSumRange || !depositTermRange) return;
+        const sum = parseInt(depositSumRange.value);
+        const months = parseInt(depositTermRange.value);
+        
+        depositSumVal.textContent = sum.toLocaleString('ru-RU') + ' ₽';
+        depositTermVal.textContent = months + (months === 1 ? ' месяц' : months < 5 ? ' месяца' : ' месяцев');
+
+        // Ставка 18.5% годовых сложный процент
+        const rate = 0.185;
+        const total = sum * Math.pow(1 + rate / 12, months);
+        const profit = total - sum;
+
+        totalEarned.textContent = Math.round(total).toLocaleString('ru-RU') + ' ₽';
+        netProfit.textContent = '+' + Math.round(profit).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    if (depositSumRange && depositTermRange) {
+        depositSumRange.addEventListener('input', calculateDeposit);
+        depositTermRange.addEventListener('input', calculateDeposit);
+        calculateDeposit();
     }
 
     // Toast уведомления
@@ -164,20 +100,4 @@ document.addEventListener('DOMContentLoaded', () => {
         toastContainer.appendChild(toast);
         setTimeout(() => toast.remove(), 3000);
     }
-
-    // Переключение пар в терминале
-    const pairRows = document.querySelectorAll('.pair-row');
-    const activePairTitle = document.getElementById('activePairTitle');
-    const activePairPrice = document.getElementById('activePairPrice');
-
-    pairRows.forEach(row => {
-        row.addEventListener('click', () => {
-            pairRows.forEach(r => r.classList.remove('active'));
-            row.classList.add('active');
-            const pairName = row.getAttribute('data-pair');
-            const priceText = row.querySelector('span:nth-child(2)').textContent;
-            if (activePairTitle) activePairTitle.textContent = pairName + '/USD';
-            if (activePairPrice) activePairPrice.textContent = priceText;
-        });
-    });
 });
