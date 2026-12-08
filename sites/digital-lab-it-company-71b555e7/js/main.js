@@ -19,7 +19,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Интерактивная валидация и отправка формы
+    // Интерактивные вкладки в секции Showcase
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanes = document.querySelectorAll('.tab-pane');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabBtns.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            tabPanes.forEach(p => p.classList.remove('active'));
+
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+            const targetId = btn.getAttribute('data-tab');
+            document.getElementById(targetId).classList.add('active');
+        });
+    });
+
+    // Валидация и отправка формы
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         const userName = document.getElementById('userName');
@@ -30,29 +49,14 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             let isValid = true;
 
-            // Валидация Имени
-            if (!userName.value.trim()) {
-                userName.closest('.form-group').classList.add('error');
-                isValid = false;
-            } else {
-                userName.closest('.form-group').classList.remove('error');
-            }
-
-            // Валидация Контакта (простая проверка наличия текста)
-            if (!userContact.value.trim()) {
-                userContact.closest('.form-group').classList.add('error');
-                isValid = false;
-            } else {
-                userContact.closest('.form-group').classList.remove('error');
-            }
-
-            // Валидация Сообщения
-            if (!userMessage.value.trim()) {
-                userMessage.closest('.form-group').classList.add('error');
-                isValid = false;
-            } else {
-                userMessage.closest('.form-group').classList.remove('error');
-            }
+            [userName, userContact, userMessage].forEach(input => {
+                if (!input.value.trim()) {
+                    input.closest('.form-group').classList.add('error');
+                    isValid = false;
+                } else {
+                    input.closest('.form-group').classList.remove('error');
+                }
+            });
 
             if (!isValid) return;
 
@@ -75,7 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 1200);
         });
 
-        // Сброс ошибок при вводе
         [userName, userContact, userMessage].forEach(input => {
             input.addEventListener('input', () => {
                 input.closest('.form-group').classList.remove('error');
@@ -83,14 +86,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Изменение хедера при прокрутке
+    // Эффект хедера при скролле
     window.addEventListener('scroll', () => {
         const header = document.querySelector('.header');
         if (window.scrollY > 40) {
-            header.style.background = 'rgba(10, 11, 16, 0.95)';
+            header.style.background = 'rgba(8, 13, 26, 0.95)';
             header.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
         } else {
-            header.style.background = 'rgba(10, 11, 16, 0.75)';
+            header.style.background = 'rgba(8, 13, 26, 0.8)';
             header.style.boxShadow = 'none';
         }
     });
