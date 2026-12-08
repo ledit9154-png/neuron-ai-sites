@@ -1,96 +1,133 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Переключение темы
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    themeToggle.addEventListener('click', () => {
+        if (body.getAttribute('data-theme') === 'light') {
+            body.removeAttribute('data-theme');
+            themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+        } else {
+            body.setAttribute('data-theme', 'light');
+            themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        }
+    });
+
     // Мобильное меню
     const hamburgerBtn = document.getElementById('hamburgerBtn');
     const mobileMenu = document.getElementById('mobileMenu');
-    const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+    const closeMobile = document.getElementById('closeMobile');
 
-    if (hamburgerBtn && mobileMenu && closeMobileMenuBtn) {
+    if (hamburgerBtn && mobileMenu) {
         hamburgerBtn.addEventListener('click', () => mobileMenu.classList.add('active'));
-        closeMobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('active'));
+        closeMobile.addEventListener('click', () => mobileMenu.classList.remove('active'));
     }
-
-    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
-    mobileNavLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            if (mobileMenu) mobileMenu.classList.remove('active');
-        });
-    });
 
     // Модальные окна
-    const authModal = document.getElementById('authModal');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-    const loginBtn = document.getElementById('loginBtn');
-    const openAccountBtn = document.getElementById('openAccountBtn');
-    const mobileLoginBtn = document.getElementById('mobileLoginBtn');
-    const mobileOpenBtn = document.getElementById('mobileOpenBtn');
+    const mainModal = document.getElementById('mainModal');
+    const closeModal = document.getElementById('closeModal');
     const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+    const modalInput = document.getElementById('modalInput');
 
-    function openAuthModal(titleText) {
-        if (modalTitle) modalTitle.textContent = titleText;
-        if (authModal) authModal.classList.add('active');
+    window.openModal = function(title, desc = 'Заполните данные для продолжения сделки с гарантией безопасности.') {
         if (mobileMenu) mobileMenu.classList.remove('active');
-    }
-
-    if (loginBtn) loginBtn.addEventListener('click', () => openAuthModal('Вход в Лимон Финанс'));
-    if (openAccountBtn) openAccountBtn.addEventListener('click', () => openAuthModal('Открытие карты Лимон Black'));
-    if (mobileLoginBtn) mobileLoginBtn.addEventListener('click', () => openAuthModal('Вход в Лимон Финанс'));
-    if (mobileOpenBtn) mobileOpenBtn.addEventListener('click', () => openAuthModal('Открытие карты Лимон Black'));
-
-    window.openModal = function(serviceName) {
-        openAuthModal(`Заявка на продукт: ${serviceName}`);
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        if (modalInput) modalInput.value = '';
+        mainModal.classList.add('active');
     };
 
-    if (closeModalBtn) {
-        closeModalBtn.addEventListener('click', () => authModal.classList.remove('active'));
+    if (closeModal) {
+        closeModal.addEventListener('click', () => mainModal.classList.remove('active'));
     }
 
     window.addEventListener('click', (e) => {
-        if (e.target === authModal) authModal.classList.remove('active');
+        if (e.target === mainModal) mainModal.classList.remove('active');
     });
 
-    // Обработка формы
-    const authForm = document.getElementById('authForm');
-    if (authForm) {
-        authForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            authModal.classList.remove('active');
-            showToast('Заявка успешно отправлена! Ожидайте SMS с подтверждением.');
-            authForm.reset();
+    if (modalConfirmBtn) {
+        modalConfirmBtn.addEventListener('click', () => {
+            mainModal.classList.remove('active');
+            showToast('Заявка успешно создана! Ожидайте продавца.');
         });
     }
 
-    // Интерактивный калькулятор вклада
-    const depositSumRange = document.getElementById('depositSum');
-    const depositTermRange = document.getElementById('depositTerm');
-    const depositSumVal = document.getElementById('depositSumVal');
-    const depositTermVal = document.getElementById('depositTermVal');
-    const totalEarned = document.getElementById('totalEarned');
-    const netProfit = document.getElementById('netProfit');
+    // Функция покупки товара
+    window.buyItem = function(productName, price) {
+        openModal(`Покупка: ${productName}`, `Сумма к оплате: ${price}. Введите ваш игровой ID для мгновенной доставки.`);
+    };
 
-    function calculateDeposit() {
-        if (!depositSumRange || !depositTermRange) return;
-        const sum = parseInt(depositSumRange.value);
-        const months = parseInt(depositTermRange.value);
-        
-        depositSumVal.textContent = sum.toLocaleString('ru-RU') + ' ₽';
-        depositTermVal.textContent = months + (months === 1 ? ' месяц' : months < 5 ? ' месяца' : ' месяцев');
+    // Фильтрация игр по клику на иконку
+    const gameItems = document.querySelectorAll('.game-item');
+    const productCards = document.querySelectorAll('.product-card');
 
-        // Ставка 18.5% годовых сложный процент
-        const rate = 0.185;
-        const total = sum * Math.pow(1 + rate / 12, months);
-        const profit = total - sum;
+    gameItems.forEach(item => {
+        item.addEventListener('click', () => {
+            gameItems.forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+            
+            const gameName = item.getAttribute('data-game');
+            
+            productCards.forEach(card => {
+                if (gameName === 'All' || card.getAttribute('data-game') === gameName) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
 
-        totalEarned.textContent = Math.round(total).toLocaleString('ru-RU') + ' ₽';
-        netProfit.textContent = '+' + Math.round(profit).toLocaleString('ru-RU') + ' ₽';
+    window.filterGameByFooter = function(gameName) {
+        gameItems.forEach(i => {
+            if (i.getAttribute('data-game') === gameName) {
+                i.click();
+            }
+        });
+        window.scrollTo({ top: 400, behavior: 'smooth' });
+    };
+
+    // Сбросить фильтр
+    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+    if (clearHistoryBtn) {
+        clearHistoryBtn.addEventListener('click', () => {
+            gameItems.forEach(i => {
+                if (i.getAttribute('data-game') === 'All') i.classList.add('active');
+                else i.classList.remove('active');
+            });
+            productCards.forEach(card => card.style.display = 'flex');
+            showToast('Фильтры сброшены');
+        });
     }
 
-    if (depositSumRange && depositTermRange) {
-        depositSumRange.addEventListener('input', calculateDeposit);
-        depositTermRange.addEventListener('input', calculateDeposit);
-        calculateDeposit();
+    // Поиск по товарам
+    const searchInput = document.getElementById('searchInput');
+    const mobileSearchInput = document.getElementById('mobileSearchInput');
+
+    function handleSearch(val) {
+        const query = val.toLowerCase();
+        productCards.forEach(card => {
+            const title = card.querySelector('h3').textContent.toLowerCase();
+            const game = (card.getAttribute('data-game') || '').toLowerCase();
+            if (title.includes(query) || game.includes(query)) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
     }
 
-    // Toast уведомления
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+    }
+
+    if (mobileSearchInput) {
+        mobileSearchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+    }
+
+    // Уведомления Toast
     function showToast(message) {
         const toastContainer = document.getElementById('toastContainer');
         if (!toastContainer) return;

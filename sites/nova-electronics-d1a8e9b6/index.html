@@ -3,52 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ЛИМОН ФИНАНС — Финтех-платформа нового поколения</title>
+    <title>Маркетплейс игровых товаров и услуг | BEZSMERTNY</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Фоновые неоновые свечения -->
-    <div class="ambient-glow glow-1"></div>
-    <div class="ambient-glow glow-2"></div>
-
-    <!-- Живой тикер рынков -->
-    <div class="market-ticker">
-        <div class="ticker-track" id="tickerTrack">
-            <div class="ticker-item"><span>BTC/USD</span> <strong>$91,420.50</strong> <i class="fa-solid fa-arrow-trend-up positive">+4.2%</i></div>
-            <div class="ticker-item"><span>Кредитная ставка</span> <strong>от 4.9%</strong> <i class="fa-solid fa-bolt citrus">Мгновенно</i></div>
-            <div class="ticker-item"><span>Вклад «Цитрус»</span> <strong>до 21.5%</strong> <i class="fa-solid fa-arrow-trend-up positive">APY</i></div>
-            <div class="ticker-item"><span>ETH/USD</span> <strong>$3,380.10</strong> <i class="fa-solid fa-arrow-trend-up positive">+2.8%</i></div>
-            <div class="ticker-item"><span>Кэшбэк на всё</span> <strong>до 15%</strong> <i class="fa-solid fa-star citrus">Lemon Club</i></div>
-            <div class="ticker-item"><span>GOLD</span> <strong>$2,345.80</strong> <i class="fa-solid fa-arrow-trend-up positive">+1.12%</i></div>
-        </div>
-    </div>
-
     <!-- Шапка сайта -->
     <header class="header">
-        <div class="container nav-container">
-            <a href="#" class="logo">
-                <div class="logo-icon">
-                    <i class="fa-solid fa-lemon"></i>
-                </div>
-                <span>ЛИМОН<span class="citrus-text">ФИНАНС</span></span>
-            </a>
-            
-            <nav class="nav-menu" aria-label="Основное меню">
-                <a href="#services" class="nav-link">Продукты</a>
-                <a href="#calculator" class="nav-link">Калькулятор</a>
-                <a href="#advantages" class="nav-link">Преимущества</a>
-                <a href="#app" class="nav-link">Приложение</a>
-            </nav>
+        <div class="header-container">
+            <div class="header-left">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-b"></i>
+                    </div>
+                    <span class="logo-text">BEZSMERTNY</span>
+                </a>
+                <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
 
-            <div class="nav-actions">
-                <button class="btn btn-secondary" id="loginBtn">Войти</button>
-                <button class="btn btn-primary" id="openAccountBtn">Открыть карту</button>
-                <button class="hamburger" id="hamburgerBtn" aria-label="Мобильное меню">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" class="search-input" placeholder="Поиск игр и приложений" id="searchInput">
+            </div>
+
+            <div class="header-actions">
+                <button class="action-btn" onclick="openModal('Продать товар', 'Заполните информацию о вашем игровом товаре или валюте для размещения на маркетплейсе.')">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Продать</span>
+                </button>
+                <button class="action-btn notification-btn" onclick="openModal('Уведомления', 'У вас 56 новых уведомлений о статусах заказов и сообщениях от продавцов.')" aria-label="Уведомления">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="badge">56</span>
+                </button>
+                <button class="action-btn" onclick="openModal('Сообщения и чаты', 'Здесь отображаются ваши активные диалоги с продавцами и покупателями.')">
+                    <i class="fa-solid fa-message"></i>
+                    <span class="action-label">Чаты</span>
+                </button>
+                <button class="action-btn" onclick="openModal('Поддержка 24/7', 'Служба заботы о клиентах готова помочь вам в разрешении любых вопросов круглосуточно.')">
+                    <i class="fa-solid fa-headset"></i>
+                    <span class="action-label">Поддержка</span>
+                </button>
+                <button class="action-btn" onclick="openModal('Интеграция со Steam', 'Привяжите ваш Steam аккаунт для быстрой передачи скинов и активации игр.')">
+                    <i class="fa-brands fa-steam"></i>
+                    <span class="action-label">Steam</span>
+                </button>
+                <button class="profile-btn" onclick="openModal('Личный кабинет', 'Управление балансом, историей заказов и настройками безопасности.')">
+                    <i class="fa-solid fa-user"></i>
+                    <span class="action-label">Профиль</span>
+                </button>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Открыть меню">
+                    <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
@@ -57,316 +64,286 @@
     <!-- Мобильное меню -->
     <div class="mobile-menu" id="mobileMenu">
         <div class="mobile-menu-header">
-            <a href="#" class="logo">
-                <div class="logo-icon">
-                    <i class="fa-solid fa-lemon"></i>
-                </div>
-                <span>ЛИМОН<span class="citrus-text">ФИНАНС</span></span>
-            </a>
-            <button class="close-mobile-menu" id="closeMobileMenuBtn" aria-label="Закрыть">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-b"></i></div>
+                <span>BEZSMERTNY</span>
+            </div>
+            <button class="close-mobile" id="closeMobile" aria-label="Закрыть меню"><i class="fa-solid fa-xmark"></i></button>
         </div>
-        <nav class="mobile-nav-links">
-            <a href="#services" class="mobile-nav-link">Продукты</a>
-            <a href="#calculator" class="mobile-nav-link">Калькулятор</a>
-            <a href="#advantages" class="mobile-nav-link">Преимущества</a>
-            <a href="#app" class="mobile-nav-link">Приложение</a>
-        </nav>
-        <div class="mobile-actions">
-            <button class="btn btn-secondary btn-full" id="mobileLoginBtn">Войти</button>
-            <button class="btn btn-primary btn-full" id="mobileOpenBtn">Открыть карту</button>
+        <div class="mobile-search">
+            <input type="text" placeholder="Поиск игр..." id="mobileSearchInput">
+        </div>
+        <div class="mobile-links">
+            <a href="#" onclick="openModal('Продать товар', 'Заполните информацию о вашем игровом товаре.')"><i class="fa-solid fa-plus"></i> Продать</a>
+            <a href="#" onclick="openModal('Уведомления', 'У вас 56 новых уведомлений.')"><i class="fa-solid fa-bell"></i> Уведомления <span class="badge">56</span></a>
+            <a href="#" onclick="openModal('Сообщения и чаты', 'Активные диалоги.')"><i class="fa-solid fa-message"></i> Чаты</a>
+            <a href="#" onclick="openModal('Поддержка 24/7', 'Служба заботы.')"><i class="fa-solid fa-headset"></i> Поддержка</a>
+            <a href="#" onclick="openModal('Интеграция со Steam', 'Привязка Steam.')"><i class="fa-brands fa-steam"></i> Steam</a>
+            <a href="#" onclick="openModal('Личный кабинет', 'Управление аккаунтом.')"><i class="fa-solid fa-user"></i> Профиль</a>
         </div>
     </div>
 
-    <!-- Hero Секция -->
-    <section class="hero">
-        <div class="container hero-grid">
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <i class="fa-solid fa-bolt"></i> Финтех нового поколения • Запуск счета за 2 минуты
-                </div>
-                <h1 class="hero-title">
-                    Финансы с <span class="gradient-text">ярким вкусом</span> и пользой
-                </h1>
-                <p class="hero-desc">
-                    Инвестируйте, получайте выгодные займы, оформляйте депозиты под высокий процент и управляйте деньгами через ультрабыстрое приложение с сочным кэшбэком.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#calculator" class="btn btn-primary">
-                        <span>Рассчитать вклад</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                    <a href="#services" class="btn btn-secondary">
-                        <span>Все продукты</span>
-                    </a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <strong>$12.5B+</strong>
-                        <span>Активов под управлением</span>
+    <main class="main-container">
+        <!-- Hero Слайдер / Баннер -->
+        <section class="hero-section">
+            <div class="hero-slider" id="heroSlider">
+                <div class="hero-slide active">
+                    <div class="hero-content">
+                        <span class="hero-tag">СЕЗОННОЕ ОБНОВЛЕНИЕ</span>
+                        <h1 class="hero-title">BRAWL PASS<br>ДЕКАБРЬСКОГО СЕЗОНА<br>НА BEZSMERTNY.COM</h1>
+                        <button class="hero-btn" onclick="buyItem('Brawl Pass Декабрьский сезон', '349 ₽')">
+                            <span>Купить Pass</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
                     </div>
-                    <div class="stat-item">
-                        <strong>850K+</strong>
-                        <span>Довольных клиентов</span>
-                    </div>
-                    <div class="stat-item">
-                        <strong>21.5%</strong>
-                        <span>Максимальный APY</span>
+                    <div class="hero-image-wrap">
+                        <div class="hero-glow"></div>
+                        <div class="hero-chars">
+                            <div class="char-badge float-badge">🔥 -40% скидка</div>
+                            <div class="char-badge float-badge-2">⚡ Мгновенная доставка</div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="card-3d-wrapper">
-                    <div class="lemon-card">
-                        <div class="card-chip">
-                            <i class="fa-solid fa-sim-card"></i>
-                            <i class="fa-solid fa-wifi" style="transform: rotate(90deg); margin-left: 10px;"></i>
-                        </div>
-                        <div class="card-number">•••• •••• •••• 8821</div>
-                        <div class="card-footer-info">
-                            <div>
-                                <span class="card-label">Владелец</span>
-                                <span class="card-value">ALEXANDER LEMONOV</span>
+            <div class="slider-dots">
+                <span class="dot active" data-slide="0"></span>
+            </div>
+        </section>
+
+        <!-- Быстрые иконки игр -->
+        <section class="games-carousel-section">
+            <div class="games-track">
+                <div class="game-item" data-game="Steam">
+                    <div class="game-icon-box steam-bg"><i class="fa-brands fa-steam"></i></div>
+                    <span>Steam</span>
+                </div>
+                <div class="game-item" data-game="Brawl Stars">
+                    <div class="game-icon-box brawl-bg"><i class="fa-solid fa-skull"></i></div>
+                    <span>Brawl Stars</span>
+                </div>
+                <div class="game-item" data-game="Roblox">
+                    <div class="game-icon-box roblox-bg"><i class="fa-solid fa-cube"></i></div>
+                    <span>Roblox</span>
+                </div>
+                <div class="game-item" data-game="Fortnite">
+                    <div class="game-icon-box fortnite-bg"><i class="fa-solid fa-shield-halved"></i></div>
+                    <span>Fortnite</span>
+                </div>
+                <div class="game-item" data-game="Standoff 2">
+                    <div class="game-icon-box standoff-bg"><i class="fa-solid fa-crosshairs"></i></div>
+                    <span>Standoff 2</span>
+                </div>
+                <div class="game-item" data-game="PUBG Mobile">
+                    <div class="game-icon-box pubg-bg"><i class="fa-solid fa-plane"></i></div>
+                    <span>PUBG Mobile</span>
+                </div>
+                <div class="game-item" data-game="TikTok">
+                    <div class="game-icon-box tiktok-bg"><i class="fa-brands fa-tiktok"></i></div>
+                    <span>TikTok</span>
+                </div>
+                <div class="game-item" data-game="Clash of Clans">
+                    <div class="game-icon-box coc-bg"><i class="fa-solid fa-crown"></i></div>
+                    <span>Clash of Clans</span>
+                </div>
+                <div class="game-item" data-game="Black Russia">
+                    <div class="game-icon-box br-bg"><i class="fa-solid fa-car"></i></div>
+                    <span>Black Russia</span>
+                </div>
+                <div class="game-item" data-game="Clash Royale">
+                    <div class="game-icon-box cr-bg"><i class="fa-solid fa-chess-rook"></i></div>
+                    <span>Clash Royale</span>
+                </div>
+                <div class="game-item active" data-game="All">
+                    <div class="game-icon-box more-bg"><i class="fa-solid fa-ellipsis"></i></div>
+                    <span>Все</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция: Популярные товары -->
+        <section class="products-section">
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <i class="fa-solid fa-fire title-icon"></i>
+                    <h2>Популярные товары</h2>
+                </div>
+                <button class="clear-history" id="clearHistoryBtn">Сбросить фильтр</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Карточка 1 -->
+                <div class="product-card" data-game="Brawl Stars">
+                    <span class="product-badge">Хит продаж</span>
+                    <div class="product-img-box">
+                        <i class="fa-solid fa-gem gem-icon"></i>
+                        <span class="game-tag-small">Brawl Stars</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>170 Гемов (Кристаллы) + Бонус</h3>
+                        <p class="seller-info"><i class="fa-solid fa-circle-check verified"></i> SafeMarket (5.0) • 1,420 сделок</p>
+                        <div class="product-footer">
+                            <div class="price-box">
+                                <span class="current-price">249 ₽</span>
+                                <span class="old-price">399 ₽</span>
                             </div>
-                            <div>
-                                <span class="card-label">Баланс</span>
-                                <span class="card-value citrus-text">$142,850.00</span>
+                            <button class="buy-btn" onclick="buyItem('170 Гемов Brawl Stars', '249 ₽')">Купить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="product-card" data-game="Roblox">
+                    <span class="product-badge promo">-30%</span>
+                    <div class="product-img-box roblox-card-bg">
+                        <i class="fa-solid fa-coins coin-icon"></i>
+                        <span class="game-tag-small">Roblox</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>1000 Роблуксов (Robux) Быстро</h3>
+                        <p class="seller-info"><i class="fa-solid fa-circle-check verified"></i> RobuxKing (4.9) • 3,890 сделок</p>
+                        <div class="product-footer">
+                            <div class="price-box">
+                                <span class="current-price">690 ₽</span>
+                                <span class="old-price">990 ₽</span>
                             </div>
-                        </div>
-                        <div class="card-brand">
-                            <i class="fa-solid fa-lemon"></i> LEMON BLACK
+                            <button class="buy-btn" onclick="buyItem('1000 Роблуксов', '690 ₽')">Купить</button>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Секция продуктов и услуг -->
-    <section class="services-section" id="services">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="section-tag">Экосистема Лимон Финанс</span>
-                <h2 class="section-title">Финансовые продукты для вашей выгоды</h2>
-            </div>
-
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fa-solid fa-piggy-bank"></i>
+                <!-- Карточка 3 -->
+                <div class="product-card" data-game="Standoff 2">
+                    <span class="product-badge">Новинка</span>
+                    <div class="product-img-box standoff-card-bg">
+                        <i class="fa-solid fa-shield-cat knife-icon"></i>
+                        <span class="game-tag-small">Standoff 2</span>
                     </div>
-                    <h3>Вклад «Цитрус»</h3>
-                    <p>Доходность до 21.5% годовых с ежемесячной выплатой процентов и возможностью пополнения.</p>
-                    <div class="service-perk"><span>Ставка</span> <strong>до 21.5% APY</strong></div>
-                    <button class="btn btn-secondary btn-full" onclick="openModal('Вклад Цитрус')">Открыть вклад</button>
-                </div>
-
-                <div class="service-card popular">
-                    <div class="popular-badge">Хит сезона</div>
-                    <div class="service-icon">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
-                    <h3>Экспресс Займ</h3>
-                    <p>Мгновенное одобрение за 1 минуту без справок и поручителей прямо на карту Лимон.</p>
-                    <div class="service-perk"><span>Ставка</span> <strong>от 4.9% годовых</strong></div>
-                    <button class="btn btn-primary btn-full" onclick="openModal('Экспресс Займ')">Получить займ</button>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fa-solid fa-chart-line"></i>
-                    </div>
-                    <h3>Lemon Invest</h3>
-                    <p>Доступ к акциям мировых гигантов, криптовалютам и сырьевым активам с нулевой комиссией.</p>
-                    <div class="service-perk"><span>Комиссия</span> <strong>от 0.0%</strong></div>
-                    <button class="btn btn-secondary btn-full" onclick="openModal('Lemon Invest')">Начать инвестировать</button>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fa-solid fa-credit-card"></i>
-                    </div>
-                    <h3>Lemon Black Card</h3>
-                    <p>Премиальная металлическая карта с кэшбэком до 15% во всех категориях и бесплатным консьержем.</p>
-                    <div class="service-perk"><span>Кэшбэк</span> <strong>до 15%</strong></div>
-                    <button class="btn btn-secondary btn-full" onclick="openModal('Lemon Black Card')">Заказать карту</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Секция интерактивного калькулятора -->
-    <section class="calculator-section" id="calculator">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="section-tag">Умный расчёт</span>
-                <h2 class="section-title">Калькулятор вклада и доходности</h2>
-            </div>
-            <div class="calculator-box">
-                <div class="calc-inputs">
-                    <div class="input-group">
-                        <div class="label-flex">
-                            <label for="depositSum">Сумма вклада</label>
-                            <strong id="depositSumVal" class="citrus-text">500 000 ₽</strong>
+                    <div class="product-info">
+                        <h3>Нож M9 Bayonett | Dragon Glass</h3>
+                        <p class="seller-info"><i class="fa-solid fa-circle-check verified"></i> SkinStore24 (5.0) • 850 сделок</p>
+                        <div class="product-footer">
+                            <div class="price-box">
+                                <span class="current-price">1,250 ₽</span>
+                                <span class="old-price">1,600 ₽</span>
+                            </div>
+                            <button class="buy-btn" onclick="buyItem('Нож M9 Bayonett Standoff 2', '1250 ₽')">Купить</button>
                         </div>
-                        <input type="range" id="depositSum" min="50000" max="10000000" step="50000" value="500000">
-                    </div>
-                    <div class="input-group">
-                        <div class="label-flex">
-                            <label for="depositTerm">Срок размещения</label>
-                            <strong id="depositTermVal" class="citrus-text">12 месяцев</strong>
-                        </div>
-                        <input type="range" id="depositTerm" min="3" max="36" step="1" value="12">
                     </div>
                 </div>
-                <div class="calc-results">
-                    <div class="calc-result-item">
-                        <span>Ставка по вкладу:</span>
-                        <strong class="citrus-text">18.5% APY</strong>
-                    </div>
-                    <div class="calc-result-item">
-                        <span>Итоговая сумма через срок:</span>
-                        <h3 id="totalEarned">592 500 ₽</h3>
-                    </div>
-                    <div class="calc-result-item">
-                        <span>Ваш чистый доход:</span>
-                        <strong class="positive" id="netProfit">+92 500 ₽</strong>
-                    </div>
-                    <button class="btn btn-primary btn-full" onclick="openModal('Калькулятор Вклада')">Оформить под эту ставку</button>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Секция преимуществ (Bento Grid) -->
-    <section class="advantages-section" id="advantages">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="section-tag">Почему выбирают нас</span>
-                <h2 class="section-title">Преимущества Лимон Финанс</h2>
-            </div>
-            <div class="advantages-grid">
-                <div class="advantage-card">
-                    <i class="fa-solid fa-bolt"></i>
-                    <h3>Молниеносные переводы</h3>
-                    <p>Мгновенные переводы по номеру телефона и на карты любых банков без комиссий 24/7.</p>
+                <!-- Карточка 4 -->
+                <div class="product-card" data-game="Steam">
+                    <span class="product-badge">Автовыдача</span>
+                    <div class="product-img-box steam-card-bg">
+                        <i class="fa-brands fa-steam steam-icon-big"></i>
+                        <span class="game-tag-small">Steam</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Аккаунт CS2 Prime + 10 lvl Faceit</h3>
+                        <p class="seller-info"><i class="fa-solid fa-circle-check verified"></i> PlaySafe (4.8) • 520 сделок</p>
+                        <div class="product-footer">
+                            <div class="price-box">
+                                <span class="current-price">890 ₽</span>
+                                <span class="old-price">1,200 ₽</span>
+                            </div>
+                            <button class="buy-btn" onclick="buyItem('CS2 Prime Аккаунт', '890 ₽')">Купить</button>
+                        </div>
+                    </div>
                 </div>
-                <div class="advantage-card">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <h3>Максимальная защита</h3>
-                    <p>Многофакторная биометрическая аутентификация и страхование средств по стандартам Tier-1.</p>
-                </div>
-                <div class="advantage-card">
-                    <i class="fa-solid fa-headset"></i>
-                    <h3>Забота 24/7</h3>
-                    <p>Персональные финансовые помощники и поддержка в чате за 15 секунд в любое время суток.</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Секция мобильного приложения -->
-    <section class="app-promo-section" id="app">
-        <div class="container app-promo-grid">
-            <div class="app-content">
-                <span class="section-tag">Мобильный банк</span>
-                <h2 class="section-title">Все финансы в вашем смартфоне</h2>
-                <p class="hero-desc">
-                    Управляйте счетами, инвестируйте в один клик, настраивайте лимиты и получайте мгновенные уведомления о каждой транзакции в красивом и понятном приложении.
-                </p>
-                <div class="app-badges">
-                    <a href="#" class="store-btn"><i class="fa-brands fa-apple"></i> App Store</a>
-                    <a href="#" class="store-btn"><i class="fa-brands fa-google-play"></i> Google Play</a>
-                    <a href="#" class="store-btn"><i class="fa-brands fa-rust"></i> RuStore</a>
+                <!-- Карточка 5 -->
+                <div class="product-card" data-game="Fortnite">
+                    <span class="product-badge">Топ</span>
+                    <div class="product-img-box fortnite-card-bg">
+                        <i class="fa-solid fa-bolt vbucks-icon"></i>
+                        <span class="game-tag-small">Fortnite</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>1000 В-Баксов (V-Bucks) + Набор</h3>
+                        <p class="seller-info"><i class="fa-solid fa-circle-check verified"></i> EpicShop (5.0) • 2,110 сделок</p>
+                        <div class="product-footer">
+                            <div class="price-box">
+                                <span class="current-price">550 ₽</span>
+                                <span class="old-price">750 ₽</span>
+                            </div>
+                            <button class="buy-btn" onclick="buyItem('1000 В-Баксов Fortnite', '550 ₽')">Купить</button>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="app-visual text-center">
-                <div class="phone-mockup">
-                    <div class="phone-screen">
-                        <div class="phone-top-bar">
-                            <span>9:41</span>
-                            <span>5G <i class="fa-solid fa-battery-full"></i></span>
-                        </div>
-                        <div class="phone-balance-widget">
-                            <span>Общий баланс</span>
-                            <h2>$142,850.00</h2>
-                            <span class="positive">+ $3,420.00 (Сегодня)</span>
-                        </div>
-                        <div class="phone-actions-row">
-                            <div class="p-act"><i class="fa-solid fa-arrow-up"></i><span>Перевод</span></div>
-                            <div class="p-act"><i class="fa-solid fa-plus"></i><span>Пополнить</span></div>
-                            <div class="p-act"><i class="fa-solid fa-qrcode"></i><span>QR код</span></div>
+
+                <!-- Карточка 6 -->
+                <div class="product-card" data-game="Genshin Impact">
+                    <span class="product-badge">Акция</span>
+                    <div class="product-img-box genshin-card-bg">
+                        <i class="fa-solid fa-wand-magic-sparkles genshin-icon"></i>
+                        <span class="game-tag-small">Genshin Impact</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Луна (Blessing of the Welkin Moon)</h3>
+                        <p class="seller-info"><i class="fa-solid fa-circle-check verified"></i> TeyvatStore (4.9) • 4,500 сделок</p>
+                        <div class="product-footer">
+                            <div class="price-box">
+                                <span class="current-price">320 ₽</span>
+                                <span class="old-price">430 ₽</span>
+                            </div>
+                            <button class="buy-btn" onclick="buyItem('Луна Genshin Impact', '320 ₽')">Купить</button>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Модальное окно -->
-    <div class="modal" id="authModal">
+    <div class="modal" id="mainModal">
         <div class="modal-content">
-            <button class="modal-close" id="closeModalBtn" aria-label="Закрыть модальное окно"><i class="fa-solid fa-xmark"></i></button>
-            <h3 id="modalTitle">Личный кабинет Лимон Финанс</h3>
-            <p id="modalDesc">Введите номер телефона для авторизации или создания защищенного счета.</p>
-            <form id="authForm">
-                <div class="form-group">
-                    <label for="authPhone">Номер телефона</label>
-                    <input type="tel" id="authPhone" placeholder="+7 (999) 000-00-00" required>
-                </div>
-                <div class="form-group">
-                    <label for="authEmail">Ваш Email</label>
-                    <input type="email" id="authEmail" placeholder="client@lemonfinance.ru" required>
-                </div>
-                <button type="submit" class="btn btn-primary btn-full">Продолжить</button>
-            </form>
+            <button class="modal-close" id="closeModal" aria-label="Закрыть окна"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="modalTitle">Заголовок</h3>
+            <p id="modalDesc">Информация о товаре или услуге</p>
+            <div class="modal-form">
+                <input type="text" placeholder="Ваш игровой ID или Email" class="modal-input" id="modalInput">
+                <button class="modal-action-btn" id="modalConfirmBtn">Подтвердить сделку</button>
+            </div>
         </div>
     </div>
 
-    <!-- Контейнер для уведомлений (Toast) -->
+    <!-- Уведомления Toast -->
     <div class="toast-container" id="toastContainer"></div>
 
     <!-- Футер -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <a href="#" class="logo">
-                        <div class="logo-icon">
-                            <i class="fa-solid fa-lemon"></i>
-                        </div>
-                        <span>ЛИМОН<span class="citrus-text">ФИНАНС</span></span>
-                    </a>
-                    <p class="footer-desc">Современная цифровая финтех-платформа нового поколения. Быстрые займы, выгодные вклады и инвестиции с сочным подходом.</p>
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-b"></i></div>
+                    <span>BEZSMERTNY</span>
                 </div>
-                <div class="footer-col">
-                    <h4>Продукты</h4>
-                    <a href="#services">Вклад «Цитрус»</a>
-                    <a href="#services">Экспресс займ</a>
-                    <a href="#services">Lemon Invest</a>
-                    <a href="#services">Lemon Black Card</a>
-                </div>
-                <div class="footer-col">
-                    <h4>Компания</h4>
-                    <a href="#">О нас</a>
-                    <a href="#">Лицензии ЦБ</a>
-                    <a href="#">Карьера</a>
-                    <a href="#">Контакты</a>
-                </div>
-                <div class="footer-col">
-                    <h4>Безопасность</h4>
-                    <p class="footer-desc">Все операции защищены сквозным шифрованием. Депозиты застрахованы государственной системой страхования вкладов.</p>
-                </div>
+                <p class="footer-desc">Крупнейший безопасный маркетплейс игровых товаров и услуг с мгновенной гарантией.</p>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 ЛИМОН ФИНАНС (АО «ЛИМОН-БАНК»). Лицензия ЦБ РФ № 2841.</p>
+            <div class="footer-col">
+                <h4>Категории</h4>
+                <a href="#" onclick="filterGameByFooter('Brawl Stars')">Brawl Stars</a>
+                <a href="#" onclick="filterGameByFooter('Roblox')">Roblox</a>
+                <a href="#" onclick="filterGameByFooter('Standoff 2')">Standoff 2</a>
+                <a href="#" onclick="filterGameByFooter('Steam')">Steam & CS2</a>
+            </div>
+            <div class="footer-col">
+                <h4>Поддержка</h4>
+                <a href="#" onclick="openModal('Часто задаваемые вопросы', 'Здесь вы найдете ответы на популярные вопросы о гарантиях и оплате.')">Частые вопросы</a>
+                <a href="#" onclick="openModal('Безопасность сделок', 'Наша система эскроу защищает ваши средства до полного получения товара.')">Гарантии безопасности</a>
+                <a href="#" onclick="openModal('Связь с поддержкой', 'Напишите оператору в чат для быстрого решения проблемы.')">Служба поддержки 24/7</a>
+            </div>
+            <div class="footer-col">
+                <h4>Мы в соцсетях</h4>
                 <div class="social-links">
-                    <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
-                    <a href="#" aria-label="VK"><i class="fa-brands fa-vk"></i></a>
-                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="Telegram" onclick="openModal('Telegram', 'Подпишитесь на наш официальный Telegram-канал для получения промокодов.')"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" aria-label="Discord" onclick="openModal('Discord', 'Присоединяйтесь к нашему Discord-серверу для общения с игроками.')"><i class="fa-brands fa-discord"></i></a>
+                    <a href="#" aria-label="VK" onclick="openModal('VKontakte', 'Наша группа ВКонтакте с ежедневными розыгрышами.')"><i class="fa-brands fa-vk"></i></a>
                 </div>
             </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BEZSMERTNY.COM — Все права защищены. Торговые марки принадлежат их владельцам.</p>
         </div>
     </footer>
 
