@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OZON — Интернет-магазин: миллионы товаров по выгодным ценам</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- GSAP & Anime.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="header-left">
+                <a href="#catalog" class="logo" aria-label="Главная страница Ozon">
+                    <span class="logo-text">ozon</span>
+                </a>
+                <button class="catalog-btn" id="catalogBtn" aria-label="Открыть каталог товаров">
+                    <i data-lucide="menu"></i>
+                    <span>Каталог</span>
+                </button>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Искать на Ozon" aria-label="Поиск товаров">
+                <button class="search-submit" id="searchSubmit" aria-label="Найти">
+                    <i data-lucide="search"></i>
+                </button>
+            </div>
+
+            <div class="header-actions">
+                <button class="action-item" id="profileBtn" aria-label="Профиль">
+                    <i data-lucide="user"></i>
+                    <span>Войти</span>
+                </button>
+                <button class="action-item" id="favoritesBtn" aria-label="Избранное">
+                    <i data-lucide="heart"></i>
+                    <span>Избранное</span>
+                    <span class="badge" id="favoritesBadge">0</span>
+                </button>
+                <button class="action-item cart-trigger" id="cartTrigger" aria-label="Корзина">
+                    <i data-lucide="shopping-cart"></i>
+                    <span>Корзина</span>
+                    <span class="badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Categories Subnav -->
+        <nav class="subnav" aria-label="Категории товаров">
+            <div class="container">
+                <ul class="subnav-list">
+                    <li><button class="subnav-link active" data-category="all">Все товары</button></li>
+                    <li><button class="subnav-link" data-category="electronics">Электроника</button></li>
+                    <li><button class="subnav-link" data-category="appliances">Бытовая техника</button></li>
+                    <li><button class="subnav-link" data-category="home">Дом и сад</button></li>
+                    <li><button class="subnav-link" data-category="clothes">Одежда</button></li>
+                    <li><button class="subnav-link" data-category="beauty">Красота</button></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Hero Banner -->
+            <section class="hero-section">
+                <div class="hero-slider">
+                    <div class="hero-slide active">
+                        <div class="hero-content">
+                            <span class="hero-tag">Суперрассрочка 0%</span>
+                            <h1>Техника будущего со скидками до 50%</h1>
+                            <p>Успейте заказать оригинальные гаджеты и товары для дома по лучшим ценам с быстрой доставкой.</p>
+                            <button class="btn-primary hero-btn" onclick="document.getElementById('catalog').scrollIntoView({behavior: 'smooth'})">Смотреть товары</button>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" alt="Гаджеты и электроника" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Catalog & Filters Section -->
+            <section class="catalog-section" id="catalog">
+                <div class="section-header">
+                    <h2>Популярные товары</h2>
+                    <div class="sort-dropdown">
+                        <label for="sortSelect">Сортировка:</label>
+                        <select id="sortSelect">
+                            <option value="popular">По популярности</option>
+                            <option value="cheap">Сначала дешевле</option>
+                            <option value="expensive">Сначала дороже</option>
+                            <option value="rating">Повышенному рейтингу</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="catalog-layout">
+                    <!-- Filters Sidebar -->
+                    <aside class="filters-sidebar">
+                        <h3>Фильтры</h3>
+                        <div class="filter-group">
+                            <label for="priceMin">Цена, ₽</label>
+                            <div class="price-inputs">
+                                <input type="number" id="priceMin" placeholder="от 0">
+                                <input type="number" id="priceMax" placeholder="до 200000">
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="discountOnly"> Только со скидкой
+                            </label>
+                        </div>
+                        <button class="btn-secondary" id="resetFilters">Сбросить фильтры</button>
+                    </aside>
+
+                    <!-- Products Grid -->
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be injected dynamically -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <button class="close-cart" id="closeCart" aria-label="Закрыть корзину"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items injected here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Итого:</span>
+                <span id="cartTotalPrice">0 ₽</span>
+            </div>
+            <button class="btn-primary checkout-btn" id="checkoutBtn">Оформить заказ</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h4>Ozon</h4>
+                <a href="#catalog">О компании</a>
+                <a href="#catalog">Вакансии</a>
+                <a href="#catalog">Пресс-центр</a>
+            </div>
+            <div class="footer-col">
+                <h4>Покупателям</h4>
+                <a href="#catalog">Как сделать заказ</a>
+                <a href="#catalog">Способы оплаты</a>
+                <a href="#catalog">Доставка</a>
+            </div>
+            <div class="footer-col">
+                <h4>Партнерам</h4>
+                <a href="#catalog">Продавайте на Ozon</a>
+                <a href="#catalog">Пункт выдачи</a>
+            </div>
+            <div class="footer-col">
+                <h4>Мы в соцсетях</h4>
+                <div class="social-links">
+                    <a href="https://telegram.org" target="_blank" rel="noopener" aria-label="Telegram"><i data-lucide="send"></i></a>
+                    <a href="https://vk.com" target="_blank" rel="noopener" aria-label="VK"><i data-lucide="globe"></i></a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i data-lucide="video"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 1998–2025 ООО «Интернет Решения». Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products-data.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
