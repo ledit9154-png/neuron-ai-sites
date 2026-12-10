@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON MARKET — Футуристический маркетплейс электроники</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Фоновые эффекты -->
+    <div class="cyber-grid" aria-hidden="true"></div>
+    <div class="glow-blob glow-1" aria-hidden="true"></div>
+    <div class="glow-blob glow-2" aria-hidden="true"></div>
+
+    <!-- Верхняя панель уведомлений -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <span>⚡ Квантовая доставка 0-day по всему сектору • Промокод: <strong>CYBER2077</strong> (-15%)</span>
+            <div class="top-bar-links">
+                <a href="#features">Поддержка 24/7</a>
+                <a href="#catalog">Статус Сети</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon" aria-hidden="true">⚡</span>
+                <span class="logo-text">NEON<span class="logo-highlight">MARKET</span></span>
+            </a>
+
+            <div class="search-bar">
+                <label for="searchInput" class="sr-only">Поиск нейро-модулей, VR, дронов</label>
+                <input type="text" id="searchInput" placeholder="Поиск нейро-модулей, VR, дронов...">
+                <button type="button" id="searchBtn" aria-label="Найти">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+            </div>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#catalog" class="nav-link">Каталог</a>
+                <a href="#categories" class="nav-link">Категории</a>
+                <a href="#features" class="nav-link">Преимущества</a>
+                <button type="button" class="cart-btn" id="openCartBtn" aria-label="Корзина">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span>Корзина</span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </nav>
+
+            <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Секция -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        НОВЕЙШИЕ КИБЕР-ТЕХНОЛОГИИ 2.0
+                    </div>
+                    <h1>ЭВОЛЮЦИЯ ТВОЕГО <span class="gradient-text">DIGI-МИРА</span></h1>
+                    <p>Погрузись в экосистему устройств нового поколения: квантовые ноутбуки, импланты связи, продвинутые нейро-гарнитуры и автономные дроны с искусственным интеллектом.</p>
+                    <div class="hero-actions">
+                        <a href="#catalog" class="btn btn-primary">
+                            <span>Исследовать каталог</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                        <a href="#categories" class="btn btn-secondary">Категории сетей</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num">100+</span>
+                            <span class="stat-label">Гаджетов будущего</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">0.1мс</span>
+                            <span class="stat-label">Скорость отклика</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">99.9%</span>
+                            <span class="stat-label">Защита данных</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-card-3d">
+                        <div class="card-glow-border" aria-hidden="true"></div>
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800&auto=format&fit=crop" alt="Флагманский кибер-гаджет">
+                        <div class="floating-badge fb-1">
+                            <span class="fb-icon" aria-hidden="true">⚡</span>
+                            <div>
+                                <strong>NeuralX Core V4</strong>
+                                <span>В наличии • Скидка 15%</span>
+                            </div>
+                        </div>
+                        <div class="floating-badge fb-2">
+                            <span class="fb-icon" aria-hidden="true">🛡️</span>
+                            <div>
+                                <strong>Квантовая защита</strong>
+                                <span>Максимальный уровень</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Категории быстрых покупок -->
+        <section class="categories-section" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Категории <span class="gradient-text">будущего</span></h2>
+                    <p>Выберите класс оборудования для вашей цифровой станции</p>
+                </div>
+                <div class="categories-grid">
+                    <button type="button" class="category-card active" data-category="all">
+                        <div class="cat-icon" aria-hidden="true">🌐</div>
+                        <h3>Все гаджеты</h3>
+                        <span>Полный архив</span>
+                    </button>
+                    <button type="button" class="category-card" data-category="neuro">
+                        <div class="cat-icon" aria-hidden="true">🧠</div>
+                        <h3>Нейро-гарнитуры</h3>
+                        <span>Интерфейсы мозг-ПК</span>
+                    </button>
+                    <button type="button" class="category-card" data-category="vr">
+                        <div class="cat-icon" aria-hidden="true">🥽</div>
+                        <h3>VR & Киберочки</h3>
+                        <span>Голографический мир</span>
+                    </button>
+                    <button type="button" class="category-card" data-category="quantum">
+                        <div class="cat-icon" aria-hidden="true">💻</div>
+                        <h3>Квантовые ноутбуки</h3>
+                        <span>Мощь в каждом байте</span>
+                    </button>
+                    <button type="button" class="category-card" data-category="drones">
+                        <div class="cat-icon" aria-hidden="true">🛸</div>
+                        <h3>Дроны & Спутники</h3>
+                        <span>Автономный полёт</span>
+                    </button>
+                    <button type="button" class="category-card" data-category="audio">
+                        <div class="cat-icon" aria-hidden="true">🎧</div>
+                        <h3>Аудиоплазма</h3>
+                        <span>Объемный звук 360°</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Каталог товаров -->
+        <section class="catalog-section" id="catalog">
+            <div class="container">
+                <div class="catalog-header">
+                    <div>
+                        <h2>Каталог <span class="gradient-text">оборудования</span></h2>
+                        <p id="resultCount">Показано всех устройств: 8</p>
+                    </div>
+                    <div class="catalog-controls">
+                        <div class="filter-dropdown">
+                            <label for="sortSelect" class="sr-only">Сортировка товаров</label>
+                            <select id="sortSelect">
+                                <option value="popular">По популярности</option>
+                                <option value="price-low">Цена: от низкой</option>
+                                <option value="price-high">Цена: от высокой</option>
+                                <option value="rating">По рейтингу</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Сетка товаров -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Рендерится через JS -->
+                </div>
+
+                <!-- Сообщение, если ничего не найдено -->
+                <div class="no-results" id="noResults" style="display: none;">
+                    <div class="no-results-icon" aria-hidden="true">🔍</div>
+                    <h3>Устройства не найдены</h3>
+                    <p>Попробуйте изменить поисковый запрос или сбросить фильтры.</p>
+                    <button type="button" class="btn btn-primary" id="resetFilterBtn">Сбросить фильтры</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция преимуществ -->
+        <section class="features-section" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Преимущества <span class="gradient-text">NEON MARKET</span></h2>
+                    <p>Почему кибер-энтузиасты выбирают нашу сеть</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-wrap" aria-hidden="true">🚀</div>
+                        <h3>Квантовая доставка</h3>
+                        <p>Доставка дронами-курьерами в любую точку мегаполиса за 30 минут без задержек.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrap" aria-hidden="true">🛡️</div>
+                        <h3>Кибер-гарантия 0-Day</h3>
+                        <p>Мгновенная замена железа при малейшем сбое квантовых процессоров.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrap" aria-hidden="true">🤖</div>
+                        <h3>ИИ-ассистент 24/7</h3>
+                        <p>Персональный нейро-консультант подберет совместимые компоненты под вашу сборку.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-wrap" aria-hidden="true">💎</div>
+                        <h3>Кэшбек в NEON COIN</h3>
+                        <p>Получайте токены за каждую покупку и тратьте их на эксклюзивные модификации.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo">
+                    <span class="logo-icon" aria-hidden="true">⚡</span>
+                    <span class="logo-text">NEON<span class="logo-highlight">MARKET</span></span>
+                </a>
+                <p>Ведущий маркетплейс кибернетических технологий, умного железа и гаджетов будущего.</p>
+                <div class="social-links">
+                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram">TG</a>
+                    <a href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord">DS</a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">TW</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="#catalog">Каталог товаров</a></li>
+                    <li><a href="#categories">Категории</a></li>
+                    <li><a href="#features">Преимущества</a></li>
+                    <li><a href="#features">Техподдержка</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Категории сетей</h4>
+                <ul>
+                    <li><a href="#catalog" onclick="filterByCategory('neuro')">Нейро-гарнитуры</a></li>
+                    <li><a href="#catalog" onclick="filterByCategory('vr')">VR-системы</a></li>
+                    <li><a href="#catalog" onclick="filterByCategory('quantum')">Квантовые ноутбуки</a></li>
+                    <li><a href="#catalog" onclick="filterByCategory('drones')">Дроны и спутники</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Рассылка новостей</h4>
+                <p>Получайте секретные промокоды и первыми узнайте о квантовых релизах.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <label for="newsletterEmail" class="sr-only">Ваш кибер-email</label>
+                    <input type="email" placeholder="Ваш кибер-email@net.com" required id="newsletterEmail">
+                    <button type="submit" class="btn btn-primary">Подписаться</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2077 NEON MARKET. Все права защищены протоколом безопасности. Разработано NEURON AI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Выдвижная корзина (Drawer) -->
+    <div class="cart-drawer-overlay" id="cartOverlay" aria-hidden="true"></div>
+    <div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Корзина товаров">
+        <div class="cart-header">
+            <h3>Ваша кибер-корзина</h3>
+            <button type="button" class="close-cart-btn" id="closeCartBtn" aria-label="Закрыть корзину">&times;</button>
+        </div>
+        <div class="cart-items-container" id="cartItemsContainer">
+            <!-- Товары в корзине -->
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-promo">
+                <label for="promoInput" class="sr-only">Промокод</label>
+                <input type="text" id="promoInput" placeholder="Промокод (CYBER2077)">
+                <button type="button" id="applyPromoBtn" class="btn btn-secondary">Применить</button>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Товары:</span>
+                    <span id="cartSubtotal">0 ₽</span>
+                </div>
+                <div class="summary-row discount-row" id="discountRow" style="display: none;">
+                    <span>Скидка (15%):</span>
+                    <span id="cartDiscount">-0 ₽</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Итого к оплате:</span>
+                    <span id="cartTotal">0 ₽</span>
+                </div>
+            </div>
+            <button type="button" class="btn btn-primary checkout-btn" id="checkoutBtn">
+                <span>Оформить заказ</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Модальное окно быстрого просмотра / деталей -->
+    <div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-label="Детали товара">
+        <div class="modal-content">
+            <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть модальное окно">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Динамический контент товара -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно успешного заказа -->
+    <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-label="Заказ оформлен">
+        <div class="modal-content success-modal-content">
+            <div class="success-icon" aria-hidden="true">⚡</div>
+            <h2>Заказ успешно оформлен!</h2>
+            <p>Вашему заказу присвоен квантовый трек-номер: <strong id="orderNumber">#NEON-8492</strong></p>
+            <p class="success-desc">Дроны-курьеры уже готовятся к отправке вашего оборудования. Ожидайте уведомление на ваш нейро-терминал.</p>
+            <button type="button" class="btn btn-primary" id="closeSuccessBtn">Продолжить покупки</button>
+        </div>
+    </div>
+
+    <!-- Уведомления (Toast) -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
