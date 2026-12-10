@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaMarket — Интернет-маркетплейс с миллионами товаров</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Верхняя служебная панель -->
+    <div class="top-bar">
+        <div class="container top-bar-container">
+            <button class="location-selector" id="location-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span id="current-city">Москва</span>
+            </button>
+            <nav class="top-menu">
+                <a href="#catalog">Пункт выдачи</a>
+                <a href="#catalog">Стать продавцом</a>
+                <a href="#catalog">Мобильное приложение</a>
+                <a href="#catalog">Помощь</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Основная шапка -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">MEGA<span class="logo-accent">MARKET</span></span>
+            </a>
+            
+            <button class="catalog-btn" id="catalog-toggle" type="button" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                Каталог
+            </button>
+
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Искать на MegaMarket: электроника, одежда, дом..." aria-label="Поиск по товарам">
+                <button class="search-submit" id="search-btn" type="button" aria-label="Найти">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+            </div>
+
+            <div class="header-actions">
+                <button class="action-btn" id="profile-btn" type="button">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <span id="profile-btn-text">Войти</span>
+                </button>
+                <button class="action-btn" id="favorites-btn" type="button">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span>Избранное</span>
+                    <span class="badge" id="fav-count">0</span>
+                </button>
+                <button class="action-btn" id="cart-btn" type="button">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span>Корзина</span>
+                    <span class="badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Выпадающее меню каталога -->
+    <div class="catalog-dropdown" id="catalog-dropdown">
+        <div class="container catalog-dropdown-content">
+            <h3>Популярные категории</h3>
+            <div class="catalog-grid">
+                <button class="catalog-item" type="button" data-category="electronics">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                    Электроника
+                </button>
+                <button class="catalog-item" type="button" data-category="appliances">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1z"></path></svg>
+                    Бытовая техника
+                </button>
+                <button class="catalog-item" type="button" data-category="clothes">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H5v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10h1.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path></svg>
+                    Одежда и обувь
+                </button>
+                <button class="catalog-item" type="button" data-category="home">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    Дом и сад
+                </button>
+                <button class="catalog-item" type="button" data-category="beauty">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
+                    Красота и здоровье
+                </button>
+                <button class="catalog-item" type="button" data-category="sports">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    Спорт и отдых
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <!-- Hero Секция -->
+        <section class="hero-section container">
+            <div class="hero-slider">
+                <div class="slide active">
+                    <div class="slide-content">
+                        <span class="promo-tag">Мега Распродажа</span>
+                        <h1 class="main-title">Скидки до -50% на электронику и гаджеты</h1>
+                        <p>Успейте заказать смартфоны, ноутбуки и умные устройства по суперценам с быстрой доставкой.</p>
+                        <a href="#catalog" class="hero-btn">Перейти к покупкам</a>
+                    </div>
+                    <div class="slide-image">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Наушники премиум">
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="slide-content">
+                        <span class="promo-tag">Новая коллекция</span>
+                        <h2 class="slide-title-styled">Стиль и комфорт для вашего дома</h2>
+                        <p>Обновите интерьер: дизайнерский текстиль, мебель и умное освещение со скидкой.</p>
+                        <a href="#catalog" class="hero-btn">Выбрать товары</a>
+                    </div>
+                    <div class="slide-image">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80" alt="Интерьер"> 
+                    </div>
+                </div>
+                <div class="slider-dots">
+                    <button class="dot active" type="button" data-slide="0" aria-label="Слайд 1"></button>
+                    <button class="dot" type="button" data-slide="1" aria-label="Слайд 2"></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Быстрые категории -->
+        <section class="categories-section container">
+            <h2>Популярные категории</h2>
+            <div class="categories-grid">
+                <button class="category-card" type="button" data-cat="all">
+                    <img src="https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=300&q=80" alt="Все товары" loading="lazy">
+                    <span>Все товары</span>
+                </button>
+                <button class="category-card" type="button" data-cat="electronics">
+                    <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=300&q=80" alt="Электроника" loading="lazy">
+                    <span>Электроника</span>
+                </button>
+                <button class="category-card" type="button" data-cat="appliances">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=300&q=80" alt="Техника для дома" loading="lazy">
+                    <span>Техника для дома</span>
+                </button>
+                <button class="category-card" type="button" data-cat="clothes">
+                    <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=300&q=80" alt="Одежда" loading="lazy">
+                    <span>Одежда</span>
+                </button>
+                <button class="category-card" type="button" data-cat="beauty">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=300&q=80" alt="Красота" loading="lazy">
+                    <span>Красота</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Каталог товаров -->
+        <section class="catalog-section container" id="catalog">
+            <div class="catalog-header">
+                <h2 id="catalog-title">Хиты продаж и скидки дня</h2>
+                <div class="filters">
+                    <button class="filter-chip active" type="button" data-filter="all">Все</button>
+                    <button class="filter-chip" type="button" data-filter="electronics">Электроника</button>
+                    <button class="filter-chip" type="button" data-filter="appliances">Техника</button>
+                    <button class="filter-chip" type="button" data-filter="clothes">Одежда</button>
+                    <button class="filter-chip" type="button" data-filter="beauty">Красота</button>
+                </div>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <!-- Карточки товаров генерируются через JS -->
+            </div>
+        </section>
+
+        <!-- Баннер преимуществ -->
+        <section class="benefits-section container">
+            <div class="benefit-card">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                <div>
+                    <h3>Быстрая доставка</h3>
+                    <p>Доставим заказ в пункт выдачи уже завтра</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <div>
+                    <h3>Безопасная оплата</h3>
+                    <p>Оплата при получении или онлайн картой</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                <div>
+                    <h3>Легкий возврат</h3>
+                    <p>Вернем деньги без проблем в течение 7 дней</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно Корзины -->
+    <div class="modal-overlay" id="cart-modal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+            <div class="modal-header">
+                <h2 id="cart-modal-title">Корзина</h2>
+                <button class="close-modal" id="close-cart" type="button" aria-label="Закрыть корзину">&times;</button>
+            </div>
+            <div class="modal-body" id="cart-items-container">
+                <!-- Товары в корзине -->
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <span>Итого к оплате:</span>
+                    <span id="cart-total-price">0 ₽</span>
+                </div>
+                <button class="checkout-btn" id="checkout-btn" type="button">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно Оформления заказа -->
+    <div class="modal-overlay" id="checkout-modal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+            <div class="modal-header">
+                <h2 id="checkout-modal-title">Оформление заказа</h2>
+                <button class="close-modal" id="close-checkout" type="button" aria-label="Закрыть оформление">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="order-form">
+                    <div class="form-group">
+                        <label for="order-name">Получатель</label>
+                        <input type="text" id="order-name" required placeholder="Иван Иванов">
+                    </div>
+                    <div class="form-group">
+                        <label for="order-phone">Телефон</label>
+                        <input type="tel" id="order-phone" required placeholder="+7 (999) 000-00-00">
+                    </div>
+                    <div class="form-group">
+                        <label for="order-address">Пункт выдачи</label>
+                        <select id="order-address">
+                            <option>г. Москва, ул. Ленина, д. 15</option>
+                            <option>г. Москва, пр. Мира, д. 42</option>
+                            <option>г. Москва, ул. Арбат, д. 10</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="checkout-btn">Подтвердить заказ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно Авторизации / Профиля -->
+    <div class="modal-overlay" id="auth-modal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+            <div class="modal-header">
+                <h2 id="auth-modal-title">Вход на MegaMarket</h2>
+                <button class="close-modal" id="close-auth" type="button" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="auth-form">
+                    <div class="form-group">
+                        <label for="auth-email">Email или телефон</label>
+                        <input type="text" id="auth-email" required placeholder="example@mail.ru">
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-pass">Пароль</label>
+                        <input type="password" id="auth-pass" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="checkout-btn">Войти</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно Выбора города -->
+    <div class="modal-overlay" id="city-modal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="city-modal-title">
+            <div class="modal-header">
+                <h2 id="city-modal-title">Выберите город доставки</h2>
+                <button class="close-modal" id="close-city" type="button" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="city-list">
+                    <button class="city-option" type="button" data-city="Москва">Москва</button>
+                    <button class="city-option" type="button" data-city="Санкт-Петербург">Санкт-Петербург</button>
+                    <button class="city-option" type="button" data-city="Екатеринбург">Екатеринбург</button>
+                    <button class="city-option" type="button" data-city="Новосибирск">Новосибирск</button>
+                    <button class="city-option" type="button" data-city="Казань">Казань</button>
+                    <button class="city-option" type="button" data-city="Нижний Новгород">Нижний Новгород</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно Деталей товара -->
+    <div class="modal-overlay" id="product-modal" aria-hidden="true">
+        <div class="modal-content product-modal-content" role="dialog" aria-modal="true">
+            <button class="close-modal product-modal-close" id="close-product" type="button" aria-label="Закрыть">&times;</button>
+            <div class="product-modal-body" id="product-modal-body">
+                <!-- Динамическое наполнение -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления (Toast) -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h4>MegaMarket</h4>
+                <a href="#catalog">О компании</a>
+                <a href="#catalog">Вакансии</a>
+                <a href="#catalog">Реклама</a>
+                <a href="#catalog">Пресса</a>
+            </div>
+            <div class="footer-col">
+                <h4>Покупателям</h4>
+                <a href="#catalog">Как сделать заказ</a>
+                <a href="#catalog">Способы оплаты</a>
+                <a href="#catalog">Доставка</a>
+                <a href="#catalog">Возврат товаров</a>
+            </div>
+            <div class="footer-col">
+                <h4>Партнерам</h4>
+                <a href="#catalog">Продавайте на MegaMarket</a>
+                <a href="#catalog">Курьерская служба</a>
+                <a href="#catalog">Пункты выдачи</a>
+            </div>
+            <div class="footer-col">
+                <h4>Мы в соцсетях</h4>
+                <div class="social-links">
+                    <a href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram</a>
+                    <a href="https://vk.com" target="_blank" rel="noopener noreferrer">VK</a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+                </div>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>&copy; 2025 ООО «МегаМаркет». Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
