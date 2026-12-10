@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO-ELEC — Интернет-магазин высоких технологий</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#catalog" class="logo">
+                <span class="logo-icon">⚡</span>NEO<span class="logo-accent">-ELEC</span>
+            </a>
+            
+            <nav class="nav" aria-label="Основная навигация">
+                <ul class="nav-list">
+                    <li><a href="#catalog" class="nav-link">Каталог</a></li>
+                    <li><a href="#categories" class="nav-link">Категории</a></li>
+                    <li><a href="#features" class="nav-link">Преимущества</a></li>
+                    <li><a href="#footer" class="nav-link">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Поиск гаджетов..." aria-label="Поиск товаров">
+                    <span class="search-icon" aria-hidden="true">🔍</span>
+                </div>
+                
+                <button class="cart-btn" id="cartBtn" aria-label="Корзина товаров">
+                    <span aria-hidden="true">🛒</span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+
+                <button class="burger-btn" id="burgerBtn" aria-label="Открыть мобильное меню" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-glow-1"></div>
+        <div class="hero-glow-2"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">Инновации 2025 года</div>
+                <h1 class="hero-title">Технологии <br><span class="gradient-text">будущего</span> уже здесь</h1>
+                <p class="hero-description">
+                    Откройте для себя премиальные кибернетические девайсы, умные аудиосистемы и флагманские смартфоны с футуристическим дизайном.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#catalog" class="btn btn-primary">Купить сейчас</a>
+                    <a href="#categories" class="btn btn-outline">Исследовать категории</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>10K+</strong>
+                        <span>Довольных клиентов</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>100%</strong>
+                        <span>Оригинальный бренд</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>24/7</strong>
+                        <span>Экспертная поддержка</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="hero-float-card">
+                    <span>⚡ Топовая новинка</span>
+                    <p>Скидка 15% на первый заказ</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Флагманские наушники NEO-Audio" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Популярные <span class="gradient-text">категории</span></h2>
+                <p class="section-subtitle">Выберите интересующее вас направление экосистемы</p>
+            </div>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Динамически заполняется через JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog" id="catalog">
+        <div class="container">
+            <div class="catalog-header">
+                <h2 class="section-title">Каталог <span class="gradient-text">устройств</span></h2>
+                <div class="filter-chips" id="filterChips">
+                    <button class="filter-chip active" data-category="all">Все товары</button>
+                    <button class="filter-chip" data-category="smartphones">Смартфоны</button>
+                    <button class="filter-chip" data-category="audio">Аудио</button>
+                    <button class="filter-chip" data-category="gaming">Гейминг</button>
+                    <button class="filter-chip" data-category="smart-home">Умный дом</button>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Карточки товаров генерируются через JS -->
+            </div>
+            
+            <div class="no-results" id="noResults" style="display: none;">
+                <p>По вашему запросу ничего не найдено. Попробуйте изменить параметры поиска.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Почему выбирают <span class="gradient-text">NEO-ELEC</span></h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Молниеносная доставка</h3>
+                    <p>Доставляем заказы курьерами в день покупки по всей стране.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Официальная гарантия</h3>
+                    <p>2 года полной гарантии и безусловный обмен при заводском браке.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Программа кешбэка</h3>
+                    <p>Возвращаем до 10% от стоимости каждой покупки бонусными баллами.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Безопасная оплата</h3>
+                    <p>Шифрование транзакций по передовым финансовым стандартам.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="#catalog" class="logo">
+                    <span class="logo-icon">⚡</span>NEO<span class="logo-accent">-ELEC</span>
+                </a>
+                <p class="footer-desc">Интернет-магазин гаджетов нового поколения для тех, кто ценит эстетику, качество и производительность.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#categories">Категории</a></li>
+                    <li><a href="#features">Преимущества</a></li>
+                    <li><a href="#footer">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Поддержка</h4>
+                <ul>
+                    <li><a href="#catalog">Статус заказа</a></li>
+                    <li><a href="#features">Условия возврата</a></li>
+                    <li><a href="#footer">Сервисные центры</a></li>
+                    <li><a href="tel:+78005553535">Связаться с нами</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Рассылка</h4>
+                <p class="footer-desc">Подпишитесь, чтобы первыми узнавать о секретных скидках и новых дропах.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Ваш email..." required aria-label="Email для рассылки">
+                    <button type="submit" class="btn btn-primary" id="newsletterBtn">
+                        <span class="btn-text">ОК</span>
+                        <span class="spinner" aria-hidden="true"></span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 NEO-ELEC Inc. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+        <div class="cart-header">
+            <h3>Ваша корзина</h3>
+            <button class="cart-close" id="cartClose" aria-label="Закрыть корзину">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Список товаров в корзине -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Итого:</span>
+                <strong id="cartTotalPrice">0 ₽</strong>
+            </div>
+            <button class="btn btn-primary checkout-btn" id="checkoutBtn">Оформить заказ</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <span id="toastMessage">Товар добавлен в корзину</span>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal" aria-hidden="true">
+        <div class="modal-content">
+            <h3>Оформление заказа</h3>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" required placeholder="Александр">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" required placeholder="+7 (999) 000-00-00">
+                </div>
+                <div class="form-group">
+                    <label for="address">Адрес доставки</label>
+                    <textarea id="address" required rows="3" placeholder="Город, улица, дом, квартира"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="modalClose">Отмена</button>
+                    <button type="submit" class="btn btn-primary" id="modalSubmitBtn">
+                        <span class="btn-text">Подтвердить заказ</span>
+                        <span class="spinner" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal" aria-hidden="true">
+        <div class="modal-content product-modal-content">
+            <button class="cart-close modal-detail-close" id="productModalClose" aria-label="Закрыть окно">&times;</button>
+            <div class="product-modal-grid" id="productModalGrid">
+                <!-- Динамическое наполнение деталями товара -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
