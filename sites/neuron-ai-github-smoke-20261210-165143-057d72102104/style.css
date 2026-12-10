@@ -1,0 +1,30 @@
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, sans-serif;
+  color: white;
+  background: linear-gradient(135deg, #10152f, #5424a8, #087f8c);
+}
+.container {
+  width: min(90%, 650px);
+  padding: 40px;
+  border-radius: 24px;
+  background: rgba(255,255,255,.12);
+}
+button {
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #00e0b8;
+  color: #10152f;
+  font-weight: 700;
+}
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
