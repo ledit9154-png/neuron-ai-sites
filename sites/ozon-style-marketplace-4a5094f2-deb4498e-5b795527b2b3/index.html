@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaOzon — Интернет-маркетплейс с быстрой доставкой</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Подключение GSAP и ScrollTrigger через официальный CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <!-- Подключение Anime.js через официальный CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" defer></script>
+</head>
+<body>
+    <!-- Шапка маркетплейса -->
+    <header class="header">
+        <div class="header-top container">
+            <a href="#catalog" class="logo">Mega<span>Ozon</span></a>
+            <div class="header-city">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>Москва</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Искать миллионы товаров...">
+                <button id="searchBtn" aria-label="Найти">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+            </div>
+            <div class="header-actions">
+                <button class="action-btn" id="favoritesBtn" aria-label="Избранное">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="badge" id="favoritesCount">0</span>
+                    <span>Избранное</span>
+                </button>
+                <button class="action-btn" id="cartBtn" aria-label="Корзина">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="badge" id="cartCount">0</span>
+                    <span>Корзина</span>
+                </button>
+            </div>
+            <button class="burger-menu" id="burgerBtn" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <nav class="header-nav container" aria-label="Основная навигация">
+            <ul class="nav-list">
+                <li><a href="#catalog" class="nav-link active" data-cat-link="all">Каталог</a></li>
+                <li><a href="#catalog" class="nav-link" data-cat-link="electronics">Электроника</a></li>
+                <li><a href="#catalog" class="nav-link" data-cat-link="fashion">Одежда и обувь</a></li>
+                <li><a href="#catalog" class="nav-link" data-cat-link="home">Дом и сад</a></li>
+                <li><a href="#catalog" class="nav-link" data-cat-link="beauty">Красота</a></li>
+                <li><a href="#catalog" class="nav-link text-accent" data-cat-link="all">Скидки дня</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h3>Меню</h3>
+            <button class="close-mobile" id="closeMobileBtn" aria-label="Закрыть меню">&times;</button>
+        </div>
+        <ul class="mobile-nav-list">
+            <li><a href="#catalog" data-mob-cat="all">Каталог товаров</a></li>
+            <li><a href="#catalog" data-mob-cat="electronics">Электроника</a></li>
+            <li><a href="#catalog" data-mob-cat="fashion">Одежда и обувь</a></li>
+            <li><a href="#catalog" data-mob-cat="home">Дом и сад</a></li>
+            <li><a href="#catalog" data-mob-cat="beauty">Красота</a></li>
+        </ul>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="main container">
+        <!-- Герой-баннер -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <span class="hero-badge">Ликвидация сезона</span>
+                <h1 class="hero-title">Скидки до 70% на миллионы товаров</h1>
+                <p class="hero-subtitle">Быстрая доставка за 1 день, гарантия качества и миллионы довольных покупателей каждый день.</p>
+                <a href="#catalog" class="btn btn-primary">Перейти к покупкам</a>
+            </div>
+            <div class="hero-banner-card">
+                <img src="https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?auto=format&fit=crop&w=800&q=80" alt="Распродажа" loading="lazy">
+            </div>
+        </section>
+
+        <!-- Фильтры и категории -->
+        <section class="filters-section" id="catalog">
+            <div class="section-header">
+                <h2>Каталог товаров</h2>
+                <div class="category-filters" role="region" aria-label="Фильтрация категорий">
+                    <button class="filter-chip active" data-category="all">Все товары</button>
+                    <button class="filter-chip" data-category="electronics">Электроника</button>
+                    <button class="filter-chip" data-category="fashion">Одежда</button>
+                    <button class="filter-chip" data-category="home">Дом</button>
+                    <button class="filter-chip" data-category="beauty">Красота</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Сетка товаров -->
+        <section class="products-section">
+            <div class="products-grid" id="productsGrid">
+                <!-- Карточки товаров генерируются через products-data.js и app.js -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно корзины -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2>Ваша корзина</h2>
+                <button class="close-modal" id="closeCartBtn" aria-label="Закрыть корзину">&times;</button>
+            </div>
+            <div class="modal-body" id="cartItemsList">
+                <!-- Список товаров в корзине -->
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <span>Итого:</span>
+                    <span id="cartTotalPrice">0 ₽</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="checkoutBtn">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно оформления заказа -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2>Оформление заказа</h2>
+                <button class="close-modal" id="closeCheckoutBtn" aria-label="Закрыть оформление">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="name">Имя получателя</label>
+                        <input type="text" id="name" required placeholder="Введите ваше имя">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" required placeholder="+7 (999) 000-00-00">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Адрес пункта выдачи</label>
+                        <input type="text" id="address" required placeholder="ул. Ленина, д. 15">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Подтвердить заказ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно избранного -->
+    <div class="modal-overlay" id="favoritesModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2>Избранные товары</h2>
+                <button class="close-modal" id="closeFavoritesBtn" aria-label="Закрыть избранное">&times;</button>
+            </div>
+            <div class="modal-body" id="favoritesItemsList">
+                <!-- Список избранных товаров -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="#catalog" class="logo">Mega<span>Ozon</span></a>
+                <p>&copy; 2025 MegaOzon Marketplace. Все права защищены.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Покупателям</h4>
+                <ul>
+                    <li><a href="#catalog">Как сделать заказ</a></li>
+                    <li><a href="#catalog">Способы оплаты</a></li>
+                    <li><a href="#catalog">Доставка</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <p>Телефон: <a href="tel:88007750606">8 800 775-06-06</a></p>
+                <p>Email: <a href="mailto:support@megaozon.ru">support@megaozon.ru</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключение скриптов -->
+    <script src="js/products-data.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
