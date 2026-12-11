@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Trade — Безопасный маркетплейс игровых ценностей</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid var(--primary); outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+    <!-- 3D Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Открыть меню">
+                    <i data-lucide="menu"></i>
+                </button>
+                <a href="#catalog" class="logo">
+                    <div class="logo-icon">
+                        <i data-lucide="zap"></i>
+                    </div>
+                    <span>NEXUS<span class="accent-text">TRADE</span></span>
+                </a>
+            </div>
+
+            <div class="header-search">
+                <label for="searchInput" class="sr-only">Поиск по играм, аккаунтам, валюте</label>
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Поиск по играм, аккаунтам, валюте...">
+                <span class="search-shortcut">Ctrl+K</span>
+            </div>
+
+            <div class="header-right">
+                <button class="btn-icon" id="cartBtn" aria-label="Корзина">
+                    <i data-lucide="shopping-bag"></i>
+                    <span class="badge" id="cartBadge">0</span>
+                </button>
+                <button class="btn btn-primary" id="sellBtn">
+                    <i data-lucide="plus-circle"></i>
+                    <span>Продать товар</span>
+                </button>
+                <button class="btn btn-outline" id="authBtn">
+                    <i data-lucide="user"></i>
+                    <span>Войти</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div class="drawer-header">
+            <a href="#catalog" class="logo">
+                <div class="logo-icon"><i data-lucide="zap"></i></div>
+                <span>NEXUS<span class="accent-text">TRADE</span></span>
+            </a>
+            <button class="close-drawer" id="closeDrawer" aria-label="Закрыть меню"><i data-lucide="x"></i></button>
+        </div>
+        <div class="drawer-links">
+            <a href="#catalog" class="drawer-link"><i data-lucide="grid"></i> Каталог товаров</a>
+            <a href="#categories" class="drawer-link"><i data-lucide="gamepad-2"></i> Популярные игры</a>
+            <a href="#features" class="drawer-link"><i data-lucide="shield-check"></i> Гарантии безопасности</a>
+            <a href="#sellers" class="drawer-link"><i data-lucide="award"></i> Топ продавцы</a>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn btn-primary" style="width: 100%;" id="drawerSellBtn">
+                <i data-lucide="plus-circle"></i> Продать товар
+            </button>
+        </div>
+    </div>
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span>
+                        <span>Мгновенная выдача 24/7 • Защита сделки Гарантом</span>
+                    </div>
+                    <h1>Игровая биржа нового поколения с <span class="gradient-text">нулевой комиссией</span></h1>
+                    <p class="hero-desc">
+                        Покупайте и продавайте аккаунты, валюту, скины и услуги бустинга в CS2, Valorant, Genshin Impact и еще 500+ играх быстрее, чем за 1 минуту.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#catalog" class="btn btn-primary btn-glow">
+                            <span>Смотреть каталог</span>
+                            <i data-lucide="arrow-right"></i>
+                        </a>
+                        <button class="btn btn-secondary" id="heroSellBtn">
+                            <i data-lucide="shield-check"></i>
+                            <span>Как работает гарант</span>
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num">1,420,000+</span>
+                            <span class="stat-label">Успешных сделок</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">99.8%</span>
+                            <span class="stat-label">Довольных игроков</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">0 сек</span>
+                            <span class="stat-label">Задержка выплаты</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-card-showcase">
+                    <div class="showcase-card floating-card">
+                        <div class="card-top">
+                            <span class="game-tag cs2">CS2</span>
+                            <span class="auto-badge"><i data-lucide="zap"></i> Автовыдача</span>
+                        </div>
+                        <div class="showcase-image">
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80" alt="CS2 Account" loading="lazy">
+                            <div class="price-tag">$149.00</div>
+                        </div>
+                        <div class="showcase-info">
+                            <h3>Prime Global Elite + Knife Karambit</h3>
+                            <div class="seller-info">
+                                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="Avatar">
+                                <span>CyberKing_99</span>
+                                <span class="rating"><i data-lucide="star"></i> 5.0 (842)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Carousel Section -->
+        <section class="categories-section" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Популярные категории</h2>
+                    <p>Выберите игру для быстрого поиска предложений</p>
+                </div>
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- JS will populate categories -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Catalog Section -->
+        <section class="catalog-section" id="catalog">
+            <div class="container catalog-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar">
+                    <div class="filter-header">
+                        <h3><i data-lucide="sliders"></i> Фильтры</h3>
+                        <button class="reset-filters" id="resetFilters">Сбросить</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Игра</label>
+                        <div class="filter-options" id="gameFilters">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="game" value="all" checked> Все игры
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="game" value="CS2"> Counter-Strike 2
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="game" value="Valorant"> Valorant
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="game" value="Genshin Impact"> Genshin Impact
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="game" value="Roblox"> Roblox
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="game" value="Steam"> Steam Аккаунты
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Тип товара</label>
+                        <div class="filter-options" id="typeFilters">
+                            <label class="checkbox-label"><input type="checkbox" name="type" value="all" checked> Все типы</label>
+                            <label class="checkbox-label"><input type="checkbox" name="type" value="Аккаунт"> Аккаунты</label>
+                            <label class="checkbox-label"><input type="checkbox" name="type" value="Валюта"> Валюта / Робаксы</label>
+                            <label class="checkbox-label"><input type="checkbox" name="type" value="Скин"> Скины / Оружие</label>
+                            <label class="checkbox-label"><input type="checkbox" name="type" value="Бустинг"> Бустинг / Услуги</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Особенности</label>
+                        <div class="filter-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="autoDeliveryOnly" aria-label="Только автовыдача"> <i data-lucide="zap"></i> Только автовыдача
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="onlineSellerOnly" aria-label="Продавец онлайн"> <i data-lucide="circle" class="online-dot"></i> Продавец онлайн
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="priceRange">Максимальная цена: <span id="priceVal">$500</span></label>
+                        <input type="range" id="priceRange" min="1" max="500" value="500" class="range-slider">
+                    </div>
+                </aside>
+
+                <!-- Products Area -->
+                <div class="products-area">
+                    <div class="products-toolbar">
+                        <div class="results-count"><span id="productCount">0</span> товаров найдено</div>
+                        <div class="sort-box">
+                            <label for="sortSelect">Сортировка:</label>
+                            <select id="sortSelect">
+                                <option value="popular">По популярности</option>
+                                <option value="cheap">Сначала дешевле</option>
+                                <option value="expensive">Сначала дороже</option>
+                                <option value="rating">По рейтингу продавца</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="productsGrid">
+                        <!-- JS will populate products -->
+                    </div>
+
+                    <div class="empty-state" id="emptyState" style="display: none;">
+                        <i data-lucide="search-x"></i>
+                        <h3>Ничего не найдено</h3>
+                        <p>Попробуйте изменить параметры фильтрации или поисковый запрос.</p>
+                        <button class="btn btn-primary" id="resetAllBtn">Сбросить фильтры</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Почему геймеры выбирают Nexus Trade</h2>
+                    <p>Надежная экосистема для безопасного обмена ценностями</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="shield-alert"></i></div>
+                        <h3>Безопасная сделка</h3>
+                        <p>Деньги замораживаются на счете и переводятся продавцу только после полной проверки и смены данных вами.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="zap"></i></div>
+                        <h3>Моментальная выдача</h3>
+                        <p>Товары с отметкой молнии доставляются автоматически в чат сразу после подтверждения оплаты системой.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="headphones"></i></div>
+                        <h3>Поддержка 24/7</h3>
+                        <p>Арбитраж и служба заботы готовы решить любой спорный вопрос в течение нескольких минут.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="wallet"></i></div>
+                        <h3>Выгодные выплаты</h3>
+                        <p>Продавайте свои ценности и выводите средства на банковские карты, криптокошельки и платежные системы.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Sellers Section -->
+        <section class="sellers-section" id="sellers">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Топ проверенных продавцов</h2>
+                    <p>Лидеры рейтинга надежности за текущий месяц</p>
+                </div>
+                <div class="sellers-grid" id="sellersGrid">
+                    <!-- JS populated sellers -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="#catalog" class="logo">
+                    <div class="logo-icon"><i data-lucide="zap"></i></div>
+                    <span>NEXUS<span class="accent-text">TRADE</span></span>
+                </a>
+                <p class="footer-desc">Универсальный маркетплейс игровых ценностей. Все наименования и товарные знаки принадлежат их законным владельцам.</p>
+                <div class="social-links">
+                    <a href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i data-lucide="disc"></i></a>
+                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i data-lucide="send"></i></a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Покупателям</h4>
+                <ul>
+                    <li><a href="#catalog">Как купить товар</a></li>
+                    <li><a href="#features">Правила безопасной сделки</a></li>
+                    <li><a href="#features">Гарантии и возврат</a></li>
+                    <li><a href="#features">Частые вопросы (FAQ)</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Продавцам</h4>
+                <ul>
+                    <li><a href="#sellModal" id="footerSellLink">Как начать продавать</a></li>
+                    <li><a href="#features">Правила для селлеров</a></li>
+                    <li><a href="#features">Комиссии и выплаты</a></li>
+                    <li><a href="#sellers">Программа премиум статуса</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul>
+                    <li><a href="mailto:support@nexustrade.io">support@nexustrade.io</a></li>
+                    <li><a href="tel:88005553535">8 (800) 555-35-35</a></li>
+                    <li><span>Поддержка работает 24/7</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2026 Nexus Trade. Все права защищены. Игровые ценности и аккаунты являются собственностью их издателей.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Cart Modal / Checkout Drawer -->
+    <div class="modal-backdrop" id="cartModal">
+        <div class="modal-box cart-box">
+            <div class="modal-header">
+                <h3><i data-lucide="shopping-bag"></i> Ваша корзина</h3>
+                <button class="close-modal" id="closeCartBtn" aria-label="Закрыть корзину"><i data-lucide="x"></i></button>
+            </div>
+            <div class="cart-items-list" id="cartItemsList">
+                <!-- Cart items -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Итого к оплате:</span>
+                    <strong id="cartTotalPrice">$0.00</strong>
+                </div>
+                <button class="btn btn-primary btn-glow" id="checkoutBtn">
+                    <i data-lucide="shield-check"></i> Оформить безопасную сделку
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-backdrop" id="productModal">
+        <div class="modal-box product-box">
+            <button class="close-modal" id="closeProductModal" aria-label="Закрыть окно товара"><i data-lucide="x"></i></button>
+            <div id="productModalContent">
+                <!-- Dynamically filled -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Sell Modal -->
+    <div class="modal-backdrop" id="sellModal">
+        <div class="modal-box sell-box">
+            <div class="modal-header">
+                <h3><i data-lucide="plus-circle"></i> Разместить товар на бирже</h3>
+                <button class="close-modal" id="closeSellModal" aria-label="Закрыть форму продажи"><i data-lucide="x"></i></button>
+            </div>
+            <form id="sellForm" class="sell-form">
+                <div class="form-group">
+                    <label for="sellTitle">Название товара</label>
+                    <input type="text" id="sellTitle" placeholder="Например: CS2 Prime Account + Knife" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sellGame">Игра</label>
+                        <select id="sellGame">
+                            <option value="CS2">Counter-Strike 2</option>
+                            <option value="Valorant">Valorant</option>
+                            <option value="Genshin Impact">Genshin Impact</option>
+                            <option value="Roblox">Roblox</option>
+                            <option value="Steam">Steam</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sellType">Категория</label>
+                        <select id="sellType">
+                            <option value="Аккаунт">Аккаунт</option>
+                            <option value="Валюта">Валюта</option>
+                            <option value="Скин">Скин / Предмет</option>
+                            <option value="Бустинг">Бустинг</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sellPrice">Цена ($)</label>
+                        <input type="number" id="sellPrice" min="1" max="10000" placeholder="49.99" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sellAuto">Автовыдача</label>
+                        <select id="sellAuto">
+                            <option value="true">Да (моментально в чат)</option>
+                            <option value="false">Нет (проверка продавцом)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="sellDesc">Описание товара</label>
+                    <textarea id="sellDesc" rows="4" placeholder="Укажите все подробности, ранг, уровень, комплектацию..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="sellImg">Ссылка на изображение (URL)</label>
+                    <input type="url" id="sellImg" placeholder="https://images.unsplash.com/..." required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-glow" style="width: 100%;">
+                    Опубликовать товар
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal-backdrop" id="authModal">
+        <div class="modal-box auth-box">
+            <button class="close-modal" id="closeAuthModal" aria-label="Закрыть авторизацию"><i data-lucide="x"></i></button>
+            <div class="auth-header">
+                <div class="logo-icon"><i data-lucide="zap"></i></div>
+                <h3>Вход в Nexus Trade</h3>
+                <p>Войдите через любимый игровой сервис или аккаунт</p>
+            </div>
+            <div class="auth-providers">
+                <button class="auth-provider-btn steam" id="steamLoginBtn">
+                    <i data-lucide="monitor"></i> Войти через Steam
+                </button>
+                <button class="auth-provider-btn discord" id="discordLoginBtn">
+                    <i data-lucide="disc"></i> Войти через Discord
+                </button>
+                <button class="auth-provider-btn google" id="googleLoginBtn">
+                    <i data-lucide="globe"></i> Войти через Google
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toastNotification">
+        <i data-lucide="check-circle"></i>
+        <span id="toastMessage">Товар добавлен в корзину</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
