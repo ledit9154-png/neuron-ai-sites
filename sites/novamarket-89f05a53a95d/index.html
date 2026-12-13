@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVAMARKET — Футуристический маркетплейс технологий</title>
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid var(--primary); outline-offset: 3px; box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+
+    <!-- Ambient Background Lighting -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-inner">
+            <a href="#catalog" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <span>NOVAMARKET</span>
+            </a>
+
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Поиск среди продвинутых гаджетов и кибер-технологий..." aria-label="Поиск товаров">
+            </div>
+
+            <div class="header-actions">
+                <button class="action-btn" id="wishlistBtn" title="Избранное" aria-label="Избранное">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge-count" id="wishlistCount">0</span>
+                </button>
+                <button class="action-btn" id="cartBtn" title="Корзина" aria-label="Корзина">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge-count" id="cartCount">0</span>
+                </button>
+                <button class="action-btn" id="profileBtn" title="Профиль" aria-label="Профиль">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="container hero">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-bolt"></i> КИБЕРНЕТИЧЕСКИЙ РЕВОЛЮЦИОНЕР 2025
+                    </div>
+                    <h1 class="hero-title">Будущее технологий уже в твоем распоряжении</h1>
+                    <p class="hero-desc">Откройте для себя портативные квантовые процессоры, нейроимпланты премиум-класса и футуристическое снаряжение нового поколения.</p>
+                    <div class="hero-buttons">
+                        <a href="#catalog" class="btn btn-primary">
+                            <span>Перейти к покупкам</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <button class="btn btn-outline" id="heroLearnMore">
+                            <span>Смотреть новинки</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <div class="hero-card-featured">
+                        <div class="hero-card-tag">-25%</div>
+                        <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=800&q=80" alt="VR Шлем нового поколения" class="hero-card-img">
+                        <h3 class="brand-font" style="font-size: 18px; margin-bottom: 6px;">NeuralX VR-Matrix Pro</h3>
+                        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 12px;">Ультрареалистичное погружение с тактильной обратной связью.</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 20px; font-weight: 700; font-family: 'Space Grotesk';">89 990 ₽</span>
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 13px;" onclick="addFeaturedToCart()">Купить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="container">
+            <div class="section-header">
+                <h2 class="section-title">Категории товаров</h2>
+            </div>
+            <div class="categories-grid" id="categoriesGrid">
+                <div class="category-card active" data-category="all" tabindex="0" role="button" aria-label="Все товары">
+                    <div class="category-icon"><i class="fa-solid fa-globe"></i></div>
+                    <div class="category-name">Все товары</div>
+                </div>
+                <div class="category-card" data-category="cybernetics" tabindex="0" role="button" aria-label="Кибернетика">
+                    <div class="category-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <div class="category-name">Кибернетика</div>
+                </div>
+                <div class="category-card" data-category="drones" tabindex="0" role="button" aria-label="Дроны и БПЛА">
+                    <div class="category-icon"><i class="fa-solid fa-helicopter"></i></div>
+                    <div class="category-name">Дроны & БПЛА</div>
+                </div>
+                <div class="category-card" data-category="neural" tabindex="0" role="button" aria-label="Нейросети">
+                    <div class="category-icon"><i class="fa-solid fa-brain"></i></div>
+                    <div class="category-name">Нейросети</div>
+                </div>
+                <div class="category-card" data-category="vr" tabindex="0" role="button" aria-label="VR и AR">
+                    <div class="category-icon"><i class="fa-solid fa-vr-cardboard"></i></div>
+                    <div class="category-name">VR / AR</div>
+                </div>
+                <div class="category-card" data-category="audio" tabindex="0" role="button" aria-label="Акустика">
+                    <div class="category-icon"><i class="fa-solid fa-headphones-simple"></i></div>
+                    <div class="category-name">Акустика</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Section -->
+        <section class="container" id="catalog">
+            <div class="section-header">
+                <h2 class="section-title">Каталог оборудования</h2>
+            </div>
+            
+            <div class="catalog-toolbar">
+                <div class="filter-tags" id="filterTags">
+                    <button class="filter-tag active" data-filter="all">Все</button>
+                    <button class="filter-tag" data-filter="sale">Со скидкой</button>
+                    <button class="filter-tag" data-filter="new">Новинки</button>
+                    <button class="filter-tag" data-filter="top">Топ рейтинга</button>
+                </div>
+                <div class="sort-dropdown">
+                    <select id="sortSelect" aria-label="Сортировка товаров">
+                        <option value="default">По умолчанию</option>
+                        <option value="price-asc">Сначала дешевле</option>
+                        <option value="price-desc">Сначала дороже</option>
+                        <option value="rating">По рейтингу</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- JS will inject products here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#catalog" class="logo">
+                        <div class="logo-icon"><i class="fa-solid fa-cube"></i></div>
+                        <span>NOVAMARKET</span>
+                    </a>
+                    <p>Ведущий маркетплейс кибернетических технологий, гаджетов будущего и инновационных устройств для жизни и работы.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Каталог</h4>
+                    <ul class="footer-links">
+                        <li><a href="#catalog" onclick="setCategoryFilter('cybernetics')">Кибернетика</a></li>
+                        <li><a href="#catalog" onclick="setCategoryFilter('drones')">Дроны и БПЛА</a></li>
+                        <li><a href="#catalog" onclick="setCategoryFilter('neural')">Нейросети</a></li>
+                        <li><a href="#catalog" onclick="setCategoryFilter('vr')">VR / AR Снаряжение</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Покупателям</h4>
+                    <ul class="footer-links">
+                        <li><a href="#catalog" onclick="openModalMessage('Доставка в любую точку галактики за 24 часа.')">Доставка и оплата</a></li>
+                        <li><a href="#catalog" onclick="openModalMessage('Гарантия на всю продукцию 3 года.')">Гарантия и сервис</a></li>
+                        <li><a href="#catalog" onclick="openModalMessage('Круглосуточная поддержка операторов ИИ.')">Поддержка ИИ</a></li>
+                        <li><a href="#catalog" onclick="openModalMessage('Программа лояльности для ранних последователей.')">Бонусная система</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:88005553535">8 (800) 555-35-35</a></li>
+                        <li><a href="mailto:support@novamarket.io">support@novamarket.io</a></li>
+                        <li><a href="https://maps.google.com/?q=Нео-Москва,+Сектор+7" target="_blank" rel="noopener noreferrer">Нео-Москва, Сектор 7</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2025 NOVAMARKET. Все права защищены.</div>
+                <div class="social-icons">
+                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="overlay" id="overlay"></div>
+    <div class="drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title">Корзина товаров</h3>
+            <button class="close-drawer" id="closeCart" aria-label="Закрыть корзину"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body" id="cartItemsContainer">
+            <!-- Cart items injected by JS -->
+        </div>
+        <div class="drawer-footer" id="cartFooter">
+            <div class="cart-total-row">
+                <span>Товары:</span>
+                <span id="cartSubtotal">0 ₽</span>
+            </div>
+            <div class="cart-total-row">
+                <span>Доставка:</span>
+                <span style="color: var(--emerald)">Бесплатно</span>
+            </div>
+            <div class="cart-total-row final">
+                <span>Итого:</span>
+                <span id="cartTotal">0 ₽</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 16px;" id="checkoutBtn">Оформить заказ</button>
+        </div>
+    </div>
+
+    <!-- Wishlist Drawer -->
+    <div class="drawer" id="wishlistDrawer">
+        <div class="drawer-header">
+            <h3 class="drawer-title">Избранное</h3>
+            <button class="close-drawer" id="closeWishlist" aria-label="Закрыть избранное"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body" id="wishlistItemsContainer">
+            <!-- Wishlist items injected by JS -->
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Product Details Modal -->
+    <div class="modal-overlay" id="productModalOverlay">
+        <div class="modal-content" id="productModalContent">
+            <!-- Modal body injected by JS -->
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script src="js/script.js"></script>
+</body>
+</html>
