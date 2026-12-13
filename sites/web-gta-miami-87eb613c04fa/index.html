@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRIMINAL MIAMI — Браузерный экшен в открытом мире</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+    <!-- Хэдер -->
+    <header class="header">
+        <a href="#hero" class="logo" aria-label="CRIMINAL MIAMI - На главную">
+            <i class="fa-solid fa-car-burst" aria-hidden="true"></i>
+            <span>CRIMINAL MIAMI</span>
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="#hero" class="nav__link active">Обзор</a>
+            <a href="#gameplay" class="nav__link">Играть</a>
+            <a href="#garage" class="nav__link">Гараж</a>
+            <a href="#districts" class="nav__link">Районы</a>
+            <a href="#leaderboard" class="nav__link">Лидеры</a>
+        </nav>
+        <div class="header-actions">
+            <button class="btn btn--outline" id="auth-btn" aria-label="Открыть профиль игрока"><i class="fa-solid fa-user" aria-hidden="true"></i> Профиль</button>
+            <button class="btn btn--primary" id="play-top-btn" aria-label="Запустить игру в один клик">Играть сейчас</button>
+        </div>
+    </header>
+
+    <!-- Hero Секция -->
+    <main id="main-content">
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="badge"><i class="fa-solid fa-bolt" aria-hidden="true"></i> 3D WEB ENGINE v2.4</div>
+            <h1>УГОНЯЙ, КАТАЙСЯ И ДОМИНИРУЙ В БРАУЗЕРЕ</h1>
+            <p>Добро пожаловать в Criminal Miami. Никаких скачиваний и установок. Садись за руль спорткара, уходи от копов под треки 80-х и захватывай районы ночного города прямо в окне браузера.</p>
+            <div class="hero-buttons">
+                <button class="btn btn--primary btn--glow" id="launch-game-main" aria-label="Запустить интерактивную игру">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i> Запустить игру
+                </button>
+                <a href="#garage" class="btn btn--outline">
+                    <i class="fa-solid fa-car" aria-hidden="true"></i> Выбрать тачку
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <strong>14,280</strong>
+                    <span>Игроков онлайн</span>
+                </div>
+                <div class="stat">
+                    <strong>4</strong>
+                    <span>Огромных района</span>
+                </div>
+                <div class="stat">
+                    <strong>35+</strong>
+                    <span>Видов транспорта</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-preview">
+            <div class="hud-frame">
+                <div class="hud-top">
+                    <div class="hud-stars" aria-label="Уровень розыска: 2 из 5 звезд">
+                        <i class="fa-solid fa-star active" aria-hidden="true"></i>
+                        <i class="fa-solid fa-star active" aria-hidden="true"></i>
+                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                    </div>
+                    <div class="hud-money" aria-label="Баланс $1,450,200">$1,450,200</div>
+                </div>
+                <div class="canvas-container" id="webgl-container" role="region" aria-label="Интерактивное 3D превью машины">
+                    <!-- Three.js 3D Мир / Машина -->
+                    <div class="canvas-overlay-prompt">
+                        <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+                        <span>Нажмите «Запустить игру», чтобы сесть за руль</span>
+                    </div>
+                </div>
+                <div class="hud-bottom">
+                    <div class="hud-health">
+                        <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+                        <div class="bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Здоровье машины: 85%"><div class="fill" style="width: 85%"></div></div>
+                    </div>
+                    <div class="hud-speed">
+                        <span id="speed-num">184</span> <small>КМ/Ч</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Интерактивная зона / Игровой процесс -->
+    <section class="gameplay-section" id="gameplay">
+        <div class="section-title">
+            <h2>МИССИИ И АКТИВНОСТИ</h2>
+            <p>Выбери свое криминальное дело в городе</p>
+        </div>
+        <div class="missions-grid">
+            <div class="mission-card">
+                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=600&q=80')" role="img" aria-label="Элитный спортивный автомобиль на ночной улице"></div>
+                <div class="mission-info">
+                    <h3>Угон элитных суперкаров</h3>
+                    <p>Проникни на охраняемую парковку казино, взломай систему зажигания и доставь спорткар заказчику до прибытия спецназа.</p>
+                    <div class="mission-footer">
+                        <span class="reward"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i> +$45,000</span>
+                        <button class="btn btn--primary start-mission-btn" data-mission="Угон" aria-label="Начать миссию Угон элитных суперкаров">Начать</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mission-card">
+                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80')" role="img" aria-label="Спортивный автомобиль на трассе во время заезда"></div>
+                <div class="mission-info">
+                    <h3>Уличный Дрифт-Турнир</h3>
+                    <p>Покажи мастерство управляемого заноса на ночных шоссе Майами. Обгони соперников и стань королем ночных гонок.</p>
+                    <div class="mission-footer">
+                        <span class="reward"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i> +$80,000</span>
+                        <button class="btn btn--primary start-mission-btn" data-mission="Дрифт" aria-label="Начать миссию Уличный Дрифт-Турнир">Начать</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mission-card">
+                <div class="mission-img" style="background-image: url('https://images.unsplash.com/photo-1508974239320-0a029497e820?auto=format&fit=crop&w=600&q=80')" role="img" aria-label="Ночной городской пейзаж с неоновой подсветкой"></div>
+                <div class="mission-info">
+                    <h3>Ограбление инкассаторов</h3>
+                    <p>Перехвати бронированный фургон банка в промзоне. Используй тяжелое вооружение и скрывайся по каналам ливневок.</p>
+                    <div class="mission-footer">
+                        <span class="reward"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i> +$150,000</span>
+                        <button class="btn btn--primary start-mission-btn" data-mission="Ограбление" aria-label="Начать миссию Ограбление инкассаторов">Начать</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Гараж / Транспорт -->
+    <section class="garage-section" id="garage">
+        <div class="section-title">
+            <h2>ЭЛИТНЫЙ АВТОПАРК</h2>
+            <p>Прокачивай скорость, броню и внешний вид тачек</p>
+        </div>
+        <div class="garage-filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="supercar">Суперкары</button>
+            <button class="filter-btn" data-filter="muscle">Маслкары</button>
+            <button class="filter-btn" data-filter="suv">Внедорожники</button>
+        </div>
+        <div class="cars-grid" id="cars-grid">
+            <!-- Карточки авто генерируются через JS -->
+        </div>
+    </section>
+
+    <!-- Районы города -->
+    <section class="districts-section" id="districts">
+        <div class="section-title">
+            <h2>РАЙОНЫ МАЙАМИ</h2>
+            <p>Исследуй каждый уголок открытого мира</p>
+        </div>
+        <div class="districts-grid">
+            <div class="district-card">
+                <div class="district-tag">Центр</div>
+                <h3>Downtown Miami</h3>
+                <p>Небоскребы, плотный трафик, полицейские патрули на каждом перекрестке и штаб-квартиры синдикатов.</p>
+                <div class="danger-level">Опасность: <span class="stars" aria-label="4 из 5 звезд опасности">★★★★☆</span></div>
+            </div>
+            <div class="district-card">
+                <div class="district-tag">Пляж</div>
+                <h3>Ocean Drive</h3>
+                <p>Неоновые огни, пальмы, дорогие клубы, пляжные погони на кабриолетах и разборки местных банд.</p>
+                <div class="danger-level">Опасность: <span class="stars" aria-label="3 из 5 звезд опасности">★★★☆☆</span></div>
+            </div>
+            <div class="district-card">
+                <div class="district-tag">Порт</div>
+                <h3>Industrial Docks</h3>
+                <p>Контейнеры, склады контрабанды, промышленные краны и идеальное место для скрытых сделок.</p>
+                <div class="danger-level">Опасность: <span class="stars" aria-label="5 из 5 звезд опасности">★★★★★</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Таблица лидеров -->
+    <section class="leaderboard-section" id="leaderboard">
+        <div class="section-title">
+            <h2>КРИМИНАЛЬНЫЙ РЕЙТИНГ</h2>
+            <p>Топ авторитетов этой недели</p>
+        </div>
+        <div class="leaderboard-table-wrap">
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Место</th>
+                        <th scope="col">Игрок</th>
+                        <th scope="col">Район</th>
+                        <th scope="col">Угон авто</th>
+                        <th scope="col">Награды ($)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="rank gold" aria-label="1 место">1</span></td>
+                        <td><strong>Viper_99</strong></td>
+                        <td>Downtown</td>
+                        <td>412</td>
+                        <td class="money">$14,890,000</td>
+                    </tr>
+                    <tr>
+                        <td><span class="rank silver" aria-label="2 место">2</span></td>
+                        <td><strong>NeonRider</strong></td>
+                        <td>Ocean Drive</td>
+                        <td>389</td>
+                        <td class="money">$12,150,000</td>
+                    </tr>
+                    <tr>
+                        <td><span class="rank bronze" aria-label="3 место">3</span></td>
+                        <td><strong>MiamiBoss</strong></td>
+                        <td>Industrial Docks</td>
+                        <td>310</td>
+                        <td class="money">$9,740,000</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><strong>SpeedDemon</strong></td>
+                        <td>Downtown</td>
+                        <td>275</td>
+                        <td class="money">$8,220,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="logo">
+                <i class="fa-solid fa-car-burst" aria-hidden="true"></i>
+                <span>CRIMINAL MIAMI</span>
+            </div>
+            <p>© 2025 Criminal Miami Web Hub. Все права защищены. Играйте в браузере с удовольствием.</p>
+            <div class="socials">
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord сообщество"><i class="fa-brands fa-discord" aria-hidden="true"></i></a>
+                <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram канал"><i class="fa-brands fa-telegram" aria-hidden="true"></i></a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube канал"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно игры / запуска -->
+    <div class="modal" id="game-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Criminal Miami — Live Session</h3>
+                <button class="close-modal" aria-label="Закрыть игровую сессию"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </div>
+            <div class="game-modal-body">
+                <div class="active-game-screen" id="active-game-canvas">
+                    <div class="game-overlay-hud">
+                        <div class="go-wanted" aria-label="Уровень розыска в игре: 3 из 5 звезд">★ ★ ★ ☆ ☆</div>
+                        <div class="go-cash" id="modal-cash">$1,450,200</div>
+                    </div>
+                    <div class="driving-controls-hint">
+                        Используйте <strong>W A S D</strong> или <strong>Стрелки</strong> для вождения. Пробел — ручник.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
