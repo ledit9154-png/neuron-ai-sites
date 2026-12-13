@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRYPTONEX — Профессиональная криптовалютная биржа</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid var(--accent-yellow); outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Навигационная панель -->
+        <header class="navbar">
+            <div class="nav-left">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-cube" aria-hidden="true"></i>
+                    <span>CRYPTO<span class="accent">NEX</span></span>
+                </a>
+                <nav class="nav-menu" aria-label="Основная навигация">
+                    <a href="#trading" class="nav-link active">Торговля</a>
+                    <a href="#markets" class="nav-link">Рынки</a>
+                    <a href="#futures" class="nav-link">Фьючерсы</a>
+                    <a href="#earn" class="nav-link">Earn</a>
+                </nav>
+            </div>
+            <div class="nav-right">
+                <div class="wallet-balance-summary">
+                    <span class="label">Баланс:</span>
+                    <span class="value" id="header-balance">10,000.00</span>
+                    <span class="currency">USDT</span>
+                </div>
+                <button class="btn btn-primary" id="open-wallet-modal">
+                    <i class="fa-solid fa-wallet" aria-hidden="true"></i> Кошелек
+                </button>
+                <button class="user-profile" id="open-profile-modal" title="Профиль пользователя" aria-label="Профиль пользователя">
+                    <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Шапка рынка -->
+        <section class="market-ticker" id="markets">
+            <div class="ticker-item pair-selector-dropdown">
+                <div class="current-pair" role="button" aria-haspopup="true" aria-expanded="false" tabindex="0">
+                    <span id="active-pair-name">BTC/USDT</span>
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </div>
+                <!-- Выпадающий список пар -->
+                <div class="pairs-dropdown-menu" id="pairs-menu">
+                    <div class="dropdown-search">
+                        <input type="text" id="pair-search" placeholder="Поиск пары..." aria-label="Поиск торговой пары">
+                    </div>
+                    <div class="pairs-list" id="pairs-list">
+                        <!-- Динамически заполняется -->
+                    </div>
+                </div>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-label">Цена 24ч</span>
+                <span class="ticker-val price-up" id="ticker-price">64,250.00</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-label">Изм. за 24ч</span>
+                <span class="ticker-val price-up" id="ticker-change">+3.45%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-label">Макс. 24ч</span>
+                <span class="ticker-val" id="ticker-high">65,100.00</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-label">Мин. 24ч</span>
+                <span class="ticker-val" id="ticker-low">62,000.00</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-label">Объем 24ч (USDT)</span>
+                <span class="ticker-val" id="ticker-volume">1,245,890.50</span>
+            </div>
+        </section>
+
+        <!-- Основная сетка торгового терминала -->
+        <main class="trading-grid" id="trading">
+            <h1 class="visually-hidden">CRYPTONEX — Профессиональный торговый терминал</h1>
+            <!-- Левая колонка: График и Стакан -->
+            <section class="chart-orderbook-section">
+                <!-- График -->
+                <div class="panel chart-panel">
+                    <div class="panel-header">
+                        <div class="timeframes" role="group" aria-label="Таймфреймы графика">
+                            <button class="tf-btn" data-tf="1m">1m</button>
+                            <button class="tf-btn active" data-tf="15m">15m</button>
+                            <button class="tf-btn" data-tf="1h">1h</button>
+                            <button class="tf-btn" data-tf="4h">4h</button>
+                            <button class="tf-btn" data-tf="1d">1D</button>
+                        </div>
+                        <div class="chart-types">
+                            <button class="icon-btn active" title="Линейный график" aria-label="Линейный график"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="cryptoCanvas"></canvas>
+                        <div class="chart-tooltip" id="chart-tooltip"></div>
+                    </div>
+                </div>
+
+                <!-- Стакан ордеров (Order Book) -->
+                <div class="panel orderbook-panel">
+                    <div class="panel-title">
+                        <span>Книга ордеров</span>
+                        <div class="book-mode">
+                            <i class="fa-solid fa-bars-staggered active" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                    <div class="orderbook-header">
+                        <span>Цена (USDT)</span>
+                        <span>Размер</span>
+                        <span>Всего</span>
+                    </div>
+                    <div class="orderbook-list asks-list" id="asks-container">
+                        <!-- Аски (продажа) -->
+                    </div>
+                    <div class="orderbook-current-price">
+                        <span id="ob-current-price" class="price-up">64,250.00</span>
+                        <span id="ob-current-equivalent">≈ $64,250.00</span>
+                    </div>
+                    <div class="orderbook-list bids-list" id="bids-container">
+                        <!-- Биды (покупка) -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Правая колонка: Форма ордера -->
+            <section class="panel order-form-panel" id="futures">
+                <div class="order-tabs" role="tablist">
+                    <button class="order-tab active" data-type="limit" role="tab" aria-selected="true">Лимитный</button>
+                    <button class="order-tab" data-type="market" role="tab" aria-selected="false">Рыночный</button>
+                    <button class="order-tab" data-type="stop" role="tab" aria-selected="false">Стоп-лимит</button>
+                </div>
+
+                <div class="order-form-body">
+                    <div class="available-balance-row">
+                        <span>Доступно:</span>
+                        <span class="val"><strong id="form-available-balance">10,000.00</strong> <span id="form-quote-curr">USDT</span></span>
+                    </div>
+
+                    <div class="form-group" id="price-group">
+                        <label for="order-price">Цена</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="order-price" step="0.01" aria-label="Цена ордера">
+                            <span class="unit">USDT</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="stop-price-group" style="display: none;">
+                        <label for="order-stop-price">Стоп-цена</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="order-stop-price" step="0.01" placeholder="0.00" aria-label="Стоп-цена ордера">
+                            <span class="unit">USDT</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="order-amount">Количество</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="order-amount" step="0.0001" placeholder="0.00" aria-label="Количество">
+                            <span class="unit" id="order-base-curr">BTC</span>
+                        </div>
+                    </div>
+
+                    <!-- Ползунок процентов -->
+                    <div class="percentage-slider-container">
+                        <div class="slider-track">
+                            <div class="slider-fill" id="slider-fill"></div>
+                        </div>
+                        <div class="percentage-btns" role="group" aria-label="Процент от баланса">
+                            <button type="button" class="pct-btn" data-pct="0">0%</button>
+                            <button type="button" class="pct-btn" data-pct="25">25%</button>
+                            <button type="button" class="pct-btn" data-pct="50">50%</button>
+                            <button type="button" class="pct-btn" data-pct="75">75%</button>
+                            <button type="button" class="pct-btn" data-pct="100">100%</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group total-group">
+                        <label for="order-total">Всего</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="order-total" readonly placeholder="0.00" aria-label="Общая стоимость ордера">
+                            <span class="unit">USDT</span>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-buy" id="btn-buy">
+                            Купить <span id="buy-curr-label">BTC</span>
+                        </button>
+                        <button class="btn btn-sell" id="btn-sell">
+                            Продать <span id="sell-curr-label">BTC</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main> <!-- /trading-grid -->
+
+        <!-- Нижняя панель: История и Портфель -->
+        <section class="panel bottom-panel" id="earn">
+            <div class="bottom-tabs" role="tablist">
+                <button class="bottom-tab active" data-target="open-orders-content" role="tab" aria-selected="true">Открытые ордера (<span id="open-count">0</span>)</button>
+                <button class="bottom-tab" data-target="trade-history-content" role="tab" aria-selected="false">История сделок</button>
+                <button class="bottom-tab" data-target="assets-overview-content" role="tab" aria-selected="false">Обзор активов</button>
+            </div>
+
+            <div class="bottom-content">
+                <div class="tab-content active" id="open-orders-content">
+                    <table class="crypto-table">
+                        <caption>Список активных лимитных и стоп-ордеров</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Время</th>
+                                <th scope="col">Пара</th>
+                                <th scope="col">Тип</th>
+                                <th scope="col">Цена</th>
+                                <th scope="col">Количество</th>
+                                <th scope="col">Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody id="open-orders-tbody">
+                            <tr class="empty-row"><td colspan="6">Нет открытых ордеров</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tab-content" id="trade-history-content">
+                    <table class="crypto-table">
+                        <caption>История завершенных сделок</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Время</th>
+                                <th scope="col">Пара</th>
+                                <th scope="col">Сторона</th>
+                                <th scope="col">Цена</th>
+                                <th scope="col">Количество</th>
+                                <th scope="col">Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trade-history-tbody">
+                            <tr class="empty-row"><td colspan="6">История сделок пуста</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tab-content" id="assets-overview-content">
+                    <table class="crypto-table">
+                        <caption>Сводка балансов по криптовалютам и USDT</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Актив</th>
+                                <th scope="col">Доступно</th>
+                                <th scope="col">В ордерах</th>
+                                <th scope="col">Всего эквивалент (USDT)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assets-tbody">
+                            <!-- Заполняется динамически -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Подвал сайта -->
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="logo">
+                        <i class="fa-solid fa-cube" aria-hidden="true"></i>
+                        <span>CRYPTO<span class="accent">NEX</span></span>
+                    </div>
+                    <p class="footer-desc">Профессиональная криптовалютная биржа с высокопроизводительным торговым терминалом и надежной защитой активов.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Продукты</h4>
+                    <ul>
+                        <li><a href="#trading">Спотовая торговля</a></li>
+                        <li><a href="#futures">Фьючерсы</a></li>
+                        <li><a href="#earn">CRYPTONEX Earn</a></li>
+                        <li><a href="#markets">Рынки</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Поддержка</h4>
+                    <ul>
+                        <li><a href="mailto:support@cryptonex.example">Служба поддержки</a></li>
+                        <li><a href="#">Центр помощи</a></li>
+                        <li><a href="#">Торговые комиссии</a></li>
+                        <li><a href="#">API Документация</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> support@cryptonex.example</li>
+                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i> +1 (800) 555-CRYPTO</li>
+                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Financial District, Victoria, Seychelles</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CRYPTONEX Exchange. Все права защищены.</p>
+            </div>
+        </footer>
+
+        <!-- Модальное окно кошелька -->
+        <div class="modal-backdrop" id="wallet-modal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Управление активами (Демо-кошелек)</h3>
+                    <button class="close-modal" id="close-wallet-modal" aria-label="Закрыть"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-desc">Пополните свой демонстрационный баланс для торговли на бирже CRYPTONEX в один клик.</p>
+                    <div class="deposit-options">
+                        <div class="deposit-card">
+                            <div class="coin-info">
+                                <i class="fa-brands fa-bitcoin coin-icon btc" aria-hidden="true"></i>
+                                <span>Bitcoin (BTC)</span>
+                            </div>
+                            <button class="btn btn-primary deposit-btn" data-coin="BTC" data-amount="1">+1 BTC</button>
+                        </div>
+                        <div class="deposit-card">
+                            <div class="coin-info">
+                                <i class="fa-brands fa-ethereum coin-icon eth" aria-hidden="true"></i>
+                                <span>Ethereum (ETH)</span>
+                            </div>
+                            <button class="btn btn-primary deposit-btn" data-coin="ETH" data-amount="10">+10 ETH</button>
+                        </div>
+                        <div class="deposit-card">
+                            <div class="coin-info">
+                                <i class="fa-solid fa-coins coin-icon usdt" aria-hidden="true"></i>
+                                <span>Tether (USDT)</span>
+                            </div>
+                            <button class="btn btn-primary deposit-btn" data-coin="USDT" data-amount="10000">+10,000 USDT</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно профиля -->
+        <div class="modal-backdrop" id="profile-modal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Профиль пользователя</h3>
+                    <button class="close-modal" id="close-profile-modal" aria-label="Закрыть"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-desc"><strong>Статус аккаунта:</strong> Верифицирован (Level 2)</p>
+                    <p class="modal-desc"><strong>Email:</strong> trader@cryptonex.example</p>
+                    <p class="modal-desc"><strong>Безопасность:</strong> 2FA включена, Anti-phishing код активен.</p>
+                    <button class="btn btn-primary" id="close-profile-btn" style="width:100%; margin-top: 10px;">Закрыть</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Контейнер для всплывающих уведомлений (Toasts) -->
+        <div class="toast-container" id="toast-container"></div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
