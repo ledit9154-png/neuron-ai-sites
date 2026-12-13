@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptonex — Профессиональная криптобиржа</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]-focus-visible {
+  outline: 2px solid var(--accent-yellow); outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="logo" role="img" aria-label="Логотип Cryptonex">
+                <i class="fa-solid fa-cube" aria-hidden="true"></i>
+                <span>Cryptonex</span>
+            </div>
+            <nav class="nav-links" aria-label="Главная навигация">
+                <a href="#trading-main" class="active">Торговля</a>
+                <a href="#marketsList">Рынки</a>
+                <a href="#futures-section">Фьючерсы</a>
+                <a href="#wallet-section">Кошелек</a>
+            </nav>
+        </div>
+        <div class="nav-right">
+            <div class="wallet-balance" id="wallet-section">
+                <span>Баланс:</span> <strong id="userBalance">10,000.00</strong> <span id="balanceCurrency">USDT</span>
+            </div>
+            <button class="btn btn-primary" id="depositBtn" type="button">Пополнить</button>
+        </div>
+    </header>
+
+    <main class="trading-container" id="trading-main">
+        <h1 class="visually-hidden">Cryptonex Профессиональная криптобиржа и торговый терминал</h1>
+        <!-- Левая колонка: Список рынков -->
+        <aside class="markets-sidebar" aria-label="Боковая панель рынков">
+            <div class="sidebar-header">
+                <h3>Рынки</h3>
+                <label for="marketSearch" class="visually-hidden">Поиск монеты</label>
+                <input type="text" id="marketSearch" placeholder="Поиск монеты..." aria-label="Поиск монеты">
+            </div>
+            <div class="markets-list" id="marketsList" role="region" aria-label="Список торговых пар">
+                <!-- Динамически заменяется скриптом -->
+            </div>
+        </aside>
+
+        <!-- Центральная область: График и форма ордеров -->
+        <section class="center-terminal" aria-label="Центральный торговый терминал">
+            <div class="market-info-bar" id="marketInfoBar">
+                <div class="pair-title">BTC/USDT</div>
+                <div class="price-info">
+                    <span class="current-price" id="headerPrice">--</span>
+                    <span class="price-change" id="headerChange">--</span>
+                </div>
+                <div class="stats">
+                    <div><span>Макс (24ч):</span> <span id="high24">--</span></div>
+                    <div><span>Мин (24ч):</span> <span id="low24">--</span></div>
+                    <div><span>Объем (24ч):</span> <span id="volume24">--</span></div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <span>График цены (TradingView / Real-time)</span>
+                    <div class="chart-timeframes" role="group" aria-label="Таймфреймы графика">
+                        <button class="tf-btn active" data-tf="1m" type="button">1m</button>
+                        <button class="tf-btn" data-tf="15m" type="button">15m</button>
+                        <button class="tf-btn" data-tf="1h" type="button">1h</button>
+                        <button class="tf-btn" data-tf="1D" type="button">1D</button>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="priceChart" aria-label="График цены торговой пары" role="img"></canvas>
+                </div>
+            </div>
+
+            <div class="order-forms" id="futures-section">
+                <div class="form-tabs" role="tablist">
+                    <button class="tab-btn active" data-tab="spot" role="tab" aria-selected="true" type="button">Спот</button>
+                    <button class="tab-btn" data-tab="futures" role="tab" aria-selected="false" type="button">Фьючерсы (10x)</button>
+                </div>
+                <div class="forms-grid">
+                    <div class="trade-form buy-form">
+                        <h4>Купить <span id="baseAsset">BTC</span></h4>
+                        <div class="input-group">
+                            <label for="buyPrice">Цена</label>
+                            <input type="number" id="buyPrice" step="0.01">
+                            <span>USDT</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="buyAmount">Количество</label>
+                            <input type="number" id="buyAmount" step="0.0001" placeholder="0.0">
+                            <span id="baseAssetLabel">BTC</span>
+                        </div>
+                        <button class="btn btn-success" id="executeBuy" type="button">Купить <span id="buySymbol">BTC</span></button>
+                    </div>
+
+                    <div class="trade-form sell-form">
+                        <h4>Продать <span id="baseAssetSell">BTC</span></h4>
+                        <div class="input-group">
+                            <label for="sellPrice">Цена</label>
+                            <input type="number" id="sellPrice" step="0.01">
+                            <span>USDT</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="sellAmount">Количество</label>
+                            <input type="number" id="sellAmount" step="0.0001" placeholder="0.0">
+                            <span id="baseAssetSellLabel">BTC</span>
+                        </div>
+                        <button class="btn btn-danger" id="executeSell" type="button">Продать <span id="sellSymbol">BTC</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Правая колонка: Стакан ордеров -->
+        <aside class="orderbook-sidebar" aria-label="Биржевой стакан">
+            <div class="sidebar-header">
+                <h3>Стакан ордеров</h3>
+            </div>
+            <div class="orderbook-table">
+                <div class="ob-header">
+                    <span>Цена(USDT)</span>
+                    <span>Количество</span>
+                    <span>Всего</span>
+                </div>
+                <div class="asks-container" id="asksContainer" aria-label="Ордера на продажу">
+                    <!-- Ордера на продажу -->
+                </div>
+                <div class="spread-price" id="spreadPrice">
+                    --
+                </div>
+                <div class="bids-container" id="bidsContainer" aria-label="Ордера на покупку">
+                    <!-- Ордера на покупку -->
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="orders-footer">
+        <div class="footer-tabs" role="tablist">
+            <button class="footer-tab active" data-target="openOrders" role="tab" aria-selected="true" type="button">Открытые ордера (<span id="openCount">0</span>)</button>
+            <button class="footer-tab" data-target="tradeHistory" role="tab" aria-selected="false" type="button">История сделок</button>
+        </div>
+        <div class="footer-content">
+            <div class="table-responsive" id="openOrdersPanel">
+                <table class="data-table">
+                    <caption>Таблица открытых ордеров</caption>
+                    <thead>
+                        <tr>
+                            <th>Время</th>
+                            <th>Пара</th>
+                            <th>Тип</th>
+                            <th>Цена</th>
+                            <th>Количество</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody id="openOrdersTableBody">
+                        <!-- Динамически заполняется -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-responsive hidden" id="tradeHistoryPanel">
+                <table class="data-table">
+                    <caption>Таблица истории сделок</caption>
+                    <thead>
+                        <tr>
+                            <th>Время</th>
+                            <th>Пара</th>
+                            <th>Тип</th>
+                            <th>Цена</th>
+                            <th>Количество</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <!-- Динамически заполняется -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно пополнения -->
+    <div class="modal" id="depositModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal" type="button" aria-label="Закрыть модальное окно">&times;</button>
+            <h3 id="modalTitle">Пополнить баланс USDT</h3>
+            <p>Введите сумму для тестового пополнения:</p>
+            <label for="depositAmount" class="visually-hidden">Сумма пополнения</label>
+            <input type="number" id="depositAmount" value="1000" min="1" step="100">
+            <button class="btn btn-primary" id="confirmDeposit" type="button">Пополнить</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

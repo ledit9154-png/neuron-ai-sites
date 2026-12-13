@@ -1,0 +1,556 @@
+:root {
+    --bg-main: #0b0e11;
+    --bg-secondary: #181a20;
+    --bg-hover: #2b313a;
+    --border-color: #2b313a;
+    --text-primary: #eaecef;
+    --text-secondary: #848e9c;
+    --accent-yellow: #fcd535;
+    --accent-yellow-hover: #f0b90b;
+    --green: #0ecb81;
+    --green-bg: rgba(14, 203, 129, 0.1);
+    --red: #f6465d;
+    --red-bg: rgba(246, 70, 93, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Навигация */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 20px;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--accent-yellow);
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a.active, .nav-links a:hover {
+    color: var(--text-primary);
+}
+
+.wallet-balance {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.wallet-balance strong {
+    color: var(--text-primary);
+}
+
+/* Кнопки */
+.btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--accent-yellow);
+    color: #000;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-yellow-hover);
+}
+
+.btn-success {
+    background-color: var(--green);
+    color: #fff;
+    width: 100%;
+}
+
+.btn-success:hover {
+    opacity: 0.9;
+}
+
+.btn-danger {
+    background-color: var(--red);
+    color: #fff;
+    width: 100%;
+}
+
+.btn-danger:hover {
+    opacity: 0.9;
+}
+
+/* Фокус с клавиатуры */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--accent-yellow) !important;
+    outline-offset: 2px !important;
+}
+
+/* Основной макет */
+.trading-container {
+    display: grid;
+    grid-template-columns: 280px 1fr 300px;
+    flex: 1;
+    overflow: hidden;
+}
+
+aside, .center-terminal {
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-main);
+}
+
+.sidebar-header {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-header h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.sidebar-header input {
+    width: 100%;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    padding: 6px 10px;
+    color: var(--text-primary);
+    border-radius: 4px;
+    outline: none;
+}
+
+.markets-list {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.market-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(43, 49, 58, 0.3);
+    transition: background-color 0.15s ease;
+}
+
+.market-item:hover, .market-item.active {
+    background-color: var(--bg-hover);
+}
+
+.market-item .price {
+    font-weight: 600;
+}
+
+.market-item .change.green {
+    color: var(--green);
+}
+
+.market-item .change.red {
+    color: var(--red);
+}
+
+/* Центральный терминал */
+.market-info-bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 20px;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+    flex-wrap: wrap;
+}
+
+.pair-title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.current-price {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.current-price.green { color: var(--green); }
+.current-price.red { color: var(--red); }
+
+.stats {
+    display: flex;
+    gap: 16px;
+    color: var(--text-secondary);
+}
+
+.stats span:last-child {
+    color: var(--text-primary);
+}
+
+/* График */
+.chart-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-main);
+    border-bottom: 1px solid var(--border-color);
+    min-height: 250px;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.chart-timeframes {
+    display: flex;
+    gap: 4px;
+}
+
+.tf-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding: 2px 6px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.tf-btn.active, .tf-btn:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.chart-wrapper {
+    flex: 1;
+    padding: 10px;
+    position: relative;
+}
+
+/* Формы ордеров */
+.order-forms {
+    background-color: var(--bg-secondary);
+    padding: 12px;
+}
+
+.form-tabs {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 6px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    transition: color 0.2s;
+}
+
+.tab-btn.active {
+    color: var(--accent-yellow);
+}
+
+.forms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.trade-form h4 {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+}
+
+.input-group label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    flex: 1;
+}
+
+.input-group input {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    text-align: right;
+    width: 80px;
+    outline: none;
+    font-size: 13px;
+}
+
+.input-group span:last-child {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-left: 6px;
+}
+
+/* Стакан */
+.orderbook-table {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    font-size: 12px;
+    overflow-y: auto;
+}
+
+.ob-header, .ob-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 4px 12px;
+    text-align: right;
+}
+
+.ob-header {
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.ob-row span:first-child, .ob-header span:first-child {
+    text-align: left;
+}
+
+.asks-container {
+    display: flex;
+    flex-direction: column-reverse;
+    overflow: hidden;
+}
+
+.asks-container .ob-row {
+    color: var(--red);
+}
+
+.bids-container .ob-row {
+    color: var(--green);
+}
+
+.spread-price {
+    padding: 8px 12px;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+}
+
+/* Нижняя панель */
+.orders-footer {
+    height: 160px;
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-tabs {
+    display: flex;
+    gap: 20px;
+    padding: 8px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.footer-tab {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    position: relative;
+}
+
+.footer-tab.active {
+    color: var(--text-primary);
+}
+
+.footer-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-yellow);
+}
+
+.footer-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 20px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.data-table caption {
+    display: none;
+}
+
+.data-table th, .data-table td {
+    text-align: left;
+    padding: 6px 10px;
+    color: var(--text-secondary);
+}
+
+.data-table th {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.data-table td {
+    color: var(--text-primary);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--bg-secondary);
+    padding: 24px;
+    border-radius: 8px;
+    width: 320px;
+    border: 1px solid var(--border-color);
+    position: relative;
+}
+
+.modal-content h3 {
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 8px;
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 4px;
+    margin-bottom: 16px;
+    outline: none;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--text-secondary);
+}
+
+.close-modal:hover {
+    color: var(--text-primary);
+}
+
+@media (max-width: 1024px) {
+    .trading-container {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+        height: auto;
+    }
+    body {
+        overflow: auto;
+        height: auto;
+    }
+    .orders-footer {
+        height: auto;
+        min-height: 200px;
+    }
+}
