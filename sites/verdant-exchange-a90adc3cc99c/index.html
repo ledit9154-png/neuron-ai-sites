@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verdant Exchange — Экологичная платформа обмена</title>
+    <title>TerraGuard — Глобальная экологическая инициатива и защита биосферы</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style id="neuron-motion-baseline">
 
@@ -36,248 +37,284 @@ a, button, input, select, textarea, [role="button"] {
 button:hover, [role="button"]:hover { transform: translateY(-2px); }
 a:focus-visible, button:focus-visible, input:focus-visible,
 select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
-  outline: 3px solid var(--primary); outline-offset: 3px;
+  outline: 2px solid var(--secondary); outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   *, *::before, *::after {
     animation-duration: .01ms !important; animation-iteration-count: 1 !important;
     transition-duration: .01ms !important; scroll-behavior: auto !important;
-    transform: none !important;
   }
 }
 
 </style>
 </head>
 <body>
+    <!-- Хэдер -->
     <header class="header">
-        <div class="container nav-container">
-            <a href="#" class="logo">
-                <span class="logo-icon" aria-hidden="true">🌿</span>
-                <span class="logo-text">Verdant Exchange</span>
+        <div class="container header__container">
+            <a href="#hero" class="logo">
+                <i class="fa-solid fa-seedling"></i>
+                <span>TerraGuard</span>
             </a>
-            <nav class="nav">
-                <a href="#features" class="nav-link">Преимущества</a>
-                <a href="#exchange" class="nav-link">Обмен</a>
-                <a href="#impact" class="nav-link">Вклад</a>
-                <a href="#contact" class="nav-link">Контакты</a>
+            <nav class="nav" aria-label="Основная навигация">
+                <a href="#hero" class="nav__link">Главная</a>
+                <a href="#impact" class="nav__link">Метрики</a>
+                <a href="#initiatives" class="nav__link">Инициативы</a>
+                <a href="#reports" class="nav__link">Отчеты</a>
+                <a href="#calculator" class="nav__link">Эко-след</a>
             </nav>
-            <button class="btn btn-primary" id="openModal">Начать обмен</button>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть мобильное меню" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-        <div class="mobile-nav" id="mobileNav">
-            <div class="container mobile-nav-content">
-                <a href="#features" class="mobile-nav-link">Преимущества</a>
-                <a href="#exchange" class="mobile-nav-link">Обмен</a>
-                <a href="#impact" class="mobile-nav-link">Вклад</a>
-                <a href="#contact" class="mobile-nav-link">Контакты</a>
-                <button class="btn btn-primary btn-full" id="openModalMobile">Начать обмен</button>
+            <div class="header__actions">
+                <a href="#initiatives" class="btn btn--secondary">Поддержать фонд</a>
             </div>
+            <button class="burger-btn" aria-label="Меню" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </header>
 
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <div class="mobile-menu__content">
+            <a href="#hero" class="mobile-link">Главная</a>
+            <a href="#impact" class="mobile-link">Метрики</a>
+            <a href="#initiatives" class="mobile-link">Инициативы</a>
+            <a href="#reports" class="mobile-link">Отчеты</a>
+            <a href="#calculator" class="mobile-link">Эко-след</a>
+            <a href="#initiatives" class="btn btn--secondary btn--full">Поддержать фонд</a>
+        </div>
+    </div>
+
     <main>
-        <section class="hero">
-            <div class="container hero-grid">
-                <div class="hero-content">
-                    <span class="badge">Экологичное будущее</span>
-                    <h1 class="hero-title">Платформа устойчивого обмена ресурсами</h1>
-                    <p class="hero-description">Обменивайте излишки энергии, перерабатываемые материалы и экологичные товары внутри прозрачной и безопасной сети.</p>
-                    <div class="hero-buttons">
-                        <a href="#exchange" class="btn btn-primary btn-lg">Перейти к обмену</a>
-                        <a href="#features" class="btn btn-outline btn-lg">Узнать больше</a>
+        <!-- Hero-секция -->
+        <section class="hero" id="hero">
+            <div class="container hero__container">
+                <div class="hero__content">
+                    <div class="badge">
+                        <i class="fa-solid fa-earth-americas"></i> Сохранение дикой природы
                     </div>
-                    <div class="hero-stats">
-                        <div class="stat-item">
-                            <span class="stat-number">14.2т</span>
-                            <span class="stat-label">СО2 сэкономлено</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">3,850</span>
-                            <span class="stat-label">Участников</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">99.8%</span>
-                            <span class="stat-label">Успешных сделок</span>
-                        </div>
+                    <h1>Защитим древние леса и живые экосистемы планеты</h1>
+                    <p>Мы объединяем ученых, активистов и меценатов для масштабного восстановления девственных лесов, очищения океанов от пластика и сохранения редких видов биосферы.</p>
+                    <div class="hero__buttons">
+                        <a href="#initiatives" class="btn btn--primary">Присоединиться к движению</a>
+                        <a href="#reports" class="btn btn--outline">Изучить научные отчеты</a>
                     </div>
                 </div>
-                <div class="hero-card-wrapper">
-                    <div class="floating-card" role="region" aria-label="Пример активной заявки на солнечную энергию">
-                        <div class="fc-header">
-                            <span>Активная заявка</span>
-                            <span class="fc-tag">Энергия</span>
-                        </div>
-                        <div class="fc-body">
-                            <h3>Солнечные панели (Излишек)</h3>
-                            <p>Доступно: 45 кВт/ч</p>
-                            <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Прогресс выполнения заявки 75%"><div class="progress" style="width: 75%"></div></div>
-                        </div>
-                        <div class="fc-footer">
-                            <span class="fc-status">🟢 Онлайн</span>
-                            <span class="fc-price">12 эко-токенов</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="features" class="features section">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Почему выбирают нас</h2>
-                    <p>Инновационные решения для экологичной экономики замкнутого цикла</p>
-                </div>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">⚡</div>
-                        <h3>Зеленая энергия</h3>
-                        <p>Прямой обмен излишками возобновляемой энергии между домохозяйствами и предприятиями.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">♻️</div>
-                        <h3>Вторичное сырье</h3>
-                        <p>Организация логистики и обмена сырьем для переработки без посредников и лишних выбросов.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon" aria-hidden="true">🛡️</div>
-                        <h3>Безопасность и блокчейн</h3>
-                        <p>Прозрачная фиксация каждой транзакции с гарантией выполнения обязательств сторон.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="exchange" class="exchange section bg-light">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Каталог обмена</h2>
-                    <p>Найдите подходящий ресурс или разместите собственное предложение</p>
-                </div>
-                <div class="exchange-controls">
-                    <div class="search-box">
-                        <label for="searchInput" class="sr-only">Поиск по ресурсам</label>
-                        <input type="text" id="searchInput" placeholder="Поиск по ресурсам...">
-                    </div>
-                    <div class="filter-buttons" role="toolbar" aria-label="Фильтрация каталога по категориям">
-                        <button class="filter-btn active" data-filter="all">Все</button>
-                        <button class="filter-btn" data-filter="energy">Энергия</button>
-                        <button class="filter-btn" data-filter="materials">Материалы</button>
-                        <button class="filter-btn" data-filter="goods">Товары</button>
-                    </div>
-                </div>
-                <div class="exchange-grid" id="exchangeGrid" aria-live="polite">
-                    <!-- Динамические карточки через JS -->
-                </div>
-            </div>
-        </section>
-
-        <section id="impact" class="impact section">
-            <div class="container">
-                <div class="impact-box">
-                    <div class="impact-content">
-                        <h2>Рассчитайте свой экологический вклад</h2>
-                        <p>Узнайте, сколько выбросов углекислого газа вы сможете предотвратить, перейдя на нашу платформу обмена.</p>
-                        <div class="calculator">
-                            <div class="calc-group">
-                                <label for="calcInput">Объем перерабатываемых отходов / энергии в месяц (кг / кВт):</label>
-                                <input type="number" id="calcInput" value="150" min="10" max="5000">
-                            </div>
-                            <div class="calc-result">
-                                <span>Предотвращено СО2:</span>
-                                <strong id="calcOutput">315 кг</strong>
+                <div class="hero__media">
+                    <div class="hero__image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1511497584788-876761192d69?auto=format&fit=crop&w=1200&q=80" alt="Девственный туманный лес" loading="lazy">
+                        <div class="floating-card">
+                            <i class="fa-solid fa-tree"></i>
+                            <div>
+                                <span class="fc-title">Амазонский проект</span>
+                                <span class="fc-sub">Восстановление 14,200 га</span>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- Секция метрик (Impact Metrics) -->
+        <section class="metrics" id="impact">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Влияние на планету в цифрах</h2>
+                    <p>Результаты нашей работы за последние 5 лет при поддержке международного эко-сообщества.</p>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-tree"></i></div>
+                        <div class="metric-value" data-target="142500">0</div>
+                        <div class="metric-label">Гектаров восстановленного леса</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-water"></i></div>
+                        <div class="metric-value" data-target="89000">0</div>
+                        <div class="metric-label">Тонн пластика убрано из океанов</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-paw"></i></div>
+                        <div class="metric-value" data-target="340">0</div>
+                        <div class="metric-label">Видов животных под защитой</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="metric-value" data-target="120000">0</div>
+                        <div class="metric-label">Активных волонтеров по всему миру</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Флагманские инициативы (Service Cards) -->
+        <section class="initiatives" id="initiatives">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Наши ключевые инициативы</h2>
+                    <p>Фокус на восстановлении природных экосистем, сохранении водных ресурсов и защите биоразнообразия.</p>
+                </div>
+                <div class="initiatives-grid">
+                    <div class="init-card">
+                        <div class="init-img">
+                            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80" alt="Лесовосстановление" loading="lazy">
+                        </div>
+                        <div class="init-body">
+                            <span class="tag-mini">Леса</span>
+                            <h3>Восстановление амазонских дождевых лесов</h3>
+                            <p>Высадка эндемичных видов деревьев и борьба с незаконной вырубкой совместно с местными комьюнити.</p>
+                            <button class="btn-link" data-modal="Amazon">Поддержать проект <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="init-card">
+                        <div class="init-img">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Очищение океанов" loading="lazy">
+                        </div>
+                        <div class="init-body">
+                            <span class="tag-mini">Океаны</span>
+                            <h3>Очищение прибрежных вод от пластикового мусора</h3>
+                            <p>Сбор макро- и микропластика в прибрежных зонах Тихого и Атлантического океанов с переработкой сырья.</p>
+                            <button class="btn-link" data-modal="Oceans">Поддержать проект <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="init-card">
+                        <div class="init-img">
+                            <img src="https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=800&q=80" alt="Защита биоразнообразия" loading="lazy">
+                        </div>
+                        <div class="init-body">
+                            <span class="tag-mini">Фауна</span>
+                            <h3>Охрана редких видов и заповедных зон</h3>
+                            <p>Создание безопасных природных коридоров и антибраконьерские патрули в ключевых ареалах обитания.</p>
+                            <button class="btn-link" data-modal="Wildlife">Поддержать проект <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Интерактивный калькулятор эко-следа -->
+        <section class="calculator" id="calculator">
+            <div class="container">
+                <div class="calc-wrapper">
+                    <div class="calc-content">
+                        <h2>Рассчитайте свой углеродный вклад</h2>
+                        <p>Узнайте, как ваш образ жизни влияет на экосистему, и получите персональный план по снижению экологического следа.</p>
+                        <div class="form-group">
+                            <label for="range-km">Ежегодный пробег автомобиля (км): <span id="val-km">10000</span></label>
+                            <input type="range" id="range-km" min="0" max="30000" step="500" value="10000">
+                        </div>
+                        <div class="form-group">
+                            <label for="range-kw">Потребление электроэнергии в месяц (кВт⋅ч): <span id="val-kw">250</span></label>
+                            <input type="range" id="range-kw" min="50" max="1000" value="250">
+                        </div>
+                        <div class="calc-result">
+                            <span>Ваш ориентировочный след:</span>
+                            <strong id="result-co2">4.2 тонны CO₂ / год</strong>
+                        </div>
+                        <button class="btn btn--primary" id="calc-action">Получить план компенсации</button>
+                    </div>
+                    <div class="calc-image">
+                        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=80" alt="Туманный горный пейзаж" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Отчеты и научные публикации -->
+        <section class="reports" id="reports">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Научные отчеты и исследования</h2>
+                    <p>Прозрачная отчетность и независимый эко-мониторинг нашей деятельности.</p>
+                </div>
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <div class="report-meta"><i class="fa-regular fa-file-pdf"></i> PDF • 14 MB</div>
+                        <h3>Климатический отчет планеты за 2024 год</h3>
+                        <p>Детальный анализ состояния лесных массивов и уровня парниковых газов.</p>
+                        <button class="report-link" data-report="Климатический отчет планеты за 2024 год">Скачать документ <i class="fa-solid fa-download"></i></button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-meta"><i class="fa-regular fa-file-pdf"></i> PDF • 8.5 MB</div>
+                        <h3>Биоразнообразие речных экосистем</h3>
+                        <p>Результаты восстановления популяций редких видов рыб и земноводных.</p>
+                        <button class="report-link" data-report="Биоразнообразие речных экосистем">Скачать документ <i class="fa-solid fa-download"></i></button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-meta"><i class="fa-regular fa-file-pdf"></i> PDF • 11.2 MB</div>
+                        <h3>Циркулярная экономика и очищение вод</h3>
+                        <p>Отчет о ликвидации свалок в прибрежных зонах океанов.</p>
+                        <button class="report-link" data-report="Циркулярная экономика и очищение вод">Скачать документ <i class="fa-solid fa-download"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Подписка на рассылку -->
+        <section class="newsletter">
+            <div class="container newsletter__container">
+                <div class="newsletter-text">
+                    <h2>Подпишитесь на эко-вестник</h2>
+                    <p>Ежемесячные научные статьи, новости инициатив и советы по защите природы.</p>
+                </div>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Ваш email адрес" required aria-label="Ваш email адрес">
+                    <button type="submit" class="btn btn--primary">Подписаться</button>
+                </form>
             </div>
         </section>
     </main>
 
-    <footer id="contact" class="footer">
-        <div class="container footer-grid">
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container footer__container">
             <div class="footer-col">
-                <a href="#" class="logo logo-footer">
-                    <span class="logo-icon" aria-hidden="true">🌿</span>
-                    <span class="logo-text">Verdant Exchange</span>
+                <a href="#hero" class="logo">
+                    <i class="fa-solid fa-seedling"></i>
+                    <span>TerraGuard</span>
                 </a>
-                <p>Создаем устойчивое будущее вместе с вами через умный обмен ресурсами.</p>
+                <p>Международная организация по защите лесов, океанов и биоразнообразия Земли.</p>
             </div>
             <div class="footer-col">
-                <h4>Навигация</h4>
-                <a href="#features">Преимущества</a>
-                <a href="#exchange">Обмен</a>
-                <a href="#impact">Вклад</a>
+                <h4>Инициативы</h4>
+                <a href="#initiatives">Леса</a>
+                <a href="#initiatives">Океаны</a>
+                <a href="#initiatives">Фауна</a>
+            </div>
+            <div class="footer-col">
+                <h4>Ресурсы</h4>
+                <a href="#reports">Отчеты</a>
+                <a href="#calculator">Калькулятор</a>
+                <a href="#impact">Метрики</a>
             </div>
             <div class="footer-col">
                 <h4>Контакты</h4>
-                <p>Email: <a href="mailto:support@verdant-exchange.org">support@verdant-exchange.org</a></p>
-                <p>Телефон: <a href="tel:+78005553535">+7 (800) 555-35-35</a></p>
+                <p>Email: <a href="mailto:contact@terraguard.org" style="display: inline; color: inherit; text-decoration: underline;">contact@terraguard.org</a></p>
+                <p>Штаб-квартира: Женева, Швейцария</p>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Verdant Exchange. Все права защищены.</p>
+        <div class="footer-bottom container">
+            <p>&copy; 2025 TerraGuard. Все права защищены.</p>
         </div>
     </footer>
 
-    <!-- Модальное окно создания заявки -->
-    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <!-- Модальное окно поддержки -->
+    <div class="modal" id="support-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-name">
         <div class="modal-content">
-            <button class="modal-close" id="closeModal" aria-label="Закрыть модальное окно">&times;</button>
-            <h2 id="modalTitle">Создать заявку на обмен</h2>
-            <form id="exchangeForm">
-                <div class="form-group">
-                    <label for="resourceName">Название ресурса</label>
-                    <input type="text" id="resourceName" required placeholder="Например: Излишки ПЭТ-бутылок">
-                </div>
-                <div class="form-group">
-                    <label for="resourceCategory">Категория</label>
-                    <select id="resourceCategory">
-                        <option value="energy">Энергия</option>
-                        <option value="materials">Материалы</option>
-                        <option value="goods">Товары</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="resourceVolume">Объем / Количество</label>
-                    <input type="text" id="resourceVolume" required placeholder="Например: 50 кг">
-                </div>
-                <div class="form-group">
-                    <label for="resourcePrice">Желаемый эквивалент / цена</label>
-                    <input type="text" id="resourcePrice" required placeholder="Например: 10 эко-токенов">
-                </div>
-                <button type="submit" class="btn btn-primary btn-full">Опубликовать предложение</button>
-            </form>
+            <button class="close-modal" aria-label="Закрыть модальное окно"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="modal-project-name">Поддержать эко-инициативу</h3>
+            <p>Выберите сумму для регулярного или разового вклада в защиту природы:</p>
+            <div class="donation-grid">
+                <button class="don-btn" data-amount="10">$10</button>
+                <button class="don-btn active" data-amount="25">$25</button>
+                <button class="don-btn" data-amount="50">$50</button>
+                <button class="don-btn" data-amount="100">$100</button>
+            </div>
+            <button class="btn btn--primary" id="confirm-donation" style="width: 100%; margin-top: 15px;">Внести вклад</button>
         </div>
     </div>
 
-    <!-- Модальное окно запроса сделки -->
-    <div class="modal" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
-        <div class="modal-content">
-            <button class="modal-close" id="closeRequestModal" aria-label="Закрыть модальное окно">&times;</button>
-            <h2 id="requestModalTitle">Запрос на обмен ресурса</h2>
-            <p id="requestItemInfo" style="color: var(--text-light); margin-bottom: 20px;"></p>
-            <form id="requestForm">
-                <div class="form-group">
-                    <label for="userName">Ваше имя или организация</label>
-                    <input type="text" id="userName" required placeholder="Введите ваше имя">
-                </div>
-                <div class="form-group">
-                    <label for="userContact">Контакты (Email / Телефон / Telegram)</label>
-                    <input type="text" id="userContact" required placeholder="@username или email@domain.com">
-                </div>
-                <div class="form-group">
-                    <label for="userComment">Комментарий к сделке</label>
-                    <input type="text" id="userComment" placeholder="Удобное время для связи, условия передачи">
-                </div>
-                <button type="submit" class="btn btn-primary btn-full">Отправить запрос владельцу</button>
-            </form>
-        </div>
-    </div>
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
     <script src="js/script.js"></script>
 </body>
