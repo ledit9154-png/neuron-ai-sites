@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bezsmertny Clone — Portfolio & Digital Experience</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid var(--text-primary); outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-circle" id="cursor-circle"></div>
+
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#work" class="logo">BSM/2025</a>
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#work" class="nav-link">Work</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#contact" class="nav-link btn-contact">Let's Talk</a>
+            </nav>
+            <button class="burger" id="burger" aria-label="Menu">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-container">
+                <div class="hero-subtitle">
+                    <span class="status-dot"></span>
+                    <span>Available for selected freelance work</span>
+                </div>
+                <h1 class="hero-title">
+                    Digital Designer <br>
+                    <span class="italic font-serif">&</span> Full-Stack Developer
+                </h1>
+                <p class="hero-desc">
+                    Crafting immersive web experiences, high-end interfaces, and scalable digital architectures for forward-thinking brands.
+                </p>
+                <div class="hero-actions">
+                    <a href="#work" class="btn btn-primary">Explore Works</a>
+                    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+                </div>
+            </div>
+            <div class="hero-ticker">
+                <div class="ticker-track">
+                    <span>UI/UX Design</span> • <span>Frontend Architecture</span> • <span>Creative Direction</span> • <span>WebGL & Animation</span> • <span>Full-Stack Solutions</span> • 
+                    <span>UI/UX Design</span> • <span>Frontend Architecture</span> • <span>Creative Direction</span> • <span>WebGL & Animation</span> • <span>Full-Stack Solutions</span> • 
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="section work-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Selected Works</h2>
+                    <span class="counter">[04]</span>
+                </div>
+                <div class="projects-grid">
+                    <article class="project-card" data-category="web">
+                        <div class="project-img-wrap">
+                            <div class="project-placeholder p1">
+                                <span>Nexus Protocol</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <h3>Nexus Protocol</h3>
+                                <span class="year">2025</span>
+                            </div>
+                            <p>DeFi Platform, Web3 Interface & Smart Contract Dashboard</p>
+                            <div class="tags">
+                                <span>React</span>
+                                <span>TypeScript</span>
+                                <span>Tailwind</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="branding">
+                        <div class="project-img-wrap">
+                            <div class="project-placeholder p2">
+                                <span>Aura Studio</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <h3>Aura Studio</h3>
+                                <span class="year">2024</span>
+                            </div>
+                            <p>Brand Identity & Immersive Gallery Experience</p>
+                            <div class="tags">
+                                <span>Three.js</span>
+                                <span>GSAP</span>
+                                <span>Node.js</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="app">
+                        <div class="project-img-wrap">
+                            <div class="project-placeholder p3">
+                                <span>Vortex AI</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <h3>Vortex AI</h3>
+                                <span class="year">2024</span>
+                            </div>
+                            <p>Generative Workspace & Prompt Engineering Tool</p>
+                            <div class="tags">
+                                <span>Python</span>
+                                <span>FastAPI</span>
+                                <span>Next.js</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-category="web">
+                        <div class="project-img-wrap">
+                            <div class="project-placeholder p4">
+                                <span>Kuro Magazine</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <h3>Kuro Magazine</h3>
+                                <span class="year">2023</span>
+                            </div>
+                            <p>Editorial Web Platform with Dynamic Typography</p>
+                            <div class="tags">
+                                <span>HTML/CSS</span>
+                                <span>JavaScript</span>
+                                <span>Webpack</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section about-section">
+            <div class="container about-grid">
+                <div class="about-text">
+                    <span class="section-tag">About Me</span>
+                    <h2>Bridging design and engineering with precision.</h2>
+                    <p class="lead">
+                        I am a multidisciplinary creator focusing on the intersection of aesthetics, motion, and robust code.
+                    </p>
+                    <p>
+                        With over 6 years of experience building digital products, I help startups and established brands elevate their online presence. My approach combines rigorous technical standards with uncompromising visual storytelling.
+                    </p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-num">06+</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">40+</span>
+                            <span class="stat-label">Projects Completed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">100%</span>
+                            <span class="stat-label">Client Satisfaction</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="portrait-card">
+                        <div class="portrait-inner">
+                            <h3>Core Stack</h3>
+                            <ul>
+                                <li>Frontend: React, Next.js, TypeScript, Tailwind</li>
+                                <li>Animation: GSAP, Framer Motion, Three.js</li>
+                                <li>Backend: Node.js, Python, PostgreSQL, REST/GraphQL</li>
+                                <li>Tools: Figma, Git, Docker, Vite</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="section services-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Capabilities</h2>
+                    <span class="counter">[03]</span>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <span class="service-num">01</span>
+                        <h3>Digital Design</h3>
+                        <p>UI/UX systems, high-fidelity prototypes, design systems, and responsive layouts tailored to your brand identity.</p>
+                    </div>
+                    <div class="service-card">
+                        <span class="service-num">02</span>
+                        <h3>Frontend Engineering</h3>
+                        <p>Performant web applications built with modern frameworks, clean architecture, and buttery-smooth animations.</p>
+                    </div>
+                    <div class="service-card">
+                        <span class="service-num">03</span>
+                        <h3>Full-Stack & APIs</h3>
+                        <p>Reliable backend architecture, secure database design, third-party integrations, and scalable cloud deployment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact-section">
+            <div class="container contact-grid">
+                <div>
+                    <span class="section-tag">Get in Touch</span>
+                    <h2 class="contact-title">Let's create something extraordinary together.</h2>
+                    <p class="contact-desc">Have a project in mind or just want to connect? Drop a message and I'll get back to you within 24 hours.</p>
+                    <div class="contact-direct">
+                        <a href="mailto:hello@bezsmertny.clone" class="email-link">hello@bezsmertny.clone</a>
+                        <span class="location">📍 Worldwide / Remote</span>
+                    </div>
+                </div>
+                <div class="form-wrapper">
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Tell me about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                        <div id="form-success" class="form-success hidden" aria-live="polite">Thank you! Your message has been sent successfully.</div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <span>© 2025 Bezsmertny Clone</span>
+                <span>Designed & Built with precision</span>
+            </div>
+            <div class="footer-socials">
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter / X</a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
