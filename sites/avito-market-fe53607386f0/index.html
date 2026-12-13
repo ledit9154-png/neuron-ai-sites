@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avito — Объявления, товары, услуги, работа в России</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <div class="header-left">
+                    <a href="index.html" class="logo">Avito</a>
+                    <button class="btn-category" id="categoryBtn" aria-label="Открыть категории">
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i> Категории
+                    </button>
+                </div>
+                <div class="header-search">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Поиск по объявлениям" aria-label="Поиск по объявлениям">
+                        <button class="btn-search" id="searchBtn" aria-label="Найти">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Найти
+                        </button>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="btn-favorite" id="favoriteBtn" title="Избранное" aria-label="Избранное">
+                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        <span class="badge" id="favCount">0</span>
+                    </button>
+                    <button class="btn-login" id="loginBtn" aria-label="Войти">
+                        <i class="fa-regular fa-user" aria-hidden="true"></i> Войти
+                    </button>
+                    <button class="btn-add" id="addAdBtn" aria-label="Разместить объявление">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i> Разместить объявление
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="sub-nav" aria-label="Категории товаров">
+        <div class="container">
+            <ul class="sub-nav-list">
+                <li><button type="button" class="nav-link active" data-cat="all">Все товары</button></li>
+                <li><button type="button" class="nav-link" data-cat="electronics">Электроника</button></li>
+                <li><button type="button" class="nav-link" data-cat="clothing">Одежда и обувь</button></li>
+                <li><button type="button" class="nav-link" data-cat="home">Для дома и дачи</button></li>
+                <li><button type="button" class="nav-link" data-cat="transport">Автомобили</button></li>
+                <li><button type="button" class="nav-link" data-cat="services">Услуги</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <section class="hero-banner">
+                <div class="banner-content">
+                    <h1>Находите нужные вещи и услуги рядом</h1>
+                    <p>Более 100 млн объявлений по всей России</p>
+                </div>
+            </section>
+
+            <section class="filters-section">
+                <h2 id="sectionTitle">Рекомендации для вас</h2>
+                <div class="sort-container">
+                    <label for="sortSelect">Сортировка:</label>
+                    <select id="sortSelect">
+                        <option value="default">По умолчанию</option>
+                        <option value="cheap">Сначала дешевле</option>
+                        <option value="expensive">Сначала дороже</option>
+                    </select>
+                </div>
+            </section>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Карточки товаров будут добавлены через JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно просмотра товара -->
+    <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal" aria-label="Закрыть модальное окно">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Контент модального окна -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления объявления -->
+    <div class="modal" id="addModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-btn" id="closeAddModal" aria-label="Закрыть модальное окно">&times;</button>
+            <h2>Новое объявление</h2>
+            <form id="addAdForm">
+                <div class="form-group">
+                    <label for="newTitle">Название товара</label>
+                    <input type="text" id="newTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="newCategory">Категория</label>
+                    <select id="newCategory">
+                        <option value="electronics">Электроника</option>
+                        <option value="clothing">Одежда и обувь</option>
+                        <option value="home">Для дома и дачи</option>
+                        <option value="transport">Автомобили</option>
+                        <option value="services">Услуги</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="newPrice">Цена (₽)</label>
+                    <input type="number" id="newPrice" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="newLocation">Город</label>
+                    <input type="text" id="newLocation" value="Москва" required>
+                </div>
+                <div class="form-group">
+                    <label for="newImage">Ссылка на фото</label>
+                    <input type="url" id="newImage" placeholder="https://..." required>
+                </div>
+                <div class="form-group">
+                    <label for="newDescription">Описание</label>
+                    <textarea id="newDescription" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Опубликовать</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно авторизации -->
+    <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content" style="max-width: 400px;">
+            <button class="close-btn" id="closeAuthModal" aria-label="Закрыть модальное окно">&times;</button>
+            <h2>Вход в Avito</h2>
+            <form id="authForm">
+                <div class="form-group">
+                    <label for="authPhone">Номер телефона или email</label>
+                    <input type="text" id="authPhone" placeholder="+7 (999) 000-00-00" required>
+                </div>
+                <button type="submit" class="btn-submit">Продолжить</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023-2024 Avito Clone. Учебный проект.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
