@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEON RUSH 3D — Киберпанк Бег с Выживанием</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="c6e339d01d5a463a8954f4bb3ecf619b">
+</head>
+<body>
+    <div id="game-container"></div>
+
+    <div class="ui-layer">
+        <div class="hud-top">
+            <div class="hud-card">
+                <div>
+                    <div class="hud-label">Счёт</div>
+                    <div class="hud-value" id="score-display">0</div>
+                </div>
+                <div style="border-left: 1px solid rgba(165,180,204,0.2); padding-left: 16px;">
+                    <div class="hud-label">Монеты</div>
+                    <div class="hud-value" id="coins-display" style="color: var(--accent);">0</div>
+                </div>
+            </div>
+            <button class="hud-btn interactive" id="pause-btn" aria-label="Пауза">ПАУЗА</button>
+        </div>
+
+        <div class="touch-controls interactive">
+            <div class="touch-group">
+                <button class="touch-btn interactive" id="touch-left" aria-label="Влево">←</button>
+                <button class="touch-btn interactive" id="touch-right" aria-label="Вправо">→</button>
+            </div>
+            <div class="touch-group">
+                <button class="touch-btn interactive" id="touch-jump" aria-label="Прыжок">▲</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen-overlay" id="start-screen">
+        <div class="modal-card">
+            <h1 class="game-title">Neon Rush 3D</h1>
+            <p class="game-subtitle">Динамичное выживание в неоновом мегаполисе</p>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-label">Рекорд</div>
+                    <div class="stat-val" id="high-score-val">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Всего монет</div>
+                    <div class="stat-val" id="total-coins-val">0</div>
+                </div>
+            </div>
+            <button class="primary-btn interactive" id="start-btn">Начать игру</button>
+            <div class="controls-hint">
+                ПК: Стрелки / WASD (A/D — дорожки, W/Пробел — прыжок)<br>
+                Телефон: Кнопки внизу экрана
+            </div>
+        </div>
+    </div>
+
+    <div class="screen-overlay hidden" id="pause-screen">
+        <div class="modal-card">
+            <h2 class="game-title" style="font-size: 2.2rem;">Пауза</h2>
+            <p class="game-subtitle">Игра приостановлена</p>
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <button class="primary-btn interactive" id="resume-btn">Продолжить</button>
+                <button class="hud-btn interactive" id="restart-from-pause-btn" style="width: 100%; padding: 16px;">Начать заново</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen-overlay hidden" id="gameover-screen">
+        <div class="modal-card">
+            <h2 class="game-title" style="font-size: 2.2rem; color: var(--accent);">Крах системы</h2>
+            <p class="game-subtitle">Вы столкнулись с препятствием</p>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-label">Итоговый счёт</div>
+                    <div class="stat-val" id="final-score">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Собрано монет</div>
+                    <div class="stat-val" id="final-coins" style="color: var(--accent);">0</div>
+                </div>
+            </div>
+            <button class="primary-btn interactive" id="restart-btn">Играть снова</button>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
