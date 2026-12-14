@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "6746ab212ae544e28affbf3c3ff2e33d",
+  "project": "bro_racing_arcade_3d",
+  "created_at": "2026-12-14T21:45:23.951236+00:00",
+  "files_sha256": {
+    "index.html": "170382db574874832835af2a97b4feb4e82004bdea3a9ee0178a7f7d1fa46820",
+    "css/style.css": "06ca1811101059c04ec774a6cdd6dfe2600b39a48cda166fe9acd62633547b40",
+    "js/game.js": "253f63d23e48bec35c274ee93e36ccd664f64b57fefab2814de5155518fdb2a5",
+    "README.md": "3fa542612e590159df7518ebf16ab68b9411d0c8542bde25501d3ef9f1c5940b"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
