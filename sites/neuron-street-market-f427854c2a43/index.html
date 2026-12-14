@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURON // Street Market — Premium Futuristic Marketplace</title>
+    
+    <!-- Google Fonts: DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="68a7d6298daa4bdb80b00fa44fb9cf21">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            NEURON <span>MARKET</span>
+        </a>
+        
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Поиск среди редких артефактов, одежды и гаджетов...">
+        </div>
+
+        <div class="nav-actions">
+            <button class="nav-btn" id="wishlistToggle" title="Избранное">
+                <i class="fa-regular fa-heart"></i>
+                <span class="badge-counter" id="wishlistCount">0</span>
+            </button>
+            <button class="nav-btn" id="cartToggle" title="Корзина">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="badge-counter" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">
+                <i class="fa-solid fa-bolt"></i> НОВАЯ КОЛЛЕКЦИЯ 2025 // СЕЗОН ОСЕНЬ-ЗИМА
+            </div>
+            <h1>Уличная мода будущего и <span>редкие гаджеты</span></h1>
+            <p>Эксклюзивный маркетплейс урбан-культуры. Ограниченные дропы одежды, футуристическая периферия и коллекционный мерч со всего мира.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" id="exploreBtn">
+                    Смотреть каталог <i class="fa-solid fa-arrow-down"></i>
+                </button>
+                <button class="btn-secondary" id="randomDropBtn">
+                    Случайный дроп <i class="fa-solid fa-dice"></i>
+                </button>
+            </div>
+        </div>
+        <div class="hero-collage">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1200&auto=format&fit=crop" alt="Киберпанк гаджеты и уличный стиль">
+            <div class="oversized-tag">
+                <div class="desc">Флагманский релиз</div>
+                <div class="price">48 900 ₽</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <div class="categories-section">
+        <div class="section-header">
+            <h2 class="section-title">Категории</h2>
+        </div>
+        <div class="categories-grid" id="categoryChips">
+            <button class="cat-chip active" data-category="all">Все товары</button>
+            <button class="cat-chip" data-category="Apparel">Одежда & Худи</button>
+            <button class="cat-chip" data-category="Tech & Gadgets">Гаджеты & Tech</button>
+            <button class="cat-chip" data-category="Footwear">Обувь & Кроссовки</button>
+            <button class="cat-chip" data-category="Accessories">Аксессуары</button>
+            <button class="cat-chip" data-category="Collectibles">Коллекционные дропы</button>
+        </div>
+    </div>
+
+    <!-- Main Catalog Container -->
+    <main class="catalog-container">
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar">
+            <div class="filter-group">
+                <div class="filter-title">Цена (₽)</div>
+                <div class="price-range-inputs">
+                    <input type="number" id="minPrice" class="price-input" placeholder="От" value="0">
+                    <span style="color: var(--text-muted);">—</span>
+                    <input type="number" id="maxPrice" class="price-input" placeholder="До" value="100000">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Сортировка</div>
+                <label class="checkbox-label">
+                    <input type="radio" name="sort" value="default" checked> По умолчанию
+                </label>
+                <label class="checkbox-label">
+                    <input type="radio" name="sort" value="price-asc"> Сначала дешевле
+                </label>
+                <label class="checkbox-label">
+                    <input type="radio" name="sort" value="price-desc"> Сначала дороже
+                </label>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Бренды</div>
+                <label class="checkbox-label"><input type="checkbox" class="brand-filter" value="NEURON LABS" checked> NEURON LABS</label>
+                <label class="checkbox-label"><input type="checkbox" class="brand-filter" value="CYBERDYNE" checked> CYBERDYNE</label>
+                <label class="checkbox-label"><input type="checkbox" class="brand-filter" value="STREET SUPREME" checked> STREET SUPREME</label>
+                <label class="checkbox-label"><input type="checkbox" class="brand-filter" value="NEO TOKYO" checked> NEO TOKYO</label>
+            </div>
+            
+            <button class="btn-secondary" id="resetFilters" style="width: 100%; justify-content: center; margin-top: 1rem;">
+                Сбросить фильтры
+            </button>
+        </aside>
+
+        <!-- Product Grid -->
+        <section class="product-grid" id="productGrid">
+            <!-- Products will be injected via JS -->
+        </section>
+    </main>
+
+    <!-- Cart Drawer Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-drawer">
+            <div class="modal-header">
+                <h3 class="modal-title">Ваша корзина</h3>
+                <button class="modal-close" id="closeCart">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="cartItemsList">
+                <!-- Cart items inserted dynamically -->
+            </div>
+            <div class="modal-footer">
+                <div class="checkout-summary">
+                    <span>Итого:</span>
+                    <span class="total-price" id="cartTotalPrice">0 ₽</span>
+                </div>
+                <button class="btn-primary" id="checkoutBtn" style="width: 100%; justify-content: center;">
+                    Оформить заказ <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Drawer Modal -->
+    <div class="modal-overlay" id="wishlistModal">
+        <div class="modal-drawer">
+            <div class="modal-header">
+                <h3 class="modal-title">Избранное</h3>
+                <button class="modal-close" id="closeWishlist">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="wishlistItemsList">
+                <!-- Wishlist items inserted dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo" style="font-size: 1.5rem;">
+                    NEURON <span>MARKET</span>
+                </a>
+                <p>Передовой маркетплейс футуристической культуры, цифровых гаджетов и лимитированной уличной одежды.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Каталог</h4>
+                <ul>
+                    <li><a href="#" data-cat-link="Apparel">Одежда</a></li>
+                    <li><a href="#" data-cat-link="Tech & Gadgets">Гаджеты</a></li>
+                    <li><a href="#" data-cat-link="Footwear">Обувь</a></li>
+                    <li><a href="#" data-cat-link="Accessories">Аксессуары</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Поддержка</h4>
+                <ul>
+                    <li><a href="#">Статус заказа</a></li>
+                    <li><a href="#">Доставка и оплата</a></li>
+                    <li><a href="#">Возврат и обмен</a></li>
+                    <li><a href="#">Контакты 24/7</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Сообщество</h4>
+                <ul>
+                    <li><a href="#"><i class="fa-brands fa-discord"></i> Discord Server</a></li>
+                    <li><a href="#"><i class="fa-brands fa-telegram"></i> Telegram Drop Channel</a></li>
+                    <li><a href="#"><i class="fa-brands fa-instagram"></i> Instagram Lookbook</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2025 NEURON MARKET. Все права защищены.</div>
+            <div>Street Market Concept v7.0</div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

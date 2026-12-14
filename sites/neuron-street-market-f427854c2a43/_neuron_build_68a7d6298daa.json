@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "68a7d6298daa4bdb80b00fa44fb9cf21",
+  "project": "neuron_street_market",
+  "created_at": "2026-12-14T21:32:15.886956+00:00",
+  "files_sha256": {
+    "index.html": "629bb4c0790794814acd983d20cb88e0766d58221a8cff00902e37f2bb6398b0",
+    "css/style.css": "f0f46874987513988a23a6d34025c3ead1a129ff377b80601058b01ecc905a8b",
+    "js/app.js": "a992999ecf743a439e30d49ffe3485d7913be2628e2f69cd894a0d73c33e401d",
+    "README.md": "0e53d7773cd83bf55b1fe9910fe12882118eb2d1599f46f75ddc6c1bf8cac75e"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
