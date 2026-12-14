@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS EXCHANGE — Высокопроизводительная криптобиржа</title>
+    <meta name="description" content="Профессиональная криптовалютная биржа с актуальными курсами в реальном времени, спотовой торговлей и нулевыми комиссиями.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="404dd5526f174270a989000a4130d7a7">
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo-container">
+            <div class="logo-icon"></div>
+            <div class="logo-text">NEXUS<span>EX</span></div>
+        </a>
+        <nav class="nav-desktop">
+            <a href="#markets" class="active">Рынки</a>
+            <a href="#spot">Спот</a>
+            <a href="#futures">Фьючерсы</a>
+            <a href="#staking">Стейкинг</a>
+            <a href="#security">Безопасность</a>
+        </nav>
+        <div class="header-actions">
+            <a href="#login" class="btn btn-outline" onclick="alert('Демо-версия: открытие окна входа...')">Войти</a>
+            <a href="#register" class="btn btn-primary" onclick="alert('Демо-версия: запуск регистрации...')">Регистрация</a>
+            <button class="mobile-menu-btn" aria-label="Меню" onclick="alert('Мобильное меню в разработке')">☰</button>
+        </div>
+    </header>
+
+    <!-- Live Ticker Bar -->
+    <div class="ticker-bar" id="tickerBar">
+        <div class="ticker-item">
+            <span class="ticker-coin">BTC/USDT</span>
+            <span class="ticker-price" id="ticker-btc">64,285.40</span>
+            <span class="ticker-change up">+3.42%</span>
+        </div>
+        <div class="ticker-item">
+            <span class="ticker-coin">ETH/USDT</span>
+            <span class="ticker-price" id="ticker-eth">3,492.15</span>
+            <span class="ticker-change up">+2.84%</span>
+        </div>
+        <div class="ticker-item">
+            <span class="ticker-coin">SOL/USDT</span>
+            <span class="ticker-price" id="ticker-sol">148.90</span>
+            <span class="ticker-change down">-0.65%</span>
+        </div>
+        <div class="ticker-item">
+            <span class="ticker-coin">BNB/USDT</span>
+            <span class="ticker-price" id="ticker-bnb">582.40</span>
+            <span class="ticker-change up">+1.15%</span>
+        </div>
+        <div class="ticker-item">
+            <span class="ticker-coin">NEAR/USDT</span>
+            <span class="ticker-price" id="ticker-near">5.84</span>
+            <span class="ticker-change up">+5.12%</span>
+        </div>
+        <div class="ticker-item">
+            <span class="ticker-coin">AVAX/USDT</span>
+            <span class="ticker-price" id="ticker-avax">28.50</span>
+            <span class="ticker-change down">-1.20%</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Торгуй криптовалютой на <span>высокой скорости</span></h1>
+            <p>Профессиональная экосистема цифровых активов с глубокой ликвидностью, нулевыми комиссиями мейкера и защитой институционального уровня.</p>
+            <div class="hero-buttons">
+                <a href="#markets" class="btn btn-primary">Начать торговлю</a>
+                <a href="#demo" class="btn btn-outline" onclick="alert('Запуск демо-терминала...')">Демо-режим</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <h3>$14.2B</h3>
+                    <p>Суточный объем</p>
+                </div>
+                <div class="stat-card">
+                    <h3>2.4M+</h3>
+                    <p>Активных трейдеров</p>
+                </div>
+                <div class="stat-card">
+                    <h3>0.00ms</h3>
+                    <p>Задержка ордеров</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Terminal Widget Right -->
+        <div class="hero-terminal">
+            <div class="terminal-header">
+                <div class="pair-selector">
+                    BTC / USDT <span class="live-badge">LIVE 24h</span>
+                </div>
+                <div class="ticker-change up" style="font-weight:700;">+3.42%</div>
+            </div>
+            
+            <div class="orderbook-preview">
+                <div class="order-row ask" style="--depth: 45%;">
+                    <span>64,290.00</span><span>0.425 BTC</span><span>27,323</span>
+                </div>
+                <div class="order-row ask" style="--depth: 70%;">
+                    <span>64,288.50</span><span>1.120 BTC</span><span>72,002</span>
+                </div>
+                <div class="order-row ask" style="--depth: 30%;">
+                    <span>64,286.10</span><span>0.850 BTC</span><span>54,643</span>
+                </div>
+                <div style="text-align: center; padding: 6px 0; font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--primary);" id="livePriceCenter">
+                    64,285.40 USD
+                </div>
+                <div class="order-row bid" style="--depth: 60%;">
+                    <span>64,284.00</span><span>2.310 BTC</span><span>148,496</span>
+                </div>
+                <div class="order-row bid" style="--depth: 40%;">
+                    <span>64,282.20</span><span>0.910 BTC</span><span>58,496</span>
+                </div>
+                <div class="order-row bid" style="--depth: 85%;">
+                    <span>64,280.00</span><span>4.120 BTC</span><span>264,833</span>
+                </div>
+            </div>
+
+            <div class="quick-swap-box">
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 600;">БЫСТРЫЙ ОБМЕН</div>
+                <div class="swap-input-group">
+                    <input type="text" value="1.0" id="swapAmount" />
+                    <div class="coin-tag">BTC</div>
+                </div>
+                <div style="text-align: center; color: var(--primary); margin: 6px 0; font-size: 0.9rem;">↓</div>
+                <div class="swap-input-group">
+                    <input type="text" value="64,285.40" id="swapResult" readonly />
+                    <div class="coin-tag">USDT</div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 4px;" onclick="alert('Пожалуйста, войдите для выполнения обмена')">Купить BTC моментально</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Overview Section -->
+    <section class="markets-section" id="markets">
+        <div class="section-header">
+            <div class="section-title">
+                <h2>Рыночные котировки</h2>
+                <p>Актуальные курсы криптовалют в режиме реального времени</p>
+            </div>
+            <div class="market-filters">
+                <button class="filter-btn active" onclick="filterMarkets('all', this)">Все активы</button>
+                <button class="filter-btn" onclick="filterMarkets('layer1', this)">Layer 1</button>
+                <button class="filter-btn" onclick="filterMarkets('defi', this)">DeFi</button>
+                <button class="filter-btn" onclick="filterMarkets('ai', this)">AI & BigData</button>
+            </div>
+            <div class="market-search">
+                <span>🔍</span>
+                <input type="text" id="coinSearch" placeholder="Поиск монеты (напр. BTC, ETH)..." onkeyup="searchCoins()" />
+            </div>
+        </div>
+
+        <div class="market-table-container">
+            <table class="market-table" id="marketTable">
+                <thead>
+                    <tr>
+                        <th>Активы</th>
+                        <th>Цена (USDT)</th>
+                        <th>Изменение 24ч</th>
+                        <th>Объем 24ч</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-category="layer1" data-name="bitcoin btc">
+                        <td>
+                            <div class="coin-info">
+                                <div class="coin-icon">₿</div>
+                                <div class="coin-name">
+                                    <h4>Bitcoin</h4>
+                                    <span>BTC</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="coin-price" data-base="64285.40">$64,285.40</td>
+                        <td class="price-up">+3.42%</td>
+                        <td>$28.4B</td>
+                        <td><a href="#trade" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;" onclick="alert('Переход в спотовый терминал BTC/USDT')">Торговать</a></td>
+                    </tr>
+                    <tr data-category="layer1" data-name="ethereum eth">
+                        <td>
+                            <div class="coin-info">
+                                <div class="coin-icon" style="color: #6366F1;">Ξ</div>
+                                <div class="coin-name">
+                                    <h4>Ethereum</h4>
+                                    <span>ETH</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="coin-price" data-base="3492.15">$3,492.15</td>
+                        <td class="price-up">+2.84%</td>
+                        <td>$14.1B</td>
+                        <td><a href="#trade" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;" onclick="alert('Переход в спотовый терминал ETH/USDT')">Торговать</a></td>
+                    </tr>
+                    <tr data-category="layer1" data-name="solana sol">
+                        <td>
+                            <div class="coin-info">
+                                <div class="coin-icon" style="color: #A855F7;">S</div>
+                                <div class="coin-name">
+                                    <h4>Solana</h4>
+                                    <span>SOL</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="coin-price" data-base="148.90">$148.90</td>
+                        <td class="price-down">-0.65%</td>
+                        <td>$4.8B</td>
+                        <td><a href="#trade" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;" onclick="alert('Переход в спотовый терминал SOL/USDT')">Торговать</a></td>
+                    </tr>
+                    <tr data-category="defi" data-name="uniswap uni">
+                        <td>
+                            <div class="coin-info">
+                                <div class="coin-icon" style="color: #EC4899;">U</div>
+                                <div class="coin-name">
+                                    <h4>Uniswap</h4>
+                                    <span>UNI</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="coin-price" data-base="9.45">$9.45</td>
+                        <td class="price-up">+4.12%</td>
+                        <td>$620M</td>
+                        <td><a href="#trade" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;" onclick="alert('Переход в спотовый терминал UNI/USDT')">Торговать</a></td>
+                    </tr>
+                    <tr data-category="ai" data-name="render rndr">
+                        <td>
+                            <div class="coin-info">
+                                <div class="coin-icon" style="color: #06B6D4;">R</div>
+                                <div class="coin-name">
+                                    <h4>Render</h4>
+                                    <span>RNDR</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="coin-price" data-base="7.82">$7.82</td>
+                        <td class="price-up">+8.45%</td>
+                        <td>$840M</td>
+                        <td><a href="#trade" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;" onclick="alert('Переход в спотовый терминал RNDR/USDT')">Торговать</a></td>
+                    </tr>
+                    <tr data-category="layer1" data-name="near protocol near">
+                        <td>
+                            <div class="coin-info">
+                                <div class="coin-icon" style="color: #3B82F6;">N</div>
+                                <div class="coin-name">
+                                    <h4>NEAR Protocol</h4>
+                                    <span>NEAR</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="coin-price" data-base="5.84">$5.84</td>
+                        <td class="price-up">+5.12%</td>
+                        <td>$510M</td>
+                        <td><a href="#trade" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;" onclick="alert('Переход в спотовый терминал NEAR/USDT')">Торговать</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="security">
+        <div class="section-title" style="text-align: center; max-width: 700px; margin: 0 auto;">
+            <h2>Почему выбирают NEXUS</h2>
+            <p>Инновационные технологии для безопасной и прибыльной торговли цифровыми активами</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Молниеносный движок</h3>
+                <p>Высокопроизводительный механизм матчинга обрабатывает до 1,000,000 транзакций в секунду без задержек и проскальзывания.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Холодное хранение 98%</h3>
+                <p>Многоуровневая система безопасности с мультиподписью и защитой активов в изолированных офлайн-хранилищах.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>Нулевая комиссия мейкера</h3>
+                <p>Торгуйте с минимальными издержками на спотовом рынке и получайте вознаграждения за предоставление ликвидности.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="cta-box">
+            <h2>Начните торговать прямо сейчас</h2>
+            <p>Присоединяйтесь к миллионам пользователей и получите приветственный бонус до $5,000 на первый депозит.</p>
+            <a href="#register" class="btn btn-primary" style="padding: 14px 36px; font-size: 1.1rem;" onclick="alert('Запуск формы регистрации...')">Создать аккаунт за 1 минуту</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo-container" style="margin-bottom: 20px;">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">NEXUS<span>EX</span></div>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 320px;">
+                    Ведущая мировая криптовалютная биржа нового поколения. Безопасность, скорость и технологичность.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Продукты</h4>
+                <ul>
+                    <li><a href="#spot">Спот-торговля</a></li>
+                    <li><a href="#futures">Фьючерсы</a></li>
+                    <li><a href="#staking">Стейкинг</a></li>
+                    <li><a href="#swap">Быстрый обмен</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Поддержка</h4>
+                <ul>
+                    <li><a href="#api">Документация API</a></li>
+                    <li><a href="#fees">Комиссии и лимиты</a></li>
+                    <li><a href="#faq">База знаний (FAQ)</a></li>
+                    <li><a href="#support">Служба поддержки</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Правовая информация</h4>
+                <ul>
+                    <li><a href="#terms">Условия обслуживания</a></li>
+                    <li><a href="#privacy">Политика конфиденциальности</a></li>
+                    <li><a href="#aml">AML & KYC политика</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2025 NEXUS EXCHANGE Inc. Все права защищены.</div>
+            <div class="server-status">
+                <div class="status-dot"></div>
+                Системы работают штатно (99.99%)
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactive Simulation & Market Filters -->
+    <script>
+        // Filter Markets
+        function filterMarkets(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const rows = document.querySelectorAll('#marketTable tbody tr');
+            rows.forEach(row => {
+                if (category === 'all' || row.dataset.category === category) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // Search Coins
+        function searchCoins() {
+            const query = document.getElementById('coinSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('#marketTable tbody tr');
+            rows.forEach(row => {
+                const name = row.dataset.name;
+                if (name.includes(query)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // Live Simulated Price Updates
+        setInterval(() => {
+            const prices = document.querySelectorAll('.coin-price');
+            prices.forEach(el => {
+                const base = parseFloat(el.dataset.base);
+                const delta = (Math.random() - 0.48) * (base * 0.001);
+                const newPrice = base + delta;
+                el.dataset.base = newPrice;
+                el.textContent = '$' + newPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                
+                // Flash effect
+                el.style.color = delta >= 0 ? 'var(--primary)' : 'var(--danger)';
+                setTimeout(() => {
+                    el.style.color = 'var(--text-main)';
+                }, 800);
+            });
+
+            // Update hero center price
+            const centerPrice = document.getElementById('livePriceCenter');
+            if (centerPrice) {
+                const randomBtc = (64285.40 + (Math.random() - 0.48) * 10).toFixed(2);
+                centerPrice.textContent = Number(randomBtc).toLocaleString() + ' USD';
+            }
+        }, 3000);
+
+        // GSAP Animations (respecting prefers-reduced-motion)
+        if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.from('.hero-content', {
+                opacity: 0,
+                y: 30,
+                duration: 1,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.hero-terminal', {
+                opacity: 0,
+                x: 30,
+                duration: 1,
+                delay: 0.2,
+                ease: 'power3.out'
+            });
+
+            gsap.utils.toArray('.feature-card').forEach((card, i) => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 85%',
+                    },
+                    opacity: 0,
+                    y: 40,
+                    duration: 0.8,
+                    delay: i * 0.15,
+                    ease: 'power3.out'
+                });
+            });
+        }
+    </script>
+</body>
+</html>
