@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бро — Твой личный финансовый ИИ-помощник</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid var(--secondary); outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="f400de6d10d645f390b296f33df73100">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#features" class="logo">
+                <div class="logo-icon">
+                    <span>Бро</span>
+                </div>
+                <span class="logo-text">Бро Финансы</span>
+            </a>
+            <nav class="nav">
+                <a href="#features" class="nav-link">Возможности</a>
+                <a href="#calculator" class="nav-link">Калькулятор</a>
+                <a href="#pricing" class="nav-link">Тарифы</a>
+                <a href="#reviews" class="nav-link">Отзывы</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn btn-ghost" id="login-btn">Войти</button>
+                <button class="btn btn-primary" id="cta-header-btn">Создать аккаунт</button>
+                <button class="hamburger" id="hamburger-btn" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobile-menu">
+        <nav class="mobile-nav">
+            <a href="#features" class="mobile-nav-link">Возможности</a>
+            <a href="#calculator" class="mobile-nav-link">Калькулятор</a>
+            <a href="#pricing" class="mobile-nav-link">Тарифы</a>
+            <a href="#reviews" class="mobile-nav-link">Отзывы</a>
+            <a href="#faq" class="mobile-nav-link">FAQ</a>
+        </nav>
+        <div class="mobile-actions">
+            <button class="btn btn-primary" style="width: 100%;" id="mobile-cta-btn">Начать бесплатно</button>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-glow-1" aria-hidden="true"></div>
+        <div class="hero-glow-2" aria-hidden="true"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="badge-dot"></span> ИИ-агент нового поколения
+                </div>
+                <h1 class="hero-title">
+                    Твой личный финансовый <span class="gradient-text">бро в кармане</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Забудь про скучные таблицы и сложные банки. Автономизируй накопления, инвестируй в один клик и контролируй расходы с помощью продвинутого ИИ, который говорит с тобой на одном языке.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-lg" id="hero-start-btn">Начать бесплатно</button>
+                    <a href="#calculator" class="btn btn-outline btn-lg">Рассчитать выгоду</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-num">45 000+</span>
+                        <span class="stat-label">активных бро</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">₽1.2 млрд</span>
+                        <span class="stat-label">сэкономлено и накоплено</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">4.9 ★</span>
+                        <span class="stat-label">индекс доверия</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE AI PREVIEW WIDGET -->
+            <div class="hero-preview">
+                <div class="ai-studio-card">
+                    <div class="studio-header">
+                        <div class="studio-dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="studio-title">Бро AI • Онлайн чат</div>
+                        <div class="studio-status"><span class="online-dot" aria-hidden="true"></span> Активен</div>
+                    </div>
+                    <div class="studio-body" id="chat-messages">
+                        <div class="chat-msg ai">
+                            <div class="msg-avatar" aria-hidden="true">🤖</div>
+                            <div class="msg-content">
+                                Здарова! Я твой бро. Заметил, что на подписки уходит 4,200₽ в месяц. Две из них ты не открывал с октября. Отменить? 😉
+                            </div>
+                        </div>
+                        <div class="chat-msg user">
+                            <div class="msg-content">
+                                Давай вырубай! И отложи сэкономленное в копилку на отпуск.
+                            </div>
+                        </div>
+                        <div class="chat-msg ai">
+                            <div class="msg-avatar" aria-hidden="true">🤖</div>
+                            <div class="msg-content">
+                                Сделано! 4,200₽ перенаправлены в «Пляж 2024». До цели осталось еще 15,000₽. Ты на шаг ближе к морю! 🌴
+                            </div>
+                        </div>
+                    </div>
+                    <div class="studio-footer">
+                        <input type="text" id="chat-input" placeholder="Спроси Бро о деньгах или бюджете..." aria-label="Сообщение для ИИ чата" />
+                        <button id="chat-send" class="chat-send-btn" aria-label="Отправить сообщение">➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES BENTO GRID -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Всё для прокачки твоих денег</h2>
+                <p class="section-subtitle">Мощный арсенал финансовых инструментов, упакованный в простой и красивый интерфейс.</p>
+            </div>
+
+            <div class="bento-grid">
+                <!-- Feature 1 -->
+                <div class="bento-card bento-large">
+                    <div class="bento-content">
+                        <div class="feature-icon" aria-hidden="true">⚡</div>
+                        <h3>Автокопилка с ИИ</h3>
+                        <p>ИИ незаметно для тебя округляет траты, откладывает кэшбек и находит скрытые резервы. Накопить на мечту еще никогда не было так легко.</p>
+                    </div>
+                    <div class="bento-visual">
+                        <div class="mockup-box">
+                            <div class="mockup-row">
+                                <span>Кофе в Starbucks (₽350)</span>
+                                <span class="text-success">+₽50 в копилку</span>
+                            </div>
+                            <div class="mockup-row">
+                                <span>Такси домой (₽890)</span>
+                                <span class="text-success">+₽110 в копилку</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bento-card">
+                    <div class="feature-icon" aria-hidden="true">🔍</div>
+                    <h3>Радар подписок</h3>
+                    <p>Бро сканирует SMS и выписки, находя забытые платные сервисы, и одним нажатием отменяет их.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bento-card">
+                    <div class="feature-icon" aria-hidden="true">🚀</div>
+                    <h3>Микроинвестиции</h3>
+                    <p>Инвестируй сдачи от покупок в надежные активы и крипто-портфели без риска для основного бюджета.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bento-card bento-large">
+                    <div class="bento-content">
+                        <div class="feature-icon" aria-hidden="true">🛡️</div>
+                        <h3>Финансовая безопасность</h3>
+                        <p>Шифрование банковского уровня, защита от мошенников и мгновенные уведомления о любых подозрительных списаниях.</p>
+                    </div>
+                    <div class="bento-visual security-visual">
+                        <div class="security-badge">
+                            <span class="sec-icon" aria-hidden="true">🔒</span> 256-Bit SSL Secured
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULATOR SECTION -->
+    <section class="calculator-section" id="calculator">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Интерактивный калькулятор Бро</h2>
+                <p class="section-subtitle">Посмотри, сколько ты сможешь накопить с помощью умных округлений и ИИ-советов.</p>
+            </div>
+
+            <div class="calc-wrapper">
+                <div class="calc-controls">
+                    <div class="calc-group">
+                        <label for="expenses-slider">Ежемесячные траты: <span id="expenses-val">75 000</span> ₽</label>
+                        <input type="range" id="expenses-slider" min="20000" max="300000" step="5000" value="75000">
+                    </div>
+                    <div class="calc-group">
+                        <label for="mode-slider">Уровень агрессивности копилки: <span id="mode-val">Умный (Округление до 100₽)</span></label>
+                        <input type="range" id="mode-slider" min="1" max="3" step="1" value="2">
+                    </div>
+                </div>
+
+                <div class="calc-results">
+                    <div class="calc-result-card">
+                        <span class="calc-label">Накопления за год с Бро</span>
+                        <span class="calc-number" id="calc-total">₽142,500</span>
+                        <p class="calc-tip" id="calc-tip">💡 Совет от Бро: «При таких тратах ты легко можешь откладывать по 11,800₽ в месяц без ущерба привычкам!»</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Простые и честные тарифы</h2>
+                <p class="section-subtitle">Никаких скрытых комиссий. Выбери то, что подходит именно тебе.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Plan 1 -->
+                <div class="pricing-card">
+                    <div class="plan-name">Старт</div>
+                    <div class="plan-price">0 ₽</div>
+                    <div class="plan-desc">Для тех, кто хочет попробовать базовый контроль бюджета.</div>
+                    <ul class="plan-features">
+                        <li>✓ Базовый трекинг расходов</li>
+                        <li>✓ Ручная копилка</li>
+                        <li>✓ Уведомления о тратах</li>
+                        <li class="disabled">✕ ИИ-помощник Бро</li>
+                        <li class="disabled">✕ Автопоиск подписок</li>
+                    </ul>
+                    <button class="btn btn-outline pricing-btn" style="width: 100%;">Начать бесплатно</button>
+                </div>
+
+                <!-- Plan 2 (Popular) -->
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Хит сезона</div>
+                    <div class="plan-name">Бро Pro</div>
+                    <div class="plan-price">299 ₽<span>/ мес</span></div>
+                    <div class="plan-desc">Максимальная автоматизация и забота о деньгах с ИИ.</div>
+                    <ul class="plan-features">
+                        <li>✓ Полный ИИ-помощник Бро</li>
+                        <li>✓ Умная автокопилка</li>
+                        <li>✓ Поиск и отмена подписок</li>
+                        <li>✓ Микроинвестиции в 1 клик</li>
+                        <li>✓ Приоритетная поддержка</li>
+                    </ul>
+                    <button class="btn btn-primary pricing-btn" style="width: 100%;">Выбрать Pro</button>
+                </div>
+
+                <!-- Plan 3 -->
+                <div class="pricing-card">
+                    <div class="plan-name">Инвестор</div>
+                    <div class="plan-price">699 ₽<span>/ мес</span></div>
+                    <div class="plan-desc">Для тех, кто серьезно настроен на приумножение капитала.</div>
+                    <ul class="plan-features">
+                        <li>✓ Всё из Бро Pro</li>
+                        <li>✓ Персональные ИИ-стратегии</li>
+                        <li>✓ Аналитика крипты и акций</li>
+                        <li>✓ Нулевая комиссия на вывод</li>
+                        <li>✓ Закрытый чат инвесторов</li>
+                    </ul>
+                    <button class="btn btn-outline pricing-btn" style="width: 100%;">Стать инвестором</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Что говорят реальные бро</h2>
+                <p class="section-subtitle">Истории пользователей, которые уже взяли финансы под контроль.</p>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar" aria-hidden="true">👨‍💻</div>
+                        <div>
+                            <div class="review-name">Максим Смирнов</div>
+                            <div class="review-role">Фрилансер, 26 лет</div>
+                        </div>
+                    </div>
+                    <p class="review-text">«Раньше деньги просто утекали сквозь пальцы. С Бро за 3 месяца накопил на новый MacBook, даже не заметив жесткой экономии. ИИ реально круто подсказывает!»</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar" aria-hidden="true">👩‍🎨</div>
+                        <div>
+                            <div class="review-name">Алина Ким</div>
+                            <div class="review-role">Дизайнер, 23 года</div>
+                        </div>
+                    </div>
+                    <p class="review-text">«Радар подписок нашел у меня 4 сервиса, за которые я полгода платила по инерции. Сэкономила кучу денег. Интерфейс — космос, а стиль общения — просто любовь.»</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar" aria-hidden="true">👨‍💼</div>
+                        <div>
+                            <div class="review-name">Илья Романов</div>
+                            <div class="review-role">Маркетолог, 29 лет</div>
+                        </div>
+                    </div>
+                    <p class="review-text">«Пользуюсь тарифом Pro. Автокопилка и микроинвестиции работают как часы. Самый удобный финтех-сервис на рынке на данный момент.»</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Частые вопросы</h2>
+                <p class="section-subtitle">Всё, что ты хотел узнать о безопасности и работе Бро.</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Безопасно ли передавать данные банка?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Абсолютно. Мы используем банковское шифрование стандарта AES-256 и открытые API с защитой Open Banking. У нас нет доступа к переводу твоих средств — только аналитика и безопасные автоматические пополнения копилки по твоему разрешению.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Как ИИ понимает, на чем можно сэкономить?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>ИИ анализирует твои регулярные платежи, находит дублирующиеся подписки, сезонные всплески трат и предлагает оптимальные сценарии микронакоплений, которые не бьют по привычному образу жизни.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Как отменить подписку на Бро Pro?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>В любой момент в один клик в личном кабинете. Никаких скрытых условий, звонков операторам и сложных процедур.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Готов взять деньги под контроль?</h2>
+                <p>Присоединяйся к 45 000+ пользователей, которые уже доверяют своим финансам вместе с Бро.</p>
+                <button class="btn btn-primary btn-lg" id="cta-bottom-btn">Создать аккаунт бесплатно</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="#features" class="logo">
+                    <div class="logo-icon"><span>Бро</span></div>
+                    <span class="logo-text">Бро Финансы</span>
+                </a>
+                <p class="footer-desc">Инновационная ИИ-платформа для автономного управления личными финансами.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Продукт</h4>
+                <a href="#features">Возможности</a>
+                <a href="#calculator">Калькулятор</a>
+                <a href="#pricing">Тарифы</a>
+            </div>
+            <div class="footer-col">
+                <h4>Компания</h4>
+                <a href="#reviews">О нас</a>
+                <a href="#features">Блог</a>
+                <a href="#calculator">Карьера</a>
+            </div>
+            <div class="footer-col">
+                <h4>Безопасность</h4>
+                <a href="#faq">Политика конфиденциальности</a>
+                <a href="#faq">Условия использования</a>
+                <a href="#features">Открытые API</a>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>© 2025 Бро Финансы. Все права защищены.</p>
+            <div class="socials">
+                <a href="https://telegram.org" target="_blank" rel="noopener noreferrer" aria-label="Telegram">Telegram</a>
+                <a href="https://vk.com" target="_blank" rel="noopener noreferrer" aria-label="VK">VK</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YouTube</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL POPUP -->
+    <div class="modal" id="auth-modal" aria-hidden="true" role="dialog">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close-btn" aria-label="Закрыть окно">×</button>
+            <div class="modal-header">
+                <div class="logo-icon" style="margin: 0 auto 15px;" aria-hidden="true"><span>Бро</span></div>
+                <h3 id="modal-title">Добро пожаловать к Бро!</h3>
+                <p id="modal-subtitle">Введите номер телефона для быстрого входа или регистрации</p>
+            </div>
+            <div class="modal-body">
+                <input type="tel" id="phone-input" placeholder="+7 (999) 000-00-00" autocomplete="tel" aria-label="Номер телефона" />
+                <button class="btn btn-primary" style="width: 100%;" id="auth-submit-btn">Продолжить</button>
+                <div class="auth-status" id="auth-status" aria-live="polite"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script src="js/app.js"></script>
+</body>
+</html>

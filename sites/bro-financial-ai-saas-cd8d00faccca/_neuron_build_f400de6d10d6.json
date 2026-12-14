@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "f400de6d10d645f390b296f33df73100",
+  "project": "bro_financial_ai_saas",
+  "created_at": "2026-12-14T21:42:30.117715+00:00",
+  "files_sha256": {
+    "index.html": "57f327dc4efcd60f616fd2879e055aa91289f4e3a1bfaf17c7beb7e162be531c",
+    "css/style.css": "7099cc6be728f05968145a952351c222b68b048027157c3d408484c0414fdcf3",
+    "js/app.js": "116974e15d03632d6e3cfd68676591c67d5d0a00c88feae07856722c9186c5c9",
+    "README.md": "60fa2be1d2799aea04ecb362460fc0113d102b61a9fa7fe8cce37641385d0268"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
