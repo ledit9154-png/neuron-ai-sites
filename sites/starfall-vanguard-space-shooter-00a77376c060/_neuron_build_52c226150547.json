@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "build_id": "52c2261505474166ab497797c56e3c89",
+  "project": "starfall-vanguard-space-shooter",
+  "created_at": "2026-12-14T20:41:21.446604+00:00",
+  "files_sha256": {
+    "index.html": "7cf9dda2788e0bbdda59185a025021b2f8ceb7d4adc198db5be6f86d16aa7371",
+    "README.md": "0070bce2aa35b17c38fb0bdde379f546d696f8e2fc0b7d9fd1bc8cf3bf56e4c4"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
