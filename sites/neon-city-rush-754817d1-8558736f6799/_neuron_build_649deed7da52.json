@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "649deed7da5241ed9783aed4f2438f1c",
+  "project": "neon-city-rush-754817d1",
+  "created_at": "2026-12-15T21:11:57.664645+00:00",
+  "files_sha256": {
+    "index.html": "cabdb85d5f08740c64e545b19b6c6489683b384175228b5918ca0d8a82130209",
+    "css/style.css": "e7a3c3f147a64ceab2639d90b6507d2a3238aef370269f5a00df9957a8226ac3",
+    "js/game.js": "b271b03bbc9f687662085a80f2eec93fb43396bcdcbb21a4e29c0b38abfb77c3",
+    "README.md": "74c4d77661b83845cb2bddabe79a01446da2bebb0f39184250a836e11cad1e62"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
