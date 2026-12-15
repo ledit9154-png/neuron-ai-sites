@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEON STREET RACING — 3D Cyberpunk Racing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="852a2370541f49c3ad52205428a59762">
+</head>
+<body>
+    <div id="app">
+        <!-- 3D Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Main Menu Overlay -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-bg-glow"></div>
+            <div class="menu-content">
+                <div class="logo-area">
+                    <span class="logo-sub">CYBERPUNK ARCADE RACING</span>
+                    <h1 class="logo-title">NEON STREET RACING</h1>
+                </div>
+                <div class="menu-buttons">
+                    <button class="btn-neon btn-primary" id="btn-start">
+                        <span class="btn-glow"></span>
+                        <span class="btn-text">НАЧАТЬ ГОНКУ</span>
+                    </button>
+                    <button class="btn-neon btn-secondary" id="btn-garage">
+                        <span class="btn-glow"></span>
+                        <span class="btn-text">ГАРАЖ & АПГРЕЙД</span>
+                    </button>
+                    <button class="btn-neon btn-secondary" id="btn-settings">
+                        <span class="btn-glow"></span>
+                        <span class="btn-text">НАСТРОЙКИ</span>
+                    </button>
+                </div>
+                <div class="player-stats-bar">
+                    <div class="stat-pill">
+                        <span class="label">КРЕДИТЫ:</span>
+                        <span class="value" id="menu-money">$15,000</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="label">РЕКОРД:</span>
+                        <span class="value" id="menu-highscore">0.0 с</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Garage Screen -->
+        <div id="garage-screen" class="screen">
+            <div class="screen-header">
+                <h2>ГАРАЖ ТЮНИНГА</h2>
+                <div class="money-display">БАЛАНС: <span id="garage-money">$15,000</span></div>
+            </div>
+            <div class="garage-container">
+                <div class="car-showcase">
+                    <div class="car-info-card">
+                        <h3 id="car-name">VOLT APEX GT</h3>
+                        <p id="car-desc">Легендарный электрокар с невероятным разгоном и цепким неоновым полным приводом.</p>
+                        <div class="specs-bars">
+                            <div class="spec-row">
+                                <span>СКОРОСТЬ</span>
+                                <div class="spec-bar"><div class="spec-fill" id="spec-speed" style="width: 75%"></div></div>
+                            </div>
+                            <div class="spec-row">
+                                <span>РАЗГОН</span>
+                                <div class="spec-bar"><div class="spec-fill" id="spec-accel" style="width: 80%"></div></div>
+                            </div>
+                            <div class="spec-row">
+                                <span>НИТРО</span>
+                                <div class="spec-bar"><div class="spec-fill" id="spec-nitro" style="width: 70%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="car-selector">
+                        <button class="car-card active" data-car="0">
+                            <div class="car-card-title">VOLT APEX</div>
+                            <div class="car-card-price">В СОБСТВЕННОСТИ</div>
+                        </button>
+                        <button class="car-card" data-car="1">
+                            <div class="car-card-title">NEON SPECTRE</div>
+                            <div class="car-card-price">$25,000</div>
+                        </button>
+                        <button class="car-card" data-car="2">
+                            <div class="car-card-title">CYBER VIPER</div>
+                            <div class="car-card-price">$50,000</div>
+                        </button>
+                    </div>
+                </div>
+                <div class="upgrades-panel">
+                    <h3>МОДЕРНИЗАЦИЯ УЗЛОВ</h3>
+                    <div class="upgrade-item">
+                        <div class="upg-info">
+                            <span class="upg-name">ДВИГАТЕЛЬ V8 TURBO</span>
+                            <span class="upg-level" id="lvl-engine">Уровень 1</span>
+                        </div>
+                        <button class="btn-neon btn-sm" id="btn-upg-engine" data-cost="5000">УЛУЧШИТЬ ($5,000)</button>
+                    </div>
+                    <div class="upgrade-item">
+                        <div class="upg-info">
+                            <span class="upg-name">НИТРО УСКОРИТЕЛЬ</span>
+                            <span class="upg-level" id="lvl-nitro">Уровень 1</span>
+                        </div>
+                        <button class="btn-neon btn-sm" id="btn-upg-nitro" data-cost="4000">УЛУЧШИТЬ ($4,000)</button>
+                    </div>
+                    <div class="upgrade-item">
+                        <div class="upg-info">
+                            <span class="upg-name">УПРАВЛЯЕМОСТЬ И ШИНЫ</span>
+                            <span class="upg-level" id="lvl-handling">Уровень 1</span>
+                        </div>
+                        <button class="btn-neon btn-sm" id="btn-upg-handling" data-cost="3500">УЛУЧШИТЬ ($3,500)</button>
+                    </div>
+                </div>
+            </div>
+            <div class="screen-footer">
+                <button class="btn-neon btn-secondary" id="btn-garage-back">НАЗАД В МЕНЮ</button>
+                <button class="btn-neon btn-primary" id="btn-garage-start">В ГОНКУ!</button>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen">
+            <div class="screen-header">
+                <h2>НАСТРОЙКИ СИСТЕМЫ</h2>
+            </div>
+            <div class="settings-container">
+                <div class="setting-row">
+                    <span>КАЧЕСТВО ГРАФИКИ (ОТРАЖЕНИЯ И ТЕНИ)</span>
+                    <select id="setting-quality" class="cyber-select">
+                        <option value="high">ВЫСОКОЕ (РЕКОМЕНДУЕТСЯ)</option>
+                        <option value="medium">СРЕДНЕЕ</option>
+                        <option value="low">НИЗКОЕ</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <span>ЗВУКОВЫЕ ЭФФЕКТЫ И МУЗЫКА</span>
+                    <input type="range" id="setting-volume" min="0" max="100" value="80" class="cyber-range">
+                </div>
+                <div class="setting-row">
+                    <span>УПРАВЛЕНИЕ НА ПК</span>
+                    <p class="setting-hint">WASD или СТРЕЛКИ — движение, SHIFT или SPACE — нитро, ESC — пауза.</p>
+                </div>
+            </div>
+            <div class="screen-footer">
+                <button class="btn-neon btn-secondary" id="btn-settings-back">НАЗАД</button>
+            </div>
+        </div>
+
+        <!-- Game HUD Overlay -->
+        <div id="hud" class="hud-overlay">
+            <div class="hud-top">
+                <div class="hud-group">
+                    <div class="speedometer">
+                        <span id="speed-val">0</span>
+                        <span class="speed-unit">КМ/Ч</span>
+                    </div>
+                    <div class="gear-display">ПЕРЕДАЧА: <span id="gear-val">1</span></div>
+                </div>
+                <div class="hud-center">
+                    <div class="race-timer" id="hud-timer">00:00.0</div>
+                    <div class="race-info" id="hud-lap">ЗАЕЗД ПО ГОРОДУ</div>
+                </div>
+                <div class="hud-group right">
+                    <button id="btn-pause" class="hud-btn-icon" title="Пауза">⏸</button>
+                </div>
+            </div>
+
+            <!-- Nitro and Health -->
+            <div class="hud-bottom">
+                <div class="bars-container">
+                    <div class="bar-wrapper">
+                        <span class="bar-label">НИТРО</span>
+                        <div class="bar-track">
+                            <div class="bar-fill nitro-fill" id="nitro-bar" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-wrapper">
+                        <span class="bar-label">ПРОЧНОСТЬ</span>
+                        <div class="bar-track">
+                            <div class="bar-fill health-fill" id="health-bar" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minimap container -->
+                <div class="minimap-box">
+                    <canvas id="minimap-canvas" width="120" height="120"></canvas>
+                </div>
+            </div>
+
+            <!-- Mobile Touch Controls -->
+            <div id="mobile-controls" class="mobile-controls">
+                <div class="touch-steer">
+                    <button class="touch-btn" id="touch-left">◀</button>
+                    <button class="touch-btn" id="touch-right">▶</button>
+                </div>
+                <div class="touch-actions">
+                    <button class="touch-btn nitro-btn" id="touch-nitro">⚡ НИТРО</button>
+                    <button class="touch-btn brake-btn" id="touch-brake">🛑</button>
+                    <button class="touch-btn gas-btn" id="touch-gas">🚀 ГАЗ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Modal -->
+        <div id="pause-screen" class="screen">
+            <div class="modal-box">
+                <h2>ПАУЗА</h2>
+                <div class="menu-buttons">
+                    <button class="btn-neon btn-primary" id="btn-resume">ПРОДОЛЖИТЬ</button>
+                    <button class="btn-neon btn-secondary" id="btn-restart">РЕСТАРТ</button>
+                    <button class="btn-neon btn-secondary" id="btn-quit">В ГЛАВНОЕ МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Victory / Game Over Modal -->
+        <div id="result-screen" class="screen">
+            <div class="modal-box">
+                <h2 id="result-title">ЗАЕЗД ЗАВЕРШЕН!</h2>
+                <div class="result-stats">
+                    <p>ВРЕМЯ: <span id="res-time">00:00.0</span></p>
+                    <p>НАГРАДА: <span id="res-money">+$5,000</span></p>
+                </div>
+                <div class="menu-buttons">
+                    <button class="btn-neon btn-primary" id="btn-next-race">СНОВА В ГОНКУ</button>
+                    <button class="btn-neon btn-secondary" id="btn-result-menu">В ГЛАВНОЕ МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
