@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NEON FALL ARENA — Party Royale 3D</title>
+    <title>NEON FALL ARENA — Crystal Sharp Edition</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <meta name="neuron-build-id" content="ca7a3496b8e74924bf66b659127c106c">
 
 <style id="neuron-motion-baseline">
 
@@ -47,7 +48,6 @@ select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
 }
 
 </style>
-<meta name="neuron-build-id" content="55a4909055244ea0bd2e93aec41bea8e">
 </head>
 <body>
     <!-- 3D Canvas Container -->
@@ -68,7 +68,7 @@ select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
                         <span class="btn-icon">🚀</span> ИГРАТЬ
                     </button>
                     <button class="btn btn-secondary" id="btn-characters">
-                        <span class="btn-icon">👤</span> ПЕРСОНАЖ (<span id="selected-skin-name">Неон</span>)
+                        <span class="btn-icon">👤</span> ПЕРСОНАЖ (<span id="selected-skin-name">Неон-Кибер</span>)
                     </button>
                     <button class="btn btn-secondary" id="btn-maps">
                         <span class="btn-icon">🗺️</span> КАРТА (<span id="selected-map-name">Neon Run</span>)
@@ -84,9 +84,7 @@ select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
         <div id="character-screen" class="screen">
             <div class="modal-box">
                 <h2>ВЫБОР ПЕРСОНАЖА</h2>
-                <div class="skins-grid" id="skins-container">
-                    <!-- JS generated -->
-                </div>
+                <div class="skins-grid" id="skins-container"></div>
                 <button class="btn btn-primary" id="btn-back-from-skins">НАЗАД</button>
             </div>
         </div>
@@ -95,9 +93,7 @@ select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
         <div id="map-screen" class="screen">
             <div class="modal-box">
                 <h2>ВЫБОР АРЕНЫ</h2>
-                <div class="maps-grid" id="maps-container">
-                    <!-- JS generated -->
-                </div>
+                <div class="maps-grid" id="maps-container"></div>
                 <button class="btn btn-primary" id="btn-back-from-maps">НАЗАД</button>
             </div>
         </div>
@@ -108,11 +104,11 @@ select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
                 <h2>НАСТРОЙКИ</h2>
                 <div class="settings-form">
                     <div class="setting-item">
-                        <label>Качество графики:</label>
+                        <label>Качество графики (Чёткость HD):</label>
                         <div class="toggle-group">
-                            <button class="quality-btn" data-quality="low">LOW</button>
-                            <button class="quality-btn active" data-quality="medium">MED</button>
-                            <button class="quality-btn" data-quality="high">HIGH</button>
+                            <button class="quality-btn" data-quality="low">LOW (1.0x)</button>
+                            <button class="quality-btn active" data-quality="medium">MED (1.5x)</button>
+                            <button class="quality-btn" data-quality="high">HIGH (2.0x HD)</button>
                         </div>
                     </div>
                     <div class="setting-item">
@@ -121,7 +117,7 @@ select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
                     </div>
                     <div class="setting-item">
                         <label>Управление на ПК:</label>
-                        <p class="hint-text">WASD — Движение | Пробел — Прыжок | Shift — Ускорение</p>
+                        <p class="hint-text">WASD / Стрелки — Движение | Пробел — Прыжок | Shift — Ускорение</p>
                     </div>
                 </div>
                 <button class="btn btn-primary" id="btn-back-from-settings">СОХРАНИТЬ</button>
@@ -172,7 +168,7 @@ select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
         <div id="eliminated-screen" class="screen">
             <div class="modal-box result-box">
                 <h2 class="danger-text">ВЫБЫЛ ИЗ ГОНКИ!</h2>
-                <p id="eliminated-stats">Вы заняли 14-е место из 20 участников.</p>
+                <p id="eliminated-stats">Время вышло! Вы заняли 14-е место.</p>
                 <div class="menu-buttons">
                     <button class="btn btn-primary" id="btn-try-again">СНОВА</button>
                     <button class="btn btn-secondary" id="btn-menu-from-elim">В МЕНЮ</button>
@@ -184,7 +180,7 @@ select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
         <div id="victory-screen" class="screen">
             <div class="modal-box result-box victory-glow">
                 <h1 class="victory-title">👑 ПОБЕДА! 👑</h1>
-                <p id="victory-stats">Вы стали чемпионом Neon Fall Arena!</p>
+                <p id="victory-stats">Вы финишировали на 1-м месте из 20! Невероятная победа!</p>
                 <div class="menu-buttons">
                     <button class="btn btn-primary" id="btn-next-round">СЛЕДУЮЩИЙ РАУНД</button>
                     <button class="btn btn-secondary" id="btn-menu-from-vic">В МЕНЮ</button>

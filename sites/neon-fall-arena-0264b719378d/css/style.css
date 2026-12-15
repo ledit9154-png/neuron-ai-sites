@@ -1,7 +1,7 @@
 :root {
     --bg-color: #0c091f;
     --surface: #1e1b4b;
-    --surface-glass: rgba(30, 27, 75, 0.75);
+    --surface-glass: rgba(30, 27, 75, 0.85);
     --primary: #3b82f6;
     --accent: #ec4899;
     --accent-glow: rgba(236, 72, 153, 0.6);
@@ -28,6 +28,7 @@ body, html {
     color: var(--text);
 }
 
+/* Canvas container: ZERO blur, full sharpness */
 #canvas-container {
     position: fixed;
     top: 0;
@@ -35,6 +36,16 @@ body, html {
     width: 100%;
     height: 100%;
     z-index: 1;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+#canvas-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    filter: none !important;
 }
 
 #ui-layer {
@@ -58,9 +69,8 @@ body, html {
     justify-content: center;
     align-items: center;
     pointer-events: auto;
-    background: radial-gradient(circle at center, rgba(12, 9, 31, 0.6) 0%, rgba(12, 9, 31, 0.9) 100%);
-    backdrop-filter: blur(4px);
-    transition: opacity 0.3s ease;
+    background: radial-gradient(circle at center, rgba(12, 9, 31, 0.4) 0%, rgba(12, 9, 31, 0.85) 100%);
+    transition: opacity 0.25s ease;
     opacity: 0;
 }
 
@@ -76,9 +86,9 @@ body, html {
     width: 90%;
     padding: 40px;
     background: var(--surface-glass);
-    border: 2px solid rgba(59, 130, 246, 0.3);
+    border: 2px solid rgba(59, 130, 246, 0.4);
     border-radius: var(--radius);
-    box-shadow: 0 0 40px rgba(59, 130, 246, 0.2), inset 0 0 20px rgba(236, 72, 153, 0.1);
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.25);
 }
 
 .glitch-title {
@@ -152,7 +162,7 @@ body, html {
 /* Modal Boxes */
 .modal-box {
     background: var(--surface-glass);
-    border: 2px solid rgba(59, 130, 246, 0.4);
+    border: 2px solid rgba(59, 130, 246, 0.5);
     border-radius: var(--radius);
     padding: 30px;
     width: 90%;
@@ -179,8 +189,8 @@ body, html {
 }
 
 .card-item {
-    background: rgba(12, 9, 31, 0.6);
-    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: rgba(12, 9, 31, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.15);
     border-radius: 12px;
     padding: 15px;
     cursor: pointer;
@@ -196,7 +206,7 @@ body, html {
 .card-item.selected {
     border-color: var(--accent);
     box-shadow: 0 0 20px var(--accent-glow);
-    background: rgba(236, 72, 153, 0.15);
+    background: rgba(236, 72, 153, 0.2);
 }
 
 .card-title {
@@ -239,12 +249,13 @@ body, html {
     border-radius: 8px;
     cursor: pointer;
     font-weight: 700;
+    font-size: 0.9rem;
 }
 
 .quality-btn.active {
     background: var(--primary);
     border-color: var(--primary);
-    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
 }
 
 input[type="range"] {
@@ -263,6 +274,7 @@ input[type="range"] {
     justify-content: flex-start;
     align-items: stretch;
     padding: 20px;
+    background: transparent;
 }
 
 .hud-top {
@@ -274,13 +286,12 @@ input[type="range"] {
 
 .hud-card {
     background: var(--surface-glass);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     padding: 10px 20px;
     border-radius: 12px;
     font-weight: 800;
     font-size: 1.1rem;
     box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-    backdrop-filter: blur(8px);
 }
 
 .danger-text {
@@ -344,7 +355,7 @@ input[type="range"] {
     width: 120px;
     height: 120px;
     background: rgba(255, 255, 255, 0.08);
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
     border-radius: 50%;
     position: relative;
     touch-action: none;
@@ -359,7 +370,6 @@ input[type="range"] {
     top: 35px;
     left: 35px;
     box-shadow: 0 0 15px var(--accent);
-    transition: transform 0.05s linear;
 }
 
 .mobile-buttons {

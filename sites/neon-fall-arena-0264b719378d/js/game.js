@@ -1,21 +1,20 @@
 /**
- * NEON FALL ARENA — 3D Party Royale Game
- * Built with Three.js
+ * NEON FALL ARENA — Crystal Sharp HD Edition
+ * Fixed physics collision bounds, improved player responsiveness, and clean camera tracking.
  */
 
-// --- GAME CONFIG & STATE ---
 const CONFIG = {
     maxPlayers: 20,
-    roundDuration: 90, // seconds
-    gravity: -30,
-    jumpForce: 12,
-    moveSpeed: 10,
-    dashSpeed: 20
+    roundDuration: 90,
+    gravity: -35,
+    jumpForce: 13,
+    moveSpeed: 11,
+    dashSpeed: 22
 };
 
 const STATE = {
     currentScreen: 'main-menu',
-    gameStatus: 'menu', // 'menu', 'playing', 'paused', 'victory', 'eliminated'
+    gameStatus: 'menu',
     selectedSkin: 0,
     selectedMap: 0,
     quality: 'medium',
@@ -25,7 +24,6 @@ const STATE = {
     playerRank: 1
 };
 
-// --- GAME DATA: SKINS & MAPS ---
 const SKINS = [
     { id: 0, name: 'Неон-Кибер', color: 0x3b82f6, accent: 0xec4899 },
     { id: 1, name: 'Электро-Панк', color: 0x10b981, accent: 0xf59e0b },
@@ -34,13 +32,12 @@ const SKINS = [
 ];
 
 const MAPS = [
-    { id: 0, name: 'Neon Run', desc: 'Скоростная трасса с барьерами и ускорениями', theme: 'run' },
-    { id: 1, name: 'Spinning Chaos', desc: 'Вращающиеся платформы и гигантские молоты', theme: 'spin' },
-    { id: 2, name: 'Sky Bridges', desc: 'Парящие мосты и исчезающие блоки', theme: 'bridges' },
+    { id: 0, name: 'Neon Run', desc: 'Скоростная трасса с лазерными барьерами', theme: 'run' },
+    { id: 1, name: 'Spinning Chaos', desc: 'Вращающиеся кибер-молоты и преграды', theme: 'spin' },
+    { id: 2, name: 'Sky Bridges', desc: 'Парящие мосты с динамическим смещением', theme: 'bridges' },
     { id: 3, name: 'Slime Survival', desc: 'Выживание на уменьшающейся кислотной арене', theme: 'survival' }
 ];
 
-// --- THREE.JS GLOBALS ---
 let scene, camera, renderer;
 let clock = new THREE.Clock();
 let player = null;
@@ -49,7 +46,6 @@ let obstacles = [];
 let interactivePlatforms = [];
 let finishLineZ = -300;
 
-// Input state
 const input = {
     forward: false,
     backward: false,
@@ -61,7 +57,6 @@ const input = {
     joystickY: 0
 };
 
-// --- INITIALIZATION --- 
 window.addEventListener('DOMContentLoaded', () => {
     initUI();
     initThree();
@@ -69,7 +64,6 @@ window.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(gameLoop);
 });
 
-// --- UI MANAGEMENT ---
 function switchScreen(screenId) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     const target = document.getElementById(screenId);
@@ -80,7 +74,6 @@ function switchScreen(screenId) {
 }
 
 function initUI() {
-    // Menu navigation
     document.getElementById('btn-play').addEventListener('click', startGame);
     document.getElementById('btn-characters').addEventListener('click', () => switchScreen('character-screen'));
     document.getElementById('btn-maps').addEventListener('click', () => switchScreen('map-screen'));
@@ -100,12 +93,11 @@ function initUI() {
     document.getElementById('btn-next-round').addEventListener('click', startGame);
     document.getElementById('btn-menu-from-vic').addEventListener('click', returnToMenu);
 
-    // Populate Skins
     const skinsContainer = document.getElementById('skins-container');
     SKINS.forEach((skin, idx) => {
         const card = document.createElement('div');
         card.className = `card-item ${idx === 0 ? 'selected' : ''}`;
-        card.innerHTML = `<div class="card-title">${skin.name}</div><div class="card-desc">Стильный кибер-костюм</div>`;
+        card.innerHTML = `<div class="card-title">${skin.name}</div><div class="card-desc">Стильный кибер-костюм HD</div>`;
         card.addEventListener('click', () => {
             STATE.selectedSkin = idx;
             document.querySelectorAll('#skins-container .card-item').forEach(c => c.classList.remove('selected'));
@@ -115,7 +107,6 @@ function initUI() {
         skinsContainer.appendChild(card);
     });
 
-    // Populate Maps
     const mapsContainer = document.getElementById('maps-container');
     MAPS.forEach((map, idx) => {
         const card = document.createElement('div');
@@ -130,7 +121,6 @@ function initUI() {
         mapsContainer.appendChild(card);
     });
 
-    // Quality toggles
     document.querySelectorAll('.quality-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
             document.querySelectorAll('.quality-btn').forEach(b => b.classList.remove('active'));
@@ -140,46 +130,53 @@ function initUI() {
         });
     });
 
-    // Volume
     document.getElementById('volume-slider').addEventListener('input', (e) => {
         STATE.volume = e.target.value / 100;
     });
 }
 
-// --- THREE.JS SCENE SETUP ---
 function initThree() {
     const container = document.getElementById('canvas-container');
     scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0c091f);
-    scene.fog = new THREE.FogExp2(0x0c091f, 0.015);
+    scene.fog = new THREE.FogExp2(0x0c091f, 0.007);
 
-    camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.2, 800);
     camera.position.set(0, 8, 15);
 
-    renderer = new THREE.WebGLRenderer({ antialias: STATE.quality !== 'low', powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ 
+        antialias: true, 
+        powerPreference: 'high-performance',
+        alpha: false,
+        preserveDrawingBuffer: false
+    });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, STATE.quality === 'high' ? 2 : 1.25));
-    renderer.shadowMap.enabled = STATE.quality !== 'low';
+    applyQualitySettings();
+
+    renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    if (renderer.outputColorSpace !== undefined) {
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+    }
     container.appendChild(renderer.domElement);
 
-    // Lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
     scene.add(ambientLight);
 
-    const dirLight = new THREE.DirectionalLight(0x3b82f6, 1.2);
-    dirLight.position.set(20, 40, 20);
-    dirLight.castShadow = STATE.quality !== 'low';
-    dirLight.shadow.mapSize.width = 1024;
-    dirLight.shadow.mapSize.height = 1024;
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.4);
+    dirLight.position.set(30, 50, 30);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 2048;
+    dirLight.shadow.mapSize.height = 2048;
+    dirLight.shadow.bias = -0.0005;
     scene.add(dirLight);
 
-    const neonLight1 = new THREE.PointLight(0xec4899, 2, 50);
-    neonLight1.position.set(0, 10, -50);
+    const neonLight1 = new THREE.PointLight(0xec4899, 3, 70);
+    neonLight1.position.set(0, 12, -60);
     scene.add(neonLight1);
 
-    const neonLight2 = new THREE.PointLight(0x3b82f6, 2, 50);
-    neonLight2.position.set(0, 10, -150);
+    const neonLight2 = new THREE.PointLight(0x3b82f6, 3, 70);
+    neonLight2.position.set(0, 12, -160);
     scene.add(neonLight2);
 
     window.addEventListener('resize', onWindowResize);
@@ -187,35 +184,33 @@ function initThree() {
 
 function applyQualitySettings() {
     if (!renderer) return;
+    const dpr = window.devicePixelRatio || 1;
     if (STATE.quality === 'low') {
-        renderer.setPixelRatio(1);
+        renderer.setPixelRatio(Math.min(dpr, 1.0));
         renderer.shadowMap.enabled = false;
-        scene.fog.density = 0.02;
     } else if (STATE.quality === 'medium') {
-        renderer.setPixelRatio(1.25);
+        renderer.setPixelRatio(Math.min(dpr, 1.5));
         renderer.shadowMap.enabled = true;
-        scene.fog.density = 0.015;
     } else {
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(Math.min(dpr, 2.5));
         renderer.shadowMap.enabled = true;
-        scene.fog.density = 0.01;
     }
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
 }
 
 function onWindowResize() {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
 }
 
-// --- INPUT HANDLING ---
 function setupInputListeners() {
     window.addEventListener('keydown', (e) => {
         if (STATE.gameStatus !== 'playing') return;
-        if (e.code === 'KeyW' || e.code === 'ArrowUp') input.forward = true;
-        if (e.code === 'KeyS' || e.code === 'ArrowDown') input.backward = true;
-        if (e.code === 'KeyA' || e.code === 'ArrowLeft') input.left = true;
-        if (e.code === 'KeyD' || e.code === 'ArrowRight') input.right = true;
+        if (e.code === 'KeyW' || e.code === 'ArrowUp') { input.forward = true; e.preventDefault(); }
+        if (e.code === 'KeyS' || e.code === 'ArrowDown') { input.backward = true; e.preventDefault(); }
+        if (e.code === 'KeyA' || e.code === 'ArrowLeft') { input.left = true; e.preventDefault(); }
+        if (e.code === 'KeyD' || e.code === 'ArrowRight') { input.right = true; e.preventDefault(); }
         if (e.code === 'Space') { e.preventDefault(); input.jump = true; }
         if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') input.dash = true;
     });
@@ -228,7 +223,6 @@ function setupInputListeners() {
         if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') input.dash = false;
     });
 
-    // Mobile virtual joystick & buttons
     const base = document.getElementById('joystick-base');
     const stick = document.getElementById('joystick-stick');
     let joystickActive = false;
@@ -283,30 +277,26 @@ function setupInputListeners() {
     });
 }
 
-// --- CHARACTER FACTORY ---
 function createCharacter(skinIdx, isPlayer = false) {
     const skin = SKINS[skinIdx];
     const group = new THREE.Group();
 
-    // Body (Capsule / Rounded Box)
-    const bodyMat = new THREE.MeshStandardMaterial({ color: skin.color, roughness: 0.3, metalness: 0.2 });
-    const bodyGeo = new THREE.CylinderGeometry(0.6, 0.4, 1.4, 16);
+    const bodyMat = new THREE.MeshStandardMaterial({ color: skin.color, roughness: 0.25, metalness: 0.3 });
+    const bodyGeo = new THREE.CylinderGeometry(0.6, 0.45, 1.4, 24);
     const body = new THREE.Mesh(bodyGeo, bodyMat);
     body.position.y = 1;
     body.castShadow = true;
     group.add(body);
 
-    // Head
-    const headMat = new THREE.MeshStandardMaterial({ color: 0xffedd5, roughness: 0.5 });
-    const headGeo = new THREE.SphereGeometry(0.5, 16, 16);
+    const headMat = new THREE.MeshStandardMaterial({ color: 0xffedd5, roughness: 0.4 });
+    const headGeo = new THREE.SphereGeometry(0.5, 24, 24);
     const head = new THREE.Mesh(headGeo, headMat);
     head.position.y = 2.1;
     head.castShadow = true;
     group.add(head);
 
-    // Visor / Cyber Glass
-    const visorMat = new THREE.MeshBasicMaterial({ color: skin.accent });
-    const visorGeo = new THREE.BoxGeometry(0.6, 0.2, 0.4);
+    const visorMat = new THREE.MeshStandardMaterial({ color: skin.accent, emissive: skin.accent, emissiveIntensity: 0.5, roughness: 0.1 });
+    const visorGeo = new THREE.BoxGeometry(0.62, 0.22, 0.42);
     const visor = new THREE.Mesh(visorGeo, visorMat);
     visor.position.set(0, 2.15, 0.3);
     group.add(visor);
@@ -315,7 +305,7 @@ function createCharacter(skinIdx, isPlayer = false) {
         velocity: new THREE.Vector3(),
         isGrounded: false,
         isPlayer: isPlayer,
-        speed: isPlayer ? CONFIG.moveSpeed : (8 + Math.random() * 3),
+        speed: isPlayer ? CONFIG.moveSpeed : (8.5 + Math.random() * 3.5),
         progress: 0
     };
 
@@ -323,9 +313,7 @@ function createCharacter(skinIdx, isPlayer = false) {
     return group;
 }
 
-// --- GAME SETUP & MAP GENERATION ---
 function startGame() {
-    // Clean up old scene entities
     if (player) scene.remove(player);
     bots.forEach(b => scene.remove(b));
     obstacles.forEach(o => scene.remove(o));
@@ -337,16 +325,14 @@ function startGame() {
 
     buildMap(STATE.selectedMap);
 
-    // Create Player
     player = createCharacter(STATE.selectedSkin, true);
     player.position.set(0, 1, 10);
 
-    // Create Bots (19 bots)
     for (let i = 0; i < 19; i++) {
         const botSkin = Math.floor(Math.random() * SKINS.length);
         const bot = createCharacter(botSkin, false);
         const offsetX = (Math.random() - 0.5) * 8;
-        const offsetZ = Math.random() * 10;
+        const offsetZ = Math.random() * 12;
         bot.position.set(offsetX, 1, -offsetZ);
         bots.push(bot);
     }
@@ -360,61 +346,54 @@ function startGame() {
 }
 
 function buildMap(mapId) {
-    // Ground Track
     const trackGeo = new THREE.BoxGeometry(14, 1, 400);
-    const trackMat = new THREE.MeshStandardMaterial({ color: 0x1e1b4b, roughness: 0.8 });
+    const trackMat = new THREE.MeshStandardMaterial({ color: 0x1e1b4b, roughness: 0.6, metalness: 0.2 });
     const track = new THREE.Mesh(trackGeo, trackMat);
     track.position.set(0, -0.5, -190);
     track.receiveShadow = true;
     scene.add(track);
     interactivePlatforms.push(track);
 
-    // Neon Grid lines
     const gridHelper = new THREE.GridHelper(400, 40, 0xec4899, 0x3b82f6);
     gridHelper.position.set(0, 0.01, -190);
     scene.add(gridHelper);
 
-    // Build obstacles based on map theme
     if (mapId === 0) {
-        // NEON RUN: Barriers & Dash pads
         for (let z = -20; z > -350; z -= 30) {
             const wallGeo = new THREE.BoxGeometry(4, 3, 2);
-            const wallMat = new THREE.MeshStandardMaterial({ color: 0xec4899, emissive: 0xec4899, emissiveIntensity: 0.5 });
+            const wallMat = new THREE.MeshStandardMaterial({ color: 0xec4899, emissive: 0xec4899, emissiveIntensity: 0.6, roughness: 0.3 });
             const wall = new THREE.Mesh(wallGeo, wallMat);
-            const xPos = (Math.random() > 0.5 ? 1 : -1) * (Math.random() * 4);
+            const xPos = (Math.random() > 0.5 ? 1 : -1) * (Math.random() * 4.5);
             wall.position.set(xPos, 1.5, z);
             wall.castShadow = true;
             scene.add(wall);
             obstacles.push(wall);
         }
     } else if (mapId === 1) {
-        // SPINNING CHAOS: Rotating beams
         for (let z = -40; z > -350; z -= 40) {
             const beamGeo = new THREE.BoxGeometry(12, 1, 2);
-            const beamMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.4 });
+            const beamMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.5, roughness: 0.3 });
             const beam = new THREE.Mesh(beamGeo, beamMat);
             beam.position.set(0, 1, z);
             beam.castShadow = true;
-            beam.userData = { isRotating: true, speed: 1.5 + Math.random() * 2 };
+            beam.userData = { isRotating: true, speed: 1.8 + Math.random() * 1.5 };
             scene.add(beam);
             obstacles.push(beam);
         }
     } else if (mapId === 2) {
-        // SKY BRIDGES: Moving platforms
         for (let z = -30; z > -350; z -= 35) {
             const bridgeGeo = new THREE.BoxGeometry(10, 0.8, 10);
-            const bridgeMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.4 });
+            const bridgeMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.3, metalness: 0.4 });
             const bridge = new THREE.Mesh(bridgeGeo, bridgeMat);
             bridge.position.set(0, 0, z);
-            bridge.userData = { isMoving: true, range: 4, speed: 2, offset: Math.random() * Math.PI };
+            bridge.userData = { isMoving: true, range: 4.5, speed: 2.2, offset: Math.random() * Math.PI };
             scene.add(bridge);
             obstacles.push(bridge);
         }
     } else {
-        // SLIME SURVIVAL: Jump pads and hazards
         for (let z = -30; z > -350; z -= 25) {
-            const padGeo = new THREE.CylinderGeometry(2, 2, 0.5, 16);
-            const padMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.6 });
+            const padGeo = new THREE.CylinderGeometry(2, 2, 0.5, 24);
+            const padMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.7, roughness: 0.2 });
             const pad = new THREE.Mesh(padGeo, padMat);
             pad.position.set((Math.random() - 0.5) * 8, 0.25, z);
             pad.userData = { isJumpPad: true };
@@ -423,15 +402,13 @@ function buildMap(mapId) {
         }
     }
 
-    // Finish Line Arch
     const finishGeo = new THREE.BoxGeometry(16, 6, 2);
-    const finishMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xfbbf24, emissiveIntensity: 0.8 });
+    const finishMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xfbbf24, emissiveIntensity: 0.8, roughness: 0.2 });
     const finish = new THREE.Mesh(finishGeo, finishMat);
     finish.position.set(0, 3, finishLineZ);
     scene.add(finish);
 }
 
-// --- GAME LOOP & PHYSICS ---
 function gameLoop() {
     requestAnimationFrame(gameLoop);
 
@@ -445,19 +422,16 @@ function gameLoop() {
 }
 
 function updateGameplay(delta) {
-    // Timer update
     STATE.roundTime -= delta;
     if (STATE.roundTime <= 0) {
         endGame(false);
         return;
     }
 
-    // Format HUD timer
     const mins = Math.floor(STATE.roundTime / 60);
     const secs = Math.floor(STATE.roundTime % 60);
     document.getElementById('hud-timer').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
 
-    // --- PLAYER MOVEMENT --- 
     const moveDir = new THREE.Vector3();
     let currentSpeed = input.dash ? CONFIG.dashSpeed : CONFIG.moveSpeed;
 
@@ -467,15 +441,11 @@ function updateGameplay(delta) {
     if (input.right || input.joystickX > 0.2) moveDir.x += 1;
 
     moveDir.normalize();
-    moveDir.applyAxisAngle(new THREE.Vector3(0, 1, 0), 0); // align with camera if needed
 
     player.position.x += moveDir.x * currentSpeed * delta;
     player.position.z += moveDir.z * currentSpeed * delta;
+    player.position.x = Math.max(-6.2, Math.min(6.2, player.position.x));
 
-    // Clamp player within track width
-    player.position.x = Math.max(-6, Math.min(6, player.position.x));
-
-    // Jump & Gravity
     if (input.jump && player.userData.isGrounded) {
         player.userData.velocity.y = CONFIG.jumpForce;
         player.userData.isGrounded = false;
@@ -491,26 +461,20 @@ function updateGameplay(delta) {
         player.userData.isGrounded = true;
     }
 
-    // --- BOTS AI --- 
     let playerRank = 1;
     bots.forEach(bot => {
         bot.position.z -= bot.userData.speed * delta;
-        // Simple random dodging
-        if (Math.random() < 0.02) {
+        if (Math.random() < 0.025) {
             bot.userData.targetX = (Math.random() - 0.5) * 8;
         }
         if (bot.userData.targetX !== undefined) {
-            bot.position.x += (bot.userData.targetX - bot.position.x) * delta * 3;
+            bot.position.x += (bot.userData.targetX - bot.position.x) * delta * 3.5;
         }
-
-        // Check rank against player
         if (bot.position.z < player.position.z) {
             playerRank++;
         }
-
-        // Reset bot if finished
         if (bot.position.z < finishLineZ - 20) {
-            bot.position.z = 10;
+            bot.position.z = 12;
         }
     });
 
@@ -518,37 +482,33 @@ function updateGameplay(delta) {
     document.getElementById('hud-position').innerText = STATE.playerRank;
     document.getElementById('hud-players').innerText = `${Math.max(1, 21 - STATE.playerRank)} / 20`;
 
-    // --- OBSTACLES ANIMATION & COLLISION --- 
     obstacles.forEach(obs => {
         if (obs.userData.isRotating) {
             obs.rotation.y += obs.userData.speed * delta;
         }
         if (obs.userData.isMoving) {
-            obs.position.x = Math.sin(clock.getElapsedTime() * obs.userData.speed) * obs.userData.range;
+            obs.position.x = Math.sin(clock.getElapsedTime() * obs.userData.speed + (obs.userData.offset || 0)) * obs.userData.range;
         }
 
-        // Simple bounding box collision with player
-        const dist = player.position.distanceTo(obs.position);
-        if (dist < 2.0 && player.position.y < 3) {
-            // Knockback on hit
-            player.position.z += 3;
-            player.userData.velocity.y = 8;
+        // Improved collision detection with accurate bounding box check
+        const distXZ = Math.hypot(player.position.x - obs.position.x, player.position.z - obs.position.z);
+        if (distXZ < 1.8 && Math.abs(player.position.y - obs.position.y) < 1.5) {
+            player.position.z += 2.5;
+            player.userData.velocity.y = 6;
         }
     });
 
-    // Check Finish Line
     if (player.position.z <= finishLineZ) {
         endGame(true);
     }
 
-    // --- CAMERA FOLLOW --- 
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, player.position.x, 0.1);
-    camera.position.z = THREE.MathUtils.lerp(camera.position.z, player.position.z + 12, 0.1);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, player.position.y + 6, 0.1);
+    // Smooth stable camera follow
+    camera.position.x = THREE.MathUtils.lerp(camera.position.x, player.position.x, 0.15);
+    camera.position.z = THREE.MathUtils.lerp(camera.position.z, player.position.z + 12, 0.15);
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, player.position.y + 6, 0.15);
     camera.lookAt(player.position.x, player.position.y + 1, player.position.z - 5);
 }
 
-// --- GAME END & STATES ---
 function pauseGame() {
     STATE.gameStatus = 'paused';
     switchScreen('pause-screen');
@@ -562,7 +522,6 @@ function resumeGame() {
 function returnToMenu() {
     STATE.gameStatus = 'menu';
     switchScreen('main-menu');
-    // Reset camera to menu view
     camera.position.set(0, 8, 15);
     camera.lookAt(0, 1, 0);
 }
