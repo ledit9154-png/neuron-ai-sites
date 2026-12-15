@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "0ce301a8eafd4739b3a241c96e097ddc",
+  "project": "neon_fall_guys_ultimate_fix",
+  "created_at": "2026-12-15T20:32:10.495477+00:00",
+  "files_sha256": {
+    "index.html": "c3d47837d46b837974d1f2bcd6964cec26176085e23ce0fee313936480c8cbab",
+    "css/style.css": "cbe563e23d81ebcf5d0a0e0d9c5c337d885da59391221c0790500a2cbf59b8c7",
+    "js/game.js": "d29c3fc13afcd252e61be35f0473835f6f701edb1b391e7a6ecd141239d17e47",
+    "README.md": "c1163cf91d2b9f64b8c302bd389a28fe1bc673a8675d8bd032cbbe0937f35db8"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
