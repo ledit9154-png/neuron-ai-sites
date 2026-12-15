@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEON CITY RUSH — 3D Cyberpunk Street Racing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="93fb1005b8a64635ad75f11ef9ec0d9b">
+</head>
+<body>
+    <!-- WebGL Canvas Container -->
+    <div id="game-container">
+        <canvas id="webgl-canvas"></canvas>
+    </div>
+
+    <!-- HUD Overlay -->
+    <div id="hud" class="hidden">
+        <div class="hud-top">
+            <div class="hud-panel speedo-panel">
+                <span id="hud-speed" class="huge-number">0</span>
+                <span class="unit">KM/H</span>
+                <div class="rpm-bar-container">
+                    <div id="hud-rpm" class="rpm-bar"></div>
+                </div>
+            </div>
+            <div class="hud-panel race-info-panel">
+                <div class="info-item">КРУГ: <span id="hud-lap">1/3</span></div>
+                <div class="info-item">ПОЗИЦИЯ: <span id="hud-pos">1</span>/4</div>
+                <div class="info-item">ВРЕМЯ: <span id="hud-time">00:00.00</span></div>
+            </div>
+            <div class="hud-panel mini-map-panel">
+                <div class="map-title">РАДАР ГОРОДА</div>
+                <canvas id="minimap" width="120" height="120"></canvas>
+            </div>
+        </div>
+
+        <div class="hud-bottom">
+            <div class="nitro-gauge">
+                <div class="nitro-label">НИТРО [SHIFT]</div>
+                <div class="nitro-bar-container">
+                    <div id="hud-nitro" class="nitro-bar"></div>
+                </div>
+            </div>
+            <button id="pause-btn" class="cyber-btn icon-btn">ПАУЗА</button>
+        </div>
+
+        <!-- Mobile Touch Controls -->
+        <div id="touch-controls">
+            <div class="touch-group-steer">
+                <button id="touch-left" class="touch-btn">◀</button>
+                <button id="touch-right" class="touch-btn">▶</button>
+            </div>
+            <div class="touch-group-action">
+                <button id="touch-nitro" class="touch-btn nitro-touch">NITRO</button>
+                <button id="touch-brake" class="touch-btn brake-touch">ТОРМОЗ</button>
+                <button id="touch-gas" class="touch-btn gas-touch">ГАЗ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- UI Screens Container -->
+    <div id="ui-screens">
+        <!-- Main Menu -->
+        <div id="screen-main" class="screen active">
+            <div class="cyber-grid-bg"></div>
+            <div class="hero-content">
+                <div class="brand-badge">CYBERPUNK RACING ENGINE v2.5</div>
+                <h1 class="glitch-title" data-text="NEON CITY RUSH">NEON CITY RUSH</h1>
+                <p class="hero-subtitle">Высокоскоростные ночные гонки по неоновому мегаполису будущего</p>
+                <div class="menu-actions">
+                    <button id="btn-play" class="cyber-btn primary-btn">ИГРАТЬ</button>
+                    <button id="btn-garage" class="cyber-btn secondary-btn">ГАРАЖ</button>
+                    <button id="btn-tracks" class="cyber-btn secondary-btn">ТРАССЫ</button>
+                    <button id="btn-settings" class="cyber-btn secondary-btn">НАСТРОЙКИ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Garage Screen -->
+        <div id="screen-garage" class="screen">
+            <div class="screen-header">
+                <h2>ВЫБОР АВТОМОБИЛЯ</h2>
+                <button class="cyber-btn back-btn" data-target="screen-main">НАЗАД</button>
+            </div>
+            <div class="garage-container">
+                <div class="car-list">
+                    <div class="car-card active" data-car="0">
+                        <h3>VORTEX GT</h3>
+                        <p>Базовый спорткар с отличным балансом и маневренностью.</p>
+                        <ul class="stats">
+                            <li>Скорость: <span>★★★★☆</span></li>
+                            <li>Разгон: <span>★★★★☆</span></li>
+                            <li>Управление: <span>★★★★★</span></li>
+                        </ul>
+                    </div>
+                    <div class="car-card" data-car="1">
+                        <h3>CYBER PHANTOM</h3>
+                        <p>Футуристический суперкар с невероятным максимальным разгоном.</p>
+                        <ul class="stats">
+                            <li>Скорость: <span>★★★★★</span></li>
+                            <li>Разгон: <span>★★★★★</span></li>
+                            <li>Управление: <span>★★★☆☆</span></li>
+                        </ul>
+                    </div>
+                    <div class="car-card" data-car="2">
+                        <h3>NEON STALKER</h3>
+                        <p>Тяжелый уличный монстр с мощнейшим нитро-ускорителем.</p>
+                        <ul class="stats">
+                            <li>Скорость: <span>★★★★☆</span></li>
+                            <li>Разгон: <span>★★★★★</span></li>
+                            <li>Управление: <span>★★★★☆</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="car-preview-info">
+                    <div class="preview-box">
+                        <div class="neon-glow-ring"></div>
+                        <div class="car-spec-display">
+                            <h4 id="selected-car-name">VORTEX GT</h4>
+                            <p id="selected-car-desc">Сбалансированный болид для улиц ночного неонового города.</p>
+                        </div>
+                    </div>
+                    <button id="btn-select-car" class="cyber-btn primary-btn">ВЫБРАТЬ И НАЧАТЬ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tracks Screen -->
+        <div id="screen-tracks" class="screen">
+            <div class="screen-header">
+                <h2>ВЫБОР ТРАССЫ</h2>
+                <button class="cyber-btn back-btn" data-target="screen-main">НАЗАД</button>
+            </div>
+            <div class="tracks-grid">
+                <div class="track-card active" data-track="0">
+                    <div class="track-thumb track-1"></div>
+                    <h3>НЕОНОВЫЙ КВАРТАЛ</h3>
+                    <p>Классическая кольцевая городская трасса среди небоскребов и мостов.</p>
+                </div>
+                <div class="track-card" data-track="1">
+                    <div class="track-thumb track-2"></div>
+                    <h3>КИБЕР-ТУННЕЛЬ</h3>
+                    <p>Скоростной хайвей сквозь подземные тоннели и неоновые развязки.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="screen-settings" class="screen">
+            <div class="screen-header">
+                <h2>НАСТРОЙКИ ГРАФИКИ</h2>
+                <button class="cyber-btn back-btn" data-target="screen-main">НАЗАД</button>
+            </div>
+            <div class="settings-container">
+                <div class="setting-item">
+                    <label>Качество графики</label>
+                    <div class="setting-options">
+                        <button class="cyber-btn opt-btn" data-quality="low">НИЗКОЕ</button>
+                        <button class="cyber-btn opt-btn active" data-quality="medium">СРЕДНЕЕ</button>
+                        <button class="cyber-btn opt-btn" data-quality="high">ВЫСОКОЕ</button>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <label>Неоновое свечение (Bloom)</label>
+                    <input type="checkbox" id="toggle-bloom" checked>
+                </div>
+                <div class="setting-item">
+                    <label>Качество теней</label>
+                    <input type="checkbox" id="toggle-shadows" checked>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Modal -->
+        <div id="screen-pause" class="modal-screen">
+            <div class="modal-box">
+                <h2>ПАУЗА</h2>
+                <div class="modal-actions">
+                    <button id="btn-resume" class="cyber-btn primary-btn">ПРОДОЛЖИТЬ</button>
+                    <button id="btn-restart" class="cyber-btn secondary-btn">ПЕРЕЗАПУСТИТЬ</button>
+                    <button id="btn-mainmenu" class="cyber-btn secondary-btn">В ГЛАВНОЕ МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over / Victory Modal -->
+        <div id="screen-gameover" class="modal-screen">
+            <div class="modal-box">
+                <h2 id="go-title">ГОНКА ЗАВЕРШЕНА</h2>
+                <div id="go-stats" class="go-stats">
+                    <p>Место: <span id="res-pos">1</span></p>
+                    <p>Время: <span id="res-time">01:24.32</span></p>
+                    <p>Очки: <span id="res-score">5420</span></p>
+                </div>
+                <div class="modal-actions">
+                    <button id="btn-go-restart" class="cyber-btn primary-btn">ЕЩЕ РАЗ</button>
+                    <button id="btn-go-menu" class="cyber-btn secondary-btn">В МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three.js & Game Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
