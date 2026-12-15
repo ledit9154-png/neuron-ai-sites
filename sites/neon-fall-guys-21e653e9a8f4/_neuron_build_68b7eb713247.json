@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "68b7eb7132474395b424cad35dc5c1da",
+  "project": "neon_fall_guys",
+  "created_at": "2026-12-15T19:48:50.449227+00:00",
+  "files_sha256": {
+    "index.html": "a3055bf7aec88a340ce4bd4acdd9c5a115189736e661cd70d825f761fc3035e8",
+    "css/style.css": "852c4d9d21ee27491b5a25d53238b30a0b55f80e1954609d67c45d86bb479e2a",
+    "js/game.js": "8b7eca38b4b7e7ea87e2944768f92a06f1186341c893d2f30ffe113782e3aece",
+    "README.md": "040c3aeec6e2e67735695e655ea279e8894e9db20f8634670eb51a0297b66261"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
