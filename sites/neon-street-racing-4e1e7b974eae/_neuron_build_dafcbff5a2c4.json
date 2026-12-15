@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "dafcbff5a2c4476aac0b4f6c271420b9",
+  "project": "neon-street-racing",
+  "created_at": "2026-12-15T18:51:48.018263+00:00",
+  "files_sha256": {
+    "index.html": "7bbbc80dfbc2d2558ab8a2781a739db05626659fb68496cce0aeca023eed64ab",
+    "css/style.css": "900d82b83ed994ec609a386a9f606e47659524aa3cb39268ea2739186a433156",
+    "js/game.js": "344407dc226b215e0d3ce5b47f660bd256dea3cd740d0710ae7b96ec5e01c70c",
+    "README.md": "17464ff7faae629aa4305067c21ee337ac694a13e94e5b0147749b35cfaef923"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
