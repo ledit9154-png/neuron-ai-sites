@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayerNext — Маркетплейс игровых ценностей</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="1b580f0d4ee74c8091f3e775165f3eec">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo" tabindex="0" role="button" aria-label="На главную">
+                <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+                <span>Player<strong>Next</strong></span>
+            </div>
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="text" id="searchInput" placeholder="Игры, аккаунты, валюта, услуги..." aria-label="Поиск товаров">
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-outline" id="themeToggle" aria-label="Переключить тему"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+                <button class="btn btn-primary" id="openSellModal"><i class="fa-solid fa-plus" aria-hidden="true"></i> Продать</button>
+                <div class="user-profile" id="userProfile" role="region" aria-label="Профиль пользователя">
+                    <div class="avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></div>
+                    <div class="user-info">
+                        <span class="username">User_9482</span>
+                        <span class="balance">1 450 ₽</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Категории / Навигация -->
+    <nav class="nav-categories" aria-label="Категории товаров">
+        <div class="container categories-scroll">
+            <button class="category-btn active" data-category="all"><i class="fa-solid fa-fire" aria-hidden="true"></i> Все товары</button>
+            <button class="category-btn" data-category="Roblox"><i class="fa-solid fa-cube" aria-hidden="true"></i> Roblox</button>
+            <button class="category-btn" data-category="CS2"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> CS2</button>
+            <button class="category-btn" data-category="Genshin"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Genshin Impact</button>
+            <button class="category-btn" data-category="Dota 2"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Dota 2</button>
+            <button class="category-btn" data-category="Fortnite"><i class="fa-solid fa-hat-cowboy" aria-hidden="true"></i> Fortnite</button>
+            <button class="category-btn" data-category="Steam"><i class="fa-brands fa-steam" aria-hidden="true"></i> Steam Аккаунты</button>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="container main-content">
+        <!-- Баннер -->
+        <section class="promo-banner">
+            <div class="banner-content">
+                <h1>Безопасная сделка для геймеров</h1>
+                <p>Покупай и продавай аккаунты, скины и валюту с защитой средств. Деньги переводятся продавцу только после подтверждения получения товара.</p>
+                <div class="banner-stats">
+                    <div><strong>120 000+</strong> сделок</div>
+                    <div><strong>24/7</strong> поддержка</div>
+                    <div><strong>100%</strong> гарантия</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Фильтры и сортировка -->
+        <section class="filter-section" aria-label="Фильтрация товаров">
+            <h2>Актуальные предложения</h2>
+            <div class="filter-controls">
+                <label for="sortSelect" class="visually-hidden">Сортировка товаров</label>
+                <select id="sortSelect" aria-label="Сортировка товаров">
+                    <option value="popular">Сначала популярные</option>
+                    <option value="cheap">Сначала дешевые</option>
+                    <option value="expensive">Сначала дорогие</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Сетка товаров -->
+        <section class="products-grid" id="productsGrid" aria-label="Список товаров">
+            <!-- Заполняется через JS -->
+        </section>
+    </main>
+
+    <!-- Модальное окно покупки -->
+    <div class="modal" id="buyModal" role="dialog" aria-modal="true" aria-labelledby="buyModalTitle">
+        <div class="modal-content">
+            <button class="close-btn" id="closeBuyModal" aria-label="Закрыть окно">&times;</button>
+            <h2 id="buyModalTitle">Подтверждение покупки</h2>
+            <div id="buyModalBody">
+                <!-- Динамический контент -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="cancelBuyBtn">Отмена</button>
+                <button class="btn btn-primary" id="confirmBuyBtn">Оплатить и получить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно продажи -->
+    <div class="modal" id="sellModal" role="dialog" aria-modal="true" aria-labelledby="sellModalTitle">
+        <div class="modal-content">
+            <button class="close-btn" id="closeSellModal" aria-label="Закрыть окно">&times;</button>
+            <h2 id="sellModalTitle">Разместить товар</h2>
+            <form id="sellForm">
+                <div class="form-group">
+                    <label for="sellCategory">Категория / Игра</label>
+                    <select id="sellCategory" required>
+                        <option value="Roblox">Roblox</option>
+                        <option value="CS2">CS2</option>
+                        <option value="Genshin">Genshin Impact</option>
+                        <option value="Dota 2">Dota 2</option>
+                        <option value="Fortnite">Fortnite</option>
+                        <option value="Steam">Steam Аккаунты</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sellTitle">Название товара</label>
+                    <input type="text" id="sellTitle" placeholder="Например: 10000 Robux с комиссией" required>
+                </div>
+                <div class="form-group">
+                    <label for="sellPrice">Цена (₽)</label>
+                    <input type="number" id="sellPrice" min="1" placeholder="499" required>
+                </div>
+                <div class="form-group">
+                    <label for="sellDesc">Описание и данные для передачи</label>
+                    <textarea id="sellDesc" placeholder="Укажите детали товара, логин/пароль или способ передачи..." rows="4" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="cancelSellBtn">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Опубликовать</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Информационное модальное окно (для правил и поддержки) -->
+    <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+        <div class="modal-content">
+            <button class="close-btn" id="closeInfoModal" aria-label="Закрыть окно">&times;</button>
+            <h2 id="infoModalTitle">Информация</h2>
+            <div id="infoModalBody">
+                <!-- Динамический контент -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" id="closeInfoBtn">Понятно</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>&copy; 2025 PlayerNext. Все права защищены. Не связано с Valve, Roblox Corporation или miHoYo.</p>
+            <div class="footer-links">
+                <button class="footer-link-btn" data-info="support">Поддержка</button>
+                <button class="footer-link-btn" data-info="rules">Правила сервиса</button>
+                <button class="footer-link-btn" data-info="privacy">Политика конфиденциальности</button>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

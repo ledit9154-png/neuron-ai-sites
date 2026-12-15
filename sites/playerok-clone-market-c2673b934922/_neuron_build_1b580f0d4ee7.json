@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "1b580f0d4ee74c8091f3e775165f3eec",
+  "project": "playerok-clone-market",
+  "created_at": "2026-12-15T13:24:39.153562+00:00",
+  "files_sha256": {
+    "index.html": "c55bc83d2e854851b52a44dc23c22e6134378f9ea5ab0735fe36d0e4c4f2a866",
+    "css/style.css": "0036d2ef4239781b56f8969aca9c6c4a8c9c1947758edf70da87e96b38c0764c",
+    "js/app.js": "effbe0419131198993a829c7b139e7d9114e7227aaa837c11524603f6e86a1eb",
+    "README.md": "ab755953f49f18de821c126688ccf1c7b7a29df55e060ed5b5fe844c85250c36"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
