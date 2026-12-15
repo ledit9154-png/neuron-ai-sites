@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA TECH — Премиальный магазин высоких технологий</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="d7826c822ea046ae8e1bd886aa3d22fb">
+</head>
+<body>
+    <!-- Фоновые световые эффекты -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Навигация -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="#hero" class="logo">
+                <i class="fa-solid fa-bolt-lightning"></i>
+                <span>NOVA<span class="logo-accent">TECH</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="#catalog" class="nav-link">Каталог</a>
+                <a href="#categories" class="nav-link">Категории</a>
+                <a href="#features" class="nav-link">Преимущества</a>
+                <a href="#about" class="nav-link">О нас</a>
+                <a href="#contacts" class="nav-link">Контакты</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="action-btn search-trigger-btn" id="searchTriggerBtn" aria-label="Поиск">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="action-btn wishlist-btn" id="wishlistBtn" aria-label="Избранное">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="wishlistBadge">0</span>
+                </button>
+                <button class="action-btn cart-btn" id="cartBtn" aria-label="Корзина">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="badge" id="cartBadge">0</span>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Поисковая строка overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <div class="search-input-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Поиск по флагманам, ноутбукам, аудиосистемам...">
+                <button class="search-close" id="searchClose" aria-label="Закрыть поиск"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="search-quick-tags">
+                <span>Популярное:</span>
+                <button class="tag-btn" data-tag="Смартфон">Смартфоны</button>
+                <button class="tag-btn" data-tag="Ноутбук">Ноутбуки</button>
+                <button class="tag-btn" data-tag="Наушники">Наушники</button>
+                <button class="tag-btn" data-tag="VR">VR-очки</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Секция -->
+        <section class="hero" id="hero">
+            <div class="hero-bg-overlay"></div>
+            <div class="container hero-content-grid">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-star"></i> Новая коллекция 2025
+                    </div>
+                    <h1>Будущее высоких технологий <span class="gradient-text">уже в руках</span></h1>
+                    <p>Эксклюзивный бутик футуристических гаджетов, квантовых ноутбуков и бескомпромиссного звука для тех, кто опережает время.</p>
+                    <div class="hero-buttons">
+                        <a href="#catalog" class="btn btn-primary">
+                            <span>Смотреть каталог</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#features" class="btn btn-glass">
+                            <span>Премиум-сервис</span>
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="99.8" data-suffix="%">0</span>
+                            <span class="stat-label">Довольных клиентов</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="24" data-suffix="/7">0</span>
+                            <span class="stat-label">VIP Поддержка</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="0" data-suffix="%">0</span>
+                            <span class="stat-label">Рассрочка без переплат</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-device-card">
+                        <div class="device-glow"></div>
+                        <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80" alt="Флагманский ультрабук NovaBook X1" class="hero-img">
+                        <div class="floating-spec spec-1">
+                            <i class="fa-solid fa-microchip"></i>
+                            <div>
+                                <strong>Quantum M3</strong>
+                                <span>16 ядер нейропроцессора</span>
+                            </div>
+                        </div>
+                        <div class="floating-spec spec-2">
+                            <i class="fa-solid fa-battery-full"></i>
+                            <div>
+                                <strong>36 Часов</strong>
+                                <span>Автономной работы</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Категории -->
+        <section class="categories-section" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Категории устройств</h2>
+                    <p>Выберите технологическое направление</p>
+                </div>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="all">
+                        <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="cat-content">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <h3>Все гаджеты</h3>
+                            <span>Показать всё</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="Смартфоны">
+                        <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="cat-content">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <h3>Смартфоны</h3>
+                            <span>Флагманская серия</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="Ноутбуки">
+                        <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="cat-content">
+                            <i class="fa-solid fa-laptop"></i>
+                            <h3>Ноутбуки</h3>
+                            <span>Для креатива и игр</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="Наушники">
+                        <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="cat-content">
+                            <i class="fa-solid fa-headphones"></i>
+                            <h3>Наушники</h3>
+                            <span>Hi-Res аудио</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="Аксессуары">
+                        <div class="cat-bg" style="background-image: url('https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=600&q=80');"></div>
+                        <div class="cat-content">
+                            <i class="fa-solid fa-clock"></i>
+                            <h3>Аксессуары</h3>
+                            <span>Умные часы и гаджеты</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Каталог товаров -->
+        <section class="catalog-section" id="catalog">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Каталог премиум-техники</h2>
+                    <p>Инновационные разработки с гарантией качества</p>
+                </div>
+
+                <!-- Панель фильтров и сортировки -->
+                <div class="filter-bar">
+                    <div class="filter-tags" id="filterTags">
+                        <button class="filter-tag active" data-filter="all">Все товары</button>
+                        <button class="filter-tag" data-filter="Смартфоны">Смартфоны</button>
+                        <button class="filter-tag" data-filter="Ноутбуки">Ноутбуки</button>
+                        <button class="filter-tag" data-filter="Наушники">Наушники</button>
+                        <button class="filter-tag" data-filter="Аксессуары">Аксессуары</button>
+                    </div>
+                    <div class="sort-wrap">
+                        <label for="sortSelect"><i class="fa-solid fa-arrow-down-wide-short"></i> Сортировка:</label>
+                        <select id="sortSelect">
+                            <option value="default">По популярности</option>
+                            <option value="price-asc">Сначала дешевле</option>
+                            <option value="price-desc">Сначала дороже</option>
+                            <option value="rating">По рейтингу</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Сетка товаров -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Динамически заполняется из JS -->
+                </div>
+
+                <!-- Сообщение, если ничего не найдено -->
+                <div class="no-results" id="noResults" style="display: none;">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <h3>Товары не найдены</h3>
+                    <p>Попробуйте изменить параметры поиска или фильтрации</p>
+                    <button class="btn btn-primary" id="resetFiltersBtn">Сбросить фильтры</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section class="features-section" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Стандарты NOVA TECH</h2>
+                    <p>Почему нам доверяют тысячи клиентов по всему миру</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Официальная гарантия 3 года</h3>
+                        <p>Полная страховка и бесплатный обмен устройства при малейшей заводской неисправности.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                        <h3>Экспресс-доставка за 2 часа</h3>
+                        <p>Курьерская служба доставит ваш заказ в фирменной защитной упаковке точно в срок.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+                        <h3>Консьерж-сервис 24/7</h3>
+                        <p>Персональный инженер поможет настроить экосистему и ответит на любые технические вопросы.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-rotate-left"></i></div>
+                        <h3>Trade-In будущего</h3>
+                        <p>Сдайте старый гаджет и получите максимальную скидку на покупку флагманской новинки.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- О магазине -->
+        <section class="about-section" id="about">
+            <div class="container about-grid">
+                <div class="about-text">
+                    <div class="hero-badge">О компании</div>
+                    <h2>Создаем новый стандарт цифровой эстетики</h2>
+                    <p>NOVA TECH — это не просто магазин гаджетов. Это пространство высоких технологий, где каждая деталь продумана для максимального комфорта и удовольствия пользователя.</p>
+                    <p>Мы отбираем лучшие инженерные решения со всего мира, предлагая клиентам передовые процессоры, экраны безупречной четкости и материалы премиального уровня.</p>
+                    <div class="about-features-list">
+                        <div class="about-check"><i class="fa-solid fa-check"></i> Прямые поставки от ведущих фабрик</div>
+                        <div class="about-check"><i class="fa-solid fa-check"></i> Экологичная биоразлагаемая упаковка</div>
+                        <div class="about-check"><i class="fa-solid fa-check"></i> Закрытый клуб привилегий для постоянных покупателей</div>
+                    </div>
+                </div>
+                <div class="about-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80" alt="Шоурум NOVA TECH">
+                    <div class="about-badge-floating">
+                        <i class="fa-solid fa-award"></i>
+                        <div>
+                            <strong>Премия TechDesign 2024</strong>
+                            <span>Лучший ритейл-бренд года</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section class="contacts-section" id="contacts">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Свяжитесь с нами</h2>
+                    <p>Шоурум в центре Москвы и служба поддержки всегда на связи</p>
+                </div>
+                <div class="contacts-grid">
+                    <div class="contact-info-card">
+                        <div class="contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <strong>Флагманский шоурум</strong>
+                                <p>г. Москва, Пресненская наб., 12 (Башня Федерация)</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <strong>Телефон горячей линии</strong>
+                                <p>8 (800) 900-TECH (круглосуточно)</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <strong>Электронная почта</strong>
+                                <p>vip@novatech-store.ru</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form-card">
+                        <form id="contactForm">
+                            <h3>Задать вопрос эксперту</h3>
+                            <div class="form-group">
+                                <label for="contactName">Ваше имя</label>
+                                <input type="text" id="contactName" placeholder="Александр" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactPhone">Телефон</label>
+                                <input type="tel" id="contactPhone" placeholder="+7 (999) 000-00-00" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMessage">Сообщение</label>
+                                <textarea id="contactMessage" rows="4" placeholder="Ваше сообщение или вопрос по технике" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <span>Отправить сообщение</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="#hero" class="logo">
+                    <i class="fa-solid fa-bolt-lightning"></i>
+                    <span>NOVA<span class="logo-accent">TECH</span></span>
+                </a>
+                <p>Премиальный интернет-магазин электроники будущего. Все права защищены © 2025.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" aria-label="VK"><i class="fa-brands fa-vk"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="#catalog">Каталог товаров</a></li>
+                    <li><a href="#categories">Категории</a></li>
+                    <li><a href="#features">Преимущества</a></li>
+                    <li><a href="#about">О компании</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Категории</h4>
+                <ul>
+                    <li><a href="#catalog" onclick="filterByCategory('Смартфоны')">Смартфоны</a></li>
+                    <li><a href="#catalog" onclick="filterByCategory('Ноутбуки')">Ноутбуки</a></li>
+                    <li><a href="#catalog" onclick="filterByCategory('Наушники')">Наушники</a></li>
+                    <li><a href="#catalog" onclick="filterByCategory('Аксессуары')">Аксессуары</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Подписка на новинки</h4>
+                <p>Получайте приглашения на закрытые распродажи и анонсы флагманов.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <label for="newsletterEmail" class="visually-hidden">Ваш email</label>
+                    <input type="email" id="newsletterEmail" placeholder="Ваш email" required>
+                    <button type="submit" aria-label="Подписаться"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно товара -->
+    <div class="modal-backdrop" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-product-grid" id="modalProductDetails">
+                <!-- Заполняется динамически -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Боковая панель Корзины -->
+    <div class="drawer-backdrop" id="cartDrawer">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h3><i class="fa-solid fa-bag-shopping"></i> Корзина заказа</h3>
+                <button class="drawer-close" id="cartClose" aria-label="Закрыть корзину"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="drawer-body" id="cartItemsList">
+                <!-- Товары в корзине -->
+            </div>
+            <div class="drawer-footer" id="cartFooter">
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Товары:</span>
+                        <span id="cartSubtotal">0 ₽</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Доставка курьером:</span>
+                        <span>Бесплатно</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Итого:</span>
+                        <span id="cartTotal">0 ₽</span>
+                    </div>
+                </div>
+                <div class="promo-wrap">
+                    <label for="promoInput" class="visually-hidden">Промокод</label>
+                    <input type="text" id="promoInput" placeholder="Промокод (NOVA2025)">
+                    <button class="btn btn-glass" id="applyPromoBtn">Применить</button>
+                </div>
+                <button class="btn btn-primary btn-full" id="checkoutBtn">
+                    <span>Оформить заказ</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Боковая панель Избранного -->
+    <div class="drawer-backdrop" id="wishlistDrawer">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h3><i class="fa-solid fa-heart"></i> Избранные товары</h3>
+                <button class="drawer-close" id="wishlistClose" aria-label="Закрыть избранное"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="drawer-body" id="wishlistItemsList">
+                <!-- Избранное -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно оформления заказа -->
+    <div class="modal-backdrop" id="checkoutModal">
+        <div class="modal-content checkout-modal">
+            <button class="modal-close" id="checkoutClose" aria-label="Закрыть оформление"><i class="fa-solid fa-xmark"></i></button>
+            <div class="checkout-box">
+                <h2>Оформление заказа</h2>
+                <p>Заполните данные для экспресс-доставки NOVA TECH</p>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="orderName">ФИО получателя</label>
+                        <input type="text" id="orderName" placeholder="Александр Иванов" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderPhone">Телефон</label>
+                        <input type="tel" id="orderPhone" placeholder="+7 (999) 000-00-00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderAddress">Адрес доставки</label>
+                        <input type="text" id="orderAddress" placeholder="ул. Арбат, д. 1, кв. 10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderPayment">Способ оплаты</label>
+                        <select id="orderPayment">
+                            <option value="cash">Картой курьеру при получении</option>
+                            <option value="online">Оплата онлайн картой / СБП</option>
+                            <option value="installments">Рассрочка 0-0-24</option>
+                        </select>
+                    </div>
+                    <div class="checkout-total-info">
+                        <span>К оплате:</span>
+                        <strong id="checkoutFinalPrice">0 ₽</strong>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <span>Подтвердить и заказать</span>
+                        <i class="fa-solid fa-check"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Подключение GSAP 3 и ScrollTrigger -->
+    
+<script id="neuron-gsap-counter-runtime">
+(function () {
+  "use strict";
+
+  function initNeuronCounters() {
+    var elements = document.querySelectorAll("[data-count]");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function renderNumber(value, decimals) {
+      return new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function finishCounter(element, target, prefix, suffix, decimals) {
+      element.textContent =
+        prefix + renderNumber(target, decimals) + suffix;
+    }
+
+    function animateCounter(element) {
+      if (element.dataset.neuronCounterDone === "1") return;
+
+      element.dataset.neuronCounterDone = "1";
+
+      var target = Number(element.dataset.count);
+      if (!Number.isFinite(target)) return;
+
+      var prefix = element.dataset.prefix || "";
+      var suffix = element.dataset.suffix || "";
+      var decimals = Number.isInteger(Number(element.dataset.decimals))
+        ? Math.max(0, Math.min(6, Number(element.dataset.decimals)))
+        : (String(element.dataset.count).includes(".") ? 1 : 0);
+
+      var duration = Number(element.dataset.duration) || 2;
+      duration = Math.max(0.2, Math.min(duration, 10));
+
+      if (reduced || !window.gsap) {
+        finishCounter(element, target, prefix, suffix, decimals);
+        return;
+      }
+
+      var state = { value: 0 };
+
+      element.textContent =
+        prefix + renderNumber(0, decimals) + suffix;
+
+      window.gsap.to(state, {
+        value: target,
+        duration: duration,
+        ease: "power2.out",
+        onUpdate: function () {
+          element.textContent =
+            prefix + renderNumber(state.value, decimals) + suffix;
+        },
+        onComplete: function () {
+          finishCounter(element, target, prefix, suffix, decimals);
+        }
+      });
+    }
+
+    if (!elements.length) return;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      elements.forEach(animateCounter);
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    elements.forEach(function (element) {
+      observer.observe(element);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNeuronCounters);
+  } else {
+    initNeuronCounters();
+  }
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Скрипты -->
+    <script src="js/app.js"></script>
+</body>
+</html>

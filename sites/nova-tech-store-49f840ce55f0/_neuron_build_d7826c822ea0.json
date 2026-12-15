@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "d7826c822ea046ae8e1bd886aa3d22fb",
+  "project": "nova-tech-store",
+  "created_at": "2026-12-15T20:56:24.625630+00:00",
+  "files_sha256": {
+    "index.html": "f7792be4d95b113504c529f1c33d911af64de3800106768787f993e4fadffd78",
+    "css/style.css": "25f743d9ab46e81488103c2005b7560ff6773ae8410099048e0ddaa67656da73",
+    "js/app.js": "c0004fec453c32d2aea2785e0df281de07e5fedb28c893598d95ccdf144a6926",
+    "README.md": "dcf89e4baceb044598e36e7be77749a487829a4c79787b10a3e00bf79660be3b"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
