@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEON FALL ARENA — Party Royale 3D</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="55a4909055244ea0bd2e93aec41bea8e">
+</head>
+<body>
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- UI Overlay -->
+    <div id="ui-layer">
+
+        <!-- MAIN MENU -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-content">
+                <div class="logo-area">
+                    <h1 class="glitch-title">NEON FALL</h1>
+                    <p class="subtitle">CYBER PARTY ROYALE 3D</p>
+                </div>
+                <div class="menu-buttons">
+                    <button class="btn btn-primary" id="btn-play">
+                        <span class="btn-icon">🚀</span> ИГРАТЬ
+                    </button>
+                    <button class="btn btn-secondary" id="btn-characters">
+                        <span class="btn-icon">👤</span> ПЕРСОНАЖ (<span id="selected-skin-name">Неон</span>)
+                    </button>
+                    <button class="btn btn-secondary" id="btn-maps">
+                        <span class="btn-icon">🗺️</span> КАРТА (<span id="selected-map-name">Neon Run</span>)
+                    </button>
+                    <button class="btn btn-secondary" id="btn-settings">
+                        <span class="btn-icon">⚙️</span> НАСТРОЙКИ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHARACTER SELECT SCREEN -->
+        <div id="character-screen" class="screen">
+            <div class="modal-box">
+                <h2>ВЫБОР ПЕРСОНАЖА</h2>
+                <div class="skins-grid" id="skins-container">
+                    <!-- JS generated -->
+                </div>
+                <button class="btn btn-primary" id="btn-back-from-skins">НАЗАД</button>
+            </div>
+        </div>
+
+        <!-- MAP SELECT SCREEN -->
+        <div id="map-screen" class="screen">
+            <div class="modal-box">
+                <h2>ВЫБОР АРЕНЫ</h2>
+                <div class="maps-grid" id="maps-container">
+                    <!-- JS generated -->
+                </div>
+                <button class="btn btn-primary" id="btn-back-from-maps">НАЗАД</button>
+            </div>
+        </div>
+
+        <!-- SETTINGS SCREEN -->
+        <div id="settings-screen" class="screen">
+            <div class="modal-box">
+                <h2>НАСТРОЙКИ</h2>
+                <div class="settings-form">
+                    <div class="setting-item">
+                        <label>Качество графики:</label>
+                        <div class="toggle-group">
+                            <button class="quality-btn" data-quality="low">LOW</button>
+                            <button class="quality-btn active" data-quality="medium">MED</button>
+                            <button class="quality-btn" data-quality="high">HIGH</button>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>Звук и музыка:</label>
+                        <input type="range" id="volume-slider" min="0" max="100" value="80">
+                    </div>
+                    <div class="setting-item">
+                        <label>Управление на ПК:</label>
+                        <p class="hint-text">WASD — Движение | Пробел — Прыжок | Shift — Ускорение</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="btn-back-from-settings">СОХРАНИТЬ</button>
+            </div>
+        </div>
+
+        <!-- IN-GAME HUD -->
+        <div id="game-hud" class="screen">
+            <div class="hud-top">
+                <div class="hud-card players-badge">
+                    👤 Участники: <span id="hud-players">20 / 20</span>
+                </div>
+                <div class="hud-card timer-badge">
+                    ⏱️ <span id="hud-timer">01:30</span>
+                </div>
+                <div class="hud-card pos-badge">
+                    🏆 МЕСТО: <span id="hud-position">1</span> / 20
+                </div>
+            </div>
+
+            <!-- Mobile Controls -->
+            <div id="mobile-controls">
+                <div id="joystick-base">
+                    <div id="joystick-stick"></div>
+                </div>
+                <div class="mobile-buttons">
+                    <button id="btn-mobile-dash" class="mob-btn">⚡</button>
+                    <button id="btn-mobile-jump" class="mob-btn">🦘</button>
+                </div>
+            </div>
+
+            <button id="btn-pause-ingame">⏸️</button>
+        </div>
+
+        <!-- PAUSE MODAL -->
+        <div id="pause-screen" class="screen">
+            <div class="modal-box">
+                <h2>ПАУЗА</h2>
+                <div class="menu-buttons">
+                    <button class="btn btn-primary" id="btn-resume">ПРОДОЛЖИТЬ</button>
+                    <button class="btn btn-secondary" id="btn-restart">ПЕРЕЗАПУСК</button>
+                    <button class="btn btn-secondary" id="btn-quit">В МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ELIMINATED SCREEN -->
+        <div id="eliminated-screen" class="screen">
+            <div class="modal-box result-box">
+                <h2 class="danger-text">ВЫБЫЛ ИЗ ГОНКИ!</h2>
+                <p id="eliminated-stats">Вы заняли 14-е место из 20 участников.</p>
+                <div class="menu-buttons">
+                    <button class="btn btn-primary" id="btn-try-again">СНОВА</button>
+                    <button class="btn btn-secondary" id="btn-menu-from-elim">В МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VICTORY SCREEN -->
+        <div id="victory-screen" class="screen">
+            <div class="modal-box result-box victory-glow">
+                <h1 class="victory-title">👑 ПОБЕДА! 👑</h1>
+                <p id="victory-stats">Вы стали чемпионом Neon Fall Arena!</p>
+                <div class="menu-buttons">
+                    <button class="btn btn-primary" id="btn-next-round">СЛЕДУЮЩИЙ РАУНД</button>
+                    <button class="btn btn-secondary" id="btn-menu-from-vic">В МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "55a4909055244ea0bd2e93aec41bea8e",
+  "project": "neon-fall-arena",
+  "created_at": "2026-12-15T21:24:12.470431+00:00",
+  "files_sha256": {
+    "index.html": "fe098bf223d0374959cf0856903999710ba237667fab5227c09067094cca4eb7",
+    "css/style.css": "d348add4ca6c0919c262d6dfa0856384256d86c7e8bb9b02c6ab1a47076bb2e4",
+    "js/game.js": "171e8ac5a237e4a5ffd1d58d2658b6ec788775921f04f291cab6d0302278c11d",
+    "README.md": "f0f81e890913efc258d2909743bd688db3a0dae8841c0ed3dda52edc12bcc275",
+    "_neuron_build_neon_fall.json": "e10dc31fb196595b09dc1d50e86ecb29bc94a7c7f56d0cde74a6555bb6dbbf80"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
