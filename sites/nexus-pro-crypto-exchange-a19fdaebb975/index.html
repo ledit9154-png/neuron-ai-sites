@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS PRO — Профессиональная криптовалютная биржа</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="7d130f78b9cc4bdea6062cbc70af6ba8">
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <header>
+    <div class="logo-area">
+      <div class="logo-icon">NX</div>
+      <div class="logo-text">NEXUS<span>PRO</span></div>
+    </div>
+    <nav class="main-nav">
+      <a href="#terminal" class="active">Торговый терминал</a>
+      <a href="#markets">Рынки</a>
+      <a href="#derivatives">Деривативы</a>
+      <a href="#earn">Earn & Staking</a>
+      <a href="#api">API Документация</a>
+    </nav>
+    <div class="header-actions">
+      <div class="balance-badge">
+        <span class="balance-label">Демо баланс USDT</span>
+        <span class="balance-value mono" id="header-balance">10,000.00</span>
+      </div>
+      <button class="btn btn-outline" id="reset-balance-btn" title="Сбросить демо-баланс">Сбросить</button>
+      <button class="btn" id="deposit-demo-btn">+ Пополнить</button>
+    </div>
+  </header>
+
+  <main class="terminal-container" id="terminal">
+    <section class="panel">
+      <div class="panel-header">
+        <span>Рыночные пары</span>
+        <span id="update-indicator" style="font-size: 10px; color: var(--success);">● Live API</span>
+      </div>
+      
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="market-search" placeholder="Поиск монет (BTC, ETH...)" aria-label="Поиск криптовалют">
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-filter="all">Все</button>
+        <button class="tab-btn" data-filter="fav">★ Избранное</button>
+        <button class="tab-btn" data-filter="layer1">Layer 1</button>
+        <button class="tab-btn" data-filter="defi">DeFi</button>
+      </div>
+
+      <div class="crypto-list" id="crypto-list-container">
+      </div>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="pair-header-bar">
+        <div class="pair-title">
+          <span id="active-pair-name">BTC / USDT</span>
+          <span class="crypto-price mono" id="active-pair-price" style="font-size: 18px;">$0.00</span>
+        </div>
+        <div class="pair-stats">
+          <div class="stat-group">
+            <span class="stat-label">24ч Изменение</span>
+            <span class="stat-val mono" id="active-pair-change">+0.00%</span>
+          </div>
+          <div class="stat-group">
+            <span class="stat-label">24ч Максимум</span>
+            <span class="stat-val mono" id="active-pair-high">$0.00</span>
+          </div>
+          <div class="stat-group">
+            <span class="stat-label">24ч Минимум</span>
+            <span class="stat-val mono" id="active-pair-low">$0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="timeframes">
+          <button class="tf-btn" data-tf="1H">1H</button>
+          <button class="tf-btn active" data-tf="1D">1D</button>
+          <button class="tf-btn" data-tf="1W">1W</button>
+          <button class="tf-btn" data-tf="1M">1M</button>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="cryptoChart"></canvas>
+        </div>
+      </div>
+
+      <div class="trade-box">
+        <div class="trade-side">
+          <div class="trade-side-title">
+            <span>Купить (Long)</span>
+            <span style="font-size: 11px; color: var(--muted);" id="max-buy-label">Доступно: 10,000 USDT</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="buy-price-input">Цена (USDT)</label>
+            <div class="input-with-unit">
+              <input type="number" id="buy-price-input" class="mono" step="0.01">
+              <span class="input-unit">USDT</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="buy-amount-input">Количество</label>
+            <div class="input-with-unit">
+              <input type="number" id="buy-amount-input" class="mono" step="0.001" placeholder="0.00">
+              <span class="input-unit" id="buy-unit-label">BTC</span>
+            </div>
+          </div>
+          <button class="btn-buy" id="execute-buy-btn">КУПИТЬ BTC</button>
+        </div>
+
+        <div class="trade-side">
+          <div class="trade-side-title">
+            <span>Продать (Short)</span>
+            <span style="font-size: 11px; color: var(--muted);" id="max-sell-label">Доступно: 0.00 BTC</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sell-price-input">Цена (USDT)</label>
+            <div class="input-with-unit">
+              <input type="number" id="sell-price-input" class="mono" step="0.01">
+              <span class="input-unit">USDT</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sell-amount-input">Количество</label>
+            <div class="input-with-unit">
+              <input type="number" id="sell-amount-input" class="mono" step="0.001" placeholder="0.00">
+              <span class="input-unit" id="sell-unit-label">BTC</span>
+            </div>
+          </div>
+          <button class="btn-sell" id="execute-sell-btn">ПРОДАТЬ BTC</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel order-book-panel">
+      <div class="panel-header">
+        <span>Стакан заявок</span>
+        <span>Глубина</span>
+      </div>
+
+      <div class="order-book asks" id="asks-container">
+        <div class="ob-header">
+          <span>Цена</span>
+          <span>Объём</span>
+          <span>Всего</span>
+        </div>
+      </div>
+
+      <div class="current-price-spread mono" id="spread-price-display">
+        $0.00
+      </div>
+
+      <div class="order-book bids" id="bids-container">
+      </div>
+    </section>
+  </main>
+
+  <section class="bottom-section">
+    <div class="panel">
+      <div class="panel-header">
+        <span>История ордеров и портфель активов</span>
+      </div>
+      <div class="portfolio-tabs">
+        <button class="tab-btn active" data-portfolio-tab="orders">Открытые позиции</button>
+        <button class="tab-btn" data-portfolio-tab="history">История сделок</button>
+        <button class="tab-btn" data-portfolio-tab="wallet">Балансы кошелька</button>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead id="portfolio-table-head">
+            <tr>
+              <th>Время</th>
+              <th>Пара</th>
+              <th>Тип</th>
+              <th>Цена исполнения</th>
+              <th>Количество</th>
+              <th>Статус</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+          <tbody id="orders-table-body">
+            <tr>
+              <td colspan="7" style="text-align: center; color: var(--muted); padding: 24px;">
+                Нет активных ордеров. Совершите сделку через торговую панель выше.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <footer>
+    <div class="api-status">
+      <div class="status-dot"></div>
+      <span>CoinGecko API Connected (Public Feed)</span>
+    </div>
+    <div>© 2025 NEXUS PRO Crypto Exchange. Professional Trading Environment.</div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
