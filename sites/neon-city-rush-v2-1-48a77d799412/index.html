@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEON CITY RUSH v2.1 — Performance Update</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="556ecd178b024e7197be440c6d133ed2">
+</head>
+<body>
+    <!-- Основной канвас игры -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Интерфейс (UI Overlay) -->
+    <div id="ui-container">
+        <!-- Главное Меню -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-content">
+                <h1 class="glitch-title" data-text="NEON CITY RUSH">NEON CITY RUSH</h1>
+                <p class="subtitle">v2.1 PERFORMANCE UPDATE • CYBERPUNK STREET RACING</p>
+                
+                <div class="menu-box">
+                    <div class="settings-group">
+                        <label for="graphics-select">Графический профиль:</label>
+                        <select id="graphics-select">
+                            <option value="low">LOW (Макс. FPS / Мобильные)</option>
+                            <option value="medium" selected>MEDIUM (Сбалансированный)</option>
+                            <option value="high">HIGH (Макс. качество / ПК)</option>
+                        </select>
+                    </div>
+                    <button id="start-btn" class="neon-btn primary">СТАРТ ГОНКИ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Игровой HUD -->
+        <div id="hud" class="screen">
+            <div class="hud-top">
+                <div class="hud-block speedometer">
+                    <span id="speed-val">0</span>
+                    <label>КМ/Ч</label>
+                </div>
+                <div class="hud-block race-info">
+                    <div class="info-row">КРУГ: <span id="lap-val">1</span>/3</div>
+                    <div class="info-row">ВРЕМЯ: <span id="time-val">00.00</span></div>
+                    <div class="info-row">ПОЗИЦИЯ: <span id="pos-val">1</span>/6</div>
+                </div>
+                <div class="hud-block">
+                    <div class="fps-counter">FPS: <span id="fps-val">60</span></div>
+                    <div class="fps-counter">Q: <span id="quality-val">MED</span></div>
+                </div>
+            </div>
+
+            <!-- Нитро полоса -->
+            <div class="nitro-container">
+                <div class="nitro-label">НИТРО (SHIFT / КНОПКА)</div>
+                <div class="nitro-bar-bg">
+                    <div id="nitro-fill"></div>
+                </div>
+            </div>
+
+            <!-- Радар / Мини-карта -->
+            <div class="radar-container">
+                <canvas id="radar-canvas" width="120" height="120"></canvas>
+            </div>
+
+            <!-- Мобильное сенсорное управление -->
+            <div id="touch-controls">
+                <div class="touch-group left">
+                    <button id="btn-left" class="touch-btn" aria-label="Влево">◀</button>
+                    <button id="btn-right" class="touch-btn" aria-label="Вправо">▶</button>
+                </div>
+                <div class="touch-group right">
+                    <button id="btn-nitro" class="touch-btn nitro">NITRO</button>
+                    <button id="btn-brake" class="touch-btn brake">ТОРМОЗ</button>
+                    <button id="btn-gas" class="touch-btn gas">ГАЗ</button>
+                </div>
+            </div>
+
+            <!-- Пауза кнопка -->
+            <button id="pause-btn" class="pause-icon-btn" aria-label="Пауза">⏸</button>
+        </div>
+
+        <!-- Меню Паузы -->
+        <div id="pause-menu" class="screen">
+            <div class="menu-content">
+                <h2>ПАУЗА</h2>
+                <div class="menu-box">
+                    <button id="resume-btn" class="neon-btn primary">ПРОДОЛЖИТЬ</button>
+                    <button id="restart-from-pause-btn" class="neon-btn">ПЕРЕЗАПУСТИТЬ</button>
+                    <button id="quit-btn" class="neon-btn danger">В МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран Итога Гонки (Game Over / Win) -->
+        <div id="gameover-menu" class="screen">
+            <div class="menu-content">
+                <h2 id="go-title">ГОНКА ЗАВЕРШЕНА</h2>
+                <p id="go-subtitle" class="subtitle">Время: 00:00</p>
+                <div class="menu-box">
+                    <button id="restart-btn" class="neon-btn primary">ИГРАТЬ СНОВА</button>
+                    <button id="menu-return-btn" class="neon-btn">В ГЛАВНОЕ МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключение Three.js через HTTPS CDN с резервной обработкой -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        if (typeof THREE === 'undefined') {
+            document.body.innerHTML = '<div style="color:#FF007F;font-family:sans-serif;padding:40px;text-align:center;"><h1>Ошибка загрузки Three.js</h1><p>Проверьте интернет-соединение или доступность CDN.</p></div>';
+        }
+    </script>
+    <!-- Основной игровой движок v2.1 -->
+    <script src="js/game.js"></script>
+</body>
+</html>
