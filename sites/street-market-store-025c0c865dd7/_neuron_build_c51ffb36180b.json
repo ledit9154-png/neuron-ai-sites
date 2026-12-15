@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "c51ffb36180b4a9584938cbe231a37c9",
+  "project": "street-market-store",
+  "created_at": "2026-12-15T12:45:57.686700+00:00",
+  "files_sha256": {
+    "index.html": "7be24d62552617b188662ce04183f858877ba1ed58fabf6cd43188fd6efbadb8",
+    "css/style.css": "65ebb7b618b52e25fcf2c82c5b6f8938da8d8d6fcb14e329d97e3530043a094d",
+    "js/app.js": "34f517d41c2d6dea78241a08d3ce0e9a8fea058d9b216c034fdd14ac33239c93",
+    "README.md": "e4bf5636ab6be099ba6681893335525bb59324cee8c9c4acd5e41e3c35052c86"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}

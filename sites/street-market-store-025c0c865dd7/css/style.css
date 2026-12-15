@@ -1,0 +1,77 @@
+:root {
+    --bg: #F7F4EF;
+    --surface: #FFFFFF;
+    --surface-alt: #EEE8DE;
+    --primary: #173F35;
+    --secondary: #D8A65B;
+    --accent: #B85C38;
+    --text: #202923;
+    --muted: #777C73;
+    --radius: 14px;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-syne {
+    font-family: 'Syne', sans-serif;
+}
+
+.glass-nav {
+    background: rgba(247, 244, 239, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.product-card {
+    border-radius: var(--radius);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 35px -10px rgba(23, 63, 53, 0.12);
+}
+
+/* Enhanced Keyboard Focus Styles */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+    outline: 3px solid #FF7043 !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 0 0 4px rgba(255, 112, 67, 0.25) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--surface-alt);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

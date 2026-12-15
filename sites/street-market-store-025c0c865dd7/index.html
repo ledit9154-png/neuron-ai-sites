@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STREET MARKET — Премиальный уличный маркетплейс</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#142B45',
+                        orange: '#FF7043',
+                        ice: '#E8F1F8',
+                        bg: '#F7F4EF',
+                        surface: '#FFFFFF',
+                        'surface-alt': '#EEE8DE',
+                        primary: '#173F35',
+                        secondary: '#D8A65B',
+                        accent: '#B85C38',
+                        bodytext: '#202923',
+                        muted: '#777C73'
+                    },
+                    fontFamily: {
+                        syne: ['Syne', 'sans-serif'],
+                        sans: ['DM Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid #FF7043; outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(255, 112, 67, 0.25);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="c51ffb36180b4a9584938cbe231a37c9">
+</head>
+<body class="antialiased selection:bg-orange selection:text-white">
+
+    <!-- TOP NOTIFICATION BAR -->
+    <div class="bg-primary text-ice text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        ⚡ Сезонный дроп Street Market '25 уже доступен. Бесплатная доставка от 15 000 ₽.
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 glass-nav border-b border-[#EEE8DE] transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#catalog" class="flex items-center gap-2 group rounded-xl p-1">
+                <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white font-syne font-bold text-xl group-hover:bg-accent transition-colors">
+                    S
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-syne font-extrabold text-xl tracking-tight text-primary">STREET MARKET</span>
+                    <span class="text-[10px] text-muted tracking-widest uppercase font-semibold">Premium Urbanwear</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav aria-label="Основная навигация" class="hidden md:flex items-center gap-8 text-sm font-medium text-bodytext">
+                <a href="#catalog" class="hover:text-accent transition-colors">Каталог</a>
+                <a href="#drops" class="hover:text-accent transition-colors">Эксклюзивы</a>
+                <a href="#brands" class="hover:text-accent transition-colors">Бренды</a>
+                <a href="#about" class="hover:text-accent transition-colors">О нас</a>
+            </nav>
+
+            <!-- Actions (Search, Wishlist, Cart) -->
+            <div class="flex items-center gap-3">
+                <!-- Search Trigger -->
+                <button id="search-toggle" aria-label="Поиск по каталогу" class="w-10 h-10 rounded-xl bg-surface border border-surface-alt flex items-center justify-center text-bodytext hover:border-primary transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </button>
+
+                <!-- Wishlist Button -->
+                <button id="wishlist-btn" aria-label="Избранное" class="relative w-10 h-10 rounded-xl bg-surface border border-surface-alt flex items-center justify-center text-bodytext hover:border-primary transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                    <span id="wishlist-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-accent text-white text-[11px] font-bold flex items-center justify-center hidden">0</span>
+                </button>
+
+                <!-- Cart Button -->
+                <button id="cart-btn" aria-label="Корзина" class="relative flex items-center gap-2 px-4 h-10 rounded-xl bg-primary text-white font-medium hover:bg-opacity-90 transition-all shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <span class="hidden sm:inline text-sm">Корзина</span>
+                    <span id="cart-badge" class="ml-1 px-1.5 py-0.5 rounded-md bg-orange text-white text-xs font-bold">0</span>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-toggle" aria-label="Меню" class="md:hidden w-10 h-10 rounded-xl bg-surface border border-surface-alt flex items-center justify-center text-bodytext">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- SEARCH OVERLAY DROPDOWN -->
+        <div id="search-dropdown" class="absolute top-full left-0 w-full bg-surface border-b border-surface-alt shadow-xl py-4 px-6 hidden transition-all">
+            <div class="max-w-3xl mx-auto flex items-center gap-3">
+                <svg class="w-6 h-6 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input type="text" id="live-search-input" aria-label="Живой поиск по каталогу" placeholder="Введите название кроссовок, худи или бренда..." class="w-full bg-transparent text-lg text-bodytext placeholder-muted focus:outline-none">
+                <button id="search-close" class="text-xs font-bold uppercase tracking-wider text-muted hover:text-accent px-2 py-1 rounded">Закрыть</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU DRAWER -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden justify-end flex">
+        <div class="w-80 bg-surface h-full shadow-2xl p-6 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-surface-alt">
+                    <span class="font-syne font-bold text-xl text-primary">Меню</span>
+                    <button id="mobile-menu-close" aria-label="Закрыть меню" class="w-9 h-9 rounded-lg bg-surface-alt flex items-center justify-center text-bodytext font-bold">✕</button>
+                </div>
+                <nav aria-label="Мобильная навигация" class="flex flex-col gap-4 mt-6 text-lg font-medium text-bodytext">
+                    <a href="#catalog" class="mobile-nav-link hover:text-accent">Каталог товаров</a>
+                    <a href="#drops" class="mobile-nav-link hover:text-accent">Эксклюзивные дропы</a>
+                    <a href="#brands" class="mobile-nav-link hover:text-accent">Бренды</a>
+                    <a href="#about" class="mobile-nav-link hover:text-accent">О концепции</a>
+                </nav>
+            </div>
+            <div class="pt-6 border-t border-surface-alt text-sm text-muted">
+                <p>Street Market Store © 2025</p>
+                <p class="mt-1">Аутентичный уличный стиль</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-32 overflow-hidden bg-gradient-to-b from-[#EEE8DE] to-[#F7F4EF]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-surface-alt text-primary text-xs font-bold tracking-wider uppercase shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-orange animate-pulse"></span>
+                        Новая коллекция SS'25
+                    </div>
+                    <h1 class="font-syne font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-primary leading-[1.08]">
+                        УРБАНАЙЗЕР ТВОЕГО <span class="text-accent underline decoration-orange/40 decoration-wavy">СТИЛЯ</span>.
+                    </h1>
+                    <p class="text-lg text-muted max-w-xl font-normal leading-relaxed">
+                        Эксклюзивные релизы кроссовок, лимитированная одежда и технологичные аксессуары от ведущих мировых и андеграундных брендов.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#catalog" class="px-8 py-4 rounded-xl bg-primary text-white font-semibold text-base hover:bg-accent transition-all shadow-lg shadow-primary/20 flex items-center gap-3">
+                            Смотреть каталог
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                        <a href="#drops" class="px-8 py-4 rounded-xl bg-surface border border-surface-alt text-primary font-semibold text-base hover:border-primary transition-all">
+                            Узнать о дропе
+                        </a>
+                    </div>
+                    
+                    <!-- Stats / Trust bar -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-surface-alt mt-8">
+                        <div>
+                            <p class="font-syne font-bold text-2xl text-primary">100%</p>
+                            <p class="text-xs text-muted mt-0.5">Оригинальные бренды</p>
+                        </div>
+                        <div>
+                            <p class="font-syne font-bold text-2xl text-primary">24/7</p>
+                            <p class="text-xs text-muted mt-0.5">Быстрая доставка</p>
+                        </div>
+                        <div>
+                            <p class="font-syne font-bold text-2xl text-primary">500+</p>
+                            <p class="text-xs text-muted mt-0.5">Редких релизов</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Featured Image -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-surface border-4 border-white aspect-[4/5]">
+                        <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=80" alt="Nike x Off-White Air Force 1" class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
+                            <span class="text-xs font-bold uppercase tracking-wider text-orange">Лимитированный релиз</span>
+                            <h3 class="font-syne font-bold text-2xl mt-1">Nike Air Force 1 Low 'Off-White'</h3>
+                            <p class="text-sm text-ice/80 mt-1">Эксклюзивная поставка • Размеры US 8-12</p>
+                            <div class="mt-4 flex items-center justify-between">
+                                <span class="font-syne font-bold text-xl text-secondary">28 900 ₽</span>
+                                <button onclick="quickAddHero()" class="px-4 py-2 bg-accent hover:bg-orange text-white text-xs font-bold uppercase tracking-wider rounded-lg transition-colors">
+                                    Купить сейчас
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-surface p-4 rounded-2xl shadow-xl border border-surface-alt hidden sm:flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-orange/10 flex items-center justify-center text-orange font-bold text-xl">🔥</div>
+                        <div>
+                            <p class="text-xs text-muted">Популярность</p>
+                            <p class="font-syne font-bold text-sm text-primary">Топ продаж недели</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND TICKER -->
+    <div class="bg-primary text-white py-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-around items-center gap-8 opacity-80 text-lg font-syne font-bold tracking-widest uppercase">
+            <span>NIKE LAB</span>
+            <span>✦</span>
+            <span>OFF-WHITE</span>
+            <span>✦</span>
+            <span>STÜSSY</span>
+            <span>✦</span>
+            <span>ARC'TERYX</span>
+            <span>✦</span>
+            <span>SUPREME</span>
+            <span>✦</span>
+            <span>CARHARTT WIP</span>
+        </div>
+    </div>
+
+    <!-- MAIN CATALOG & FILTERS SECTION -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-surface-alt gap-4">
+            <div>
+                <span class="text-xs font-bold text-accent uppercase tracking-widest">Ассортимент</span>
+                <h2 class="font-syne font-extrabold text-3xl sm:text-4xl text-primary mt-1">КАТАЛОГ ТОВАРОВ</h2>
+            </div>
+            
+            <!-- Category Tabs & Sort -->
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center bg-surface p-1 rounded-xl border border-surface-alt">
+                    <button class="cat-tab px-4 py-2 rounded-lg text-sm font-semibold bg-primary text-white transition-all" data-category="all">Все</button>
+                    <button class="cat-tab px-4 py-2 rounded-lg text-sm font-semibold text-bodytext hover:text-primary transition-all" data-category="sneakers">Кроссовки</button>
+                    <button class="cat-tab px-4 py-2 rounded-lg text-sm font-semibold text-bodytext hover:text-primary transition-all" data-category="clothing">Одежда</button>
+                    <button class="cat-tab px-4 py-2 rounded-lg text-sm font-semibold text-bodytext hover:text-primary transition-all" data-category="accessories">Аксессуары</button>
+                </div>
+                
+                <select id="sort-select" aria-label="Сортировка товаров" class="bg-surface border border-surface-alt text-bodytext text-sm font-medium rounded-xl px-4 py-2.5 focus:outline-none focus:border-primary">
+                    <option value="default">Сортировка: Популярные</option>
+                    <option value="price-asc">Цена: По возрастанию</option>
+                    <option value="price-desc">Цена: По убыванию</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- PRODUCTS GRID (Flexbox/Grid robust responsive setup) -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
+            <!-- Populated via app.js -->
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div id="empty-state" class="hidden text-center py-20">
+            <div class="w-16 h-16 bg-surface-alt rounded-2xl mx-auto flex items-center justify-center text-3xl mb-4">🔍</div>
+            <h3 class="font-syne font-bold text-xl text-primary">Товары не найдены</h3>
+            <p class="text-muted text-sm mt-1">Попробуйте изменить параметры поиска или фильтрации.</p>
+            <button onclick="resetFilters()" class="mt-4 px-6 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-accent transition-all">Сбросить фильтры</button>
+        </div>
+    </main>
+
+    <!-- BANNER DROPS SECTION -->
+    <section id="drops" class="bg-surface border-y border-surface-alt py-16 my-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <span class="px-3 py-1 bg-orange/10 text-orange font-bold text-xs uppercase tracking-wider rounded-full">Закрытый дроп</span>
+                    <h2 class="font-syne font-extrabold text-3xl sm:text-5xl text-primary leading-tight">
+                        STREET MARKET x ARC'TERYX COLLAB
+                    </h2>
+                    <p class="text-muted leading-relaxed">
+                        Эксклюзивная капсульная коллекция технологичной верхней одежды и рюкзаков для городской среды. Количество ограничено.
+                    </p>
+                    <div class="flex items-center gap-6 pt-2">
+                        <div>
+                            <p class="font-syne font-bold text-2xl text-primary" id="countdown-timer">02 : 14 : 45 : 12</p>
+                            <p class="text-xs text-muted uppercase tracking-wider mt-1">До начала продаж</p>
+                        </div>
+                    </div>
+                    <form onsubmit="handleDropSubscribe(event)" class="flex gap-2 max-w-md pt-2">
+                        <label for="drop-email-input" class="sr-only">Ваш Email для раннего доступа</label>
+                        <input id="drop-email-input" type="email" required placeholder="Ваш Email для раннего доступа" class="flex-1 bg-bg border border-surface-alt px-4 py-3 rounded-xl text-sm focus:outline-none focus:border-primary">
+                        <button type="submit" class="px-6 py-3 bg-primary text-white text-sm font-bold rounded-xl hover:bg-accent transition-all">Участвовать</button>
+                    </form>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=600&q=80" alt="Arc'teryx Drop" class="rounded-2xl object-cover h-64 w-full shadow-md">
+                    <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80" alt="Techwear Jacket" class="rounded-2xl object-cover h-64 w-full shadow-md mt-8">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRANDS LISTING -->
+    <section id="brands" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold text-accent uppercase tracking-widest">Партнеры</span>
+            <h2 class="font-syne font-extrabold text-3xl text-primary mt-1">МИРОВЫЕ БРЕНДЫ В МАРКЕТЕ</h2>
+            <p class="text-muted text-sm mt-2">Только прямые поставки от официальных дистрибьюторов и коллекционеров.</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div class="bg-surface p-6 rounded-2xl border border-surface-alt text-center font-syne font-bold text-primary hover:border-accent transition-all">NIKE</div>
+            <div class="bg-surface p-6 rounded-2xl border border-surface-alt text-center font-syne font-bold text-primary hover:border-accent transition-all">OFF-WHITE</div>
+            <div class="bg-surface p-6 rounded-2xl border border-surface-alt text-center font-syne font-bold text-primary hover:border-accent transition-all">STÜSSY</div>
+            <div class="bg-surface p-6 rounded-2xl border border-surface-alt text-center font-syne font-bold text-primary hover:border-accent transition-all">ARC'TERYX</div>
+            <div class="bg-surface p-6 rounded-2xl border border-surface-alt text-center font-syne font-bold text-primary hover:border-accent transition-all">SUPREME</div>
+            <div class="bg-surface p-6 rounded-2xl border border-surface-alt text-center font-syne font-bold text-primary hover:border-accent transition-all">CARHARTT</div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="bg-[#173F35] text-white py-20 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+            <h2 class="font-syne font-extrabold text-3xl sm:text-4xl text-ice">КУЛЬТУРА УЛИЧНОЙ МОДЫ БЕЗ КОМПРОМИССОВ</h2>
+            <p class="text-ice/80 mt-4 leading-relaxed">
+                STREET MARKET создан энтузиастами для тех, кто понимает ценность аутентичных кроссовок и уникального дизайна. Мы проверяем каждый товар вручную, гарантируя абсолютное качество и подлинность.
+            </p>
+            <div class="mt-8 flex justify-center gap-4">
+                <a href="#catalog" class="px-8 py-3.5 bg-orange text-white font-bold rounded-xl hover:bg-opacity-90 transition-all">Перейти к покупкам</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CART SIDEBAR DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden justify-end flex">
+        <div class="w-full max-w-md bg-surface h-full shadow-2xl flex flex-col justify-between p-6">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-surface-alt">
+                    <div class="flex items-center gap-3">
+                        <h3 class="font-syne font-bold text-xl text-primary">Ваша корзина</h3>
+                        <span id="cart-count-badge" class="px-2.5 py-0.5 rounded-full bg-primary text-white text-xs font-bold">0</span>
+                    </div>
+                    <button id="cart-close" aria-label="Закрыть корзину" class="w-9 h-9 rounded-lg bg-surface-alt flex items-center justify-center text-bodytext font-bold hover:bg-primary hover:text-white transition-all">✕</button>
+                </div>
+                
+                <div id="cart-items-container" class="mt-6 space-y-4 max-h-[calc(100vh-280px)] overflow-y-auto pr-1">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-surface-alt">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-muted font-medium">Итого к оплате:</span>
+                    <span id="cart-total-price" class="font-syne font-extrabold text-2xl text-primary">0 ₽</span>
+                </div>
+                <button onclick="checkout()" id="checkout-btn" class="w-full py-4 bg-primary text-white font-bold rounded-xl hover:bg-accent transition-all shadow-lg shadow-primary/25 flex items-center justify-center gap-2">
+                    Оформить заказ
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WISHLIST SIDEBAR DRAWER -->
+    <div id="wishlist-drawer" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden justify-end flex">
+        <div class="w-full max-w-md bg-surface h-full shadow-2xl flex flex-col justify-between p-6">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-surface-alt">
+                    <h3 class="font-syne font-bold text-xl text-primary">Избранные товары</h3>
+                    <button id="wishlist-close" aria-label="Закрыть избранное" class="w-9 h-9 rounded-lg bg-surface-alt flex items-center justify-center text-bodytext font-bold hover:bg-primary hover:text-white transition-all">✕</button>
+                </div>
+                <div id="wishlist-items-container" class="mt-6 space-y-4 max-h-[calc(100vh-200px)] overflow-y-auto pr-1">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface border-t border-surface-alt pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-surface-alt">
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-syne font-bold">S</div>
+                        <span class="font-syne font-bold text-lg text-primary">STREET MARKET</span>
+                    </div>
+                    <p class="text-sm text-muted">Премиальный маркетплейс уличной моды и эксклюзивных кроссовок.</p>
+                </div>
+                <div>
+                    <h4 class="font-syne font-bold text-primary mb-4">Каталог</h4>
+                    <ul class="space-y-2 text-sm text-muted">
+                        <li><a href="#catalog" class="hover:text-accent">Кроссовки</a></li>
+                        <li><a href="#catalog" class="hover:text-accent">Худи и свитшоты</a></li>
+                        <li><a href="#catalog" class="hover:text-accent">Верхняя одежда</a></li>
+                        <li><a href="#catalog" class="hover:text-accent">Аксессуары</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-syne font-bold text-primary mb-4">Информация</h4>
+                    <ul class="space-y-2 text-sm text-muted">
+                        <li><a href="#about" class="hover:text-accent">Доставка и оплата</a></li>
+                        <li><a href="#about" class="hover:text-accent">Гарантия подлинности</a></li>
+                        <li><a href="#about" class="hover:text-accent">Возврат и обмен</a></li>
+                        <li><a href="#about" class="hover:text-accent">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-syne font-bold text-primary mb-4">Контакты</h4>
+                    <p class="text-sm text-muted">Москва, Петровка 15/1</p>
+                    <p class="text-sm text-muted mt-2"><a href="mailto:support@streetmarket.store" class="hover:text-accent">support@streetmarket.store</a></p>
+                    <p class="text-sm font-bold text-primary mt-2"><a href="tel:88005553535" class="hover:text-accent">8 (800) 555-35-35</a></p>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-muted">
+                <p>© 2025 STREET MARKET. Все права защищены.</p>
+                <div class="flex gap-6 mt-4 sm:mt-0">
+                    <a href="#about" class="hover:text-accent">Политика конфиденциальности</a>
+                    <a href="#about" class="hover:text-accent">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script src="js/app.js"></script>
+</body>
+</html>
