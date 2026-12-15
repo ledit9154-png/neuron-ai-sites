@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "f0ec08f457ad4a2f8662800af1eebaea",
+  "project": "novatech-electronics-store",
+  "created_at": "2026-12-15T18:30:28.937816+00:00",
+  "files_sha256": {
+    "index.html": "37bbe630afd6cdd3f49f7fe3f0e3db5590ca3e5db6c40e771f45b8924d55e204",
+    "css/style.css": "86a3cfe5fb4afc1c5dbd508a679ccf8ee6793f8fbf08e6e4029d4b62f791a481",
+    "js/app.js": "3e1581f1c810eedce11dd6debabf2f827e5338a0b0a4fadea28c98700703cdc0",
+    "README.md": "aca721bd41df2404e91633b64e8f122b08ad60fed579a52c7612a16a72d01653"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
