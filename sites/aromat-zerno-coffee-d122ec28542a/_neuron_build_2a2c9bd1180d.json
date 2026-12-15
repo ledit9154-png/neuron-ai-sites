@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "2a2c9bd1180d46b9b12d5e0c0e65481a",
+  "project": "aromat-zerno-coffee",
+  "created_at": "2026-12-15T13:29:39.939713+00:00",
+  "files_sha256": {
+    "index.html": "66f9a4c76e8d8d0cd32ed5908f5ceb7660871811d85f64eeba2dbf83abe926a8",
+    "css/style.css": "076ef11ca5fe26a9ff2ea7d504c716a29e1388489b33eac3a94a9085ca8a278a",
+    "js/app.js": "ccb25a285dc5b30ad80a36bfb61cd38599bb4311aace77b711da1b04e57c044a",
+    "README.md": "0a1e219d0f919cb1904cf5b8fd74c115751dde84b48fd04d4128733537c0da5f"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}

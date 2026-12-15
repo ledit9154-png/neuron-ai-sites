@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аромат Зерна — Свежеобжаренный кофе</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid var(--primary); outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="2a2c9bd1180d46b9b12d5e0c0e65481a">
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container header__container">
+            <a href="#header" class="logo">Аромат Зерна</a>
+            <nav class="nav" id="nav" aria-label="Основная навигация">
+                <ul class="nav__list">
+                    <li><a href="#catalog" class="nav__link">Каталог</a></li>
+                    <li><a href="#about" class="nav__link">О нас</a></li>
+                    <li><a href="#delivery" class="nav__link">Доставка</a></li>
+                    <li><a href="#contacts" class="nav__link">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <button class="cart-btn" id="cartBtn" aria-label="Корзина">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="burger-btn" id="burgerBtn" aria-label="Меню" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero__container">
+                <div class="hero__content">
+                    <span class="hero__tag">100% Арабика</span>
+                    <h1 class="hero__title">Искусство обжарки лучшего кофе</h1>
+                    <p class="hero__text">Свежие зерна со всего мира, обжаренные по специальной технологии для истинных ценителей насыщенного вкуса и аромата.</p>
+                    <a href="#catalog" class="btn btn--primary">Выбрать кофе</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="catalog section" id="catalog">
+            <div class="container">
+                <div class="section__header">
+                    <h2 class="section__title">Наш каталог</h2>
+                    <p class="section__subtitle">Выберите свой идеальный сорт из свежего урожая</p>
+                </div>
+                <div class="catalog__grid" id="catalogGrid">
+                    <!-- Динамически заполняется через JS -->
+                </div>
+            </div>
+        </section>
+
+        <section class="about section" id="about">
+            <div class="container about__container">
+                <div class="about__content">
+                    <h2 class="section__title">Почему выбирают нас</h2>
+                    <p class="about__text">Мы тщательно отбираем зеленые зерна на плантациях Южной Америки, Африки и Азии. Каждая партия обжаривается на профессиональном ростере перед отправкой покупателю, чтобы вы могли прочувствовать всю палитру вкуса.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <h3>Свежая обжарка</h3>
+                            <p>Обжариваем зерна небольшими партиями каждую неделю.</p>
+                        </div>
+                        <div class="feature">
+                            <h3>Контроль качества</h3>
+                            <p>Проверяем каждый мешок и отбираем только лучшие зерна.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="delivery section" id="delivery">
+            <div class="container">
+                <div class="section__header">
+                    <h2 class="section__title">Оплата и доставка</h2>
+                    <p class="section__subtitle">Быстро и бережно доставим ваш заказ</p>
+                </div>
+                <div class="delivery__grid">
+                    <div class="delivery__card">
+                        <h3>Курьерская доставка</h3>
+                        <p>До двери в удобное для вас время. Бесплатно при заказе от 3000 ₽.</p>
+                    </div>
+                    <div class="delivery__card">
+                        <h3>Пункты выдачи</h3>
+                        <p>Более 5000 пунктов выдачи заказов по всей стране.</p>
+                    </div>
+                    <div class="delivery__card">
+                        <h3>Удобная оплата</h3>
+                        <p>Оплата банковской картой онлайн или при получении.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contacts">
+        <div class="container footer__container">
+            <div class="footer__col">
+                <a href="#header" class="logo">Аромат Зерна</a>
+                <p class="footer__text">Свежеобжаренный кофе для вашего дома и офиса.</p>
+            </div>
+            <div class="footer__col">
+                <h4>Контакты</h4>
+                <p>Телефон: <a href="tel:+78005553535">+7 (800) 555-35-35</a></p>
+                <p>Email: <a href="mailto:order@aromatzerno.ru">order@aromatzerno.ru</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно корзины -->
+    <div class="modal" id="cartModal" aria-hidden="true">
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>Ваша корзина</h3>
+                <button class="modal__close" id="closeModal" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="modal__body" id="cartItems">
+                <!-- Список товаров в корзине -->
+            </div>
+            <div class="modal__footer">
+                <div class="cart__total">
+                    <span>Итого:</span>
+                    <strong id="cartTotal">0 ₽</strong>
+                </div>
+                <button class="btn btn--primary btn--full" id="checkoutBtn">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомление о добавлении в корзину -->
+    <div class="toast" id="toast" aria-live="polite">Товар добавлен в корзину</div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
