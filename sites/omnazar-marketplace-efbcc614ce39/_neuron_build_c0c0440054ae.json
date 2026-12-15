@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "c0c0440054ae4b898f4d98fb21ac7bcf",
+  "project": "omnazar-marketplace",
+  "created_at": "2026-12-15T19:24:05.618285+00:00",
+  "files_sha256": {
+    "index.html": "80b1b4181ae7584068295b22ec3efb01d817ca30cc08ef1824652844ffad878c",
+    "css/style.css": "390393e48b3b1a1a9103271389b88e8d6baaa5abb4ddf856b58de9737633a855",
+    "js/app.js": "6505db0d8af859ce10189536ce631ae62ec1469c9fd4c704c76875862bd543aa",
+    "README.md": "f6fe5d03e8640c86abeccfa9a368d02cf5094eba7807f9785b78f1227555c725"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}

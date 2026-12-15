@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОмНазар — Главный сайт объявлений: товары, авто, работа, недвижимость</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Подключаем шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&display=swap" rel="stylesheet">
+    <!-- GSAP 3 для анимаций -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="c0c0440054ae4b898f4d98fb21ac7bcf">
+</head>
+<body>
+    <!-- Верхняя панель навигации -->
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="header-left">
+                <button class="city-selector" id="citySelectorBtn" aria-label="Выбрать город">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span id="currentCity">Москва</span>
+                </button>
+                <nav class="desktop-nav">
+                    <a href="#categories">Категории</a>
+                    <a href="#feed">Рекомендации</a>
+                    <a href="#delivery">Доставка</a>
+                    <a href="#business">Бизнесу</a>
+                </nav>
+            </div>
+            <div class="header-right">
+                <button class="nav-icon-btn" id="favoritesBtn" title="Избранное" aria-label="Избранное">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="badge" id="favoritesCount">0</span>
+                </button>
+                <button class="nav-icon-btn" id="messagesBtn" title="Сообщения" aria-label="Сообщения">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    <span class="badge">2</span>
+                </button>
+                <button class="nav-icon-btn" id="cartBtn" title="Корзина заказов" aria-label="Корзина заказов">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+                <button class="btn-primary" id="createAdBtn">
+                    <span>Разместить объявление</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero-секция с поиском и футуристическим фоном -->
+    <section class="hero-section">
+        <div class="hero-bg-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">Future Marketplace 3.0</div>
+            <h1 class="hero-title">Найдите всё нужное в один клик</h1>
+            <p class="hero-subtitle">Миллионы актуальных объявлений от частных лиц и проверенных магазинов</p>
+            
+            <!-- Поисковая панель -->
+            <div class="search-box">
+                <div class="search-input-wrap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="searchInput" placeholder="Что вы ищете? Например, iPhone 15 Pro, квартира...">
+                </div>
+                <div class="search-category-select">
+                    <select id="categorySelect" aria-label="Выбрать категорию для поиска">
+                        <option value="all">Все категории</option>
+                        <option value="electronics">Электроника</option>
+                        <option value="auto">Автомобили</option>
+                        <option value="realty">Недвижимость</option>
+                        <option value="services">Услуги</option>
+                        <option value="hobby">Хобби и отдых</option>
+                        <option value="home">Для дома и дачи</option>
+                    </select>
+                </div>
+                <button class="btn-search" id="searchBtn">Найти</button>
+            </div>
+
+            <!-- Быстрые тэги -->
+            <div class="popular-tags">
+                <span class="tags-label">Часто ищут:</span>
+                <button class="tag-chip" data-tag="iPhone">iPhone</button>
+                <button class="tag-chip" data-tag="Квартира">Квартира в аренду</button>
+                <button class="tag-chip" data-tag="Автомобиль">Автомобили с пробегом</button>
+                <button class="tag-chip" data-tag="PlayStation">PlayStation 5</button>
+                <button class="tag-chip" data-tag="Велосипед">Горный велосипед</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция категорий -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Популярные категории</h2>
+                <p>Исследуйте разделы с проверенными предложениями</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" data-category="electronics">
+                    <div class="cat-icon" style="background: #E8F4FF; color: #397BFF;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                    </div>
+                    <h3>Электроника</h3>
+                    <p>Смартфоны, ноутбуки, гаджеты</p>
+                </div>
+                <div class="category-card" data-category="auto">
+                    <div class="cat-icon" style="background: #FFF2E8; color: #FF6600;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14v-5H5v5zM3 12l2-6h14l2 6M5 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm14 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"></path></svg>
+                    </div>
+                    <h3>Автомобили</h3>
+                    <p>Легковые, грузовые, запчасти</p>
+                </div>
+                <div class="category-card" data-category="realty">
+                    <div class="cat-icon" style="background: #EAF9F5; color: #173F35;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    </div>
+                    <h3>Недвижимость</h3>
+                    <p>Квартиры, дома, участки</p>
+                </div>
+                <div class="category-card" data-category="services">
+                    <div class="cat-icon" style="background: #FDF4E7; color: #D8A65B;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                    </div>
+                    <h3>Услуги</h3>
+                    <p>Ремонт, IT, красота, репетиторы</p>
+                </div>
+                <div class="category-card" data-category="hobby">
+                    <div class="cat-icon" style="background: #F4EBF8; color: #9B51E0;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                    </div>
+                    <h3>Хобби и отдых</h3>
+                    <p>Спорт, музыка, книги, игры</p>
+                </div>
+                <div class="category-card" data-category="home">
+                    <div class="cat-icon" style="background: #E8F8F5; color: #00B589;">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                    </div>
+                    <h3>Для дома и дачи</h3>
+                    <p>Мебель, посуда, растения</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Лента товаров и рекомендаций -->
+    <section class="feed-section" id="feed">
+        <div class="container">
+            <div class="feed-header-wrap">
+                <h2>Рекомендации для вас</h2>
+                <div class="sort-filter-bar">
+                    <div class="filter-tabs">
+                        <button class="tab-btn active" data-filter="all">Все</button>
+                        <button class="tab-btn" data-filter="private">Частные лица</button>
+                        <button class="tab-btn" data-filter="company">Магазины</button>
+                    </div>
+                    <div class="sort-dropdown">
+                        <select id="sortSelect" aria-label="Сортировка объявлений">
+                            <option value="default">По умолчанию</option>
+                            <option value="price-asc">Сначала дешевле</option>
+                            <option value="price-desc">Сначала дороже</option>
+                            <option value="date">По дате публикации</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сетка карточек товаров -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Карточки будут динамически генерироваться через JS -->
+            </div>
+
+            <div class="load-more-wrap">
+                <button class="btn-secondary" id="loadMoreBtn">Загрузить еще объявления</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Промо-секция безопасной сделки и доставки -->
+    <section class="promo-banner-section" id="delivery">
+        <div class="container">
+            <div class="promo-card">
+                <div class="promo-text">
+                    <span class="badge-tag">Безопасная сделка</span>
+                    <h2>ОмНазар Доставка с защитой платежа</h2>
+                    <p>Покупайте товары из других городов с гарантией возврата средств. Деньги перечисляются продавцу только после того, как вы осмотрели товар в пункте выдачи.</p>
+                    <div class="promo-features">
+                        <div class="feature-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span>Проверка при получении 15 минут</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span>Бесплатный возврат</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span>Страховка отправления</span>
+                        </div>
+                    </div>
+                    <button class="btn-accent" id="learnMoreDelivery">Узнать подробнее</button>
+                </div>
+                <div class="promo-image">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="Доставка товаров" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Бизнес-инструменты -->
+    <section class="business-section" id="business">
+        <div class="container">
+            <div class="business-grid">
+                <div class="business-box">
+                    <h3>Для профессиональных продавцов</h3>
+                    <p>Откройте свой онлайн-магазин на ОмНазар, загружайте тысячи товаров по API и получайте мощную аналитику продаж.</p>
+                    <button class="btn-outline" id="openShopBtn">Создать магазин</button>
+                </div>
+                <div class="business-box">
+                    <h3>Продвижение объявлений</h3>
+                    <p>Увеличьте просмотры в 5 раз с помощью турбо-продаж, выделения цветом и премиум-размещения в ленте.</p>
+                    <button class="btn-outline" id="boostAdsBtn">Узнать о тарифах</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="#" class="footer-logo">ОмНазар</a>
+                <p>© 2026 ООО «ОмНазар Трейд». Все права защищены.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Telegram">tg</a>
+                    <a href="#" aria-label="VK">vk</a>
+                    <a href="#" aria-label="YouTube">yt</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Популярные разделы</h4>
+                <a href="#">Электроника</a>
+                <a href="#">Автомобили</a>
+                <a href="#">Недвижимость</a>
+                <a href="#">Услуги</a>
+            </div>
+            <div class="footer-col">
+                <h4>Пользователям</h4>
+                <a href="#">Как покупать безопасно</a>
+                <a href="#">ОмНазар Доставка</a>
+                <a href="#">Правила сервиса</a>
+                <a href="#">Центр помощи</a>
+            </div>
+            <div class="footer-col">
+                <h4>Мобильное приложение</h4>
+                <p>Управляйте объявлениями прямо с телефона</p>
+                <div class="app-buttons">
+                    <button class="app-btn">App Store</button>
+                    <button class="app-btn">Google Play</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно: Разместить объявление -->
+    <div class="modal-overlay" id="adModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Новое объявление</h2>
+                <button class="close-modal" id="closeModalBtn" aria-label="Закрыть модальное окно">&times;</button>
+            </div>
+            <form id="createAdForm">
+                <div class="form-group">
+                    <label for="adTitle">Название товара или услуги</label>
+                    <input type="text" id="adTitle" required placeholder="Например, Смартфон Samsung Galaxy S23">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adCategory">Категория</label>
+                        <select id="adCategory" aria-label="Категория объявления">
+                            <option value="electronics">Электроника</option>
+                            <option value="auto">Автомобили</option>
+                            <option value="realty">Недвижимость</option>
+                            <option value="services">Услуги</option>
+                            <option value="hobby">Хобби и отдых</option>
+                            <option value="home">Для дома и дачи</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="adPrice">Цена (₽)</label>
+                        <input type="number" id="adPrice" min="0" required placeholder="45000">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="adLocation">Город / Район</label>
+                    <input type="text" id="adLocation" required placeholder="Москва, ЦАО">
+                </div>
+                <div class="form-group">
+                    <label for="adImage">Ссылка на фото (URL)</label>
+                    <input type="url" id="adImage" required placeholder="https://images.unsplash.com/...">
+                </div>
+                <div class="form-group">
+                    <label for="adDescription">Описание</label>
+                    <textarea id="adDescription" rows="4" required placeholder="Расскажите о состоянии товара, комплектации и условиях продажи..."></textarea>
+                </div>
+                <button type="submit" class="btn-accent full-width">Опубликовать объявление</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Выбор города -->
+    <div class="modal-overlay" id="cityModal">
+        <div class="modal-card sm">
+            <div class="modal-header">
+                <h2>Выберите ваш город</h2>
+                <button class="close-modal" id="closeCityModal" aria-label="Закрыть выбор города">&times;</button>
+            </div>
+            <div class="city-list">
+                <button class="city-option" data-city="Москва">Москва</button>
+                <button class="city-option" data-city="Санкт-Петербург">Санкт-Петербург</button>
+                <button class="city-option" data-city="Екатеринбург">Екатеринбург</button>
+                <button class="city-option" data-city="Новосибирск">Новосибирск</button>
+                <button class="city-option" data-city="Казань">Казань</button>
+                <button class="city-option" data-city="Нижний Новгород">Нижний Новгород</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Корзина / Оформление заказа -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Корзина заказов</h2>
+                <button class="close-modal" id="closeCartModal" aria-label="Закрыть корзину">&times;</button>
+            </div>
+            <div id="cartItemsList" class="cart-items-list">
+                <!-- Товары в корзине -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Итого:</span>
+                    <strong id="cartTotalPrice">0 ₽</strong>
+                </div>
+                <button class="btn-accent full-width" id="checkoutBtn">Оформить безопасную сделку</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Просмотр товара (Детали) -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modalProductTitle">Детали объявления</h2>
+                <button class="close-modal" id="closeProductModal" aria-label="Закрыть карточку товара">&times;</button>
+            </div>
+            <div class="modal-product-content">
+                <div class="modal-product-img">
+                    <img id="modalProductImg" src="" alt="">
+                </div>
+                <div class="modal-product-details">
+                    <div class="product-price" id="modalProductPrice">0 ₽</div>
+                    <p class="modal-product-desc" id="modalProductDesc"></p>
+                    <div class="product-meta" style="margin-top: 16px;">
+                        <span id="modalProductLocation">Москва</span>
+                        <span id="modalProductDate">Сегодня</span>
+                    </div>
+                    <div class="product-actions" style="margin-top: 20px;">
+                        <button class="btn-buy-now" id="modalAddToCartBtn">Добавить в корзину</button>
+                        <button class="btn-secondary" id="modalToggleFavBtn">В избранное</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления (тост) -->
+    <div class="toast-notification" id="toastNotification">
+        <span id="toastMessage">Товар добавлен в избранное</span>
+    </div>
+
+    <!-- Подключаем основной скрипт -->
+    <script src="js/app.js"></script>
+</body>
+</html>
