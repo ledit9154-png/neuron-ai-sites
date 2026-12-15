@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEON FALL GUYS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="7d0cc7f830264c7f9729b9f73cce2cad">
+</head>
+<body>
+    <div id="app">
+        <!-- Canvas для Three.js -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Главное меню -->
+        <div id="menu-screen" class="screen active">
+            <div class="menu-backdrop"></div>
+            <div class="menu-container">
+                <header class="game-header">
+                    <h1 class="glitch-title" data-text="NEON FALL GUYS">NEON FALL GUYS</h1>
+                    <p class="subtitle">Космическая королевская битва в неоновом стиле</p>
+                </header>
+
+                <div class="menu-card">
+                    <div class="player-stats-preview">
+                        <div class="stat-item">
+                            <span class="stat-label">Монеты</span>
+                            <span class="stat-value" id="menu-coins">2500</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Победы</span>
+                            <span class="stat-value" id="menu-wins">12</span>
+                        </div>
+                    </div>
+
+                    <div class="menu-buttons">
+                        <button id="btn-play" class="btn btn-primary">
+                            <span class="btn-icon">🚀</span> ИГРАТЬ (МАТЧ 32)
+                        </button>
+                        <button id="btn-maps" class="btn btn-secondary">
+                            <span class="btn-icon">🗺️</span> ВЫБОР КАРТЫ
+                        </button>
+                        <button id="btn-garage" class="btn btn-secondary">
+                            <span class="btn-icon">👕</span> ГАРАЖ И КОСТЮМЫ
+                        </button>
+                        <button id="btn-settings" class="btn btn-secondary">
+                            <span class="btn-icon">⚙️</span> НАСТРОЙКИ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Меню выбора карты -->
+        <div id="maps-screen" class="screen">
+            <div class="menu-container">
+                <h2>ВЫБЕРИТЕ КАРТУ</h2>
+                <div class="maps-grid">
+                    <div class="map-card selected" data-map="sky_run">
+                        <h3>SKY RUN</h3>
+                        <p>Воздушная трасса с платформами и ветром</p>
+                    </div>
+                    <div class="map-card" data-map="spin_city">
+                        <h3>SPIN CITY</h3>
+                        <p>Вращающиеся неоновые молоты и барьеры</p>
+                    </div>
+                    <div class="map-card" data-map="color_rush">
+                        <h3>COLOR RUSH</h3>
+                        <p>Исчезающие цветные плитки под ногами</p>
+                    </div>
+                    <div class="map-card" data-map="lava_jump">
+                        <h3>LAVA JUMP</h3>
+                        <p>Прыжки через лавовые потоки и лазеры</p>
+                    </div>
+                    <div class="map-card" data-map="neon_race">
+                        <h3>NEON RACE</h3>
+                        <p>Скоростной спринт с движущимися препятствиями</p>
+                    </div>
+                </div>
+                <button id="btn-maps-back" class="btn btn-secondary">НАЗАД В МЕНЮ</button>
+            </div>
+        </div>
+
+        <!-- Гараж / Костюмы -->
+        <div id="garage-screen" class="screen">
+            <div class="menu-container">
+                <h2>ГАРАЖ ПЕРСОНАЖЕЙ</h2>
+                <div class="costumes-grid">
+                    <div class="costume-card selected" data-color="0x00f0ff">
+                        <div class="costume-preview" style="background: #00f0ff;"></div>
+                        <span>Неоновый Циан</span>
+                    </div>
+                    <div class="costume-card" data-color="0xff007f">
+                        <div class="costume-preview" style="background: #ff007f;"></div>
+                        <span>Кибер Фуксия</span>
+                    </div>
+                    <div class="costume-card" data-color="0x7000ff">
+                        <div class="costume-preview" style="background: #7000ff;"></div>
+                        <span>Фиолетовый Шторм</span>
+                    </div>
+                    <div class="costume-card" data-color="0xffb700">
+                        <div class="costume-preview" style="background: #ffb700;"></div>
+                        <span>Энерго Янтарный</span>
+                    </div>
+                </div>
+                <button id="btn-garage-back" class="btn btn-secondary">НАЗАД В МЕНЮ</button>
+            </div>
+        </div>
+
+        <!-- Настройки -->
+        <div id="settings-screen" class="screen">
+            <div class="menu-container">
+                <h2>НАСТРОЙКИ</h2>
+                <div class="settings-group">
+                    <label>
+                        <span>Качество графики:</span>
+                        <select id="setting-quality">
+                            <option value="high">Высокое (Тени + Свечение)</option>
+                            <option value="medium" selected>Среднее</option>
+                            <option value="low">Низкое (Для слабых устройств)</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Звуковые эффекты:</span>
+                        <input type="checkbox" id="setting-sound" checked>
+                    </label>
+                </div>
+                <button id="btn-settings-back" class="btn btn-secondary">НАЗАД В МЕНЮ</button>
+            </div>
+        </div>
+
+        <!-- HUD во время игры -->
+        <div id="hud-screen" class="screen">
+            <div class="hud-top">
+                <div class="hud-badge">
+                    <span class="hud-label">РАУНД</span>
+                    <span id="hud-round">1 / 3</span>
+                </div>
+                <div class="hud-badge">
+                    <span class="hud-label">ОСТАЛОСЬ</span>
+                    <span id="hud-players">32 / 32</span>
+                </div>
+                <div class="hud-badge">
+                    <span class="hud-label">ВРЕМЯ</span>
+                    <span id="hud-timer">01:30</span>
+                </div>
+            </div>
+
+            <!-- Мини-карта / прогресс -->
+            <div class="hud-progress">
+                <div class="progress-bar-track">
+                    <div id="progress-fill" class="progress-bar-fill"></div>
+                    <div id="progress-player-icon" class="progress-icon">👤</div>
+                </div>
+            </div>
+
+            <!-- Мобильное управление -->
+            <div id="mobile-controls">
+                <div id="virtual-joystick">
+                    <div id="joystick-thumb"></div>
+                </div>
+                <div class="mobile-action-buttons">
+                    <button id="btn-mobile-dash" class="mobile-btn">⚡</button>
+                    <button id="btn-mobile-jump" class="mobile-btn">⬆️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран результатов / Конец матча -->
+        <div id="gameover-screen" class="screen">
+            <div class="menu-container">
+                <h2 id="gameover-title">ПОБЕДА! 🏆</h2>
+                <p id="gameover-subtitle">Вы заняли 1 место в матче!</p>
+                <div class="reward-box">
+                    <span>Награда: </span>
+                    <strong id="reward-coins">+500 🪙</strong>
+                </div>
+                <button id="btn-restart" class="btn btn-primary">ИГРАТЬ СНОВА</button>
+                <button id="btn-menu" class="btn btn-secondary">ГЛАВНОЕ МЕНЮ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>

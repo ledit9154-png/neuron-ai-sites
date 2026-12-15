@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "7d0cc7f830264c7f9729b9f73cce2cad",
+  "project": "neon_fall_guys_fixed",
+  "created_at": "2026-12-15T20:26:45.310040+00:00",
+  "files_sha256": {
+    "index.html": "405294bbc7f8b8af1829a99ff55a1f306e90f688b59d41a281b009640e990fce",
+    "css/style.css": "fd291190dabf19059b277305259ff016a2407ffe411039c618269c4d28279923",
+    "js/game.js": "c8cdbddc925262769c31af5df655de0de1676a6ddc04cb2848ebe9029a6b22f8",
+    "README.md": "52a33429553d96b539f9dcf6dbc432a47e772c48eb5478352bbb7ce90284100c",
+    "_neuron_build_fixed_v3.json": "1a4608e16cda230688a91b6551b2e7e0c6da6acc8ec7a9b796273e16b98a6825"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
