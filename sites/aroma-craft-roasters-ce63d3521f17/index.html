@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma Craft & Roasters — Спешелти кофейня и собственная обжарка</title>
+    <meta name="description" content="Авторская кофейня и обжарочная. Свежее спешелти зерно, изысканные кофейные напитки, десерты и уютная атмосфера.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- GSAP 3 & ScrollTrigger -->
+    
+<script id="neuron-gsap-counter-runtime">
+(function () {
+  "use strict";
+
+  function initNeuronCounters() {
+    var elements = document.querySelectorAll("[data-count]");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function renderNumber(value, decimals) {
+      return new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function finishCounter(element, target, prefix, suffix, decimals) {
+      element.textContent =
+        prefix + renderNumber(target, decimals) + suffix;
+    }
+
+    function animateCounter(element) {
+      if (element.dataset.neuronCounterDone === "1") return;
+
+      element.dataset.neuronCounterDone = "1";
+
+      var target = Number(element.dataset.count);
+      if (!Number.isFinite(target)) return;
+
+      var prefix = element.dataset.prefix || "";
+      var suffix = element.dataset.suffix || "";
+      var decimals = Number.isInteger(Number(element.dataset.decimals))
+        ? Math.max(0, Math.min(6, Number(element.dataset.decimals)))
+        : (String(element.dataset.count).includes(".") ? 1 : 0);
+
+      var duration = Number(element.dataset.duration) || 2;
+      duration = Math.max(0.2, Math.min(duration, 10));
+
+      if (reduced || !window.gsap) {
+        finishCounter(element, target, prefix, suffix, decimals);
+        return;
+      }
+
+      var state = { value: 0 };
+
+      element.textContent =
+        prefix + renderNumber(0, decimals) + suffix;
+
+      window.gsap.to(state, {
+        value: target,
+        duration: duration,
+        ease: "power2.out",
+        onUpdate: function () {
+          element.textContent =
+            prefix + renderNumber(state.value, decimals) + suffix;
+        },
+        onComplete: function () {
+          finishCounter(element, target, prefix, suffix, decimals);
+        }
+      });
+    }
+
+    if (!elements.length) return;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      elements.forEach(animateCounter);
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    elements.forEach(function (element) {
+      observer.observe(element);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNeuronCounters);
+  } else {
+    initNeuronCounters();
+  }
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="js/app.js" defer></script>
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="7cdbe1bf5c274df2895bde0846935749">
+</head>
+<body>
+
+    <!-- Верхняя панель уведомлений / Announcement bar -->
+    <div class="announcement-bar">
+        <p>🚚 Бесплатная доставка свежеобжаренного зерна при заказе от 2500 ₽ | Промокод: <strong>AROMA2024</strong></p>
+    </div>
+
+    <!-- Header / Шапка -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#hero" class="logo">
+                <span class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+                </span>
+                <span class="logo-text">Aroma Craft</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#menu" class="nav-link">Меню напитков</a>
+                <a href="#store" class="nav-link">Зерно и дрипы</a>
+                <a href="#craft" class="nav-link">Обжарка</a>
+                <a href="#gallery" class="nav-link">Атмосфера</a>
+                <a href="#contacts" class="nav-link">Контакты</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="cart-btn" id="cartBtn" aria-label="Корзина">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <a href="#store" class="btn btn-primary header-cta">Заказать зерно</a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-bg-overlay"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span>🌱 Спешелти зерно 100% Арабика</span>
+                    </div>
+                    <h1 class="hero-title">Искусство обжарки <br>и совершенство вкуса</h1>
+                    <p class="hero-desc">
+                        Каждая чашка в Aroma Craft — это путешествие от зерен ручного сбора с плантаций Колумбии и Эфиопии до мастерской экстракции нашими бариста.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#menu" class="btn btn-primary">Смотреть меню</a>
+                        <a href="#store" class="btn btn-outline">Купить зерно</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="100" data-suffix="%">0%</span>
+                            <span class="stat-label">Арабика высшей категории</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="12" data-suffix="+">0+</span>
+                            <span class="stat-label">Стран происхождения</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="4" data-suffix=" раза">0 раза</span>
+                            <span class="stat-label">Обжарка в неделю</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card-float">
+                        <span class="badge-tag">Хит сезона</span>
+                        <h4>Эфиопия Иргачеффе</h4>
+                        <p>Ноты жасмина, бергамота и персика</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1000&auto=format&fit=crop" alt="Чашка ароматного кофе с латте-артом" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Craft / About Section -->
+        <section class="craft-section" id="craft">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Наша философия</span>
+                    <h2 class="section-title">От ростка до вашей чашки</h2>
+                    <p class="section-desc">Мы контролируем каждый этап производства, чтобы вы чувствовали подлинный вкус спешелти кофе.</p>
+                </div>
+                <div class="craft-grid">
+                    <div class="craft-card">
+                        <div class="craft-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <h3>Прямые поставки</h3>
+                        <p>Работаем напрямую с фермерскими хозяйствами по всему миру по принципу справедливой торговли (Fair Trade).</p>
+                    </div>
+                    <div class="craft-card">
+                        <div class="craft-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+                        </div>
+                        <h3>Собственная обжарка</h3>
+                        <p>Обжариваем зерно на ростерах премиум-класса небольшими партиями каждую неделю для сохранения свежести.</p>
+                    </div>
+                    <div class="craft-card">
+                        <div class="craft-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </div>
+                        <h3>Мастерство бариста</h3>
+                        <p>Наши мастера регулярно проходят сертификацию и знают все тонкости экстракции и работы с молоком.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Menu Section -->
+        <section class="menu-section" id="menu">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Кофейное меню</span>
+                    <h2 class="section-title">Напитки и десерты в кофейне</h2>
+                    <p class="section-desc">Выберите классику или авторские рецепты наших шеф-бариста</p>
+                </div>
+
+                <div class="menu-tabs">
+                    <button class="tab-btn active" data-category="espresso">Классика</button>
+                    <button class="tab-btn" data-category="author">Авторский кофе</button>
+                    <button class="tab-btn" data-category="matcha">Матча и чай</button>
+                    <button class="tab-btn" data-category="bakery">Выпечка и десерты</button>
+                </div>
+
+                <div class="menu-grid" id="menuGrid">
+                    <!-- Динамически заполняется через JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Coffee Shop Store Section (Зерно) -->
+        <section class="store-section" id="store">
+            <div class="container">
+                <div class="store-header">
+                    <div>
+                        <span class="section-subtitle">Интернет-магазин</span>
+                        <h2 class="section-title">Свежеобжаренное зерно домой</h2>
+                    </div>
+                    <div class="store-filters">
+                        <button class="filter-btn active" data-filter="all">Все сорта</button>
+                        <button class="filter-btn" data-filter="espresso">Под эспрессо</button>
+                        <button class="filter-btn" data-filter="filter">Под фильтр</button>
+                        <button class="filter-btn" data-filter="drip">Дрип-пакеты</button>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Динамически заполняется через JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Atmosphere / Gallery Section -->
+        <section class="gallery-section" id="gallery">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Наша атмосфера</span>
+                    <h2 class="section-title">Уютное пространство для вас</h2>
+                    <p class="section-desc">Место, где приятно работать, встречаться с друзьями и наслаждаться моментом.</p>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=800&auto=format&fit=crop" alt="Интерьер кофейни Aroma Craft" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop" alt="Процесс заваривания спешелти кофе" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=800&auto=format&fit=crop" alt="Свежая выпечка и кофейная стойка" loading="lazy">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=800&auto=format&fit=crop" alt="Гость кофейни с напитком" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials / Reviews -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Отзывы гостей</span>
+                    <h2 class="section-title">Что говорят любители кофе</h2>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p>«Лучший флэт-уайт в городе! Постоянно беру здесь зерно Эфиопия домой. Обжарка всегда свежая, аромат на всю кухню.»</p>
+                        <div class="author">— Анна Смирнова, архитектор</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p>«Прекрасное место для утренней работы за ноутбуком. Очень вежливые бариста, которые всегда подскажут по вкусовым нотам.»</p>
+                        <div class="author">— Дмитрий Игнатов, разработчик</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p>«Заказываю дрип-пакеты в офис. Это просто спасение для тех, кто ценит вкусный кофе, но не хочет возиться с рожковой кофемашиной.»</p>
+                        <div class="author">— Елена Васильева, маркетолог</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacts / Footer Section -->
+        <footer class="footer" id="contacts">
+            <div class="container footer-grid">
+                <div class="footer-col">
+                    <a href="#hero" class="logo footer-logo">
+                        <span class="logo-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+                        </span>
+                        <span class="logo-text">Aroma Craft</span>
+                    </a>
+                    <p class="footer-desc">Ремесленная кофейня и обжарочная мастерская. Создаем культуру осознанного потребления спешелти кофе с 2020 года.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Telegram">TG</a>
+                        <a href="#" aria-label="VK">VK</a>
+                        <a href="#" aria-label="Instagram">IG</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="#hero">Главная</a></li>
+                        <li><a href="#menu">Меню кофейни</a></li>
+                        <li><a href="#store">Интернет-магазин</a></li>
+                        <li><a href="#craft">Наша обжарка</a></li>
+                        <li><a href="#gallery">Атмосфера</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <p>📍 г. Москва, ул. Большая Дмитровка, 12</p>
+                    <p>📞 <a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+                    <p>✉️ <a href="mailto:hello@aromacraft.ru">hello@aromacraft.ru</a></p>
+                    <p>🕒 Пн-Пт: 08:00 – 22:00<br>Сб-Вс: 09:00 – 23:00</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Рассылка</h4>
+                    <p>Подпишитесь на наши новости и получите скидку 10% на первый заказ зерна.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Ваш email" required aria-label="Ваш email">
+                        <button type="submit" class="btn btn-primary">Подписаться</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom container">
+                <p>&copy; 2024 Aroma Craft & Roasters. Все права защищены.</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Cart Drawer / Корзина -->
+    <div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Корзина покупок">
+        <div class="cart-header">
+            <h3>Ваш заказ</h3>
+            <button class="close-cart" id="closeCart" aria-label="Закрыть корзину">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Товары в корзине -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Итого:</span>
+                <strong id="cartTotalPrice">0 ₽</strong>
+            </div>
+            <button class="btn btn-primary w-100" id="checkoutBtn">Оформить заказ</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">Товар добавлен в корзину</div>
+
+</body>
+</html>
