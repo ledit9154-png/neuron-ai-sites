@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "1d731af4994f452dbb1e987edfc34e75",
+  "project": "aroma-and-craft",
+  "created_at": "2026-12-15T20:07:39.872185+00:00",
+  "files_sha256": {
+    "index.html": "3f37fb8f5b8bdd9d724aabdea7eb8412a71ae4195f697d6f13987d34d407ee4e",
+    "css/style.css": "f176cc62d91513d5b9b8735bfde1547e7c4964356a08de65c3745dc9a09224c5",
+    "js/app.js": "b1860d0eb439ebb87f3fab703bc19d19dfe0abad704a31d3232e5c9266a490fb",
+    "README.md": "92dd6772ae25f170650e8b625ffdb7157fd8f4ead3a6fc6ced4eebf176fe450f"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
