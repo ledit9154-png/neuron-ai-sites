@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cyber Runner: Neon Odyssey — Remastered</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="8c56838a87f746edaf6c850685eaaede">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Canvas для рендеринга игры -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Верхняя панель HUD -->
+        <div id="hud" class="hud hidden">
+            <div class="hud-group">
+                <div class="hud-item">
+                    <span class="hud-label">LEVEL</span>
+                    <span id="hudLevel" class="hud-value">1</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">SCORE</span>
+                    <span id="hudScore" class="hud-value">0</span>
+                </div>
+            </div>
+            <div class="hud-group">
+                <div class="hud-item">
+                    <span class="hud-label">COINS</span>
+                    <span id="hudCoins" class="hud-value">0/10</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">HP</span>
+                    <div id="hudHpBar" class="hp-bar">
+                        <div id="hudHpFill" class="hp-fill"></div>
+                    </div>
+                </div>
+                <button id="pauseBtn" class="icon-btn" title="Пауза">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобильное управление -->
+        <div id="touchControls" class="touch-controls hidden">
+            <div class="touch-left">
+                <button id="btnLeft" class="touch-btn">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button id="btnRight" class="touch-btn">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+            <div class="touch-right">
+                <button id="btnJump" class="touch-btn action-btn">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Экраны / Меню -->
+        <!-- 1. Главное меню -->
+        <div id="startScreen" class="screen">
+            <div class="screen-backdrop"></div>
+            <div class="screen-content animate-in">
+                <div class="brand-badge">NEURON ENGINE REMASTER</div>
+                <h1 class="game-title">CYBER RUNNER</h1>
+                <p class="game-subtitle">NEON ODYSSEY</p>
+                <div class="menu-card">
+                    <p class="menu-desc">Пройдите кибернетические уровни, собирайте дата-монеты, уклоняйтесь от лазерных дронов и преодолевайте антигравитационные платформы!</p>
+                    <div class="controls-hint">
+                        <span><kbd>A</kbd> <kbd>D</kbd> или Стрелки — Движение</span>
+                        <span><kbd>W</kbd> или <kbd>Пробел</kbd> — Прыжок</span>
+                        <span><kbd>ESC</kbd> — Пауза</span>
+                    </div>
+                </div>
+                <button id="startBtn" class="primary-btn">
+                    <span>НАЧАТЬ МИССИЮ</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. Меню паузы -->
+        <div id="pauseScreen" class="screen hidden">
+            <div class="screen-backdrop glass"></div>
+            <div class="screen-content animate-in">
+                <h2 class="screen-heading">ИГРА НА ПАУЗЕ</h2>
+                <div class="menu-buttons">
+                    <button id="resumeBtn" class="primary-btn">ПРОДОЛЖИТЬ</button>
+                    <button id="restartBtnPause" class="secondary-btn">ПЕРЕЗАПУСК</button>
+                    <button id="menuBtnPause" class="secondary-btn">В ГЛАВНОЕ МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Экран победы / завершения уровня -->
+        <div id="winScreen" class="screen hidden">
+            <div class="screen-backdrop glass"></div>
+            <div class="screen-content animate-in">
+                <div class="success-icon">⚡</div>
+                <h2 class="screen-heading">УРОВЕНЬ ПРОЙДЕН!</h2>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-label">ОЧКИ</span>
+                        <span id="winScore" class="stat-val">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">МОНЕТЫ</span>
+                        <span id="winCoins" class="stat-val">0/10</span>
+                    </div>
+                </div>
+                <button id="nextLevelBtn" class="primary-btn">
+                    <span>СЛЕДУЮЩИЙ УРОВЕНЬ</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- 4. Экран Game Over -->
+        <div id="gameOverScreen" class="screen hidden">
+            <div class="screen-backdrop glass-red"></div>
+            <div class="screen-content animate-in">
+                <div class="danger-icon">💀</div>
+                <h2 class="screen-heading alert-text">СИСТЕМА ОТКЛЮЧЕНА</h2>
+                <p class="game-subtitle">Ваш кибер-костюм получил критический урон.</p>
+                <div class="menu-buttons">
+                    <button id="restartBtn" class="primary-btn">
+                        <span>ПОВТОРИТЬ ПОПЫТКУ</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button id="menuBtnGameover" class="secondary-btn">В ГЛАВНОЕ МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>

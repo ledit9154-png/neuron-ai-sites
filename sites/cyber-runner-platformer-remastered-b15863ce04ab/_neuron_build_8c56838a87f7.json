@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "8c56838a87f746edaf6c850685eaaede",
+  "project": "cyber-runner-platformer-remastered",
+  "created_at": "2026-12-16T11:42:55.890469+00:00",
+  "files_sha256": {
+    "index.html": "2c176a6c5c52c772733a46c341490b8159c6010dcc9ca528f42243801bba505c",
+    "css/style.css": "9e38e30e83ae8248f94b1feeae81449ebe1ce1f70efb8538c5dc1b97482e4f3f",
+    "js/game.js": "b4081bfdd7abedb19349c20a589e9381a31c22ee3e2f38b767cfee9dbbfbcfad",
+    "README.md": "109e42618d7e4fe8143888911239146989202cb177ca5f657720b3ad95f29d8b"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
