@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "c0ba7712e2c347c1a2c16f35eeb4ea4b",
+  "project": "aether-electra-store",
+  "created_at": "2026-12-16T11:33:37.679536+00:00",
+  "files_sha256": {
+    "index.html": "b56e2613a22d0df03c242e83eefc15999c077b60593ba4508ca9d460133918e8",
+    "css/style.css": "db6de80c5e3969bf9b8302475fb9f5b6b69315d5fdc7e2c80d9f8df5c511f6cc",
+    "js/app.js": "00d7afdcc6a93cae599e1f51e60c7a2bccfac64dc76f58366976788fb66614a2",
+    "README.md": "777a8f9420f307e5b53bf1aaedd3b6b6ceb753b3db997c8b60833a80a3b56fa6"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}

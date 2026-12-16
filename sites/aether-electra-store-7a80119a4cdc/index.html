@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Electra — Премиальный интернет-магазин электроники</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+<style id="neuron-motion-library-css-v1">
+
+/* NEURON Motion Library V1 — original dependency-free effects */
+@keyframes neuron-motion-soft-in {
+  from { opacity: 0; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes neuron-motion-glow {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+html.neuron-motion-ready [data-neuron-reveal] {
+  animation: none !important; opacity: 0; transform: translate3d(0,22px,0);
+}
+html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible {
+  opacity: 1; transform: none;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1),
+              transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--neuron-motion-delay,0ms);
+}
+.feature-card,.product-card,.service-card,.project-card,
+.pricing-card,.testimonial-card,.stat-card,.neuron-motion-card {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1),
+              box-shadow .28s ease,border-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .feature-card:hover,.product-card:hover,.service-card:hover,
+  .project-card:hover,.pricing-card:hover,.testimonial-card:hover,
+  .neuron-motion-card:hover { transform: translate3d(0,-5px,0); }
+  .product-card img,.project-card img,.neuron-image-motion {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .product-card:hover img,.project-card:hover img,
+  .neuron-motion-card:hover .neuron-image-motion { transform: scale(1.045); }
+}
+a,button,input,select,textarea,[role="button"] {
+  transition: color .2s ease,background-color .2s ease,border-color .2s ease,
+              box-shadow .2s ease,transform .2s ease;
+}
+button:active,[role="button"]:active { transform: translateY(1px) scale(.985); }
+.neuron-motion-ambient {
+  background-size: 180% 180%;
+  animation: neuron-motion-glow 16s ease-in-out infinite;
+}
+@media(max-width:700px) {
+  html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible { transition-duration:.48s; }
+  .neuron-motion-ambient { animation-duration:24s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  html.neuron-motion-ready [data-neuron-reveal] {
+    opacity:1 !important; transform:none !important;
+    transition:none !important; animation:none !important;
+  }
+  .neuron-motion-ambient { animation:none !important; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="c0ba7712e2c347c1a2c16f35eeb4ea4b">
+</head>
+<body>
+    <!-- Верхняя панель уведомлений -->
+    <div class="top-bar">
+        <div class="container top-bar__content">
+            <span>⚡ Бесплатная экспресс-доставка заказов от 50 000 ₽ по всему миру</span>
+            <div class="top-bar__links">
+                <a href="#support">Поддержка</a>
+                <a href="#stores">Бутики</a>
+                <a href="tel:+78005553535">8 (800) 555-35-35</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Хедер -->
+    <header class="header" id="header">
+        <div class="container header__container">
+            <a href="#" class="logo">
+                <span class="logo__icon">⚡</span>
+                <span class="logo__text">AETHER ELECTRA</span>
+            </a>
+
+            <nav class="nav">
+                <a href="#catalog" class="nav__link">Каталог</a>
+                <a href="#new" class="nav__link">Новинки</a>
+                <a href="#features" class="nav__link">Преимущества</a>
+                <a href="#showcase" class="nav__link">Флагман</a>
+                <a href="#reviews" class="nav__link">Отзывы</a>
+            </nav>
+
+            <div class="header__actions">
+                <button class="action-btn search-open-btn" aria-label="Поиск" title="Поиск">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                </button>
+                <button class="action-btn wishlist-btn" aria-label="Избранное" title="Избранное">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    <span class="badge wishlist-count">0</span>
+                </button>
+                <button class="action-btn cart-toggle-btn" aria-label="Корзина" title="Корзина">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="badge cart-count">0</span>
+                </button>
+                <button class="menu-toggle" aria-label="Мобильное меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu">
+        <div class="mobile-menu__content">
+            <a href="#catalog" class="mobile-link">Каталог</a>
+            <a href="#new" class="mobile-link">Новинки</a>
+            <a href="#features" class="mobile-link">Преимущества</a>
+            <a href="#showcase" class="mobile-link">Флагман</a>
+            <a href="#reviews" class="mobile-link">Отзывы</a>
+            <div class="mobile-contacts">
+                <p>Горячая линия 24/7:</p>
+                <a href="tel:+78005553535">8 (800) 555-35-35</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно поиска -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal__backdrop"></div>
+        <div class="search-modal__box">
+            <div class="search-input-wrapper">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" id="searchInput" placeholder="Поиск гаджетов, смартфонов, наушников...">
+                <button class="search-close-btn">&times;</button>
+            </div>
+            <div class="search-quick-tags">
+                <span>Часто ищут:</span>
+                <button class="tag-btn" data-tag="Наушники">Наушники</button>
+                <button class="tag-btn" data-tag="VR">VR-системы</button>
+                <button class="tag-btn" data-tag="Смартфон">Смартфоны</button>
+                <button class="tag-btn" data-tag="Консоль">Консоли</button>
+            </div>
+            <div class="search-results" id="searchResults">
+                <p class="search-hint">Введите запрос для поиска товаров</p>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- Первый экран (HERO) -->
+        <section class="hero">
+            <div class="hero__bg-glow"></div>
+            <div class="container hero__container">
+                <div class="hero__content reveal">
+                    <div class="hero__badge">
+                        <span class="pulse-dot"></span>
+                        <span>Новая коллекция 2025 уже здесь</span>
+                    </div>
+                    <h1 class="hero__title">
+                        Технологии <span class="gradient-text">будущего</span> в вашем пальто
+                    </h1>
+                    <p class="hero__description">
+                        Aether Electra объединяет бескомпромиссную производительность, футуристический дизайн в стиле кибер-люкс и безупречное качество звука и изображения.
+                    </p>
+                    <div class="hero__buttons">
+                        <a href="#catalog" class="btn btn-primary">
+                            <span>Смотреть каталог</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                        <a href="#showcase" class="btn btn-secondary">
+                            <span>Флагман Apex X</span>
+                        </a>
+                    </div>
+                    <div class="hero__stats">
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="15" data-suffix="K+">0</span>
+                            <span class="stat-label">Довольных клиентов</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="99.8" data-decimals="1" data-suffix="%">0</span>
+                            <span class="stat-label">Идеальных заказов</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="2" data-suffix=" года">0</span>
+                            <span class="stat-label">Премиум гарантии</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero__visual reveal">
+                    <div class="device-mockup">
+                        <div class="mockup-glow"></div>
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000&auto=format&fit=crop" alt="Кибернетический гаджет Aether Electra" class="mockup-img" loading="lazy">
+                        <div class="floating-badge badge-1">
+                            <span class="icon">✨</span>
+                            <div>
+                                <strong>Neural Audio 3.0</strong>
+                                <span>Объёмный звук 360°</span>
+                            </div>
+                        </div>
+                        <div class="floating-badge badge-2">
+                            <span class="icon">🚀</span>
+                            <div>
+                                <strong>Quantum Core</strong>
+                                <span>120 кадров в секунду</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок брендов / партнеров -->
+        <section class="brands">
+            <div class="container brands__container">
+                <span class="brand-item">AETHER LABS</span>
+                <span class="brand-item">NEO_TECH</span>
+                <span class="brand-item">QUANTUM AUDIO</span>
+                <span class="brand-item">CYBER_X</span>
+                <span class="brand-item">SYNTHESIS CORP</span>
+            </div>
+        </section>
+
+        <!-- Каталог товаров -->
+        <section class="catalog" id="catalog">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Эксклюзивный ассортимент</span>
+                    <h2 class="section-title">Каталог <span class="gradient-text">гаджетов</span></h2>
+                    <p class="section-desc">Выберите совершенное устройство для работы, гейминга и творчества</p>
+                </div>
+
+                <!-- Фильтры категорий и сортировка -->
+                <div class="catalog-controls reveal">
+                    <div class="category-filters">
+                        <button class="filter-btn active" data-category="all">Все товары</button>
+                        <button class="filter-btn" data-category="Смартфоны">Смартфоны</button>
+                        <button class="filter-btn" data-category="Наушники">Наушники</button>
+                        <button class="filter-btn" data-category="Игровые консоли">Консоли</button>
+                        <button class="filter-btn" data-category="VR-системы">VR-системы</button>
+                        <button class="filter-btn" data-category="Аксессуары">Аксессуары</button>
+                    </div>
+                    <div class="sort-wrapper">
+                        <label for="sortSelect">Сортировка:</label>
+                        <select id="sortSelect" class="sort-select">
+                            <option value="popular">Популярные</option>
+                            <option value="cheap">Сначала дешевле</option>
+                            <option value="expensive">Сначала дороже</option>
+                            <option value="rating">По рейтингу</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Сетка товаров -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Динамически заполняется через JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Интерактивная витрина флагмана -->
+        <section class="showcase" id="showcase">
+            <div class="container showcase__container reveal">
+                <div class="showcase__info">
+                    <span class="section-tag">Флагман 2025</span>
+                    <h2>Aether Apex X <span class="gradient-text">Quantum Edition</span></h2>
+                    <p>Вершина инженерной мысли. Квантовый процессор A19X, голографический дисплей с частотой 240 Гц, титановый корпус аэрокосмического класса и автономность до 48 часов работы.</p>
+                    <div class="showcase__specs">
+                        <div class="spec-box">
+                            <span class="spec-val" data-count="240" data-suffix="Hz">0</span>
+                            <span class="spec-name">Частота экрана</span>
+                        </div>
+                        <div class="spec-box">
+                            <span class="spec-val" data-count="48" data-suffix="ч">0</span>
+                            <span class="spec-name">Автономность</span>
+                        </div>
+                        <div class="spec-box">
+                            <span class="spec-val" data-count="100" data-suffix="MP">0</span>
+                            <span class="spec-name">Камера Neural</span>
+                        </div>
+                    </div>
+                    <div class="showcase__actions">
+                        <button class="btn btn-primary add-to-cart-flagship" data-id="1">
+                            <span>Предзаказать за 149 990 ₽</span>
+                        </button>
+                        <a href="#features" class="btn btn-secondary">Подробнее о технологии</a>
+                    </div>
+                </div>
+                <div class="showcase__image">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1000&auto=format&fit=crop" alt="Флагманский смартфон Aether Apex X" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Почему выбирают нас</span>
+                    <h2 class="section-title">Стандарты <span class="gradient-text">Aether</span></h2>
+                    <p class="section-desc">Мы создаем бескомпромиссный сервис для тех, кто ценит исключительное качество</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card reveal">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Экспресс-доставка</h3>
+                        <p>Доставляем заказы личным курьером в течение 3 часов по Москве и Санкт-Петербургу, а также по всему миру за 2-4 дня.</p>
+                    </div>
+                    <div class="feature-card reveal">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Премиум гарантия 2 года</h3>
+                        <p>Бесплатная замена устройства на новое при любых заводских неполадках без долгих экспертиз и ожидания.</p>
+                    </div>
+                    <div class="feature-card reveal">
+                        <div class="feature-icon">💎</div>
+                        <h3>Консьерж-сервис 24/7</h3>
+                        <p>Персональный техно-менеджер поможет настроить устройство, перенести данные и ответить на любые вопросы.</p>
+                    </div>
+                    <div class="feature-card reveal">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Безопасная оплата</h3>
+                        <p>Шифрование платежей военного уровня, оплата картами, криптовалютой или при получении после проверки.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Отзывы клиентов -->
+        <section class="reviews" id="reviews">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Реальные впечатления</span>
+                    <h2 class="section-title">Отзывы <span class="gradient-text">клиентов</span></h2>
+                    <p class="section-desc">Что говорят владельцы устройств Aether Electra</p>
+                </div>
+                <div class="reviews-grid">
+                    <div class="review-card reveal">
+                        <div class="review-rating">★★★★★</div>
+                        <p class="review-text">«Заказал наушники Aether Sonic Pro. Звук просто космический, шумоподавление отсекает вообще любой шум метро или улицы. Доставили через 2 часа в фирменной упаковке. Сервис на высоте!»</p>
+                        <div class="review-author">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" alt="Аватар клиента" loading="lazy">
+                            <div>
+                                <strong>Екатерина Смирнова</strong>
+                                <span>Дизайнер, Москва</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card reveal">
+                        <div class="review-rating">★★★★★</div>
+                        <p class="review-text">«Покупал игровую консоль CyberBox Ultra. Производительность дикая, киберпанк летает на ультрах в 4K. Дизайн корпуса в стиле кибер-люкс выглядит потрясающе на рабочем столе.»</p>
+                        <div class="review-author">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" alt="Аватар клиента" loading="lazy">
+                            <div>
+                                <strong>Артем Васильев</strong>
+                                <span>Lead Developer, СПб</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card reveal">
+                        <div class="review-rating">★★★★★</div>
+                        <p class="review-text">«VR-гарнитура Aether Vision X изменила мое представление о виртуальной реальности. Никакого укачивания, четкость безупречная. Отдельное спасибо службе поддержки за оперативность.»</p>
+                        <div class="review-author">
+                            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=200&auto=format&fit=crop" alt="Аватар клиента" loading="lazy">
+                            <div>
+                                <strong>Милена Кравцова</strong>
+                                <span>3D Artist, Казань</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок подписки -->
+        <section class="newsletter">
+            <div class="container">
+                <div class="newsletter-box reveal">
+                    <div class="newsletter-glow"></div>
+                    <div class="newsletter-content">
+                        <h2>Получите <span class="gradient-text">скидку 10%</span> на первый заказ</h2>
+                        <p>Подпишитесь на закрытый клуб Aether Electra, получайте приглашения на закрытые презентации и эксклюзивные промокоды.</p>
+                        <form class="newsletter-form" id="newsletterForm">
+                            <input type="email" id="newsletterEmail" placeholder="Введите ваш email" required>
+                            <button type="submit" class="btn btn-primary">Подписаться</button>
+                        </form>
+                        <div class="form-success-msg" id="newsletterSuccess" style="display:none;">✓ Благодарим за подписку! Промокод отправлен на ваш email.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__col">
+                <a href="#" class="logo">
+                    <span class="logo__icon">⚡</span>
+                    <span class="logo__text">AETHER ELECTRA</span>
+                </a>
+                <p class="footer-desc">Премиальный интернет-магазин футуристической электроники и hi-end устройств нового поколения.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Telegram">TG</a>
+                    <a href="#" aria-label="VK">VK</a>
+                    <a href="#" aria-label="YouTube">YT</a>
+                    <a href="#" aria-label="Twitter">X</a>
+                </div>
+            </div>
+            <div class="footer__col">
+                <h4>Каталог</h4>
+                <ul>
+                    <li><a href="#catalog">Смартфоны</a></li>
+                    <li><a href="#catalog">Наушники и аудио</a></li>
+                    <li><a href="#catalog">Игровые консоли</a></li>
+                    <li><a href="#catalog">VR-системы</a></li>
+                    <li><a href="#catalog">Умный дом</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Клиентам</h4>
+                <ul>
+                    <li><a href="#features">Доставка и оплата</a></li>
+                    <li><a href="#features">Гарантия и сервис</a></li>
+                    <li><a href="#reviews">Отзывы покупателей</a></li>
+                    <li><a href="#support" id="support">Консьерж-служба</a></li>
+                    <li><a href="#stores" id="stores">Фирменные бутики</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Контакты</h4>
+                <ul class="contact-list">
+                    <li><span>Адрес:</span> Москва, Пресненская наб., 12 (Башня Федерация)</li>
+                    <li><span>Телефон:</span> <a href="tel:+78005553535">8 (800) 555-35-35</a></li>
+                    <li><span>Email:</span> <a href="mailto:concierge@aetherelectra.ru">concierge@aetherelectra.ru</a></li>
+                    <li><span>Режим работы:</span> Круглосуточно 24/7</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <div class="container footer__bottom-content">
+                <p>© 2025 Aether Electra. Все права защищены.</p>
+                <div class="legal-links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Публичная оферта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Выдвижная корзина (Slide-out Cart) -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-backdrop"></div>
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h3>Ваша корзина (<span class="cart-count">0</span>)</h3>
+                <button class="cart-close-btn">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Заполняется динамически -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Итого к оплате:</span>
+                    <strong id="cartTotalPrice">0 ₽</strong>
+                </div>
+                <button class="btn btn-primary checkout-btn" id="checkoutBtn">
+                    <span>Оформить заказ</span>
+                </button>
+                <button class="btn btn-secondary clear-cart-btn" id="clearCartBtn">
+                    Очистить корзину
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно быстрого просмотра -->
+    <div class="quickview-modal" id="quickviewModal">
+        <div class="quickview-backdrop"></div>
+        <div class="quickview-content">
+            <button class="quickview-close">&times;</button>
+            <div class="quickview-grid" id="quickviewBody">
+                <!-- Динамически заменяемый контент -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления / Toasts -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Подключение скриптов -->
+    <script id="neuron-gsap-core" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<script id="neuron-gsap-counter-runtime">
+(function () {
+  "use strict";
+
+  function initNeuronCounters() {
+    var elements = document.querySelectorAll("[data-count]");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function renderNumber(value, decimals) {
+      return new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function finishCounter(element, target, prefix, suffix, decimals) {
+      element.textContent =
+        prefix + renderNumber(target, decimals) + suffix;
+    }
+
+    function animateCounter(element) {
+      if (element.dataset.neuronCounterDone === "1") return;
+
+      element.dataset.neuronCounterDone = "1";
+
+      var target = Number(element.dataset.count);
+      if (!Number.isFinite(target)) return;
+
+      var prefix = element.dataset.prefix || "";
+      var suffix = element.dataset.suffix || "";
+      var decimals = Number.isInteger(Number(element.dataset.decimals))
+        ? Math.max(0, Math.min(6, Number(element.dataset.decimals)))
+        : (String(element.dataset.count).includes(".") ? 1 : 0);
+
+      var duration = Number(element.dataset.duration) || 2;
+      duration = Math.max(0.2, Math.min(duration, 10));
+
+      if (reduced || !window.gsap) {
+        finishCounter(element, target, prefix, suffix, decimals);
+        return;
+      }
+
+      var state = { value: 0 };
+
+      element.textContent =
+        prefix + renderNumber(0, decimals) + suffix;
+
+      window.gsap.to(state, {
+        value: target,
+        duration: duration,
+        ease: "power2.out",
+        onUpdate: function () {
+          element.textContent =
+            prefix + renderNumber(state.value, decimals) + suffix;
+        },
+        onComplete: function () {
+          finishCounter(element, target, prefix, suffix, decimals);
+        }
+      });
+    }
+
+    if (!elements.length) return;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      elements.forEach(animateCounter);
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    elements.forEach(function (element) {
+      observer.observe(element);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNeuronCounters);
+  } else {
+    initNeuronCounters();
+  }
+})();
+</script>
+<script src="js/app.js"></script>
+
+
+<script id="neuron-motion-library-runtime-v1">
+(function(){
+ "use strict";
+ function init(){
+  var root=document.documentElement, reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+  var selectors=["main > section","main > article",".hero",".hero-section",
+   ".feature-card",".product-card",".service-card",".project-card",
+   ".pricing-card",".testimonial-card",".stat-card","[data-motion-reveal]"];
+  var nodes=[];
+  try{nodes=Array.prototype.slice.call(document.querySelectorAll(selectors.join(","))).slice(0,80);}catch(e){}
+  if(!nodes.length||reduced||!("IntersectionObserver" in window)){
+   nodes.forEach(function(n){n.classList.add("neuron-motion-visible");});return;
+  }
+  nodes.forEach(function(n,i){
+   n.setAttribute("data-neuron-reveal","");
+   n.style.setProperty("--neuron-motion-delay",(Math.min(i%6,5)*65)+"ms");
+  });
+  root.classList.add("neuron-motion-ready");
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){entry.target.classList.add("neuron-motion-visible");observer.unobserve(entry.target);}
+   });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  nodes.forEach(function(n){observer.observe(n);});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
+
+</body>
+</html>
