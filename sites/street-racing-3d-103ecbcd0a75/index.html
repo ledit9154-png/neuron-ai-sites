@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>STREET RACING 3D - Ночные Уличные Гонки</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Three.js and GLTFLoader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <!-- GSAP for UI animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="29513f1d47b3414589165bfc9ba3cd6f">
+</head>
+<body>
+    <!-- 3D Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- UI Overlay -->
+    <div id="ui-container">
+        <!-- Start Screen -->
+        <div id="screen-start" class="screen active">
+            <div class="menu-card">
+                <h1 class="glitch-title">STREET RACING</h1>
+                <p class="subtitle">CYBERPUNK NIGHTS</p>
+                <div class="car-select">
+                    <button class="btn-select active" data-car="sport">Hyperion GT</button>
+                    <button class="btn-select" data-car="muscle">Viper V8</button>
+                </div>
+                <button id="btn-start" class="btn-neon primary">СТАРТ ЗАЕЗДА</button>
+            </div>
+        </div>
+
+        <!-- HUD (In-game) -->
+        <div id="screen-hud" class="screen">
+            <div class="hud-top">
+                <div class="hud-box speedometer">
+                    <span id="speed-val">0</span>
+                    <span class="unit">KM/H</span>
+                    <div id="gear-val">1</div>
+                </div>
+                <div class="hud-box race-info">
+                    <div>ДИСТАНЦИЯ: <span id="dist-val">0</span> м</div>
+                    <div>СЧЕТ: <span id="score-val">0</span></div>
+                </div>
+                <button id="btn-pause" class="btn-icon">⏸</button>
+            </div>
+
+            <!-- Minimap -->
+            <div class="minimap-container">
+                <canvas id="minimap-canvas" width="120" height="180"></canvas>
+            </div>
+
+            <!-- Touch Controls for Mobile -->
+            <div class="touch-controls">
+                <div class="touch-left">
+                    <button id="btn-left" class="touch-btn">◀</button>
+                    <button id="btn-right" class="touch-btn">▶</button>
+                </div>
+                <div class="touch-right">
+                    <button id="btn-brake" class="touch-btn brake">БРЕЙК</button>
+                    <button id="btn-accel" class="touch-btn accel">ГАЗ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="screen-pause" class="screen">
+            <div class="menu-card">
+                <h2>ПАУЗА</h2>
+                <button id="btn-resume" class="btn-neon primary">ПРОДОЛЖИТЬ</button>
+                <button id="btn-restart-pause" class="btn-neon">ЗАНОВО</button>
+                <button id="btn-menu-pause" class="btn-neon danger">В МЕНЮ</button>
+            </div>
+        </div>
+
+        <!-- Game Over / Finish Screen -->
+        <div id="screen-gameover" class="screen">
+            <div class="menu-card">
+                <h2 id="gameover-title">ЗАЕЗД ОКОНЧЕН</h2>
+                <div class="stats-summary">
+                    <p>Итоговый счет: <span id="final-score">0</span></p>
+                    <p>Пройдено дистанции: <span id="final-dist">0</span> м</p>
+                </div>
+                <button id="btn-restart" class="btn-neon primary">ИГРАТЬ СНОВА</button>
+                <button id="btn-menu" class="btn-neon">ГЛАВНОЕ МЕНЮ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/ui.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/vehicle.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

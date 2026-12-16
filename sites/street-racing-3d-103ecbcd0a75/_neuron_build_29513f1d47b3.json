@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "build_id": "29513f1d47b3414589165bfc9ba3cd6f",
+  "project": "street-racing-3d",
+  "created_at": "2026-12-16T13:38:23.355576+00:00",
+  "files_sha256": {
+    "index.html": "d0838e82e02ff294272b8c262b611144faa17bf19a2adfc5ebf9497728a03b22",
+    "css/style.css": "0d8722c9ffa2c42a07c9f56d7506b6759dd119f37660790613ad38eed8460914",
+    "js/main.js": "77d99530b454379a548babb7ef4cda63366651f1382be3e20e9c2ecd52c9ffbc",
+    "js/vehicle.js": "b07b01139c58041a4642966c3897fb0426725f39a6dfd4ef051ffc6afe2def7b",
+    "js/world.js": "1a4b4875e33ee34a023d816268b0c9a2bc7f5a32c8bb20ceb713c89d850047c3",
+    "js/controls.js": "8bb5b74ce3da0d7a77df462da596a37f3e485326cc533e46c022b5f35c087c3c",
+    "js/ui.js": "572dbd9e6de950120ff3ce98521fd22d5b0dbb9c86499d6ab52ac01234f5ef87",
+    "README.md": "19c8061dbb9eca9be8b40d43fa4860afeab66a97fab5876b008599bc4beba1ff"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
