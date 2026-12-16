@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "0a960023f76b4ef58a93dc828e16c4ab",
+  "project": "coffee-shop-kofe1nya",
+  "created_at": "2026-12-16T12:01:10.188350+00:00",
+  "files_sha256": {
+    "index.html": "21add4a28174e82bcfc0157c55176c83f2e961612a3406855a2778e0fa74d2f4",
+    "css/style.css": "cf2f4065da2be101929fe47cdeaef6de423a31767419446a4d0586513a3fc984",
+    "js/app.js": "bbdf8319f801f6818579150434bf0d017473c07115f8fd284791219ae93e23cc",
+    "README.md": "7d2b35aedb979716b3ae3377f96d11c815272d80c82c990f2950bf8e4908a347"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
