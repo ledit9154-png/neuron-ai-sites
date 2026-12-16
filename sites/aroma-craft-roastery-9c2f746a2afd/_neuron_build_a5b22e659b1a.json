@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "a5b22e659b1a455db1d89b936535adc4",
+  "project": "aroma-craft-roastery",
+  "created_at": "2026-12-16T13:33:44.532263+00:00",
+  "files_sha256": {
+    "index.html": "0f32b68f693e2bb81d4103d9f7d1221bfaa10f0dd6a3a532bff0f580cafdb7c2",
+    "css/style.css": "573302823b4087e1bc158286eac0fea4a93e029190492d5424327e1662edcfcb",
+    "js/app.js": "09021a8bb0dab0321bc8b0a21a00e50be939970608ba974674e6b63c4ba6993a",
+    "README.md": "fd986a37545989af29576b26b7bc9380a15439ac1e1ae4d81fbd839a7e12e504"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
