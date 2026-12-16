@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cyber Runner: Neo Platformer</title>
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="3a218153fb4241b9a91b8a851063e612">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- Главное меню -->
+        <div id="menu-screen" class="screen active">
+            <div class="menu-content">
+                <h1>CYBER RUNNER</h1>
+                <p class="subtitle">Платформер нового поколения в неоновом мире</p>
+                <div class="menu-buttons">
+                    <button id="start-btn" class="btn primary">НАЧАТЬ ИГРУ</button>
+                    <button id="levels-btn" class="btn secondary">ВЫБОР УРОВНЯ</button>
+                </div>
+                <div class="instructions">
+                    <p><strong>Управление:</strong> Стрелки / A-D (движение), Пробел / W / Клик (прыжок)</p>
+                    <p>Соберите все монеты и доберитесь до портала!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Меню выбора уровня -->
+        <div id="levels-screen" class="screen">
+            <div class="menu-content">
+                <h2>ВЫБОР УРОВНЯ</h2>
+                <div id="level-grid" class="level-grid">
+                    <!-- Уровни генерируются через JS -->
+                </div>
+                <button id="back-to-menu-btn" class="btn secondary">НАЗАД</button>
+            </div>
+        </div>
+
+        <!-- HUD во время игры -->
+        <div id="hud" class="hud hidden">
+            <div class="hud-left">
+                <span id="hud-level">УРОВЕНЬ: 1</span>
+                <span id="hud-score">МОНЕТЫ: 0/0</span>
+            </div>
+            <div class="hud-right">
+                <button id="pause-btn" class="btn-icon">⏸</button>
+            </div>
+        </div>
+
+        <!-- Меню паузы -->
+        <div id="pause-screen" class="screen">
+            <div class="menu-content">
+                <h2>ПАУЗА</h2>
+                <div class="menu-buttons">
+                    <button id="resume-btn" class="btn primary">ПРОДОЛЖИТЬ</button>
+                    <button id="restart-level-btn" class="btn secondary">ПЕРЕЗАПУСК</button>
+                    <button id="quit-btn" class="btn danger">В МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран победы / завершения уровня -->
+        <div id="victory-screen" class="screen">
+            <div class="menu-content">
+                <h2 id="victory-title">УРОВЕНЬ ПРОЙДЕН!</h2>
+                <p id="victory-stats">Собрано монет: <span id="final-coins">0</span></p>
+                <div class="menu-buttons">
+                    <button id="next-level-btn" class="btn primary">СЛЕДУЮЩИЙ УРОВЕНЬ</button>
+                    <button id="victory-menu-btn" class="btn secondary">В МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран Game Over -->
+        <div id="gameover-screen" class="screen">
+            <div class="menu-content">
+                <h2 class="danger-text">ИГРА ОКОНЧЕНА</h2>
+                <p>Вы погибли в киберпространстве...</p>
+                <div class="menu-buttons">
+                    <button id="retry-btn" class="btn primary">ПОВТОРИТЬ</button>
+                    <button id="gameover-menu-btn" class="btn secondary">В МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильные элементы управления -->
+        <div id="mobile-controls" class="mobile-controls hidden">
+            <div class="control-group">
+                <button id="btn-left" class="mob-btn">◀</button>
+                <button id="btn-right" class="mob-btn">▶</button>
+            </div>
+            <div class="control-group">
+                <button id="btn-jump" class="mob-btn jump-btn">▲</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>

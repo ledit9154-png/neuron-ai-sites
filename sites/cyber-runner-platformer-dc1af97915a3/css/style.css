@@ -1,0 +1,330 @@
+:root {
+    --bg-color: #0b0f19;
+    --panel-bg: rgba(16, 22, 36, 0.85);
+    --primary: #00ffcc;
+    --primary-glow: rgba(0, 255, 204, 0.4);
+    --secondary: #7000ff;
+    --secondary-glow: rgba(112, 0, 255, 0.4);
+    --danger: #ff0055;
+    --text-color: #ffffff;
+    --text-dim: #8c9bae;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-color);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-color);
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #05070c 0%, #111827 100%);
+}
+
+/* Экраны и меню */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 7, 12, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.menu-content {
+    background: var(--panel-bg);
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 30px var(--primary-glow);
+    padding: 40px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+h1 {
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+    color: var(--primary);
+    text-shadow: 0 0 15px var(--primary);
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px var(--primary-glow);
+}
+
+.subtitle {
+    color: var(--text-dim);
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn.primary {
+    background: var(--primary);
+    color: #05070c;
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.btn.primary:hover {
+    background: #00cca3;
+    box-shadow: 0 0 25px var(--primary);
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    background: transparent;
+    color: var(--text-color);
+    border: 2px solid var(--secondary);
+    box-shadow: 0 0 10px var(--secondary-glow);
+}
+
+.btn.secondary:hover {
+    background: var(--secondary);
+    box-shadow: 0 0 20px var(--secondary);
+    transform: translateY(-2px);
+}
+
+.btn.danger {
+    background: transparent;
+    color: var(--danger);
+    border: 2px solid var(--danger);
+}
+
+.btn.danger:hover {
+    background: var(--danger);
+    color: white;
+    box-shadow: 0 0 20px var(--danger);
+}
+
+.danger-text {
+    color: var(--danger) !important;
+    text-shadow: 0 0 15px var(--danger) !important;
+}
+
+.instructions {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    line-height: 1.5;
+}
+
+/* Выбор уровня */
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.level-btn {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid var(--text-dim);
+    color: var(--text-color);
+    padding: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.level-btn.unlocked {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.level-btn.unlocked:hover {
+    background: var(--primary);
+    color: #05070c;
+    box-shadow: 0 0 15px var(--primary);
+}
+
+.level-btn.locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* HUD */
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 5;
+    transition: opacity 0.3s;
+}
+
+#hud.hidden {
+    opacity: 0;
+}
+
+.hud-left {
+    display: flex;
+    gap: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: var(--panel-bg);
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 10px var(--primary-glow);
+    pointer-events: auto;
+}
+
+.btn-icon {
+    background: var(--panel-bg);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    pointer-events: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 10px var(--primary-glow);
+    transition: all 0.2s;
+}
+
+.btn-icon:hover {
+    background: var(--primary);
+    color: #05070c;
+}
+
+/* Мобильные элементы управления */
+.mobile-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 5;
+    transition: opacity 0.3s;
+}
+
+.mobile-controls.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.control-group {
+    display: flex;
+    gap: 15px;
+    pointer-events: auto;
+}
+
+.mob-btn {
+    width: 70px;
+    height: 70px;
+    background: rgba(0, 255, 204, 0.15);
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-size: 1.8rem;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    outline: none;
+    box-shadow: 0 0 15px var(--primary-glow);
+    touch-action: manipulation;
+}
+
+.mob-btn:active {
+    background: var(--primary);
+    color: #05070c;
+}
+
+.jump-btn {
+    background: rgba(112, 0, 255, 0.2);
+    border-color: var(--secondary);
+    color: #b886ff;
+    box-shadow: 0 0 15px var(--secondary-glow);
+}
+
+.jump-btn:active {
+    background: var(--secondary);
+    color: white;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+    .menu-content {
+        padding: 25px;
+    }
+    .level-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

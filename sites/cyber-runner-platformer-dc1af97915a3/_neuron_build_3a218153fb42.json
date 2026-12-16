@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "3a218153fb4241b9a91b8a851063e612",
+  "project": "cyber-runner-platformer",
+  "created_at": "2026-12-16T11:36:37.688943+00:00",
+  "files_sha256": {
+    "index.html": "488a82e789dee79312f0ae8f61ac80334f7baa0211671e96a4f659ff36a7dad0",
+    "css/style.css": "78d9838625fa1142ca514a876953cd4d6623428f1131596438bef0cec92233d9",
+    "js/game.js": "a282655c24be08331b2745e4ac73d3777268c36e759b60fb33871c46096c3371",
+    "README.md": "5406a4bcdd87ba51ce6f921bab16db5746dae2b309fda7bd7743a1216abbf1cd"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
