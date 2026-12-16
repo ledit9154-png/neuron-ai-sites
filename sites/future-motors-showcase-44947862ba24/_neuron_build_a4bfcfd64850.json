@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "a4bfcfd648504c6596cc15d03cc2edb1",
+  "project": "future-motors-showcase",
+  "created_at": "2026-12-16T12:42:35.698065+00:00",
+  "files_sha256": {
+    "index.html": "c19d32d0e05bff8f70b851f452a36395bf0a51d8ef9469a90c338f57381e202e",
+    "css/style.css": "15e3ea5b9f76fa16a19f2c0399774edfeff22d806694717d4aa61d673220c044",
+    "js/app.js": "e31ed59a7962edfe5f7686cc04e07972ab05469bc50d661f6e77947e63be0062",
+    "README.md": "071a3d220ce873851a6c94f11e6c18c4af81daed4926f979021b2034c1c616b9"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
