@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "733144405f744d3b9a55e1d49c84ef30",
+  "project": "kura-coffee",
+  "created_at": "2026-12-17T19:28:46.494659+00:00",
+  "files_sha256": {
+    "index.html": "310a724baf2fa764b731f44001d23db00a7b304855755f93bd9de55cc68601ea",
+    "css/style.css": "7c7b7ed625c9f5ba39d4c79871515d7462b2817b3b7c73e38653367afaabb936",
+    "js/app.js": "a4378ae24a647c6b44c9b0e3e52bde0b59d0117d8f6f767aa313e3c01999aa82",
+    "README.md": "001677b092303677368a0422d294fb6e5f6f497d85285d260d62c51a1aa03a1c"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
