@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "6eab10f67a2f4070b339233598edcdf7",
+  "project": "project_fix_notification",
+  "created_at": "2026-12-17T08:44:26.784861+00:00",
+  "files_sha256": {
+    "index.html": "d9a26f9facf3f0c814b610aed801f1128098bebb6e6628db2aaf5621fcc86a4e",
+    "css/style.css": "6dde470c009bc7263de4af4bf5514e5ffbbffe2fd1c59193be5a0b9746314f50",
+    "js/main.js": "75c51f322571172322dc24736dcc23b96eb9d0723bcf380c53033df91f45a27d",
+    "README.md": "6cb21dd277b50e021db267e0f3bdd675d94eb59c44a873a7ab1f98cbfa7c9e77"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}

@@ -1,0 +1,261 @@
+:root {
+    --bg-primary-from: #0f172a;
+    --bg-primary-to: #1e1b4b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-color: #38bdf8;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(51, 65, 85, 0.8);
+    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    --badge-bg: rgba(6, 95, 70, 0.6);
+    --badge-border: #059669;
+    --badge-text: #34d399;
+    --btn-from: #0284c7;
+    --btn-to: #0369a1;
+    --btn-hover-from: #0369a1;
+    --btn-hover-to: #075985;
+    --footer-color: #64748b;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, var(--bg-primary-from) 0%, var(--bg-primary-to) 100%);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 680px;
+    width: 100%;
+    padding: 2rem;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.75rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent-color);
+    letter-spacing: -0.025em;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.main-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.main-nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+    color: var(--accent-color);
+}
+
+.card {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    padding: 2.5rem;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 35px -10px rgba(56, 189, 248, 0.15);
+    }
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #e2e8f0;
+    text-align: center;
+}
+
+.status-badge {
+    display: inline-block;
+    margin-top: 1.5rem;
+    background-color: var(--badge-bg);
+    border: 1px solid var(--badge-border);
+    color: var(--badge-text);
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.interactive-demo {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(51, 65, 85, 0.5);
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--btn-from) 0%, var(--btn-to) 100%);
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--btn-hover-from) 0%, var(--btn-hover-to) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(1px) scale(0.985);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+.output-message {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    min-height: 1.25rem;
+    transition: opacity 0.3s ease;
+}
+
+.visual-preview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.visual-node {
+    height: 60px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(2, 132, 199, 0.2) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 0.5rem;
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .visual-node:hover {
+        transform: scale(1.03);
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(2, 132, 199, 0.3) 100%);
+    }
+}
+
+footer {
+    margin-top: 2rem;
+    font-size: 0.875rem;
+    color: var(--footer-color);
+}
+
+footer a {
+    color: var(--footer-color);
+    text-decoration: underline;
+}
+
+footer a:hover {
+    color: var(--accent-color);
+}
+
+/* Анимации движения */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fade-in-delayed {
+    opacity: 0;
+    animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.pulse {
+    animation: pulseGlow 2.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+    .fade-in, .fade-in-delayed, .pulse, .card {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 1rem;
+    }
+    header h1 {
+        font-size: 2.2rem;
+    }
+    .card {
+        padding: 1.5rem;
+    }
+    .visual-preview {
+        grid-template-columns: 1fr;
+    }
+}
