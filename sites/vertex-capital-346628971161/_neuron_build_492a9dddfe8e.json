@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "492a9dddfe8e4a6d8c962e893bf900e4",
+  "project": "vertex-capital",
+  "created_at": "2026-12-17T18:45:27.376171+00:00",
+  "files_sha256": {
+    "index.html": "a7b4ff3e57c44e3301821a218174879fcf1fbca099730784da2aa1bead8bb49d",
+    "css/style.css": "5f9070432ef1b35c0de6140288f38844b82b55a053079445cdefd215e62ea4c7",
+    "js/app.js": "8c7361b0c7f80978938e63ca36c4e7f6b788707511f083ca10787fff7dcaf07d",
+    "README.md": "48c0a211e792cf4f41108115c343fb7ab64a5ec5c04413156d0254eae3d235c3"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
