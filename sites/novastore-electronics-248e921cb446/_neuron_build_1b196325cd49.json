@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "1b196325cd494c57a5fe154cc8ac0e6e",
+  "project": "novastore-electronics",
+  "created_at": "2026-12-17T12:02:53.540936+00:00",
+  "files_sha256": {
+    "index.html": "4743c49b7a2b4b208eedcd450430ed6160516ed781a64ff6469e89b3505f54e4",
+    "css/style.css": "41c2276c699fb217ba9f33c60a6d55ef38a9be3eb5c2ddba282df100dabb4a9f",
+    "js/app.js": "094b06378e466344f40dde9c6c3aacaed9ae60a304ed72e6bfe9c99fe5e957e0",
+    "README.md": "9d3c9931c18e6dca2012118a0bf7c664b93bc4228c83600f43fa19b46b6ecbe5"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
