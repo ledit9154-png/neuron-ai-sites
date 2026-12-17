@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "build_id": "92887b968450475bbd627ad0811cae6c",
+  "project": "JUNGLE_MONKEY",
+  "created_at": "2026-12-17T09:01:48.979263+00:00",
+  "files_sha256": {
+    "index.html": "baf321d4572aabbec88194400bae8d9a32dd3832ff81cdddadd0f8b7dd951744",
+    "css/style.css": "84a18ea33116d8392d9ec9b51254e3d9f06877691e3281bb69b39193890707be",
+    "js/game.js": "36f54bf419400eaf9b7f38337a5f0cf447efc7b397a2d4c22f5928a2e4be8cb1",
+    "README.md": "e28ef38e079c47e344fbec639d20d36d0bf880090b94ab386c3bc650a7b09d21",
+    "ASSET_CREDITS.md": "2f6c0cbb0a3ede38e8c1b7c84bf0b3702ddd23265653cc17fa2eae33d2a8a040",
+    "_neuron_build_manifest.json": "8dab9fb8aaf4aaacd4c2ede9ceebe6fb1c4ec7136e7b4f2a55a612b1bece7c27"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
