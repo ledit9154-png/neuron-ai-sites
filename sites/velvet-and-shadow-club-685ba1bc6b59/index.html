@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELVET & SHADOW — Премиальный ночной клуб</title>
+    <meta name="description" content="Элитный ночной клуб и шоу-пространство Velvet & Shadow. Премиальный отдых, приватные VIP-ложи, авторские коктейли и незабываемые шоу-программы.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+<style id="neuron-motion-library-css-v1">
+
+/* NEURON Motion Library V1 — original dependency-free effects */
+@keyframes neuron-motion-soft-in {
+  from { opacity: 0; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes neuron-motion-glow {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+html.neuron-motion-ready [data-neuron-reveal] {
+  animation: none !important; opacity: 0; transform: translate3d(0,22px,0);
+}
+html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible {
+  opacity: 1; transform: none;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1),
+              transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--neuron-motion-delay,0ms);
+}
+.feature-card,.product-card,.service-card,.project-card,
+.pricing-card,.testimonial-card,.stat-card,.neuron-motion-card {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1),
+              box-shadow .28s ease,border-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .feature-card:hover,.product-card:hover,.service-card:hover,
+  .project-card:hover,.pricing-card:hover,.testimonial-card:hover,
+  .neuron-motion-card:hover { transform: translate3d(0,-5px,0); }
+  .product-card img,.project-card img,.neuron-image-motion {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .product-card:hover img,.project-card:hover img,
+  .neuron-motion-card:hover .neuron-image-motion { transform: scale(1.045); }
+}
+a,button,input,select,textarea,[role="button"] {
+  transition: color .2s ease,background-color .2s ease,border-color .2s ease,
+              box-shadow .2s ease,transform .2s ease;
+}
+button:active,[role="button"]:active { transform: translateY(1px) scale(.985); }
+.neuron-motion-ambient {
+  background-size: 180% 180%;
+  animation: neuron-motion-glow 16s ease-in-out infinite;
+}
+@media(max-width:700px) {
+  html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible { transition-duration:.48s; }
+  .neuron-motion-ambient { animation-duration:24s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  html.neuron-motion-ready [data-neuron-reveal] {
+    opacity:1 !important; transform:none !important;
+    transition:none !important; animation:none !important;
+  }
+  .neuron-motion-ambient { animation:none !important; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="cdeaf5f17d994a43a2319df0ee27fcd3">
+</head>
+<body>
+    <!-- Возрастное предупреждение / Модалка верификации возраста -->
+    <div id="age-modal" class="age-modal-overlay">
+        <div class="age-modal-card" role="dialog" aria-modal="true" aria-labelledby="age-title">
+            <div class="age-modal-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h2 id="age-title">18+ Вход только для взрослых</h2>
+            <p>Сайт содержит материалы для лиц старше 18 лет, касающиеся премиального ночного отдыха и развлекательных шоу-программ. Пожалуйста, подтвердите ваш возраст.</p>
+            <div class="age-modal-actions">
+                <button id="age-confirm-btn" class="btn btn-primary">Мне есть 18 лет</button>
+                <button id="age-exit-btn" class="btn btn-outline">Покинуть сайт</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления (Toast) -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Шапка сайта -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#hero" class="logo">
+                <span class="logo-accent">VELVET</span> & SHADOW
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu" aria-label="Основная навигация">
+                <ul class="nav-list">
+                    <li><a href="#shows" class="nav-link">Афиша</a></li>
+                    <li><a href="#artists" class="nav-link">Резиденты</a></li>
+                    <li><a href="#vip" class="nav-link">VIP-зоны</a></li>
+                    <li><a href="#menu" class="nav-link">Бар и Меню</a></li>
+                    <li><a href="#etiquette" class="nav-link">Дресс-код</a></li>
+                    <li><a href="#contacts" class="nav-link">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="tel:+74959888888" class="header-phone">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span>+7 (495) 988-88-88</span>
+                </a>
+                <button class="btn btn-primary" id="open-booking-modal">Забронировать стол</button>
+                <button class="hamburger" id="hamburger" aria-label="Открыть мобильное меню" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <div class="mobile-menu-content">
+            <ul class="mobile-nav-list">
+                <li><a href="#shows" class="mobile-link">Афиша шоу</a></li>
+                <li><a href="#artists" class="mobile-link">Резиденты</a></li>
+                <li><a href="#vip" class="mobile-link">VIP-зоны и ложи</a></li>
+                <li><a href="#menu" class="mobile-link">Карта бара</a></li>
+                <li><a href="#etiquette" class="mobile-link">Face Control / Дресс-код</a></li>
+                <li><a href="#contacts" class="mobile-link">Контакты</a></li>
+            </ul>
+            <div class="mobile-footer">
+                <a href="tel:+74959888888" class="mobile-phone">+7 (495) 988-88-88</a>
+                <button class="btn btn-primary btn-full" id="mobile-book-btn">Забронировать стол</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- HERO СЕКЦИЯ -->
+        <section id="hero" class="hero">
+            <div class="hero-bg-overlay"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span> Премиальное шоу-пространство Москвы
+                    </div>
+                    <h1 class="hero-title">
+                        Искусство соблазна <br><span class="gradient-text">в каждом движении</span>
+                    </h1>
+                    <p class="hero-description">
+                        Погрузитесь в атмосферу безупречной роскоши, чувственного нео-нуара и приватного комфорта. Эксклюзивные шоу-программы, элитный алкоголь и полная конфиденциальность каждую ночь с 22:00 до 06:00.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-lg" id="hero-book-btn">
+                            <span>Забронировать стол</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                        <a href="#shows" class="btn btn-outline btn-lg">Смотреть афишу</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="5">5</span>+
+                            <span class="stat-label">Зон премиум-класса</span>
+                        </div>
+                        <div class="stat-divider" aria-hidden="true"></div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="30">30</span>+
+                            <span class="stat-label">Звездных резиденток</span>
+                        </div>
+                        <div class="stat-divider" aria-hidden="true"></div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="24">24</span>/7
+                            <span class="stat-label">Конфиденциальность</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card-preview">
+                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="Интерьер ночного клуба Velvet & Shadow" loading="lazy">
+                        <div class="hero-card-badge">
+                            <span class="live-badge">LIVE TONIGHT</span>
+                            <h4>Velvet Masquerade</h4>
+                            <p>Начало шоу в 00:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ АФИШИ / СОБЫТИЙ -->
+        <section id="shows" class="section shows-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Афиша и События</span>
+                    <h2 class="section-title">Ближайшие <span class="gradient-text">вечеринки</span></h2>
+                    <p class="section-desc">Каждую неделю мы создаем уникальные иммерсивные шоу с участием лучших хореографов и приглашенных диджеев столицы.</p>
+                </div>
+
+                <div class="shows-grid">
+                    <!-- Событие 1 -->
+                    <article class="show-card">
+                        <div class="show-image">
+                            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Velvet Masquerade шоу" loading="lazy">
+                            <div class="show-date">Пятница, 24 Марта</div>
+                        </div>
+                        <div class="show-body">
+                            <h3>Velvet Masquerade</h3>
+                            <p>Таинственный маскарад в глубоких багровых тонах. Эротические перформансы, маски ручной работы и эксклюзивные коктейли от шеф-бармена.</p>
+                            <div class="show-footer">
+                                <span class="show-time">22:00 — 06:00</span>
+                                <button class="btn btn-sm btn-primary event-book-btn" data-event="Velvet Masquerade">Забронировать</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Событие 2 -->
+                    <article class="show-card">
+                        <div class="show-image">
+                            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80" alt="Neon Odyssey шоу" loading="lazy">
+                            <div class="show-date">Суббота, 25 Марта</div>
+                        </div>
+                        <div class="show-body">
+                            <h3>Neon Odyssey</h3>
+                            <p>Футуристическое шоу света, лазеров и пластики. Погружение в мир киберпанка и безграничного притяжения.</p>
+                            <div class="show-footer">
+                                <span class="show-time">22:00 — 06:00</span>
+                                <button class="btn btn-sm btn-primary event-book-btn" data-event="Neon Odyssey">Забронировать</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Событие 3 -->
+                    <article class="show-card">
+                        <div class="show-image">
+                            <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80" alt="Private Noir Night" loading="lazy">
+                            <div class="show-date">Четверг, 30 Марта</div>
+                        </div>
+                        <div class="show-body">
+                            <h3>Private Noir Night</h3>
+                            <p>Закрытый вечер камерных номеров под живой джаз и саксофон для истинных ценителей приватной эстетики.</p>
+                            <div class="show-footer">
+                                <span class="show-time">23:00 — 05:00</span>
+                                <button class="btn btn-sm btn-primary event-book-btn" data-event="Private Noir Night">Забронировать</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ РЕЗИДЕНТОВ -->
+        <section id="artists" class="section artists-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Шоу-балет и резиденты</span>
+                    <h2 class="section-title">Изысканные <span class="gradient-text">резидентки</span></h2>
+                    <p class="section-desc">Профессиональные танцовщицы, победительницы международных конкурсов пластики и современной хореографии.</p>
+                </div>
+
+                <div class="artists-filters" role="toolbar" aria-label="Фильтры резидентов">
+                    <button class="filter-btn active" data-filter="all">Все резиденты</button>
+                    <button class="filter-btn" data-filter="solo">Solo Performance</button>
+                    <button class="filter-btn" data-filter="ballet">Шоу-балет</button>
+                    <button class="filter-btn" data-filter="pole">Pole Dance Elite</button>
+                </div>
+
+                <div class="artists-grid" id="artists-grid">
+                    <!-- Карточка 1 -->
+                    <div class="artist-card" data-category="solo pole">
+                        <div class="artist-img">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Алиса - резиденка Velvet & Shadow" loading="lazy">
+                            <div class="artist-overlay">
+                                <button class="btn btn-primary btn-sm artist-request-btn" data-artist="Алиса">Заказать танец</button>
+                            </div>
+                        </div>
+                        <div class="artist-info">
+                            <span class="artist-cat">Pole Dance Elite</span>
+                            <h3>Алиса</h3>
+                            <p>Грация, невероятная гибкость и завораживающая энергетика на высоте.</p>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 2 -->
+                    <div class="artist-card" data-category="ballet solo">
+                        <div class="artist-img">
+                            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80" alt="Ева - резиденка Velvet & Shadow" loading="lazy">
+                            <div class="artist-overlay">
+                                <button class="btn btn-primary btn-sm artist-request-btn" data-artist="Ева">Заказать танец</button>
+                            </div>
+                        </div>
+                        <div class="artist-info">
+                            <span class="artist-cat">Solo Performance</span>
+                            <h3>Ева</h3>
+                            <p>Мастер чувственной импровизации и авторских постановок.</p>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 3 -->
+                    <div class="artist-card" data-category="ballet">
+                        <div class="artist-img">
+                            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="Кира - резиденка Velvet & Shadow" loading="lazy">
+                            <div class="artist-overlay">
+                                <button class="btn btn-primary btn-sm artist-request-btn" data-artist="Кира">Заказать танец</button>
+                            </div>
+                        </div>
+                        <div class="artist-info">
+                            <span class="artist-cat">Шоу-балет</span>
+                            <h3>Кира</h3>
+                            <p>Непревзойденный стиль, харизма и театральность каждого номера.</p>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 4 -->
+                    <div class="artist-card" data-category="pole solo">
+                        <div class="artist-img">
+                            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80" alt="Мишель - резиденка Velvet & Shadow" loading="lazy">
+                            <div class="artist-overlay">
+                                <button class="btn btn-primary btn-sm artist-request-btn" data-artist="Мишель">Заказать танец</button>
+                            </div>
+                        </div>
+                        <div class="artist-info">
+                            <span class="artist-cat">Pole Dance Elite</span>
+                            <h3>Мишель</h3>
+                            <p>Дерзкая эстетика и гипнотизирующие акробатические трюки.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ VIP-ЛОЖ И УСЛУГ -->
+        <section id="vip" class="section vip-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Приватные зоны</span>
+                    <h2 class="section-title">VIP-ложи и <span class="gradient-text">привилегии</span></h2>
+                    <p class="section-desc">Создано для тех, кто ценит абсолютную конфиденциальность, персональный сервис и премиальный комфорт.</p>
+                </div>
+
+                <div class="vip-grid">
+                    <!-- VIP 1 -->
+                    <div class="vip-card">
+                        <div class="vip-header">
+                            <span class="vip-badge-tier">Стандарт</span>
+                            <h3>Gold Lounge</h3>
+                            <div class="vip-deposit">Депозит: от 50 000 ₽</div>
+                        </div>
+                        <ul class="vip-features">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Комфортный диван на компанию до 4 гостей</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Обслуживание персональным официантом</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Вход без очереди и Face Control</li>
+                        </ul>
+                        <button class="btn btn-outline btn-full vip-select-btn" data-tier="Gold Lounge">Выбрать ложу</button>
+                    </div>
+
+                    <!-- VIP 2 (Featured) -->
+                    <div class="vip-card featured">
+                        <div class="vip-ribbon">Хит бронирования</div>
+                        <div class="vip-header">
+                            <span class="vip-badge-tier">Премиум</span>
+                            <h3>Royal Suite</h3>
+                            <div class="vip-deposit">Депозит: от 120 000 ₽</div>
+                        </div>
+                        <ul class="vip-features">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Изолированная ложа на компанию до 8 гостей</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Персональный охранник и менеджер</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Приветственная бутылка элитного шампанского</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Лучший вид на главную сцену</li>
+                        </ul>
+                        <button class="btn btn-primary btn-full vip-select-btn" data-tier="Royal Suite">Забронировать ложу</button>
+                    </div>
+
+                    <!-- VIP 3 -->
+                    <div class="vip-card">
+                        <div class="vip-header">
+                            <span class="vip-badge-tier">Эксклюзив</span>
+                            <h3>Diamond Booth</h3>
+                            <div class="vip-deposit">Депозит: от 250 000 ₽</div>
+                        </div>
+                        <ul class="vip-features">
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Закрытый VIP-зал с отдельным входом и гардеробом</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Полная приватность и звукоизоляция</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Премиальный алкоголь и фруктовый сет безлимит</li>
+                            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Индивидуальная шоу-программа по запросу</li>
+                        </ul>
+                        <button class="btn btn-outline btn-full vip-select-btn" data-tier="Diamond Booth">Выбрать ложу</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ МЕНЮ И БАРА -->
+        <section id="menu" class="section menu-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Карта бара и кухни</span>
+                    <h2 class="section-title">Изысканные <span class="gradient-text">напитки и деликатесы</span></h2>
+                    <p class="section-desc">Коллекция редкого виски, выдержанного коньяка, авторских коктейлей и премиальных кальянов.</p>
+                </div>
+
+                <div class="menu-tabs" role="tablist" aria-label="Меню бара">
+                    <button class="menu-tab-btn active" data-target="tab-cocktails" role="tab" aria-selected="true">Авторские коктейли</button>
+                    <button class="menu-tab-btn" data-target="tab-alcohol" role="tab" aria-selected="false">Элитный алкоголь</button>
+                    <button class="menu-tab-btn" data-target="tab-hookah" role="tab" aria-selected="false">Кальяны</button>
+                </div>
+
+                <div class="menu-content-container">
+                    <!-- Вкладка 1 -->
+                    <div class="menu-pane active" id="tab-cocktails" role="tabpanel">
+                        <div class="menu-grid">
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4>Velvet Sin</h4>
+                                    <p>Джин на лепестках роз, ликер личи, игристое вино, съедобное золото.</p>
+                                </div>
+                                <div class="menu-item-price">1 800 ₽</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4>Midnight Eclipse</h4>
+                                    <p>Выдержанный темный ром, амаро, ежевичный пюре, дым розмарина.</p>
+                                </div>
+                                <div class="menu-item-price">2 100 ₽</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4>Neon Desire</h4>
+                                    <p>Водка премиум, маракуйя, ванильный сироп, лайм, порция просекко.</p>
+                                </div>
+                                <div class="menu-item-price">1 950 ₽</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4>Shadow Queen</h4>
+                                    <p>Текила бланко, апельсиновый ликер, красный апельсин, перец чили.</p>
+                                </div>
+                                <div class="menu-item-price">1 900 ₽</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Вкладка 2 -->
+                    <div class="menu-pane" id="tab-alcohol" role="tabpanel">
+                        <div class="menu-grid">
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4>Dom Pérignon Vintage</h4>
+                                    <p>Шампанское Франции, 0.75л. Изысканный минеральный вкус с нотами бриоши.</p>
+                                </div>
+                                <div class="menu-item-price">55 000 ₽</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4>Macallan 18 Years Old</h4>
+                                    <p>Шотландский односолодовый виски, 50 мл. Богатый аромат сухофруктов и дуба.</p>
+                                </div>
+                                <div class="menu-item-price">4 500 ₽</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4>Hennessy XO</h4>
+                                    <p>Коньяк Франция, 50 мл. Мощный насыщенный вкус с нотками пряностей и кожи.</p>
+                                </div>
+                                <div class="menu-item-price">3 800 ₽</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4>Beluga Transatlantic</h4>
+                                    <p>Водка премиум-класса, 0.7л. Чистейший вкус с мягким послевкусием.</p>
+                                </div>
+                                <div class="menu-item-price">14 000 ₽</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Вкладка 3 -->
+                    <div class="menu-pane" id="tab-hookah" role="tabpanel">
+                        <div class="menu-grid">
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4>Классический кальян</h4>
+                                    <p>На табаке премиум марок (Darkside, Tangiers). Большой выбор вкусов.</p>
+                                </div>
+                                <div class="menu-item-price">3 500 ₽</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4>Фруктовая чаша (Ананас / Грейпфрут)</h4>
+                                    <p>Натуральный сочный фрукт, насыщенная дымная крепость по вашему выбору.</p>
+                                </div>
+                                <div class="menu-item-price">5 200 ₽</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4>Кальян на элитном алкоголе</h4>
+                                    <p>Колба заполнена охлажденным виски, ромом или шампанским.</p>
+                                </div>
+                                <div class="menu-item-price">7 500 ₽</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ ДРЕСС-КОДА И ПРАВИЛ КЛУБА -->
+        <section id="etiquette" class="section etiquette-section">
+            <div class="container">
+                <div class="etiquette-box">
+                    <div class="etiquette-content">
+                        <span class="section-subtitle">Безопасность и атмосфера</span>
+                        <h2 class="section-title">Face Control & <span class="gradient-text">Дресс-код</span></h2>
+                        <p>Для поддержания атмосферы изысканности и безопасности в клубе действуют строгие правила:</p>
+                        
+                        <ul class="rules-list">
+                            <li>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span><strong>Возрастное ограничение:</strong> строго 18+ (наличие оригинала паспорта обязательно).</span>
+                            </li>
+                            <li>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span><strong>Дресс-код:</strong> Smart Casual, Cocktail, Evening Style. Спортивная одежда и обувь не допускаются.</span>
+                            </li>
+                            <li>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span><strong>Конфиденциальность:</strong> фото- и видеосъемка внутри клуба категорически запрещена для защиты личного пространства гостей.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="etiquette-card-visual">
+                        <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=800&q=80" alt="Интерьер Velvet & Shadow" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- КОНТАКТЫ И СЕКЦИЯ БРОНИРОВАНИЯ -->
+        <section id="contacts" class="section contacts-section">
+            <div class="container">
+                <div class="contacts-grid">
+                    <div class="contacts-info">
+                        <span class="section-subtitle">Ждем вас каждую ночь</span>
+                        <h2 class="section-title">Контакты и <span class="gradient-text">локация</span></h2>
+                        <p>Заведение премиального уровня в самом центре Москвы с охраняемой подземной парковкой.</p>
+
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </div>
+                                <div>
+                                    <h4>Адрес</h4>
+                                    <p>Москва, ул. Большая Дмитровка, 12</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                </div>
+                                <div>
+                                    <h4>Часы работы</h4>
+                                    <p>Ежедневно с 22:00 до 06:00</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                </div>
+                                <div>
+                                    <h4>Телефон резерва</h4>
+                                    <p><a href="tel:+74959888888">+7 (495) 988-88-88</a></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="#" aria-label="Telegram" class="social-link">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.198 2.433a2.242 2.242 0 0 0-1.022.215l-18.5 8.5a2.25 2.25 0 0 0 .12 4.165l4.385 1.646 1.589 5.296a1.125 1.125 0 0 0 1.83.508l2.545-2.28 4.73 3.655a1.125 1.125 0 0 0 1.795-.624l3.5-16.5a1.125 1.125 0 0 0-1.382-1.332z"/></svg>
+                            </a>
+                            <a href="#" aria-label="Instagram" class="social-link">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="quick-booking-card">
+                        <h3>Быстрое бронирование</h3>
+                        <p>Оставьте заявку, и наш менеджер свяжется с вами в течение 5 минут для подтверждения деталей.</p>
+                        <form id="quick-booking-form" class="quick-form">
+                            <div class="form-group">
+                                <label for="q-name">Ваше имя</label>
+                                <input type="text" id="q-name" placeholder="Константин" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="q-phone">Номер телефона</label>
+                                <input type="tel" id="q-phone" placeholder="+7 (999) 000-00-00" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="q-date">Дата</label>
+                                    <input type="date" id="q-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="q-guests">Гостей</label>
+                                    <select id="q-guests">
+                                        <option value="1-2 гостя">1-2 гостя</option>
+                                        <option value="3-5 гостей" selected>3-5 гостей</option>
+                                        <option value="6-10 гостей">6-10 гостей</option>
+                                        <option value="VIP-компания (10+)">10+ гостей</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Забронировать стол</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="#hero" class="logo">
+                    <span class="logo-accent">VELVET</span> & SHADOW
+                </a>
+                <p class="footer-about">
+                    Премиальный клуб высшей категории. Изысканный отдых, полная конфиденциальность и незабываемая атмосфера.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <ul class="footer-links">
+                    <li><a href="#shows">Афиша шоу</a></li>
+                    <li><a href="#artists">Резиденты</a></li>
+                    <li><a href="#vip">VIP-ложи</a></li>
+                    <li><a href="#menu">Бар и Меню</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Информация</h4>
+                <ul class="footer-links">
+                    <li><a href="#etiquette">Дресс-код и правила</a></li>
+                    <li><a href="#contacts">Контакты и карта</a></li>
+                    <li><a href="#" id="privacy-link">Политика конфиденциальности</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Безопасность 18+</h4>
+                <p class="footer-age-notice">
+                    Вход в клуб и на сайт строго с 18 лет. Осуществляется жесткий контроль на входе.
+                </p>
+                <div class="footer-copy">
+                    &copy; 2025 VELVET & SHADOW. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно бронирования -->
+    <div id="booking-modal" class="modal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal-close" id="close-modal" aria-label="Закрыть">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <div class="modal-header">
+                <span class="section-subtitle">Персональный резерв</span>
+                <h3 id="modal-title">Бронирование стола или VIP-ложи</h3>
+                <p id="modal-subtitle-desc">Заполните форму, и наш менеджер уточнит детали и зафиксирует вашу бронь.</p>
+            </div>
+            <form id="modal-booking-form" class="modal-form">
+                <div class="form-group">
+                    <label for="m-name">Ваше имя</label>
+                    <input type="text" id="m-name" placeholder="Иван" required>
+                </div>
+                <div class="form-group">
+                    <label for="m-phone">Телефон для связи</label>
+                    <input type="tel" id="m-phone" placeholder="+7 (999) 000-00-00" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="m-date">Дата визита</label>
+                        <input type="date" id="m-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="m-time">Время</label>
+                        <select id="m-time">
+                            <option value="22:00">22:00</option>
+                            <option value="23:00" selected>23:00</option>
+                            <option value="00:00">00:00 (Шоу)</option>
+                            <option value="01:00">01:00</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="m-zone">Выбор зоны / События</label>
+                    <select id="m-zone">
+                        <option value="Стандартный столик">Стандартный столик</option>
+                        <option value="Gold Lounge">Gold Lounge (от 50 000 ₽)</option>
+                        <option value="Royal Suite">Royal Suite (от 120 000 ₽)</option>
+                        <option value="Diamond Booth">Diamond Booth (от 250 000 ₽)</option>
+                        <option value="Velvet Masquerade Show">Шоу: Velvet Masquerade</option>
+                        <option value="Neon Odyssey Show">Шоу: Neon Odyssey</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="m-comment">Особые пожелания</label>
+                    <textarea id="m-comment" rows="3" placeholder="Например: бронь на имя компании, заказ приватного танца..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Подтвердить бронирование</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно политики конфиденциальности -->
+    <div id="privacy-modal" class="modal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+            <button class="modal-close" id="close-privacy-modal" aria-label="Закрыть">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <div class="modal-header">
+                <span class="section-subtitle">Конфиденциальность</span>
+                <h3 id="privacy-title">Политика конфиденциальности</h3>
+            </div>
+            <div class="modal-body-text">
+                <p>Мы гарантируем абсолютную конфиденциальность и защиту персональных данных всех гостей ночного клуба Velvet & Shadow в соответствии с законодательством РФ.</p>
+                <p>Вся предоставленная вами информация используется исключительно для бронирования столов, организации сервиса и обратной связи. Ваши данные не передаются третьим лицам.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключение GSAP для анимаций -->
+    
+<script id="neuron-gsap-counter-runtime">
+(function () {
+  "use strict";
+
+  function initNeuronCounters() {
+    var elements = document.querySelectorAll("[data-count]");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function renderNumber(value, decimals) {
+      return new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function finishCounter(element, target, prefix, suffix, decimals) {
+      element.textContent =
+        prefix + renderNumber(target, decimals) + suffix;
+    }
+
+    function animateCounter(element) {
+      if (element.dataset.neuronCounterDone === "1") return;
+
+      element.dataset.neuronCounterDone = "1";
+
+      var target = Number(element.dataset.count);
+      if (!Number.isFinite(target)) return;
+
+      var prefix = element.dataset.prefix || "";
+      var suffix = element.dataset.suffix || "";
+      var decimals = Number.isInteger(Number(element.dataset.decimals))
+        ? Math.max(0, Math.min(6, Number(element.dataset.decimals)))
+        : (String(element.dataset.count).includes(".") ? 1 : 0);
+
+      var duration = Number(element.dataset.duration) || 2;
+      duration = Math.max(0.2, Math.min(duration, 10));
+
+      if (reduced || !window.gsap) {
+        finishCounter(element, target, prefix, suffix, decimals);
+        return;
+      }
+
+      var state = { value: 0 };
+
+      element.textContent =
+        prefix + renderNumber(0, decimals) + suffix;
+
+      window.gsap.to(state, {
+        value: target,
+        duration: duration,
+        ease: "power2.out",
+        onUpdate: function () {
+          element.textContent =
+            prefix + renderNumber(state.value, decimals) + suffix;
+        },
+        onComplete: function () {
+          finishCounter(element, target, prefix, suffix, decimals);
+        }
+      });
+    }
+
+    if (!elements.length) return;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      elements.forEach(animateCounter);
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    elements.forEach(function (element) {
+      observer.observe(element);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNeuronCounters);
+  } else {
+    initNeuronCounters();
+  }
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="js/app.js"></script>
+
+
+<script id="neuron-motion-library-runtime-v1">
+(function(){
+ "use strict";
+ function init(){
+  var root=document.documentElement, reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+  var selectors=["main > section","main > article",".hero",".hero-section",
+   ".feature-card",".product-card",".service-card",".project-card",
+   ".pricing-card",".testimonial-card",".stat-card","[data-motion-reveal]"];
+  var nodes=[];
+  try{nodes=Array.prototype.slice.call(document.querySelectorAll(selectors.join(","))).slice(0,80);}catch(e){}
+  if(!nodes.length||reduced||!("IntersectionObserver" in window)){
+   nodes.forEach(function(n){n.classList.add("neuron-motion-visible");});return;
+  }
+  nodes.forEach(function(n,i){
+   n.setAttribute("data-neuron-reveal","");
+   n.style.setProperty("--neuron-motion-delay",(Math.min(i%6,5)*65)+"ms");
+  });
+  root.classList.add("neuron-motion-ready");
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){entry.target.classList.add("neuron-motion-visible");observer.unobserve(entry.target);}
+   });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  nodes.forEach(function(n){observer.observe(n);});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
+
+</body>
+</html>

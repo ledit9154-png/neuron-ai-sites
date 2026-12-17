@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "cdeaf5f17d994a43a2319df0ee27fcd3",
+  "project": "velvet-and-shadow-club",
+  "created_at": "2026-12-17T12:51:35.298719+00:00",
+  "files_sha256": {
+    "index.html": "3344658b34e7d35f1901f059339e8c3b1dbe64cf22625770baad4ff7a1660ff8",
+    "css/style.css": "8fd5af910597d777008b917efb5840dae0dca89d5634948a1e69974a8c768046",
+    "js/app.js": "5519842871d3cb4a56dc35c5529f02254e4c806e243ca0eb62d8853497b6b425",
+    "README.md": "3c518302cd28552971ac50eac3a6d855da238578266bc3a124a462b8c1ed7c0a"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
