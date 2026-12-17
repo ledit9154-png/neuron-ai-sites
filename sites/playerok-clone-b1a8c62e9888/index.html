@@ -209,11 +209,11 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
 }
 
 </style>
-<meta name="neuron-build-id" content="7098fdfc6c584b72b40cef1ab5088205">
+<meta name="neuron-build-id" content="f701652681ef4a1a982af2ccf5f2edb1">
 </head>
 <body>
     <!-- Верхняя шапка -->
-    <header class="header" data-neuron-aurora="" data-neuron-particles="">
+    <header class="header" data-neuron-parallax="">
         <div class="container header__container">
             <div class="header__left">
                 <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
@@ -226,6 +226,7 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                 <nav class="nav-desktop">
                     <a href="#catalog" class="nav-link">Каталог</a>
                     <a href="#guarantees" class="nav-link">Гарантии</a>
+                    <button class="nav-link" id="openChatsNav" style="background:none; border:none; cursor:pointer; font:inherit;">💬 Чаты <span class="badge-count" id="unreadBadge">2</span></button>
                     <a href="#support" class="nav-link">Поддержка</a>
                 </nav>
             </div>
@@ -239,6 +240,10 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
             </div>
 
             <div class="header__right">
+                <button class="btn btn-outline" id="openChatsBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Чаты</span>
+                </button>
                 <button class="btn btn-primary" id="openSellModal">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                     <span>Продать</span>
@@ -259,6 +264,7 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         </div>
         <div class="mobile-menu__links">
             <a href="#catalog" class="mob-link">🎮 Каталог игр</a>
+            <button class="mob-link text-left" id="mobChatsBtn" style="background:none; border:none; width:100%; text-align:left; cursor:pointer;">💬 Чаты с продавцами</button>
             <a href="#guarantees" class="mob-link">🛡️ Гарантии и безопасность</a>
             <a href="#support" class="mob-link">💬 Поддержка 24/7</a>
             <button class="btn btn-primary w-100 mt-3" id="mobSellBtn">Продать товар</button>
@@ -268,33 +274,33 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
     <!-- Основной контент -->
     <main class="main">
         <!-- Hero Секция -->
-        <section class="hero" data-neuron-aurora="" data-neuron-particles="" data-neuron-cursor-glow="">
-            <div class="container hero__container" data-neuron-aurora="" data-neuron-particles="" data-neuron-cursor-glow="">
-                <div class="hero__content" data-neuron-aurora="" data-neuron-particles="" data-neuron-cursor-glow="">
+        <section class="hero" data-neuron-parallax="" data-neuron-canvas="">
+            <div class="container hero__container" data-neuron-parallax="" data-neuron-canvas="">
+                <div class="hero__content" data-neuron-parallax="" data-neuron-canvas="">
                     <div class="badge-cyber">🔥 Безопасная сделка с защитой Escrow</div>
                     <h1 class="hero__title">Маркетплейс игровых ценностей нового поколения</h1>
                     <p class="hero__subtitle">Покупайте и продавайте аккаунты, донат, валюту и услуги бустинга в любимых играх моментально и без рисков.</p>
-                    <div class="hero__actions" data-neuron-aurora="" data-neuron-particles="" data-neuron-cursor-glow="">
+                    <div class="hero__actions" data-neuron-parallax="" data-neuron-canvas="">
                         <a href="#catalog" class="btn btn-primary btn-lg">Найти товар</a>
                         <button class="btn btn-outline btn-lg" id="heroSellBtn">Стать продавцом</button>
                     </div>
-                    <div class="hero__stats" data-neuron-aurora="" data-neuron-particles="" data-neuron-cursor-glow="">
-                        <div class="stat-item">
-                            <span class="stat-num" data-count="3200000" data-suffix="+">0</span>
+                    <div class="hero__stats" data-neuron-parallax="" data-neuron-canvas="">
+                        <div class="stat-item" data-neuron-tilt="">
+                            <span class="stat-num" data-count="3200000" data-suffix="+">3,200,000+</span>
                             <span class="stat-label">Сделок успешно</span>
                         </div>
-                        <div class="stat-item">
-                            <span class="stat-num" data-count="100" data-suffix="%">0</span>
+                        <div class="stat-item" data-neuron-tilt="">
+                            <span class="stat-num" data-count="100" data-suffix="%">100%</span>
                             <span class="stat-label">Защита средств</span>
                         </div>
-                        <div class="stat-item">
+                        <div class="stat-item" data-neuron-tilt="">
                             <span class="stat-num">&lt; 3 мин</span>
                             <span class="stat-label">Среднее время сделки</span>
                         </div>
                     </div>
                 </div>
-                <div class="hero__banner" data-neuron-aurora="" data-neuron-particles="" data-neuron-cursor-glow="">
-                    <div class="live-card-preview" data-neuron-glow-border="" data-neuron-cursor-glow="">
+                <div class="hero__banner" data-neuron-parallax="" data-neuron-canvas="">
+                    <div class="live-card-preview" data-neuron-tilt="">
                         <div class="lc-header">
                             <span class="online-dot"></span>
                             <span class="lc-title">Товар часа в Roblox</span>
@@ -314,41 +320,41 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         </section>
 
         <!-- Игры / Категории -->
-        <section class="games-section container" data-neuron-aurora="" data-neuron-particles="" data-neuron-cursor-glow="">
+        <section class="games-section container" data-neuron-parallax="">
             <div class="section-header">
                 <h2>Популярные игры</h2>
                 <p>Выберите игру для просмотра предложений</p>
             </div>
             <div class="games-grid" id="gamesGrid">
-                <div class="game-card" data-game="roblox" data-neuron-glow-border="" data-neuron-cursor-glow="">
+                <div class="game-card" data-game="roblox" data-neuron-tilt="">
                     <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=400&q=80" alt="Roblox" loading="lazy">
                     <div class="game-info">
                         <h3>Roblox</h3>
                         <span>14,250 предложений</span>
                     </div>
                 </div>
-                <div class="game-card" data-game="brawl" data-neuron-glow-border="" data-neuron-cursor-glow="">
+                <div class="game-card" data-game="brawl" data-neuron-tilt="">
                     <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80" alt="Brawl Stars" loading="lazy">
                     <div class="game-info">
                         <h3>Brawl Stars</h3>
                         <span>8,940 предложений</span>
                     </div>
                 </div>
-                <div class="game-card" data-game="genshin" data-neuron-glow-border="" data-neuron-cursor-glow="">
+                <div class="game-card" data-game="genshin" data-neuron-tilt="">
                     <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=400&q=80" alt="Genshin Impact" loading="lazy">
                     <div class="game-info">
                         <h3>Genshin Impact</h3>
                         <span>6,120 предложений</span>
                     </div>
                 </div>
-                <div class="game-card" data-game="cs2" data-neuron-glow-border="" data-neuron-cursor-glow="">
+                <div class="game-card" data-game="cs2" data-neuron-tilt="">
                     <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&q=80" alt="CS2" loading="lazy">
                     <div class="game-info">
                         <h3>CS2 Skins</h3>
                         <span>19,500 предложений</span>
                     </div>
                 </div>
-                <div class="game-card" data-game="minecraft" data-neuron-glow-border="" data-neuron-cursor-glow="">
+                <div class="game-card" data-game="minecraft" data-neuron-tilt="">
                     <img src="https://images.unsplash.com/photo-1627856013091-fed6e4e30e7d?auto=format&fit=crop&w=400&q=80" alt="Minecraft" loading="lazy">
                     <div class="game-info">
                         <h3>Minecraft</h3>
@@ -359,7 +365,7 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         </section>
 
         <!-- Каталог товаров -->
-        <section class="catalog-section container" id="catalog" data-neuron-aurora="" data-neuron-particles="" data-neuron-cursor-glow="">
+        <section class="catalog-section container" id="catalog" data-neuron-parallax="">
             <div class="catalog-top">
                 <div class="section-header">
                     <h2>Свежие предложения</h2>
@@ -380,23 +386,23 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         </section>
 
         <!-- Гарантии -->
-        <section class="guarantees-section container" id="guarantees" data-neuron-aurora="" data-neuron-particles="" data-neuron-cursor-glow="">
+        <section class="guarantees-section container" id="guarantees" data-neuron-parallax="">
             <div class="section-header text-center">
                 <h2>Почему нам доверяют геймеры</h2>
                 <p>Ваша безопасность и защита средств — наш главный приоритет</p>
             </div>
             <div class="guarantees-grid">
-                <div class="guarantee-card" data-neuron-glow-border="" data-neuron-cursor-glow="">
+                <div class="guarantee-card" data-neuron-tilt="">
                     <div class="g-icon">🛡️</div>
                     <h3>Безопасная сделка (Escrow)</h3>
                     <p>Деньги хранятся на гаранте и переводятся продавцу только после того, как вы проверили и получили товар.</p>
                 </div>
-                <div class="guarantee-card" data-neuron-glow-border="" data-neuron-cursor-glow="">
+                <div class="guarantee-card" data-neuron-tilt="">
                     <div class="g-icon">⚡</div>
                     <h3>Моментальная выдача</h3>
                     <p>Большинство цифровых товаров и валюты доставляются автоматически в течение 1 минуты после оплаты.</p>
                 </div>
-                <div class="guarantee-card" data-neuron-glow-border="" data-neuron-cursor-glow="">
+                <div class="guarantee-card" data-neuron-tilt="">
                     <div class="g-icon">💬</div>
                     <h3>Поддержка 24/7</h3>
                     <p>Наша служба заботы готова разрешить любой спор и ответить на вопросы в любое время дня и ночи.</p>
@@ -421,11 +427,12 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                 <a href="#catalog">Каталог</a>
                 <a href="#gamesGrid">Игры</a>
                 <a href="#guarantees">Гарантии</a>
+                <button class="footer-link-btn" onclick="openChatSystem(); return false;">Чаты с продавцами</button>
             </div>
             <div class="footer__col">
                 <h4>Продавцам</h4>
-                <a href="#catalog" onclick="openSellModalFunc(); return false;">Как начать продавать</a>
-                <a href="#catalog" onclick="openSellModalFunc(); return false;">Правила размещения</a>
+                <button class="footer-link-btn" onclick="openSellModalFunc(); return false;">Как начать продавать</button>
+                <button class="footer-link-btn" onclick="openSellModalFunc(); return false;">Правила размещения</button>
             </div>
             <div class="footer__col">
                 <h4>Контакты</h4>
@@ -437,6 +444,36 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
             <p>© 2025 Playerok Clone. Не связано с разработчиками игр.</p>
         </div>
     </footer>
+
+    <!-- Модальное окно чатов (P2P Messenger) -->
+    <div class="modal" id="chatModal">
+        <div class="modal__content chat-modal-content">
+            <button class="modal__close" id="closeChatModal" aria-label="Закрыть чаты">&times;</button>
+            <div class="chat-container">
+                <!-- Список диалогов -->
+                <div class="chat-sidebar">
+                    <div class="chat-sidebar-header">
+                        <h3>Сообщения</h3>
+                        <span class="chat-count" id="chatCountBadge">2 чата</span>
+                    </div>
+                    <div class="chat-search">
+                        <label for="chatSearchInput" class="visually-hidden">Поиск по чатам</label>
+                        <input type="text" id="chatSearchInput" placeholder="Поиск по чатам...">
+                    </div>
+                    <div class="chat-list" id="chatList">
+                        <!-- Список чатов рендерится через JS -->
+                    </div>
+                </div>
+                <!-- Область переписки -->
+                <div class="chat-main" id="chatMainArea">
+                    <div class="chat-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <p>Выберите чат слева, чтобы начать общение с продавцом или покупателем</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Модальное окно создания предложения / Продать -->
     <div class="modal" id="sellModal">
@@ -489,7 +526,7 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
     <!-- Уведомления (Toast) -->
     <div class="toast-container" id="toastContainer"></div>
 
-    <!-- Подключаем GSAP для плавной анимации счетчиков и скролла -->
+    <!-- Скрипты -->
     
 <script id="neuron-gsap-counter-runtime">
 (function () {

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "f701652681ef4a1a982af2ccf5f2edb1",
+  "project": "playerok-clone",
+  "created_at": "2026-12-17T19:48:59.770838+00:00",
+  "files_sha256": {
+    "index.html": "1259d5bccbf25ecfbe475eec45b4f8be11f1be11a957a55eb838e2db30013623",
+    "css/style.css": "c93d6cdaade14bf9c4e015dcae91ef530c1d09ec5955f0e2a656f0c299bb845e",
+    "js/app.js": "3eef3e09762e7c10fc1c26857ef1c5eccc911acc407c019b58c5dd94179d4912",
+    "README.md": "c77d56666b1e6446116af167ba902e43e4240c99c73ea75255e9df0ecbc168ce",
+    "_neuron_build_chats.json": "a0ce6be499c18beabbb911bcc1601e04230e577571536dedf89ad3f382c61049"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
