@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA — Премиальный игровой маркетплейс 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+<style id="neuron-motion-library-css-v1">
+
+/* NEURON Motion Library V1 — original dependency-free effects */
+@keyframes neuron-motion-soft-in {
+  from { opacity: 0; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes neuron-motion-glow {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+html.neuron-motion-ready [data-neuron-reveal] {
+  animation: none !important; opacity: 0; transform: translate3d(0,22px,0);
+}
+html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible {
+  opacity: 1; transform: none;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1),
+              transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--neuron-motion-delay,0ms);
+}
+.feature-card,.product-card,.service-card,.project-card,
+.pricing-card,.testimonial-card,.stat-card,.neuron-motion-card {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1),
+              box-shadow .28s ease,border-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .feature-card:hover,.product-card:hover,.service-card:hover,
+  .project-card:hover,.pricing-card:hover,.testimonial-card:hover,
+  .neuron-motion-card:hover { transform: translate3d(0,-5px,0); }
+  .product-card img,.project-card img,.neuron-image-motion {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .product-card:hover img,.project-card:hover img,
+  .neuron-motion-card:hover .neuron-image-motion { transform: scale(1.045); }
+}
+a,button,input,select,textarea,[role="button"] {
+  transition: color .2s ease,background-color .2s ease,border-color .2s ease,
+              box-shadow .2s ease,transform .2s ease;
+}
+button:active,[role="button"]:active { transform: translateY(1px) scale(.985); }
+.neuron-motion-ambient {
+  background-size: 180% 180%;
+  animation: neuron-motion-glow 16s ease-in-out infinite;
+}
+@media(max-width:700px) {
+  html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible { transition-duration:.48s; }
+  .neuron-motion-ambient { animation-duration:24s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  html.neuron-motion-ready [data-neuron-reveal] {
+    opacity:1 !important; transform:none !important;
+    transition:none !important; animation:none !important;
+  }
+  .neuron-motion-ambient { animation:none !important; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="4261ac2ad426440d9bdd831d2f847aa4">
+</head>
+<body>
+    <!-- Фоновые неоновые эффекты -->
+    <div class="cyber-glow-bg">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="cyber-grid"></div>
+    </div>
+
+    <!-- Навигационная панель -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#header" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+                <span class="logo-text">NEX<span class="accent-text">ORA</span></span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="Основная навигация">
+                <a href="#catalog" class="nav-link"><i class="fa-solid fa-gamepad"></i> Каталог</a>
+                <a href="#deals" class="nav-link"><i class="fa-solid fa-fire"></i> Эксклюзивы</a>
+                <a href="#categories" class="nav-link"><i class="fa-solid fa-layer-group"></i> Категории</a>
+                <a href="#features" class="nav-link"><i class="fa-solid fa-shield-halved"></i> Гарантии</a>
+                <a href="#reviews" class="nav-link"><i class="fa-solid fa-comments"></i> Отзывы</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="action-btn wishlist-toggle-btn" id="wishlistToggleBtn" title="Избранное" aria-label="Избранное">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge" id="wishlistBadge">0</span>
+                </button>
+                <button class="action-btn cart-toggle-btn" id="cartToggleBtn" title="Корзина" aria-label="Корзина">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="badge" id="cartBadge">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO СЕКЦИЯ -->
+        <section class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-sparkles"></i> Новый сезон цифровых релизов 2025
+                    </div>
+                    <h1 class="hero-title">
+                        ИГРОВОЙ МИР <br><span class="gradient-text">НАЧИНАЕТСЯ ЗДЕСЬ</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Мгновенная доставка лицензионных ключей Steam, Epic Games, Battle.net, эксклюзивных бандлов и пополнение баланса с гарантией 100% и кешбэком до 15%.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#catalog" class="btn btn-primary">
+                            <i class="fa-solid fa-compass"></i> Исследовать каталог
+                        </a>
+                        <button class="btn btn-outline" id="watchTrailerBtn">
+                            <i class="fa-solid fa-play"></i> Трейлер платформы
+                        </button>
+                    </div>
+                    <div class="hero-metrics">
+                        <div class="metric-item">
+                            <span class="metric-num" data-count="12500" data-suffix="+">12500+</span>
+                            <span class="metric-label">Игр и ключей</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-num" data-count="99.8" data-decimals="1" data-suffix="%">99.8%</span>
+                            <span class="metric-label">Успешных сделок</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-num" data-count="4.9" data-decimals="1" data-prefix="★ ">★ 4.9</span>
+                            <span class="metric-label">Рейтинг TrustPilot</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-banner-card">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop" alt="Cyberpunk Game Showcase" class="hero-img">
+                        <div class="banner-glow"></div>
+                        <div class="floating-game-tag">
+                            <div class="tag-icon"><i class="fa-solid fa-fire"></i></div>
+                            <div class="tag-text">
+                                <strong>Cyberpunk 2077: Ultimate</strong>
+                                <span>Скидка -65% сегодня</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПОПУЛЯРНЫЕ КАТЕГОРИИ -->
+        <section class="categories-section" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Популярные <span class="gradient-text">категории</span></h2>
+                    <p>Выберите интересующий жанр или платформу для быстрого поиска</p>
+                </div>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="action">
+                        <div class="cat-icon"><i class="fa-solid fa-gun"></i></div>
+                        <h3>Экшены и Шутеры</h3>
+                        <p>340+ товаров</p>
+                        <div class="cat-glow"></div>
+                    </div>
+                    <div class="category-card" data-category="rpg">
+                        <div class="cat-icon"><i class="fa-solid fa-dragon"></i></div>
+                        <h3>RPG & MMORPG</h3>
+                        <p>210+ товаров</p>
+                        <div class="cat-glow"></div>
+                    </div>
+                    <div class="category-card" data-category="strategy">
+                        <div class="cat-icon"><i class="fa-solid fa-chess-board"></i></div>
+                        <h3>Стратегии</h3>
+                        <p>150+ товаров</p>
+                        <div class="cat-glow"></div>
+                    </div>
+                    <div class="category-card" data-category="indie">
+                        <div class="cat-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+                        <h3>Инди-хиты</h3>
+                        <p>290+ товаров</p>
+                        <div class="cat-glow"></div>
+                    </div>
+                    <div class="category-card" data-category="subscriptions">
+                        <div class="cat-icon"><i class="fa-solid fa-ticket"></i></div>
+                        <h3>Подписки и Баланс</h3>
+                        <p>80+ товаров</p>
+                        <div class="cat-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭКСКЛЮЗИВНЫЕ ПРЕДЛОЖЕНИЯ -->
+        <section class="deals-section" id="catalog">
+            <div class="container">
+                <div class="section-header flex-header" id="deals">
+                    <div>
+                        <h2>Хиты продаж и <span class="gradient-text">эксклюзивы</span></h2>
+                        <p>Лицензионные ключи с мгновенной активацией в Steam, Epic и Battle.net</p>
+                    </div>
+                    <div class="timer-box">
+                        <i class="fa-solid fa-stopwatch"></i> До конца распродажи: <span id="countdown">14:25:40</span>
+                    </div>
+                </div>
+
+                <!-- ТУЛБАР ФИЛЬТРОВ И ПОИСКА -->
+                <div class="catalog-toolbar">
+                    <div class="search-box">
+                        <label for="searchInput" class="sr-only">Поиск по названию игры</label>
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="text" id="searchInput" placeholder="Поиск по названию игры..." aria-label="Поиск по названию игры">
+                    </div>
+                    <div class="filter-group">
+                        <label for="categoryFilter" class="sr-only">Выбрать категорию</label>
+                        <select id="categoryFilter" aria-label="Выбрать категорию">
+                            <option value="all">Все категории</option>
+                            <option value="action">Экшены</option>
+                            <option value="rpg">RPG</option>
+                            <option value="strategy">Стратегии</option>
+                            <option value="indie">Инди</option>
+                            <option value="subscriptions">Подписки</option>
+                        </select>
+                        <label for="sortSelect" class="sr-only">Сортировка товаров</label>
+                        <select id="sortSelect" aria-label="Сортировка товаров">
+                            <option value="popular">По популярности</option>
+                            <option value="price-low">Сначала дешевле</option>
+                            <option value="price-high">Сначала дороже</option>
+                            <option value="rating">По рейтингу</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- СЕТКА ТОВАРОВ -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Динамически заполняется через JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ ПРЕИМУЩЕСТВ -->
+        <section class="features-section" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Почему геймеры выбирают <span class="gradient-text">NEXORA</span></h2>
+                    <p>Мы создаем безупречный сервис для цифровых развлечений</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feat-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <h3>Моментальная доставка</h3>
+                        <p>Ключ активируется автоматически в вашем личном кабинете и отправляется на email сразу после оплаты.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feat-icon"><i class="fa-solid fa-shield-check"></i></div>
+                        <h3>100% Гарантия</h3>
+                        <p>Все ключи закупаются напрямую у официальных издателей без посредников. Защита каждой транзакции.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feat-icon"><i class="fa-solid fa-headset"></i></div>
+                        <h3>Поддержка 24/7</h3>
+                        <p>Наша служба заботы готова помочь с активацией или выбором игры в любое время дня и ночи.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feat-icon"><i class="fa-solid fa-gift"></i></div>
+                        <h3>Бонусная программа</h3>
+                        <p>Получайте до 15% кешбэка с каждой покупки и тратьте накопленные баллы на новые релизы.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ОТЗЫВЫ -->
+        <section class="reviews-section" id="reviews">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Что говорят <span class="gradient-text">наши клиенты</span></h2>
+                    <p>Более 45 000 довольных игроков по всему миру</p>
+                </div>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-user">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200&auto=format&fit=crop" alt="User">
+                            <div>
+                                <h4>Александр 'Vortex'</h4>
+                                <span>Покупатель Steam Ключей</span>
+                            </div>
+                        </div>
+                        <p>«Купил Cyberpunk 2077 со скидкой 65%. Ключ прилетел за 5 секунд, ввел в Стиме — всё активировалось идеально. Рекомендую!»</p>
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-user">
+                            <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?q=80&w=200&auto=format&fit=crop" alt="User">
+                            <div>
+                                <h4>Максим Смирнов</h4>
+                                <span>Киберспортсмен</span>
+                            </div>
+                        </div>
+                        <p>«Беру здесь пополнения баланса и бандлы регулярно. Цены ниже, чем в официальных магазинах, а саппорт отвечает молниеносно.»</p>
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-user">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop" alt="User">
+                            <div>
+                                <h4>Елена 'Nixie'</h4>
+                                <span>Стримерша</span>
+                            </div>
+                        </div>
+                        <p>«Очень стильный сайт, удобный фильтр и быстрая корзина. Оформила заказ за пару кликов через СБП. Просто супер!»</p>
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <a href="#header" class="logo footer-logo">
+                    <div class="logo-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+                    <span class="logo-text">NEX<span class="accent-text">ORA</span></span>
+                </a>
+                <p class="footer-desc">Премиальный маркетплейс цифровых игровых ключей и сервисов. Официальный партнер ведущих мировых издателей.</p>
+                <div class="social-links">
+                    <a href="https://t.me/nexora_games" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="https://discord.com/invite/nexora" target="_blank" rel="noopener" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                    <a href="https://youtube.com/@nexora" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://twitter.com/nexora" target="_blank" rel="noopener" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="#catalog">Каталог игр</a></li>
+                    <li><a href="#deals">Эксклюзивы</a></li>
+                    <li><a href="#categories">Категории</a></li>
+                    <li><a href="#features">Преимущества</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Покупателям</h4>
+                <ul>
+                    <li><button type="button" class="footer-link-btn" id="faqLink">Частые вопросы</button></li>
+                    <li><button type="button" class="footer-link-btn" id="guaranteeLink">Гарантии и возврат</button></li>
+                    <li><button type="button" class="footer-link-btn" id="supportLink">Техподдержка 24/7</button></li>
+                    <li><button type="button" class="footer-link-btn" id="partnerLink">Партнерская программа</button></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Рассылка</h4>
+                <p>Получайте промокоды на скидку до 50% первыми.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <label for="newsletterInput" class="sr-only">Ваш email для рассылки</label>
+                    <input type="email" placeholder="Ваш email..." required id="newsletterInput" aria-label="Ваш email для рассылки">
+                    <button type="submit" class="btn btn-primary">Подписаться</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2025 NEXORA Marketplace. Все права защищены. Все товарные знаки являются собственностью их владельцев.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- КОРЗИНА (SIDEBAR) -->
+    <div class="cart-sidebar" id="cartSidebar" aria-hidden="true">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> Корзина заказов</h3>
+            <button class="close-cart-btn" id="closeCartBtn" aria-label="Закрыть корзину"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- Товары в корзине -->
+        </div>
+        <div class="cart-footer">
+            <div class="promo-row">
+                <label for="promoInput" class="sr-only">Промокод</label>
+                <input type="text" id="promoInput" placeholder="Промокод (напр. NEXORA2025)" aria-label="Промокод">
+                <button class="btn btn-outline" id="applyPromoBtn">Применить</button>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row"><span>Сумма:</span> <strong id="cartSubtotal">0 ₽</strong></div>
+                <div class="summary-row discount-row" id="discountRow" style="display: none;"><span>Скидка:</span> <strong id="cartDiscount">0 ₽</strong></div>
+                <div class="summary-row total-row"><span>Итого к оплате:</span> <strong id="cartTotal">0 ₽</strong></div>
+            </div>
+            <button class="btn btn-primary btn-full" id="checkoutBtn">
+                <i class="fa-solid fa-lock"></i> Оформить заказ
+            </button>
+        </div>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ИЗБРАННОГО -->
+    <div class="modal" id="wishlistModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-heart" style="color: var(--secondary);"></i> Избранные товары</h3>
+                <button class="close-modal-btn" id="closeWishlistModal" aria-label="Закрыть избранное"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="wishlistModalBody">
+                <!-- Избранное -->
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ТОВАРА -->
+    <div class="modal" id="productModal">
+        <div class="modal-content product-detail-content">
+            <button class="close-modal-btn" id="closeProductModal" aria-label="Закрыть карточку товара"><i class="fa-solid fa-xmark"></i></button>
+            <div class="product-detail-grid" id="productDetailContainer">
+                <!-- Заполняется динамически -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ОБЩЕЕ ИНФО-МОДАЛЬНОЕ ОКНО -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="infoModalTitle">Информация</h3>
+                <button class="close-modal-btn" id="closeInfoModal" aria-label="Закрыть информацию"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="infoModalBody">
+                <!-- Динамический контент -->
+            </div>
+        </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЯ (TOASTS) -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- GSAP 3 CDN -->
+    
+<script id="neuron-gsap-counter-runtime">
+(function () {
+  "use strict";
+
+  function initNeuronCounters() {
+    var elements = document.querySelectorAll("[data-count]");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function renderNumber(value, decimals) {
+      return new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function finishCounter(element, target, prefix, suffix, decimals) {
+      element.textContent =
+        prefix + renderNumber(target, decimals) + suffix;
+    }
+
+    function animateCounter(element) {
+      if (element.dataset.neuronCounterDone === "1") return;
+
+      element.dataset.neuronCounterDone = "1";
+
+      var target = Number(element.dataset.count);
+      if (!Number.isFinite(target)) return;
+
+      var prefix = element.dataset.prefix || "";
+      var suffix = element.dataset.suffix || "";
+      var decimals = Number.isInteger(Number(element.dataset.decimals))
+        ? Math.max(0, Math.min(6, Number(element.dataset.decimals)))
+        : (String(element.dataset.count).includes(".") ? 1 : 0);
+
+      var duration = Number(element.dataset.duration) || 2;
+      duration = Math.max(0.2, Math.min(duration, 10));
+
+      if (reduced || !window.gsap) {
+        finishCounter(element, target, prefix, suffix, decimals);
+        return;
+      }
+
+      var state = { value: 0 };
+
+      element.textContent =
+        prefix + renderNumber(0, decimals) + suffix;
+
+      window.gsap.to(state, {
+        value: target,
+        duration: duration,
+        ease: "power2.out",
+        onUpdate: function () {
+          element.textContent =
+            prefix + renderNumber(state.value, decimals) + suffix;
+        },
+        onComplete: function () {
+          finishCounter(element, target, prefix, suffix, decimals);
+        }
+      });
+    }
+
+    if (!elements.length) return;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      elements.forEach(animateCounter);
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    elements.forEach(function (element) {
+      observer.observe(element);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNeuronCounters);
+  } else {
+    initNeuronCounters();
+  }
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Основной скрипт -->
+    <script src="js/app.js"></script>
+
+
+<script id="neuron-motion-library-runtime-v1">
+(function(){
+ "use strict";
+ function init(){
+  var root=document.documentElement, reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+  var selectors=["main > section","main > article",".hero",".hero-section",
+   ".feature-card",".product-card",".service-card",".project-card",
+   ".pricing-card",".testimonial-card",".stat-card","[data-motion-reveal]"];
+  var nodes=[];
+  try{nodes=Array.prototype.slice.call(document.querySelectorAll(selectors.join(","))).slice(0,80);}catch(e){}
+  if(!nodes.length||reduced||!("IntersectionObserver" in window)){
+   nodes.forEach(function(n){n.classList.add("neuron-motion-visible");});return;
+  }
+  nodes.forEach(function(n,i){
+   n.setAttribute("data-neuron-reveal","");
+   n.style.setProperty("--neuron-motion-delay",(Math.min(i%6,5)*65)+"ms");
+  });
+  root.classList.add("neuron-motion-ready");
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){entry.target.classList.add("neuron-motion-visible");observer.unobserve(entry.target);}
+   });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  nodes.forEach(function(n){observer.observe(n);});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
+
+</body>
+</html>
