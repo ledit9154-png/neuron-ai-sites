@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "0535445703304358bebece581a051560",
+  "project": "monkey-jungle-parking",
+  "created_at": "2026-12-17T19:52:13.910914+00:00",
+  "files_sha256": {
+    "index.html": "bb820d1e1a29c10a6ff9c99cf2a907c87ff114ff67ccaa219fa30845fe9fe754",
+    "css/style.css": "5ddbf5cf753b82a0baebc4e18bad6af68bf04d95a10ea7e3deee6da5315bae53",
+    "js/game.js": "42fd448f51de17212e1f027d45f3ae1d8053e1045cf62c29a28059fbef7116b9",
+    "README.md": "2924909f2770274fe08ef0f39f4a3ddee632edd70f39ba4f7dd69114a43b5413",
+    "_neuron_build_jungle_parking.json": "daf0b0eaa7bc35c4fadeae061baed29296e42e995a598434f999f0ff8b7e8c1a"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
