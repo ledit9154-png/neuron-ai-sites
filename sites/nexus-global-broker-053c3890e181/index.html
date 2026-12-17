@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Global Broker — Профессиональный доступ к мировым финансовым рынкам</title>
+    <meta name="description" content="Современная брокерская платформа: форекс, акции, индексы и сырьевые товары с нулевыми реквотами и сверхбыстрым исполнением.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+</style>
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+<style id="neuron-motion-library-css-v1">
+
+/* NEURON Motion Library V1 — original dependency-free effects */
+@keyframes neuron-motion-soft-in {
+  from { opacity: 0; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes neuron-motion-glow {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+html.neuron-motion-ready [data-neuron-reveal] {
+  animation: none !important; opacity: 0; transform: translate3d(0,22px,0);
+}
+html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible {
+  opacity: 1; transform: none;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1),
+              transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--neuron-motion-delay,0ms);
+}
+.feature-card,.product-card,.service-card,.project-card,
+.pricing-card,.testimonial-card,.stat-card,.neuron-motion-card {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1),
+              box-shadow .28s ease,border-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .feature-card:hover,.product-card:hover,.service-card:hover,
+  .project-card:hover,.pricing-card:hover,.testimonial-card:hover,
+  .neuron-motion-card:hover { transform: translate3d(0,-5px,0); }
+  .product-card img,.project-card img,.neuron-image-motion {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .product-card:hover img,.project-card:hover img,
+  .neuron-motion-card:hover .neuron-image-motion { transform: scale(1.045); }
+}
+a,button,input,select,textarea,[role="button"] {
+  transition: color .2s ease,background-color .2s ease,border-color .2s ease,
+              box-shadow .2s ease,transform .2s ease;
+}
+button:active,[role="button"]:active { transform: translateY(1px) scale(.985); }
+.neuron-motion-ambient {
+  background-size: 180% 180%;
+  animation: neuron-motion-glow 16s ease-in-out infinite;
+}
+@media(max-width:700px) {
+  html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible { transition-duration:.48s; }
+  .neuron-motion-ambient { animation-duration:24s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  html.neuron-motion-ready [data-neuron-reveal] {
+    opacity:1 !important; transform:none !important;
+    transition:none !important; animation:none !important;
+  }
+  .neuron-motion-ambient { animation:none !important; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="128939b5b4da49f7a22aae694a9752cb">
+</head>
+<body>
+    <!-- Верхняя панель котировок в реальном времени -->
+    <div class="live-ticker-bar" aria-label="Живая лента котировок">
+        <div class="ticker-track" id="tickerTrack">
+            <!-- Заполняется через JS -->
+        </div>
+    </div>
+
+    <!-- Шапка сайта -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="#markets" class="logo">
+                <span class="logo-icon">N</span>
+                <span class="logo-text">Nexus <span class="accent-text">Broker</span></span>
+            </a>
+            
+            <nav class="main-nav" id="mainNav">
+                <ul class="nav-list">
+                    <li><a href="#markets" class="nav-link">Рынки</a></li>
+                    <li><a href="#trading" class="nav-link">Торговля</a></li>
+                    <li><a href="#platforms" class="nav-link">Платформы</a></li>
+                    <li><a href="#analytics" class="nav-link">Аналитика</a></li>
+                    <li><a href="#about" class="nav-link">О компании</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn btn-outline" id="loginBtn">Войти</button>
+                <button class="btn btn-primary" id="openAccountBtn">Открыть счет</button>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Секция -->
+        <section class="hero-section">
+            <div class="hero-bg-overlay"></div>
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="badge-pill">
+                        <span class="pulse-dot"></span> Регулируемый международный брокер FCA &amp; CySEC
+                    </div>
+                    <h1 class="hero-title">Прямой доступ к мировым рынкам капитала</h1>
+                    <p class="hero-subtitle">Торгуйте валютами, акциями ведущих компаний, индексами и сырьевыми активами на профессиональном терминале с ордерами от 12 мс.</p>
+                    
+                    <form class="hero-quick-form" id="heroQuickForm">
+                        <div class="form-group">
+                            <label for="heroEmail" class="sr-only">Ваш Email для регистрации</label>
+                            <input type="email" id="heroEmail" name="heroEmail" placeholder="Ваш Email для регистрации" required aria-label="Ваш Email для регистрации">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg" id="heroRegisterBtn">Начать торговлю</button>
+                    </form>
+
+                    <div class="hero-trust-indicators">
+                        <div class="trust-item">
+                            <strong>0.0 пт</strong>
+                            <span>Спреды от</span>
+                        </div>
+                        <div class="trust-divider"></div>
+                        <div class="trust-item">
+                            <strong>1:500</strong>
+                            <span>Кредитное плечо</span>
+                        </div>
+                        <div class="trust-divider"></div>
+                        <div class="trust-item">
+                            <strong>$250 млн</strong>
+                            <span>Защита клиентов</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-terminal-card">
+                    <div class="terminal-header">
+                        <div class="terminal-tabs">
+                            <button class="tab-btn active" data-asset="EURUSD">EUR/USD</button>
+                            <button class="tab-btn" data-asset="AAPL">AAPL</button>
+                            <button class="tab-btn" data-asset="BTC">BTC/USD</button>
+                        </div>
+                        <span class="live-badge">LIVE SIM</span>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-price-row">
+                            <div>
+                                <span id="terminalSymbolName" class="sym-name">EUR/USD Spot</span>
+                                <div id="terminalPrice" class="sym-price">1.08745</div>
+                            </div>
+                            <div id="terminalChange" class="sym-change positive">+0.34% (+0.0037)</div>
+                        </div>
+
+                        <div class="mini-chart-container">
+                            <canvas id="terminalChart" width="400" height="160"></canvas>
+                        </div>
+
+                        <div class="terminal-actions">
+                            <div class="volume-selector">
+                                <label for="tradeVolume">Объем (лот):</label>
+                                <select id="tradeVolume">
+                                    <option value="0.1">0.1 лот</option>
+                                    <option value="0.5" selected>0.5 лот</option>
+                                    <option value="1.0">1.0 лот</option>
+                                    <option value="5.0">5.0 лот</option>
+                                </select>
+                            </div>
+                            <div class="trade-buttons">
+                                <button class="btn btn-sell" id="sellBtn">SELL 1.0874</button>
+                                <button class="btn btn-buy" id="buyBtn">BUY 1.0875</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Интерактивные рынки и каталог активов -->
+        <section id="markets" class="markets-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Финансовые рынки и активы</h2>
+                    <p>Более 2000 инструментов для диверсификации вашего инвестиционного портфеля</p>
+                </div>
+
+                <div class="market-filters">
+                    <button class="filter-btn active" data-filter="all">Все активы</button>
+                    <button class="filter-btn" data-filter="forex">Форекс</button>
+                    <button class="filter-btn" data-filter="stocks">Акции</button>
+                    <button class="filter-btn" data-filter="indices">Индексы</button>
+                    <button class="filter-btn" data-filter="crypto">Криптовалюты</button>
+                    <button class="filter-btn" data-filter="commodities">Сырье</button>
+                </div>
+
+                <div class="market-search-bar">
+                    <label for="marketSearchInput" class="sr-only">Поиск по названию или тикеру</label>
+                    <input type="text" id="marketSearchInput" placeholder="Поиск по названию или тикеру (например, Apple, Gold, EUR)..." aria-label="Поиск по названию или тикеру">
+                </div>
+
+                <div class="table-responsive">
+                    <table class="markets-table">
+                        <thead>
+                            <tr>
+                                <th>Инструмент</th>
+                                <th>Тикер</th>
+                                <th>Цена Bid / Ask</th>
+                                <th>Изм. 24ч</th>
+                                <th>Объем торгов</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marketsTableBody">
+                            <!-- Динамические строки через JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Преимущества / Advantages -->
+        <section id="trading" class="advantages-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Почему профессионалы выбирают Nexus</h2>
+                    <p>Передовые технологии и бескомпромиссная надежность исполнения ордеров</p>
+                </div>
+
+                <div class="advantages-grid">
+                    <div class="advantage-card">
+                        <div class="adv-icon">
+                            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <h3>Сверхбыстрое исполнение</h3>
+                        <p>Средняя скорость исполнения ордеров составляет менее 12 миллисекунд без реквот и проскальзывания.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="adv-icon">
+                            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        </div>
+                        <h3>Регулируемая безопасность</h3>
+                        <p>Строгое соблюдение стандартов ведущих европейских регуляторов и полная сегрегация клиентских средств.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="adv-icon">
+                            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3>Узкие спреды от 0.0 пункта</h3>
+                        <p>Прямой доступ к межбанковской ликвидности Tier-1 обеспечивает лучшие цены покупки и продажи на рынке.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="adv-icon">
+                            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        </div>
+                        <h3>Персональная поддержка 24/7</h3>
+                        <p>Ваш персональный финансовый аналитик и круглосуточная мультиязычная техническая помощь.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Торговые платформы -->
+        <section id="platforms" class="platforms-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Современные торговые платформы</h2>
+                    <p>Торгуйте где и когда вам удобно с единого счета на любом устройстве</p>
+                </div>
+
+                <div class="platforms-tabs">
+                    <button class="p-tab-btn active" data-target="webtrader">Nexus WebTrader</button>
+                    <button class="p-tab-btn" data-target="mt5">MetaTrader 5</button>
+                    <button class="p-tab-btn" data-target="mobile">Nexus Mobile App</button>
+                </div>
+
+                <div class="platform-content-card">
+                    <div class="platform-pane active" id="webtrader">
+                        <div class="platform-text">
+                            <h3>Торговля прямо в браузере</h3>
+                            <p>Мощный веб-терминал с продвинутыми графиками TradingView, индикаторами технического анализа и мгновенным исполнением ордеров без установки ПО.</p>
+                            <ul class="check-list">
+                                <li>Более 80 аналитических индикаторов</li>
+                                <li>Мгновенный ордер в 1 клик</li>
+                                <li>Интегрированная экономическая лента новостей</li>
+                            </ul>
+                            <button class="btn btn-primary" onclick="openModal('demo')">Открыть WebTrader</button>
+                        </div>
+                        <div class="platform-image">
+                            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=80" alt="WebTrader Platform" loading="lazy">
+                        </div>
+                    </div>
+
+                    <div class="platform-pane" id="mt5">
+                        <div class="platform-text">
+                            <h3>Легендарный MetaTrader 5</h3>
+                            <p>Самая популярная профессиональная платформа для алгоритмического трейдинга, создания советников (EA) и глубокого рыночного анализа.</p>
+                            <ul class="check-list">
+                                <li>Поддержка советников и роботов (MQL5)</li>
+                                <li>Стакан цен (Market Depth) и тиковая история</li>
+                                <li>Мультитаймфреймы и пользовательские скрипты</li>
+                            </ul>
+                            <button class="btn btn-primary" onclick="openModal('demo')">Скачать MT5</button>
+                        </div>
+                        <div class="platform-image">
+                            <img src="https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80" alt="MetaTrader 5" loading="lazy">
+                        </div>
+                    </div>
+
+                    <div class="platform-pane" id="mobile">
+                        <div class="platform-text">
+                            <h3>Мобильный трейдинг без границ</h3>
+                            <p>Следите за рынками, открывайте и закрывайте позиции в реальном времени с помощью фирменного мобильного приложения для iOS и Android.</p>
+                            <ul class="check-list">
+                                <li>Push-уведомления о волатильности и ценах</li>
+                                <li>Биометрическая авторизация (FaceID / TouchID)</li>
+                                <li>Полноценное управление портфелем на ходу</li>
+                            </ul>
+                            <button class="btn btn-primary" onclick="openModal('demo')">Узнать больше об app</button>
+                        </div>
+                        <div class="platform-image">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Mobile App" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Интерактивный калькулятор доходности и маржи -->
+        <section class="calculator-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Калькулятор маржи и потенциальной прибыли</h2>
+                    <p>Рассчитайте параметры ордера перед открытием позиции</p>
+                </div>
+
+                <div class="calc-box">
+                    <div class="calc-grid">
+                        <div class="calc-field">
+                            <label for="calcAsset">Торговый инструмент</label>
+                            <select id="calcAsset">
+                                <option value="EURUSD">EUR/USD (Форекс)</option>
+                                <option value="BTC">BTC/USD (Крипто)</option>
+                                <option value="AAPL">AAPL (Акции)</option>
+                                <option value="GOLD">Gold (Сырье)</option>
+                            </select>
+                        </div>
+                        <div class="calc-field">
+                            <label for="calcLots">Объем (лоты)</label>
+                            <input type="number" id="calcLots" value="1.0" min="0.01" max="100" step="0.1">
+                        </div>
+                        <div class="calc-field">
+                            <label for="calcLeverage">Кредитное плечо</label>
+                            <select id="calcLeverage">
+                                <option value="50">1:50</option>
+                                <option value="100">1:100</option>
+                                <option value="200" selected>1:200</option>
+                                <option value="500">1:500</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="calc-results">
+                        <div class="res-item">
+                            <span>Требуемая маржа:</span>
+                            <strong id="resMargin">$543.70</strong>
+                        </div>
+                        <div class="res-item">
+                            <span>Стоимость 1 пункта:</span>
+                            <strong id="resPipValue">$10.00</strong>
+                        </div>
+                        <div class="res-item">
+                            <span>Комиссия брокера:</span>
+                            <strong>$3.50 / лот</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Аналитика и экономический календарь -->
+        <section id="analytics" class="analytics-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Аналитика рынков и вебинары</h2>
+                    <p>Актуальные обзоры от ведущих экспертов компании Nexus Global</p>
+                </div>
+
+                <div class="articles-grid">
+                    <article class="article-card">
+                        <div class="article-img">
+                            <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=600&q=80" alt="Analytics 1" loading="lazy">
+                            <span class="article-tag">Форекс</span>
+                        </div>
+                        <div class="article-body">
+                            <span class="article-date">14 мая 2025</span>
+                            <h3>Прогноз по паре EUR/USD накануне заседания ЕЦБ</h3>
+                            <p>Технический анализ ключевых уровней поддержки и сопротивления на европейской сессии.</p>
+                            <button class="read-more-btn" onclick="openModal('demo')">Читать обзор &rarr;</button>
+                        </div>
+                    </article>
+
+                    <article class="article-card">
+                        <div class="article-img">
+                            <img src="https://images.unsplash.com/photo-1621416894569-0f39ed31d247?auto=format&fit=crop&w=600&q=80" alt="Analytics 2" loading="lazy">
+                            <span class="article-tag">Крипто</span>
+                        </div>
+                        <div class="article-body">
+                            <span class="article-date">13 мая 2025</span>
+                            <h3>Биткоин тестирует исторические ценовые диапазоны</h3>
+                            <p>Институциональный приток капитала и ончейн-метрики ведущих криптовалютных активов.</p>
+                            <button class="read-more-btn" onclick="openModal('demo')">Читать обзор &rarr;</button>
+                        </div>
+                    </article>
+
+                    <article class="article-card">
+                        <div class="article-img">
+                            <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80" alt="Analytics 3" loading="lazy">
+                            <span class="article-tag">Сырье</span>
+                        </div>
+                        <div class="article-body">
+                            <span class="article-date">12 мая 2025</span>
+                            <h3>Золото и нефть: реакция сырьевых рынков на инфляцию</h3>
+                            <p>Как макроэкономические данные США влияют на защитные активы и сырьевые котировки.</p>
+                            <button class="read-more-btn" onclick="openModal('demo')">Читать обзор &rarr;</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- О компании и статистика -->
+        <section id="about" class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-num" data-count="450" data-suffix="K+">0</div>
+                        <div class="stat-label">Активных трейдеров по всему миру</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" data-count="18" data-suffix=" млрд">$0</div>
+                        <div class="stat-label">Ежемесячный объем торгов</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" data-count="12" data-suffix=" мс">0</div>
+                        <div class="stat-label">Средняя скорость исполнения</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" data-count="99" data-suffix="%">0</div>
+                        <div class="stat-label">Успешных исполнений без реквот</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#markets" class="logo">
+                        <span class="logo-icon">N</span>
+                        <span class="logo-text">Nexus <span class="accent-text">Broker</span></span>
+                    </a>
+                    <p class="footer-desc">Профессиональная брокерская платформа для эффективной торговли на мировых финансовых рынках.</p>
+                    <div class="social-links">
+                        <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram">TG</a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">TW</a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Торговля</h4>
+                    <ul>
+                        <li><a href="#markets">Форекс пары</a></li>
+                        <li><a href="#markets">Акции компаний</a></li>
+                        <li><a href="#markets">Индексы и фонды</a></li>
+                        <li><a href="#markets">Криптовалюты</a></li>
+                        <li><a href="#markets">Сырьевые товары</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Платформы</h4>
+                    <ul>
+                        <li><a href="#platforms">WebTrader</a></li>
+                        <li><a href="#platforms">MetaTrader 5</a></li>
+                        <li><a href="#platforms">Nexus Mobile</a></li>
+                        <li><button class="footer-action-link" onclick="openModal('demo')">Демо-счет</button></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <p>Email: <a href="mailto:support@nexus-broker.com">support@nexus-broker.com</a></p>
+                    <p>Телефон: <a href="tel:+442079460912">+44 20 7946 0912</a></p>
+                    <p>Адрес: 25 Bank Street, Canary Wharf, London</p>
+                </div>
+            </div>
+
+            <div class="risk-disclaimer">
+                <p><strong>Предупреждение о рисках:</strong> Торговля финансовыми инструментами, включая форекс и CFD, связана с высоким уровнем риска и подходит не всем инвесторам. Потеря средств может превысить начальный депозит. Убедитесь, что вы полностью осознаете все риски и при необходимости проконсультируйтесь с независимым финансовым экспертом. Демо-данные носят симуляционный характер.</p>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Nexus Global Broker Ltd. Все права защищены.</p>
+                <div class="footer-links">
+                    <button class="footer-action-link" onclick="openModal('demo')">Политика конфиденциальности</button>
+                    <button class="footer-action-link" onclick="openModal('demo')">Условия обслуживания</button>
+                    <button class="footer-action-link" onclick="openModal('demo')">Регламент операций</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно открытия счета / входа -->
+    <div class="modal-backdrop" id="authModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            <h3 id="modalTitle">Открыть торговый счет</h3>
+            <p id="modalSubtitle">Заполните данные для создания демонстрационного или реального счета.</p>
+            
+            <form id="modalForm" onsubmit="handleModalSubmit(event)">
+                <div class="form-group">
+                    <label for="modalName">Ваше имя</label>
+                    <input type="text" id="modalName" placeholder="Александр" required aria-label="Ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="modalEmail">Email адрес</label>
+                    <input type="email" id="modalEmail" placeholder="client@example.com" required aria-label="Email адрес">
+                </div>
+                <div class="form-group">
+                    <label for="modalAccountType">Тип счета</label>
+                    <select id="modalAccountType" aria-label="Тип счета">
+                        <option value="demo">Демо-счет ($10,000 виртуальных)</option>
+                        <option value="real">Реальный счет (Standard)</option>
+                        <option value="pro">Реальный счет (ECN Pro)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Продолжить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Уведомления / Toasts -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script id="neuron-gsap-core" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<script id="neuron-gsap-counter-runtime">
+(function () {
+  "use strict";
+
+  function initNeuronCounters() {
+    var elements = document.querySelectorAll("[data-count]");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function renderNumber(value, decimals) {
+      return new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function finishCounter(element, target, prefix, suffix, decimals) {
+      element.textContent =
+        prefix + renderNumber(target, decimals) + suffix;
+    }
+
+    function animateCounter(element) {
+      if (element.dataset.neuronCounterDone === "1") return;
+
+      element.dataset.neuronCounterDone = "1";
+
+      var target = Number(element.dataset.count);
+      if (!Number.isFinite(target)) return;
+
+      var prefix = element.dataset.prefix || "";
+      var suffix = element.dataset.suffix || "";
+      var decimals = Number.isInteger(Number(element.dataset.decimals))
+        ? Math.max(0, Math.min(6, Number(element.dataset.decimals)))
+        : (String(element.dataset.count).includes(".") ? 1 : 0);
+
+      var duration = Number(element.dataset.duration) || 2;
+      duration = Math.max(0.2, Math.min(duration, 10));
+
+      if (reduced || !window.gsap) {
+        finishCounter(element, target, prefix, suffix, decimals);
+        return;
+      }
+
+      var state = { value: 0 };
+
+      element.textContent =
+        prefix + renderNumber(0, decimals) + suffix;
+
+      window.gsap.to(state, {
+        value: target,
+        duration: duration,
+        ease: "power2.out",
+        onUpdate: function () {
+          element.textContent =
+            prefix + renderNumber(state.value, decimals) + suffix;
+        },
+        onComplete: function () {
+          finishCounter(element, target, prefix, suffix, decimals);
+        }
+      });
+    }
+
+    if (!elements.length) return;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      elements.forEach(animateCounter);
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    elements.forEach(function (element) {
+      observer.observe(element);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNeuronCounters);
+  } else {
+    initNeuronCounters();
+  }
+})();
+</script>
+<script src="js/app.js"></script>
+
+
+
+<script id="neuron-motion-library-runtime-v1">
+(function(){
+ "use strict";
+ function init(){
+  var root=document.documentElement, reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+  var selectors=["main > section","main > article",".hero",".hero-section",
+   ".feature-card",".product-card",".service-card",".project-card",
+   ".pricing-card",".testimonial-card",".stat-card","[data-motion-reveal]"];
+  var nodes=[];
+  try{nodes=Array.prototype.slice.call(document.querySelectorAll(selectors.join(","))).slice(0,80);}catch(e){}
+  if(!nodes.length||reduced||!("IntersectionObserver" in window)){
+   nodes.forEach(function(n){n.classList.add("neuron-motion-visible");});return;
+  }
+  nodes.forEach(function(n,i){
+   n.setAttribute("data-neuron-reveal","");
+   n.style.setProperty("--neuron-motion-delay",(Math.min(i%6,5)*65)+"ms");
+  });
+  root.classList.add("neuron-motion-ready");
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){entry.target.classList.add("neuron-motion-visible");observer.unobserve(entry.target);}
+   });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  nodes.forEach(function(n){observer.observe(n);});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
+
+</body>
+</html>

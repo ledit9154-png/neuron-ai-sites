@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "128939b5b4da49f7a22aae694a9752cb",
+  "project": "nexus-global-broker",
+  "created_at": "2026-12-17T12:32:05.479171+00:00",
+  "files_sha256": {
+    "index.html": "a7224e5bcc6274e65d0d6bea2d322e9d8bb7a484bdc5fa186d86397f79b86fbf",
+    "css/style.css": "22f42c37451e5eb6caf6c821896d54cde517888e781e5a102b7bf34f93962d12",
+    "js/app.js": "bd2186dd6f9c70e5554a6c4b5fb7194ddf9b39b950681a417631b84819ce392f",
+    "README.md": "282aff1ca41ef90515f8871c06844a5e09f577dcc5fcb30263c32bd4bcfcc01e"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
