@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Cyber Runner - 2D Platformer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Подключаем Phaser 3 из проверенного CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/phaser@3.60.0/dist/phaser.min.js';"></script>
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="6260fa9d24e14514b7eaf05bcf71af11">
+</head>
+<body>
+    <div id="game-container">
+        <!-- HTML UI Overlay -->
+        <div id="ui-layer">
+            <!-- Главное меню -->
+            <div id="main-menu" class="screen active">
+                <div class="menu-content">
+                    <h1 class="neon-title">NEON RUNNER</h1>
+                    <p class="subtitle">КИБЕРПАНК ПЛАТФОРМЕР</p>
+                    <button id="start-btn" class="neon-btn">ИГРАТЬ</button>
+                </div>
+            </div>
+
+            <!-- HUD во время игры -->
+            <div id="hud" class="screen">
+                <div class="hud-top">
+                    <div class="hud-item">МОНЕТЫ: <span id="coin-count">0</span> / <span id="coin-total">10</span></div>
+                    <div class="hud-item">УРОВЕНЬ: <span id="level-count">1</span></div>
+                    <div class="hud-item">ЖИЗНИ: <span id="life-count">❤️❤️❤️</span></div>
+                    <button id="pause-btn" class="icon-btn" aria-label="Пауза">⏸</button>
+                </div>
+            </div>
+
+            <!-- Экран паузы -->
+            <div id="pause-menu" class="screen">
+                <div class="menu-content">
+                    <h2>ПАУЗА</h2>
+                    <button id="resume-btn" class="neon-btn">ПРОДОЛЖИТЬ</button>
+                    <button id="restart-pause-btn" class="neon-btn secondary">ЗАНОВО</button>
+                </div>
+            </div>
+
+            <!-- Экран победы -->
+            <div id="win-screen" class="screen">
+                <div class="menu-content">
+                    <h2 class="win-title">УРОВЕНЬ ПРОЙДЕН!</h2>
+                    <p id="win-stats">Собрано монет: 10/10</p>
+                    <button id="next-btn" class="neon-btn">СЛЕДУЮЩИЙ УРОВЕНЬ</button>
+                </div>
+            </div>
+
+            <!-- Экран поражения -->
+            <div id="gameover-screen" class="screen">
+                <div class="menu-content">
+                    <h2 class="gameover-title">ИГРА ОКОНЧЕНА</h2>
+                    <p>Ваша кибер-оболочка уничтожена</p>
+                    <button id="retry-btn" class="neon-btn">ПОВТОРИТЬ</button>
+                </div>
+            </div>
+
+            <!-- Мобильное сенсорное управление (виртуальный джойстик и кнопка прыжка) -->
+            <div id="touch-controls" class="touch-hidden">
+                <div class="touch-left-group">
+                    <div id="touch-left" class="touch-zone" data-action="left">◀</div>
+                    <div id="touch-right" class="touch-zone" data-action="right">▶</div>
+                </div>
+                <div id="touch-jump" class="touch-zone" data-action="jump">▲</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>

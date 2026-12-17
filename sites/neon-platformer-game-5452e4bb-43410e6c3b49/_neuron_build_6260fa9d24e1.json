@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "6260fa9d24e14514b7eaf05bcf71af11",
+  "project": "neon-platformer-game-5452e4bb",
+  "created_at": "2026-12-17T10:22:55.307332+00:00",
+  "files_sha256": {
+    "index.html": "64aae8aaa5f2729b2fd193bf1e0d9bc2805e54b087af0a059d124b4787c5a53c",
+    "css/style.css": "ec9a4991958e921abef757ac9080d2c56402eb0010a77eeaf0473de8837552a2",
+    "js/game.js": "db8dfc57da65ac1a1cf891350d395df61802105f7bc6c020c3a87d787626c42a",
+    "README.md": "fcf19caeb8a33220959ea2a5317c656d6c33370f77bd8dcbf215c251e93b2b44"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
