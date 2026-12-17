@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "d44fe1de23c4450bafb0d9cdcb23ea91",
+  "project": "aroma-and-morning-coffee",
+  "created_at": "2026-12-17T09:09:17.808951+00:00",
+  "files_sha256": {
+    "index.html": "fc38c784a0de1083ee540a6fc607b49f6597606f5d4c71975aadbc3114128be8",
+    "css/style.css": "d2deb2215c81ba7f6090e196e473250e07d5375e1f988493ab380285def3fcc6",
+    "js/app.js": "55475763fbb7f95df1773f8e76078dab1566cf9e4e233b1e71231b435a4528e7",
+    "README.md": "c3f18e0039369734a665ed74e6363415dbae9702c4ba4fc6c365b21bc7444ad4",
+    "ASSET_CREDITS.md": "f1b89ef4f7f35c2045c3437794acee9feb34a532cb27de9b425db77eff8e4e2f"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
