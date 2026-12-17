@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "065ba6d63c00437cb3091d0db0830f8e",
+  "project": "nexora-game-marketplace-bb8e0aa1",
+  "created_at": "2026-12-17T14:01:56.735838+00:00",
+  "files_sha256": {
+    "index.html": "4c1b87e55ac9ecedc103d790158e4abef7a6a9c749782c927a2a76a6c7a6eba9",
+    "css/style.css": "a5436d7e5b982b9ba58b4efa0e5b361382f73d720ade4903bb828f653480e4ce",
+    "js/app.js": "08ef62c3b0341f5310dc4ca2eae7e43404b595c33048a421d5f55cc38171e68b",
+    "README.md": "ce21521b0df46e23f7c04048286b8893585e73050a74e0dfb759aec072b5ea80"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
