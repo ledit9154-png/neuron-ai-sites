@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO-GRID // Квантовый Маркетплейс Электроники</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+<style id="neuron-motion-library-css-v1">
+
+/* NEURON Motion Library V1 — original dependency-free effects */
+@keyframes neuron-motion-soft-in {
+  from { opacity: 0; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes neuron-motion-glow {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+html.neuron-motion-ready [data-neuron-reveal] {
+  animation: none !important; opacity: 0; transform: translate3d(0,22px,0);
+}
+html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible {
+  opacity: 1; transform: none;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1),
+              transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--neuron-motion-delay,0ms);
+}
+.feature-card,.product-card,.service-card,.project-card,
+.pricing-card,.testimonial-card,.stat-card,.neuron-motion-card {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1),
+              box-shadow .28s ease,border-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .feature-card:hover,.product-card:hover,.service-card:hover,
+  .project-card:hover,.pricing-card:hover,.testimonial-card:hover,
+  .neuron-motion-card:hover { transform: translate3d(0,-5px,0); }
+  .product-card img,.project-card img,.neuron-image-motion {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .product-card:hover img,.project-card:hover img,
+  .neuron-motion-card:hover .neuron-image-motion { transform: scale(1.045); }
+}
+a,button,input,select,textarea,[role="button"] {
+  transition: color .2s ease,background-color .2s ease,border-color .2s ease,
+              box-shadow .2s ease,transform .2s ease;
+}
+button:active,[role="button"]:active { transform: translateY(1px) scale(.985); }
+.neuron-motion-ambient {
+  background-size: 180% 180%;
+  animation: neuron-motion-glow 16s ease-in-out infinite;
+}
+@media(max-width:700px) {
+  html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible { transition-duration:.48s; }
+  .neuron-motion-ambient { animation-duration:24s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  html.neuron-motion-ready [data-neuron-reveal] {
+    opacity:1 !important; transform:none !important;
+    transition:none !important; animation:none !important;
+  }
+  .neuron-motion-ambient { animation:none !important; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="f0bde7966f494f0690ecb2d3556ac8c5">
+</head>
+<body>
+    <!-- Фоновые элементы матрицы -->
+    <div class="cyber-grid-bg"></div>
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+
+    <!-- Навигация -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <span class="logo-glyph">⚡</span>
+                <span class="logo-text">NEO<span class="highlight">GRID</span></span>
+            </a>
+            
+            <div class="search-bar">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="searchInput" placeholder="Поиск квантовых чипов, нейрогарнитур, GPU...">
+                <div class="search-dropdown" id="searchDropdown"></div>
+            </div>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#catalog" class="nav-link">Каталог</a>
+                <a href="#deals" class="nav-link">Cyber Deals</a>
+                <a href="#features" class="nav-link">Преимущества</a>
+                <a href="#support" class="nav-link">Поддержка</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="icon-btn" id="favoritesBtn" aria-label="Избранное">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="badge" id="favoritesBadge">0</span>
+                </button>
+                <button class="icon-btn" id="cartBtn" aria-label="Корзина">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="badge" id="cartBadge">0</span>
+                </button>
+                <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="#catalog" class="mobile-link">Каталог</a>
+            <a href="#deals" class="mobile-link">Cyber Deals</a>
+            <a href="#features" class="mobile-link">Преимущества</a>
+            <a href="#support" class="mobile-link">Поддержка</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Секция -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-tag">
+                        <span class="pulse-dot"></span>
+                        <span>КВАНТОВЫЙ РЕЛИЗ 2025</span>
+                    </div>
+                    <h1 class="hero-title">Технологии будущего <br><span class="gradient-text">уже в матрице</span></h1>
+                    <p class="hero-desc">Высокопроизводительное железо, нейроинтерфейсы, премиальная аудиофилия и квантовые станции для кибер-элиты и разработчиков.</p>
+                    <div class="hero-buttons">
+                        <a href="#catalog" class="btn btn-primary">
+                            <span>Исследовать каталог</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                        <a href="#deals" class="btn btn-outline">
+                            <span>Спецпредложения</span>
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num">0.1мс</span>
+                            <span class="stat-label">Задержка сети</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">99.9%</span>
+                            <span class="stat-label">Квантовая гарантия</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">24/7</span>
+                            <span class="stat-label">ИИ Поддержка</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-showcase">
+                    <div class="flagship-card">
+                        <div class="flagship-badge">Хит продаж</div>
+                        <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=800&q=80" alt="NeuraGlass X Pro" class="flagship-img">
+                        <div class="flagship-info">
+                            <h3>NeuraGlass X Pro</h3>
+                            <p class="spec">Neural VR Headset 8K • 240Hz</p>
+                            <div class="flagship-bottom">
+                                <span class="price">149 990 ₽</span>
+                                <button class="btn btn-primary btn-sm" onclick="quickAdd('NeuraGlass X Pro', 149990, 'https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=800&q=80')">В корзину</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section class="features" id="features">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h4>Мгновенная доставка</h4>
+                        <p>Доставка дронами в узлы городов за 2 часа или курьером на следующий день.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h4>Квантовая защита</h4>
+                        <p>Полная гарантия производителя с правом обмена на новое устройство без вопросов.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💎</div>
+                        <h4>Рассрочка 0%</h4>
+                        <p>Гибкие платежи равными частями на 6, 12 или 24 месяца без переплат.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎧</div>
+                        <h4>Экспертный саппорт</h4>
+                        <p>Инженеры и гики на связи круглосуточно для настройки вашего железа.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Каталог товаров -->
+        <section class="catalog-section" id="catalog">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Каталог оборудования</h2>
+                        <p class="section-subtitle">Выберите категорию или отфильтруйте параметры</p>
+                    </div>
+                    <div class="sort-wrapper">
+                        <select id="sortSelect" class="cyber-select">
+                            <option value="popular">По популярности</option>
+                            <option value="cheap">Сначала дешевле</option>
+                            <option value="expensive">Сначала дороже</option>
+                            <option value="rating">По рейтингу</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Категории -->
+                <div class="categories-grid" id="categoriesGrid">
+                    <button class="cat-btn active" data-category="all">Все устройства</button>
+                    <button class="cat-btn" data-category="gpu">Видеокарты & GPU</button>
+                    <button class="cat-btn" data-category="audio">Аудиофилия</button>
+                    <button class="cat-btn" data-category="neural">Neural Gadgets</button>
+                    <button class="cat-btn" data-category="wearables">Wearables</button>
+                </div>
+
+                <!-- Сетка товаров -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Динамически зануляется скриптом -->
+                </div>
+
+                <!-- Состояние пустой выдачи -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">🔍</div>
+                    <h3>Ничего не найдено</h3>
+                    <p>Попробуйте изменить поисковый запрос или сбросить фильтры.</p>
+                    <button class="btn btn-primary" id="resetFilterBtn">Сбросить фильтры</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Промо / Cyber Deals -->
+        <section class="promo-section" id="deals">
+            <div class="container">
+                <div class="promo-banner">
+                    <div class="promo-glow"></div>
+                    <div class="promo-content">
+                        <span class="badge-sale">Скидки до -40%</span>
+                        <h2>Кибер-распродажа недели</h2>
+                        <p>Успейте забрать флагманские комплектующие и гарнитуры по специальным квантовым ценам.</p>
+                        <div class="timer" id="saleTimer">
+                            <div class="time-box"><span id="hours">18</span><small>Часов</small></div>:
+                            <div class="time-box"><span id="minutes">42</span><small>Минут</small></div>:
+                            <div class="time-box"><span id="seconds">59</span><small>Секунд</small></div>
+                        </div>
+                        <a href="#catalog" class="btn btn-primary">Смотреть все акции</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer" id="support">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo">
+                    <span class="logo-glyph">⚡</span>
+                    <span class="logo-text">NEO<span class="highlight">GRID</span></span>
+                </a>
+                <p class="footer-desc">Маркетплейс цифрового оборудования нового поколения. Надежность, скорость и безупречный дизайн.</p>
+                <p class="copyright">© 2025 NEO-GRID Systems. Все права защищены.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="#catalog">Каталог</a>
+                <a href="#deals">Cyber Deals</a>
+                <a href="#features">Преимущества</a>
+                <a href="#support">Поддержка</a>
+            </div>
+            <div class="footer-col">
+                <h4>Категории</h4>
+                <a href="#catalog" onclick="filterByCategory('gpu')">Видеокарты & GPU</a>
+                <a href="#catalog" onclick="filterByCategory('audio')">Аудиофилия</a>
+                <a href="#catalog" onclick="filterByCategory('neural')">Neural Gadgets</a>
+                <a href="#catalog" onclick="filterByCategory('wearables')">Wearables</a>
+            </div>
+            <div class="footer-col">
+                <h4>Кибер-рассылка</h4>
+                <p>Получайте секретные промокоды и анонсы релизов первыми.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Ваш email..." required id="newsletterInput">
+                    <button type="submit" class="btn btn-primary btn-sm">OK</button>
+                </form>
+                <div id="newsletterMsg" class="newsletter-msg"></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно Корзины -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Корзина заказов</h3>
+                <button class="close-modal" id="closeCartModal">&times;</button>
+            </div>
+            <div class="modal-body" id="cartModalBody">
+                <!-- Список товаров в корзине -->
+            </div>
+            <div class="modal-footer" id="cartModalFooter">
+                <div class="cart-total">
+                    <span>Итого:</span>
+                    <span class="total-price" id="cartTotalPrice">0 ₽</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="checkoutBtn">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно Избранного -->
+    <div class="modal-overlay" id="favoritesModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Избранные товары</h3>
+                <button class="close-modal" id="closeFavoritesModal">&times;</button>
+            </div>
+            <div class="modal-body" id="favoritesModalBody">
+                <!-- Список избранного -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомление / Toast -->
+    <div class="toast" id="toast">Товар добавлен в корзину</div>
+
+    <script src="js/app.js"></script>
+
+
+<script id="neuron-motion-library-runtime-v1">
+(function(){
+ "use strict";
+ function init(){
+  var root=document.documentElement, reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+  var selectors=["main > section","main > article",".hero",".hero-section",
+   ".feature-card",".product-card",".service-card",".project-card",
+   ".pricing-card",".testimonial-card",".stat-card","[data-motion-reveal]"];
+  var nodes=[];
+  try{nodes=Array.prototype.slice.call(document.querySelectorAll(selectors.join(","))).slice(0,80);}catch(e){}
+  if(!nodes.length||reduced||!("IntersectionObserver" in window)){
+   nodes.forEach(function(n){n.classList.add("neuron-motion-visible");});return;
+  }
+  nodes.forEach(function(n,i){
+   n.setAttribute("data-neuron-reveal","");
+   n.style.setProperty("--neuron-motion-delay",(Math.min(i%6,5)*65)+"ms");
+  });
+  root.classList.add("neuron-motion-ready");
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){entry.target.classList.add("neuron-motion-visible");observer.unobserve(entry.target);}
+   });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  nodes.forEach(function(n){observer.observe(n);});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
+
+</body>
+</html>

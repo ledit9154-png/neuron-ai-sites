@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "f0bde7966f494f0690ecb2d3556ac8c5",
+  "project": "neo-grid-marketplace",
+  "created_at": "2026-12-17T15:11:04.271135+00:00",
+  "files_sha256": {
+    "index.html": "5d88e306770036c15f55594528efc08c2ed0db93432f23d16b113daeb4860007",
+    "css/style.css": "58fa8d85e56424f54ef568f1ab0c519352257406f5ef237482ea4ca687fc8afb",
+    "js/app.js": "4d93649001e729df8d46fb16f57be4e8a7a7dbe3bbe2ee65ba7764d7374662a8",
+    "README.md": "fc9eb24acfef58c4f05639f4d375e365b5c0d887fbdab03a744ce8c88bc2d8e4"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
