@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "db19667c2bb248caa0538c9d25793885",
+  "project": "nexus-capital",
+  "created_at": "2026-12-17T19:16:32.845810+00:00",
+  "files_sha256": {
+    "index.html": "e6bd56620d4442dbd79b1a79dce48e3e8a2091648c2eb285e5bcb3b280d050e7",
+    "css/style.css": "7c5938f8b4d79aae4b9eb1a07623e27de9368bbe8ae9dc18f2de6c38d37d2fdd",
+    "js/app.js": "8222c4ee9900a5430866eae9d0bbfc750abc7453b19846db54f1aefaeda293ab",
+    "README.md": "f56a73649b578b73848722557d7eecb1ce507678c370295830ddd6fc33f6fdd3"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
