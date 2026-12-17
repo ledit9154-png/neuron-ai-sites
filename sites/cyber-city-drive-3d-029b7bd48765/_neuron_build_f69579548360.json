@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "f695795483604526b6d55d3678b44dc3",
+  "project": "cyber-city-drive-3d",
+  "created_at": "2026-12-17T10:54:10.083663+00:00",
+  "files_sha256": {
+    "index.html": "eeda469e66cb07126857c995f2e98443880ee5a70a9ebdf47816d88743fb2a9f",
+    "css/style.css": "fbb959ba5c7dae2db902f1076a9055760e149c499a91d343a50213dc67b2ff56",
+    "js/game.js": "5cbccb9e84841a347ceb121eb967fd8c2c0f0a3ba366a3949e667b3692efc208",
+    "README.md": "45e2dcf37540d022f47c479aafdcaab12adb9851e75ac39e2a6d02fabf003bee"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Cyber City Drive 3D</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Three.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="f695795483604526b6d55d3678b44dc3">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader-content">
+            <h1>CYBER CITY DRIVE 3D</h1>
+            <p>Загрузка неонового мегаполиса...</p>
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+        </div>
+    </div>
+
+    <div id="ui-container">
+        <div id="hud">
+            <div class="hud-box">
+                <span class="label">СКОРОСТЬ</span>
+                <span id="speed-val">0</span> <span class="unit">КМ/Ч</span>
+            </div>
+            <div class="hud-box">
+                <span class="label">ОЧКИ ДРИФТА</span>
+                <span id="score-val">0</span>
+            </div>
+            <div class="hud-box">
+                <span class="label">КАК ИГРАТЬ</span>
+                <span class="help-text">W/S или Стрелки — Газ/Тормоз<br>A/D — Повороты<br>Пробел — Ручник</span>
+            </div>
+        </div>
+
+        <div id="mobile-controls">
+            <div class="steering-group">
+                <button id="btn-left" class="ctrl-btn" aria-label="Влево">◄</button>
+                <button id="btn-right" class="ctrl-btn" aria-label="Вправо">►</button>
+            </div>
+            <div class="pedals-group">
+                <button id="btn-brake" class="ctrl-btn pedal" aria-label="Тормоз">ТОРМОЗ</button>
+                <button id="btn-handbrake" class="ctrl-btn pedal" aria-label="Ручник">РУЧНИК</button>
+                <button id="btn-gas" class="ctrl-btn pedal primary" aria-label="Газ">ГАЗ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-over-screen" class="hidden">
+        <div class="modal">
+            <h2>АВАРИЯ!</h2>
+            <p>Ваш результат: <span id="final-score">0</span> очков</p>
+            <button id="restart-btn" class="main-btn">ИГРАТЬ СНОВА</button>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
