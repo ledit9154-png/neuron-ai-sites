@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "900b5e6d8b6d43c1bf562633ea9555d5",
+  "project": "elite-motors-luxury-showroom",
+  "created_at": "2026-12-17T21:23:53.473654+00:00",
+  "files_sha256": {
+    "index.html": "e017b3393568ef117dd36abf7dead59b2526235d9775e4f5194e1b8274400676",
+    "css/style.css": "0fa3bf2b104eb0b7aec53475513e9771632f4b050bf94076d202ca13d31dc952",
+    "js/app.js": "0bcabead913d45839c846e5cc9999c9b1339b709589564f1592bfa4e33feaebb",
+    "README.md": "269144bba3e0d567a6f3ec94f67693b6c1179bd90ec49b7fafa2c38e6c977a57"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
