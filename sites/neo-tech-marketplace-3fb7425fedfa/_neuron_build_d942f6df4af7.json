@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "d942f6df4af74cbc81437772077b29e1",
+  "project": "neo-tech-marketplace",
+  "created_at": "2026-12-17T10:34:52.480988+00:00",
+  "files_sha256": {
+    "index.html": "6a5f9e35ad04d2dfd1f150df9feb9f4d99ebe12c6d069800c06079489b29aae6",
+    "css/style.css": "a84d6697628ffe6510169fdc7583d7e5c071368f35fac11cea829ef387431124",
+    "js/app.js": "c7dd1dfebbb55dc5d0882c721219f626387696183368281466a910b81a97f601",
+    "README.md": "3cd23fafbe9882b94e52f4a94e095c4c4b8aabf1f4cb67e91aa3f789ed8fa626"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}

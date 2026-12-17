@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO TECH — Премиальная электроника и умные гаджеты</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+<style id="neuron-motion-library-css-v1">
+
+/* NEURON Motion Library V1 — original dependency-free effects */
+@keyframes neuron-motion-soft-in {
+  from { opacity: 0; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes neuron-motion-glow {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+html.neuron-motion-ready [data-neuron-reveal] {
+  animation: none !important; opacity: 0; transform: translate3d(0,22px,0);
+}
+html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible {
+  opacity: 1; transform: none;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1),
+              transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--neuron-motion-delay,0ms);
+}
+.feature-card,.product-card,.service-card,.project-card,
+.pricing-card,.testimonial-card,.stat-card,.neuron-motion-card {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1),
+              box-shadow .28s ease,border-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .feature-card:hover,.product-card:hover,.service-card:hover,
+  .project-card:hover,.pricing-card:hover,.testimonial-card:hover,
+  .neuron-motion-card:hover { transform: translate3d(0,-5px,0); }
+  .product-card img,.project-card img,.neuron-image-motion {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .product-card:hover img,.project-card:hover img,
+  .neuron-motion-card:hover .neuron-image-motion { transform: scale(1.045); }
+}
+a,button,input,select,textarea,[role="button"] {
+  transition: color .2s ease,background-color .2s ease,border-color .2s ease,
+              box-shadow .2s ease,transform .2s ease;
+}
+button:active,[role="button"]:active { transform: translateY(1px) scale(.985); }
+.neuron-motion-ambient {
+  background-size: 180% 180%;
+  animation: neuron-motion-glow 16s ease-in-out infinite;
+}
+@media(max-width:700px) {
+  html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible { transition-duration:.48s; }
+  .neuron-motion-ambient { animation-duration:24s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  html.neuron-motion-ready [data-neuron-reveal] {
+    opacity:1 !important; transform:none !important;
+    transition:none !important; animation:none !important;
+  }
+  .neuron-motion-ambient { animation:none !important; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="d942f6df4af74cbc81437772077b29e1">
+</head>
+<body>
+    <!-- Фоновые декоративные элементы -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Шапка сайта -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">NEO<span class="accent">TECH</span></span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#catalog" class="nav-link">Каталог</a>
+                <a href="#categories" class="nav-link">Категории</a>
+                <a href="#features" class="nav-link">Преимущества</a>
+                <a href="#promo" class="nav-link">Акции</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Поиск гаджетов..." aria-label="Поиск товаров">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </div>
+
+                <button class="action-btn" id="favoritesBtn" aria-label="Избранное">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    <span class="badge" id="favoritesBadge">0</span>
+                </button>
+
+                <button class="action-btn" id="cartBtn" aria-label="Корзина">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="badge" id="cartBadge">0</span>
+                </button>
+
+                <button class="mobile-menu-toggle" id="mobileToggle" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Секция -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-tag">
+                        <span class="pulse-dot"></span> Флагман коллекции 2025
+                    </div>
+                    <h1 class="hero-title">Технологии <br>будущего <span class="gradient-text">уже в руках</span></h1>
+                    <p class="hero-desc">
+                        Премиальная экосистема умных гаджетов, аудиосистем и портативных устройств с бескомпромиссной производительностью и футуристичным дизайном.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#catalog" class="btn btn-primary">
+                            <span>В каталог</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                        <button class="btn btn-secondary" id="heroReviewBtn">Смотреть обзор</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="15" data-suffix="k+">0</span>
+                            <span class="stat-label">Довольных клиентов</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="99" data-suffix="%">0</span>
+                            <span class="stat-label">Точность доставки</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="24" data-suffix="/7">0</span>
+                            <span class="stat-label">Поддержка экспертов</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-card-preview">
+                        <div class="preview-badge">Хит продаж</div>
+                        <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=800&auto=format&fit=crop" alt="Флагманские наушники NeoPulse X" loading="lazy">
+                        <div class="preview-info">
+                            <h3>NeoPulse X ANC</h3>
+                            <p>Пространственное аудио • 40ч работы</p>
+                            <div class="preview-price">29 990 ₽</div>
+                        </div>
+                    </div>
+                    <div class="floating-spec spec-1">
+                        <span class="spec-icon">🔋</span>
+                        <div>
+                            <span class="spec-title">Быстрая зарядка</span>
+                            <span class="spec-val">0-80% за 15 мин</span>
+                        </div>
+                    </div>
+                    <div class="floating-spec spec-2">
+                        <span class="spec-icon">🛡️</span>
+                        <div>
+                            <span class="spec-title">Гарантия</span>
+                            <span class="spec-val">2 года премиум</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Категории быстрого доступа -->
+        <section class="categories-section" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Категории устройств</h2>
+                    <p>Исследуйте передовые категории нашего каталога</p>
+                </div>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="audio">
+                        <div class="category-bg" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=600&auto=format&fit=crop');"></div>
+                        <div class="category-content">
+                            <h3>Аудио & Звук</h3>
+                            <p>Наушники и колонки</p>
+                            <span class="category-link">Смотреть &rarr;</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="smartphones">
+                        <div class="category-bg" style="background-image: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=600&auto=format&fit=crop');"></div>
+                        <div class="category-content">
+                            <h3>Смартфоны</h3>
+                            <p>Флагманские модели</p>
+                            <span class="category-link">Смотреть &rarr;</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="wearables">
+                        <div class="category-bg" style="background-image: url('https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?q=80&w=600&auto=format&fit=crop');"></div>
+                        <div class="category-content">
+                            <h3>Носимые гаджеты</h3>
+                            <p>Часы и трекеры</p>
+                            <span class="category-link">Смотреть &rarr;</span>
+                        </div>
+                    </div>
+                    <div class="category-card" data-category="accessories">
+                        <div class="category-bg" style="background-image: url('https://images.unsplash.com/photo-1583863788434-e58a36330cf0?q=80&w=600&auto=format&fit=crop');"></div>
+                        <div class="category-content">
+                            <h3>Аксессуары</h3>
+                            <p>Док-станции и кабели</p>
+                            <span class="category-link">Смотреть &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Каталог товаров с фильтрами -->
+        <section class="catalog-section" id="catalog">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Каталог инноваций</h2>
+                    <p>Выберите устройство, которое изменит ваш привычный опыт</p>
+                </div>
+
+                <div class="catalog-layout">
+                    <!-- Боковая панель фильтрации -->
+                    <aside class="filters-sidebar">
+                        <div class="filter-group">
+                            <h3>Категории</h3>
+                            <div class="filter-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="cat" value="all" checked> Все категории
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="cat" value="audio"> Аудио
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="cat" value="smartphones"> Смартфоны
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="cat" value="wearables"> Носимые гаджеты
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="cat" value="accessories"> Аксессуары
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3>Бренды</h3>
+                            <div class="filter-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="brand" value="all" checked> Все бренды
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="brand" value="NeoPulse"> NeoPulse
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="brand" value="CyberPhone"> CyberPhone
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="brand" value="ApexWatch"> ApexWatch
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="brand" value="VoltCore"> VoltCore
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3>Цена, ₽</h3>
+                            <div class="price-range">
+                                <input type="range" id="priceRange" min="1000" max="150000" step="1000" value="150000">
+                            </div>
+                            <div class="price-values">
+                                <span>от 1 000 ₽</span>
+                                <span id="priceLimit">до 150 000 ₽</span>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <h3>Статус</h3>
+                            <div class="filter-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="inStockOnly"> Только в наличии
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="isNewOnly"> Только новинки
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-secondary reset-filters-btn" id="resetFilters">Сбросить фильтры</button>
+                    </aside>
+
+                    <!-- Основная область каталога -->
+                    <div class="catalog-main">
+                        <div class="catalog-controls">
+                            <div class="results-count" id="resultsCount">Найдено товаров: <span>8</span></div>
+                            <div class="sort-box">
+                                <label for="sortSelect">Сортировка:</label>
+                                <select id="sortSelect">
+                                    <option value="popular">По популярности</option>
+                                    <option value="cheap">Сначала дешевле</option>
+                                    <option value="expensive">Сначала дороже</option>
+                                    <option value="new">Новинки</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="products-grid" id="productsGrid">
+                            <!-- Динамически заполняется через JS -->
+                        </div>
+
+                        <div class="empty-catalog" id="emptyCatalog" style="display: none;">
+                            <div class="empty-icon">🔍</div>
+                            <h3>Товары не найдены</h3>
+                            <p>Попробуйте изменить параметры фильтрации или поисковый запрос.</p>
+                            <button class="btn btn-primary" id="clearSearchBtn">Сбросить поиск</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Промо-блок / Спецпредложение -->
+        <section class="promo-section" id="promo">
+            <div class="container">
+                <div class="promo-banner">
+                    <div class="promo-content">
+                        <span class="promo-tag">⚡ Cyber Week Sale</span>
+                        <h2>Скидки до 40% на флагманы экосистемы</h2>
+                        <p>Успейте приобрести инновационные гаджеты по специальной цене. Предложение ограничено по времени.</p>
+                        <div class="countdown-timer" id="countdown">
+                            <div class="time-block"><span id="hours">12</span><span>Часов</span></div>
+                            <span class="time-separator">:</span>
+                            <div class="time-block"><span id="minutes">45</span><span>Минут</span></div>
+                            <span class="time-separator">:</span>
+                            <div class="time-block"><span id="seconds">30</span><span>Секунд</span></div>
+                        </div>
+                        <a href="#catalog" class="btn btn-primary">Перейти к скидкам</a>
+                    </div>
+                    <div class="promo-image">
+                        <img src="https://images.unsplash.com/photo-1526738549149-8e07eca6c147?q=80&w=800&auto=format&fit=crop" alt="Cyber Sale" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция преимуществ -->
+        <section class="features-section" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Почему выбирают NEO TECH</h2>
+                    <p>Мы гарантируем абсолютное качество и премиальный сервис</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Быстрая доставка</h3>
+                        <p>Доставка курьером в день заказа по всей стране в фирменной защитной упаковке.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Официальная гарантия</h3>
+                        <p>2 года полной гарантии с заменой устройства на новое при заводском браке.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Поддержка 24/7</h3>
+                        <p>Персональные технические эксперты готовы помочь в любое время дня и ночи.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Безопасная оплата</h3>
+                        <p>Шифрование платежей и гибкие способы оплаты без скрытых комиссий.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">NEO<span class="accent">TECH</span></span>
+                </a>
+                <p class="footer-desc">
+                    Интернет-магазин премиальной электроники нового поколения. Инновации, стиль и бескомпромиссная надежность.
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="Telegram">TG</a>
+                    <a href="#" aria-label="VK">VK</a>
+                    <a href="#" aria-label="YouTube">YT</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="#catalog">Каталог товаров</a></li>
+                    <li><a href="#categories">Категории</a></li>
+                    <li><a href="#promo">Акции и скидки</a></li>
+                    <li><a href="#features">Преимущества</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Категории</h4>
+                <ul>
+                    <li><a href="#catalog">Аудиосистемы</a></li>
+                    <li><a href="#catalog">Смартфоны</a></li>
+                    <li><a href="#catalog">Носимые гаджеты</a></li>
+                    <li><a href="#catalog">Аксессуары</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Рассылка новинок</h4>
+                <p>Получайте информацию о закрытых распродажах и новых релизах первыми.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Ваш email" required aria-label="Email для рассылки">
+                    <button type="submit" class="btn btn-primary">Подписаться</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2025 NEO TECH Store. Все права защищены. Демонстрационный интернет-магазин.</p>
+            <div class="payment-icons">
+                <span>MIR</span>
+                <span>VISA</span>
+                <span>MasterCard</span>
+                <span>SBP</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно: Корзина -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Корзина товаров</h3>
+                <button class="close-modal" id="closeCart" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="modal-body" id="cartItemsList">
+                <!-- Заполняется через JS -->
+            </div>
+            <div class="modal-footer">
+                <div class="cart-total">
+                    <span>Итого:</span>
+                    <strong id="cartTotalPrice">0 ₽</strong>
+                </div>
+                <button class="btn btn-primary" id="checkoutBtn">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Избранное -->
+    <div class="modal" id="favoritesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Избранное</h3>
+                <button class="close-modal" id="closeFavorites" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="modal-body" id="favoritesItemsList">
+                <!-- Заполняется через JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Карточка товара / Быстрый просмотр -->
+    <div class="modal" id="productModal">
+        <div class="modal-content product-modal-content">
+            <button class="close-modal" id="closeProductModal" aria-label="Закрыть">&times;</button>
+            <div class="product-modal-body" id="productModalBody">
+                <!-- Заполняется динамически -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Успешный заказ -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-modal-content">
+            <div class="success-icon">🎉</div>
+            <h3>Заказ успешно оформлен!</h3>
+            <p>Спасибо за покупку в NEO TECH. Номер вашего заказа: <strong id="orderNumber">#98421</strong></p>
+            <p class="success-note">Наши менеджеры свяжутся с вами в ближайшее время для подтверждения доставки.</p>
+            <button class="btn btn-primary" id="closeSuccessBtn">Продолжить покупки</button>
+        </div>
+    </div>
+
+    <script id="neuron-gsap-core" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<script id="neuron-gsap-counter-runtime">
+(function () {
+  "use strict";
+
+  function initNeuronCounters() {
+    var elements = document.querySelectorAll("[data-count]");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function renderNumber(value, decimals) {
+      return new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function finishCounter(element, target, prefix, suffix, decimals) {
+      element.textContent =
+        prefix + renderNumber(target, decimals) + suffix;
+    }
+
+    function animateCounter(element) {
+      if (element.dataset.neuronCounterDone === "1") return;
+
+      element.dataset.neuronCounterDone = "1";
+
+      var target = Number(element.dataset.count);
+      if (!Number.isFinite(target)) return;
+
+      var prefix = element.dataset.prefix || "";
+      var suffix = element.dataset.suffix || "";
+      var decimals = Number.isInteger(Number(element.dataset.decimals))
+        ? Math.max(0, Math.min(6, Number(element.dataset.decimals)))
+        : (String(element.dataset.count).includes(".") ? 1 : 0);
+
+      var duration = Number(element.dataset.duration) || 2;
+      duration = Math.max(0.2, Math.min(duration, 10));
+
+      if (reduced || !window.gsap) {
+        finishCounter(element, target, prefix, suffix, decimals);
+        return;
+      }
+
+      var state = { value: 0 };
+
+      element.textContent =
+        prefix + renderNumber(0, decimals) + suffix;
+
+      window.gsap.to(state, {
+        value: target,
+        duration: duration,
+        ease: "power2.out",
+        onUpdate: function () {
+          element.textContent =
+            prefix + renderNumber(state.value, decimals) + suffix;
+        },
+        onComplete: function () {
+          finishCounter(element, target, prefix, suffix, decimals);
+        }
+      });
+    }
+
+    if (!elements.length) return;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      elements.forEach(animateCounter);
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    elements.forEach(function (element) {
+      observer.observe(element);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNeuronCounters);
+  } else {
+    initNeuronCounters();
+  }
+})();
+</script>
+<script src="js/app.js"></script>
+
+
+<script id="neuron-motion-library-runtime-v1">
+(function(){
+ "use strict";
+ function init(){
+  var root=document.documentElement, reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+  var selectors=["main > section","main > article",".hero",".hero-section",
+   ".feature-card",".product-card",".service-card",".project-card",
+   ".pricing-card",".testimonial-card",".stat-card","[data-motion-reveal]"];
+  var nodes=[];
+  try{nodes=Array.prototype.slice.call(document.querySelectorAll(selectors.join(","))).slice(0,80);}catch(e){}
+  if(!nodes.length||reduced||!("IntersectionObserver" in window)){
+   nodes.forEach(function(n){n.classList.add("neuron-motion-visible");});return;
+  }
+  nodes.forEach(function(n,i){
+   n.setAttribute("data-neuron-reveal","");
+   n.style.setProperty("--neuron-motion-delay",(Math.min(i%6,5)*65)+"ms");
+  });
+  root.classList.add("neuron-motion-ready");
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){entry.target.classList.add("neuron-motion-visible");observer.unobserve(entry.target);}
+   });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  nodes.forEach(function(n){observer.observe(n);});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
+
+</body>
+</html>
