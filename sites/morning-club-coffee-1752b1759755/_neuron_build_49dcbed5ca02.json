@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "49dcbed5ca024efb9d7c3c3b55925181",
+  "project": "morning-club-coffee",
+  "created_at": "2026-12-17T16:47:29.693664+00:00",
+  "files_sha256": {
+    "index.html": "bab28bbd91617ae0f0a6f86cac34c69882892ea266aa2e9c1ba469b10c7e3ee3",
+    "css/style.css": "03a17230f9a1bb67a6c9d1b5634173fbb371066aca01eaf247c1181db7a35a1a",
+    "js/main.js": "a8f4baf19604cafece837bec4c1514f9d0e18b75c62fd403f56b01d7b05b1e56",
+    "README.md": "0ac2d6aea4ddcdb181c786c42c8a508cda5ae9ddbc642e4905946556729719a7"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}

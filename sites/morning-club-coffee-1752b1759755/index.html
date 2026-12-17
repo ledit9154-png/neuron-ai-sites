@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORNING CLUB — Спешелти кофейня и авторский кофе</title>
+    <meta name="description" content="Стильная городская кофейня с авторским кофе, свежей выпечкой, десертами и уютной атмосферой.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+<style id="neuron-motion-library-css-v1">
+
+/* NEURON Motion Library V1 — original dependency-free effects */
+@keyframes neuron-motion-soft-in {
+  from { opacity: 0; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes neuron-motion-glow {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+html.neuron-motion-ready [data-neuron-reveal] {
+  animation: none !important; opacity: 0; transform: translate3d(0,22px,0);
+}
+html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible {
+  opacity: 1; transform: none;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1),
+              transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--neuron-motion-delay,0ms);
+}
+.feature-card,.product-card,.service-card,.project-card,
+.pricing-card,.testimonial-card,.stat-card,.neuron-motion-card {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1),
+              box-shadow .28s ease,border-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .feature-card:hover,.product-card:hover,.service-card:hover,
+  .project-card:hover,.pricing-card:hover,.testimonial-card:hover,
+  .neuron-motion-card:hover { transform: translate3d(0,-5px,0); }
+  .product-card img,.project-card img,.neuron-image-motion {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .product-card:hover img,.project-card:hover img,
+  .neuron-motion-card:hover .neuron-image-motion { transform: scale(1.045); }
+}
+a,button,input,select,textarea,[role="button"] {
+  transition: color .2s ease,background-color .2s ease,border-color .2s ease,
+              box-shadow .2s ease,transform .2s ease;
+}
+button:active,[role="button"]:active { transform: translateY(1px) scale(.985); }
+.neuron-motion-ambient {
+  background-size: 180% 180%;
+  animation: neuron-motion-glow 16s ease-in-out infinite;
+}
+@media(max-width:700px) {
+  html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible { transition-duration:.48s; }
+  .neuron-motion-ambient { animation-duration:24s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  html.neuron-motion-ready [data-neuron-reveal] {
+    opacity:1 !important; transform:none !important;
+    transition:none !important; animation:none !important;
+  }
+  .neuron-motion-ambient { animation:none !important; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="49dcbed5ca024efb9d7c3c3b55925181">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header__container">
+            <a href="#hero" class="logo">
+                <span class="logo__icon">☕</span>
+                <span class="logo__text">MORNING CLUB</span>
+            </a>
+            <nav class="nav" id="nav">
+                <ul class="nav__list">
+                    <li><a href="#hero" class="nav__link active">Главная</a></li>
+                    <li><a href="#menu" class="nav__link">Меню</a></li>
+                    <li><a href="#beans" class="nav__link">Зерно</a></li>
+                    <li><a href="#atmosphere" class="nav__link">О кофейне</a></li>
+                    <li><a href="#gallery" class="nav__link">Галерея</a></li>
+                    <li><a href="#contacts" class="nav__link">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <button class="cart-btn" id="cartBtn" aria-label="Корзина заказа">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <a href="#booking" class="btn btn--accent header__cta">Забронировать стол</a>
+                <button class="burger" id="burger" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero__bg-overlay"></div>
+            <div class="container hero__container">
+                <div class="hero__content">
+                    <div class="hero__tag">
+                        <span>✨ Спешелти обжарка и авторская рецептура</span>
+                    </div>
+                    <h1 class="hero__title">ТВОЁ УТРО НАЧИНАЕТСЯ ЗДЕСЬ</h1>
+                    <p class="hero__desc">
+                        Уютное пространство в сердце города, где каждая чашка кофе рассказывает историю далёких плантаций, а свежая выпечка создаёт настроение на целый день.
+                    </p>
+                    <div class="hero__buttons">
+                        <a href="#menu" class="btn btn--primary">Посмотреть меню</a>
+                        <a href="#contacts" class="btn btn--outline">Найти нас</a>
+                    </div>
+                    <div class="hero__features">
+                        <div class="hero__feature">
+                            <strong>100%</strong>
+                            <span>Арабика высшего класса</span>
+                        </div>
+                        <div class="hero__feature">
+                            <strong>05 мин</strong>
+                            <span>Скорость подачи</span>
+                        </div>
+                        <div class="hero__feature">
+                            <strong>24/7</strong>
+                            <span>Любовь к деталям</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero__visual">
+                    <div class="hero__card-float">
+                        <div class="hero__card-icon">🔥</div>
+                        <div>
+                            <strong>Свежая обжарка</strong>
+                            <p>Зерна свежей партии сегодня</p>
+                        </div>
+                    </div>
+                    <div class="hero__img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1000&auto=format&fit=crop" alt="Идеальный капучино с латте-артом в Morning Club" loading="eager">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ticker Banner -->
+        <div class="ticker">
+            <div class="ticker__track">
+                <span>☕ Свежая выпечка каждое утро</span>
+                <span>•</span>
+                <span>🌱 Авторские зёрна из Эфиопии и Колумбии</span>
+                <span>•</span>
+                <span>🥐 Хрустящие круассаны с маком и миндалем</span>
+                <span>•</span>
+                <span>✨ Уютная атмосфера для работы и встреч</span>
+                <span>•</span>
+                <span>☕ Свежая выпечка каждое утро</span>
+                <span>•</span>
+                <span>🌱 Авторские зёрна из Эфиопии и Колумбии</span>
+                <span>•</span>
+                <span>🥐 Хрустящие круассаны с маком и миндалем</span>
+                <span>•</span>
+                <span>✨ Уютная атмосфера для работы и встреч</span>
+                <span>•</span>
+            </div>
+        </div>
+
+        <!-- Menu Section -->
+        <section class="section menu" id="menu">
+            <div class="container">
+                <div class="section__header">
+                    <span class="section__subtitle">ИЗБРАННЫЕ ВКУСЫ</span>
+                    <h2 class="section__title">ПОПУЛЯРНОЕ МЕНЮ</h2>
+                    <p class="section__desc">Выберите любимый напиток или десерт. Мы готовим на коровьем, растительном и безлактозном молоке.</p>
+                </div>
+
+                <div class="menu__filters">
+                    <button class="filter-btn active" data-filter="all">Все позиции</button>
+                    <button class="filter-btn" data-filter="coffee">Эспрессо & Молоко</button>
+                    <button class="filter-btn" data-filter="alt">Альтернатива & Матча</button>
+                    <button class="filter-btn" data-filter="bakery">Выпечка & Десерты</button>
+                </div>
+
+                <div class="menu__grid" id="menuGrid">
+                    <!-- JS injected items -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Atmosphere Section -->
+        <section class="section atmosphere" id="atmosphere">
+            <div class="container">
+                <div class="atmosphere__grid">
+                    <div class="atmosphere__text">
+                        <span class="section__subtitle">АТМОСФЕРА MORNING CLUB</span>
+                        <h2 class="section__title">Больше чем кофейня. Место вашего вдохновения.</h2>
+                        <p>
+                            Мы создали интерьер, в котором хочется замедлиться. Теплые древесные текстуры, мягкий свет, дизайнерская мебель и аромат свежесмолотого кофе создают идеальный баланс для утренней чашки или продуктивного дня.
+                        </p>
+                        <ul class="atmosphere__list">
+                            <li>
+                                <span class="check">✓</span> Высокоскоростной Wi-Fi для работы и учебы
+                            </li>
+                            <li>
+                                <span class="check">✓</span> Зона с удобными диванами и розетками
+                            </li>
+                            <li>
+                                <span class="check">✓</span> Уютная летняя веранда во дворе
+                            </li>
+                            <li>
+                                <span class="check">✓</span> Pet-friendly политика — приходите с питомцами
+                            </li>
+                        </ul>
+                        <a href="#booking" class="btn btn--primary">Забронировать столик</a>
+                    </div>
+                    <div class="atmosphere__images">
+                        <div class="img-box img-box--1">
+                            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop" alt="Интерьер кофейни Morning Club" loading="lazy">
+                        </div>
+                        <div class="img-box img-box--2">
+                            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=800&auto=format&fit=crop" alt="Процесс заваривания кофе" loading="lazy">
+                        </div>
+                        <div class="img-box img-box--3">
+                            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop" alt="Чашка кофе и свежая выпечка" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Beans Section / Signature Coffee -->
+        <section class="section beans" id="beans">
+            <div class="container">
+                <div class="beans__wrapper">
+                    <div class="beans__content">
+                        <span class="section__subtitle">АВТОРСКИЙ ПОДХОД</span>
+                        <h2 class="section__title">Зерно высшей категории и авторская обжарка</h2>
+                        <p class="beans__text">
+                            Мы закупаем зелёное зерно напрямую у фермеров Эфиопии, Кении и Колумбии. Каждая партия обжаривается нашими мастерами на ростеере со строгим контролем температуры и профиля вкуса.
+                        </p>
+                        <div class="beans__stats">
+                            <div class="stat">
+                                <span class="stat__num">100%</span>
+                                <span class="stat__label">Спешелти арабика</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat__num">4 сорта</span>
+                                <span class="stat__label">Моносорта в наличии</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat__num">7 дней</span>
+                                <span class="stat__label">С момента обжарки</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="beans__image">
+                        <img src="https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?q=80&w=900&auto=format&fit=crop" alt="Кофейные зерна высшего качества" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section gallery" id="gallery">
+            <div class="container">
+                <div class="section__header">
+                    <span class="section__subtitle">ВИЗУАЛЬНЫЙ МИР</span>
+                    <h2 class="section__title">ГАЛЕРЕЯ МОМЕНТОВ</h2>
+                    <p class="section__desc">Загляните в наш объектив: атмосфера, улыбки бариста и ароматы утра.</p>
+                </div>
+                <div class="gallery__grid">
+                    <div class="gallery__item">
+                        <img src="https://images.unsplash.com/photo-1507133754945-21d3f9b4e19a?q=80&w=700&auto=format&fit=crop" alt="Десерты в витрине" loading="lazy">
+                    </div>
+                    <div class="gallery__item">
+                        <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=700&auto=format&fit=crop" alt="Приготовление эспрессо" loading="lazy">
+                    </div>
+                    <div class="gallery__item">
+                        <img src="https://images.unsplash.com/photo-1525610553991-2bede1a236e2?q=80&w=700&auto=format&fit=crop" alt="Уютный уголок кофейни" loading="lazy">
+                    </div>
+                    <div class="gallery__item">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=700&auto=format&fit=crop" alt="Чашка ароматного кофе" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section testimonials">
+            <div class="container">
+                <div class="section__header">
+                    <span class="section__subtitle">ОТЗЫВЫ ГОСТЕЙ</span>
+                    <h2 class="section__title">ЧТО ГОВОРЯТ О НАС</h2>
+                </div>
+                <div class="testimonials__grid">
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-text">«Лучший раф в городе! Всегда свежая выпечка и невероятно приветливые бариста. Обожаю работать здесь по утрам за чашкой фильтр-кофе.»</p>
+                        <div class="author">
+                            <strong>Анна Смирнова</strong>
+                            <span>Дизайнер, гость кофейни</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-text">«Невероятная атмосфера и потрясающий уровень спешелти. Чувствуется внимание к каждой детали. Круассаны тают во рту!»</p>
+                        <div class="author">
+                            <strong>Максим Васильев</strong>
+                            <span>Фотограф</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-text">«Уютное место, отличный эспрессо с яркой кислинкой и приятная фоновая музыка. Спасибо команде Morning Club за настроение!»</p>
+                        <div class="author">
+                            <strong>Елена Кравцова</strong>
+                            <span>Предприниматель</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking & Contacts Section -->
+        <section class="section contacts" id="contacts">
+            <div class="container">
+                <div class="contacts__grid">
+                    <div class="contacts__info">
+                        <span class="section__subtitle">СВЯЖИТЕСЬ С НАМИ</span>
+                        <h2 class="section__title">ЖДЁМ ВАС В ГОСТИ</h2>
+                        <p class="contacts__desc">Забронируйте столик на завтрак или оформите заказ с собой. Мы всегда рады ответить на любые вопросы.</p>
+                        
+                        <div class="contact-item">
+                            <div class="icon">📍</div>
+                            <div>
+                                <strong>Адрес кофейни</strong>
+                                <p>ул. Кофейная, 12, Центр города</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="icon">🕒</div>
+                            <div>
+                                <strong>Часы работы</strong>
+                                <p>Пн-Пт: 07:30 — 22:00<br>Сб-Вс: 08:00 — 23:00</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="icon">📞</div>
+                            <div>
+                                <strong>Телефон</strong>
+                                <p><a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="icon">✉️</div>
+                            <div>
+                                <strong>Email</strong>
+                                <p><a href="mailto:hello@morningclub.coffee">hello@morningclub.coffee</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="booking-card" id="booking">
+                        <h3 class="booking-title">Бронирование столика</h3>
+                        <form id="bookingForm" class="form">
+                            <div class="form-group">
+                                <label for="bookName">Ваше имя</label>
+                                <input type="text" id="bookName" name="bookName" placeholder="Александр" required autocomplete="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="bookPhone">Телефон</label>
+                                <input type="tel" id="bookPhone" name="bookPhone" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bookDate">Дата</label>
+                                    <input type="date" id="bookDate" name="bookDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bookTime">Время</label>
+                                    <select id="bookTime" name="bookTime" required>
+                                        <option value="">Выберите время</option>
+                                        <option value="08:00">08:00</option>
+                                        <option value="09:30">09:30</option>
+                                        <option value="11:00">11:00</option>
+                                        <option value="13:00">13:00</option>
+                                        <option value="15:00">15:00</option>
+                                        <option value="17:00">17:00</option>
+                                        <option value="19:00">19:00</option>
+                                        <option value="20:30">20:30</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookGuests">Количество гостей</label>
+                                <select id="bookGuests" name="bookGuests">
+                                    <option value="1">1 гость</option>
+                                    <option value="2" selected>2 гостя</option>
+                                    <option value="3">3 гостя</option>
+                                    <option value="4">4 гостя</option>
+                                    <option value="5+">5 и более гостей</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn--primary btn--full">Забронировать стол</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__col">
+                <a href="#hero" class="logo">
+                    <span class="logo__icon">☕</span>
+                    <span class="logo__text">MORNING CLUB</span>
+                </a>
+                <p class="footer__desc">Авторская спешелти кофейня, где каждая чашка — это произведение искусства и забота о вашем дне.</p>
+                <div class="socials">
+                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram">TG</a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+                    <a href="https://vk.com" target="_blank" rel="noopener noreferrer" aria-label="VK">VK</a>
+                </div>
+            </div>
+            <div class="footer__col">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="#hero">Главная</a></li>
+                    <li><a href="#menu">Меню</a></li>
+                    <li><a href="#beans">Зерно</a></li>
+                    <li><a href="#atmosphere">О нас</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Меню</h4>
+                <ul>
+                    <li><a href="#menu">Эспрессо бар</a></li>
+                    <li><a href="#menu">Альтернатива</a></li>
+                    <li><a href="#menu">Авторский кофе</a></li>
+                    <li><a href="#menu">Выпечка & Десерты</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Рассылка</h4>
+                <p class="footer__desc">Получайте приглашения на дегустации и секретные промокоды.</p>
+                <form id="subscribeForm" class="subscribe-form">
+                    <label for="subEmail" class="visually-hidden" style="display:none;">Ваш email</label>
+                    <input type="email" id="subEmail" name="subEmail" placeholder="Ваш email" required autocomplete="email">
+                    <button type="submit" class="btn btn--accent">OK</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <div class="container">
+                <p>&copy; 2025 MORNING CLUB Coffee. Все права защищены. Демонстрационный проект.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer & Modal Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Ваш заказ</h3>
+            <button class="cart-close" id="cartClose" aria-label="Закрыть корзину">&times;</button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <!-- Cart items injected here -->
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-total">
+                <span>Итого:</span>
+                <strong id="cartTotalPrice">0 ₽</strong>
+            </div>
+            <button class="btn btn--primary btn--full" id="checkoutBtn">Оформить заказ</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose" aria-label="Закрыть окно оформления">&times;</button>
+            <h3>Оформление заказа</h3>
+            <p class="modal-desc">Заполните данные для заказа навынос или в кофейне.</p>
+            <form id="checkoutForm" class="form">
+                <div class="form-group">
+                    <label for="checkName">Имя</label>
+                    <input type="text" id="checkName" name="checkName" placeholder="Ваше имя" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="checkPhone">Телефон</label>
+                    <input type="tel" id="checkPhone" name="checkPhone" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+                </div>
+                <div class="form-group">
+                    <label for="checkType">Тип заказа</label>
+                    <select id="checkType" name="checkType">
+                        <option value="takeaway">С собой навынос</option>
+                        <option value="here">В кофейне за столиком</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="checkComment">Комментарий</label>
+                    <textarea id="checkComment" name="checkComment" rows="2" placeholder="Например: без сахара, овсяное молоко..."></textarea>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full">Подтвердить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <span id="toastMsg">Товар добавлен в корзину!</span>
+    </div>
+
+    <script src="js/main.js"></script>
+
+
+<script id="neuron-motion-library-runtime-v1">
+(function(){
+ "use strict";
+ function init(){
+  var root=document.documentElement, reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+  var selectors=["main > section","main > article",".hero",".hero-section",
+   ".feature-card",".product-card",".service-card",".project-card",
+   ".pricing-card",".testimonial-card",".stat-card","[data-motion-reveal]"];
+  var nodes=[];
+  try{nodes=Array.prototype.slice.call(document.querySelectorAll(selectors.join(","))).slice(0,80);}catch(e){}
+  if(!nodes.length||reduced||!("IntersectionObserver" in window)){
+   nodes.forEach(function(n){n.classList.add("neuron-motion-visible");});return;
+  }
+  nodes.forEach(function(n,i){
+   n.setAttribute("data-neuron-reveal","");
+   n.style.setProperty("--neuron-motion-delay",(Math.min(i%6,5)*65)+"ms");
+  });
+  root.classList.add("neuron-motion-ready");
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){entry.target.classList.add("neuron-motion-visible");observer.unobserve(entry.target);}
+   });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  nodes.forEach(function(n){observer.observe(n);});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
+
+</body>
+</html>
