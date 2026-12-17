@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "61e2ef336e6d4b46b62716c4e9707837",
+  "project": "apex-motors",
+  "created_at": "2026-12-17T18:23:59.280482+00:00",
+  "files_sha256": {
+    "index.html": "c1b4a101a515201790e2c1b24ff968e4a33606d74ca0696d16c64e7e02b8eb84",
+    "css/style.css": "8ef9bb19e7aef09c82cf0e3b3c0200862f6e574d06156ac695f082cc943a30b8",
+    "js/app.js": "fe9dccce09238a9611dcd956451ad8768b142d12b8aa83d456d9b64ceadbc361",
+    "README.md": "030f7198568a83b52c0598ad79e1ad571a66330d5c7188134e182067968f3358"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
