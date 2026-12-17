@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "build_id": "7f0229ec29614edcb132841cb66cf1ae",
+  "project": "neon-city-street-life",
+  "created_at": "2026-12-17T08:51:52.195871+00:00",
+  "files_sha256": {
+    "index.html": "78795c2ff4a050a90ca445d208077ed4d9eef9872bdf55d4ff84bd9261fa9079",
+    "css/style.css": "461b7069b53ed27e4be9d03f6b463937e420378bc015c84cc2511389afc2d81f",
+    "js/audio.js": "f0fe8ad86ee7f95790a21c131fc92ba35c54a8aa52d4c93172281543f649beb1",
+    "js/cars.js": "c19d37df390fb5e850c712bd812beb6fcf4ea4caf4d9de969b693bdbc7d0ee5e",
+    "js/city.js": "33b1c0f4ab3976da26e3ee84b9a980389a03f832ea785dc97ddc675a241e2126",
+    "js/traffic.js": "fe99290fceabc2d4568836269dba388c1a84cd8383c0946555919d47488a77b2",
+    "js/game.js": "4298b2a87bc8a87cb824ee2f741a0ae3f1c83df152b37334fa51c5efa83b550a",
+    "README.md": "d154b4e1ca638f8abce4b528800c358cc86f65e51fb61d2a7517f7cfebec92b6"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}

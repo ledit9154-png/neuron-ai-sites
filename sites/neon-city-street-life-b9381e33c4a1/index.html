@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEON CITY: STREET LIFE — 3D Open World & Street Racing</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Three.js CDN с резервной проверкой -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="7f0229ec29614edcb132841cb66cf1ae">
+</head>
+<body>
+    <!-- Экран загрузки -->
+    <div id="loader">
+        <div class="loader-content">
+            <h1>NEON CITY</h1>
+            <p id="loading-text">Инициализация кибернетического мира...</p>
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Главное меню -->
+    <div id="main-menu" class="screen">
+        <div class="menu-container">
+            <h1 class="glitch-title" data-text="NEON CITY">NEON CITY</h1>
+            <p class="subtitle">STREET LIFE • OPEN WORLD RACING</p>
+            <div class="menu-buttons">
+                <button class="cyber-btn" id="btn-play"><span>ИГРАТЬ (В МИР)</span></button>
+                <button class="cyber-btn secondary" id="btn-garage"><span>ГАРАЖ И ТЮНИНГ</span></button>
+                <button class="cyber-btn secondary" id="btn-missions"><span>ГОНКИ И СОБЫТИЯ</span></button>
+            </div>
+            <div class="player-stats-preview">
+                <span>БАЛАНС: <strong id="menu-cash">$25,000</strong></span>
+                <span>АВТОМОБИЛЬ: <strong id="menu-car-name">Apex Predator V8</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Гараж и Тюнинг -->
+    <div id="garage-screen" class="screen hidden">
+        <div class="screen-header">
+            <h2>ГАРАЖ & ТЮНИНГ</h2>
+            <button class="close-btn" id="btn-close-garage">✕ НАЗАД</button>
+        </div>
+        <div class="garage-layout">
+            <div class="car-selector">
+                <h3>ВАШИ АВТОМОБИЛИ</h3>
+                <div id="car-list" class="car-list-grid"></div>
+            </div>
+            <div class="tuning-panel">
+                <h3>МОДИФИКАЦИИ</h3>
+                <div class="tuning-group">
+                    <label>Цвет кузова</label>
+                    <input type="color" id="car-color-picker" value="#ff0055">
+                </div>
+                <div class="tuning-group">
+                    <div class="tuning-info">
+                        <span>Двигатель (Уровень <span id="lvl-engine">1</span>)</span>
+                        <span class="tuning-cost">$5,000</span>
+                    </div>
+                    <button class="cyber-btn small" id="btn-upgrade-engine">УЛУЧШИТЬ МОЩНОСТЬ</button>
+                </div>
+                <div class="tuning-group">
+                    <div class="tuning-info">
+                        <span>Тормоза (Уровень <span id="lvl-brakes">1</span>)</span>
+                        <span class="tuning-cost">$3,000</span>
+                    </div>
+                    <button class="cyber-btn small" id="btn-upgrade-brakes">УЛУЧШИТЬ ТОРМОЗА</button>
+                </div>
+                <div class="tuning-group">
+                    <div class="tuning-info">
+                        <span>Управляемость (Уровень <span id="lvl-handling">1</span>)</span>
+                        <span class="tuning-cost">$4,000</span>
+                    </div>
+                    <button class="cyber-btn small" id="btn-upgrade-handling">УЛУЧШИТЬ ПОДВЕСКУ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Меню гонок -->
+    <div id="missions-screen" class="screen hidden">
+        <div class="screen-header">
+            <h2>УЛИЧНЫЕ ГОНКИ И СОБЫТИЯ</h2>
+            <button class="close-btn" id="btn-close-missions">✕ НАЗАД</button>
+        </div>
+        <div class="missions-list" id="missions-container">
+            <!-- Заполняется динамически -->
+        </div>
+    </div>
+
+    <!-- Игровой HUD -->
+    <div id="hud" class="hidden">
+        <div class="hud-top-left">
+            <div id="speedometer">
+                <span id="speed-value">0</span>
+                <span id="speed-unit">КМ/Ч</span>
+            </div>
+            <div class="gear-display">ПЕРЕДАЧА: <span id="gear-val">1</span></div>
+        </div>
+
+        <div class="hud-top-right">
+            <div class="hud-card">
+                <div>ДЕНЬГИ: <span id="hud-cash">$25,000</span></div>
+                <div>МИР: <span id="hud-location">Центр Неонового Района</span></div>
+            </div>
+            <div class="hud-card mission-hud" id="active-mission-hud">
+                <strong>АКТИВНОЕ СОБЫТИЕ</strong>
+                <p id="hud-mission-text">Свободная езда по мегаполису</p>
+            </div>
+        </div>
+
+        <!-- Мини-карта -->
+        <div id="minimap-container">
+            <canvas id="minimap" width="150" height="150"></canvas>
+        </div>
+
+        <!-- Управление камерой и меню -->
+        <div class="hud-controls-top">
+            <button class="hud-btn" id="btn-change-cam">КАМЕРА</button>
+            <button class="hud-btn" id="btn-pause">ПАУЗА</button>
+        </div>
+    </div>
+
+    <!-- Сенсорное мобильное управление -->
+    <div id="touch-controls" class="hidden">
+        <div class="touch-group left-group">
+            <button id="t-left" class="touch-btn">◀</button>
+            <button id="t-right" class="touch-btn">▶</button>
+        </div>
+        <div class="touch-group right-group">
+            <button id="t-brake" class="touch-btn brake">СТОП</button>
+            <button id="t-gas" class="touch-btn gas">ГАЗ</button>
+            <button id="t-handbrake" class="touch-btn hb">ДРИФТ</button>
+        </div>
+    </div>
+
+    <!-- Пауза оверлей -->
+    <div id="pause-screen" class="screen hidden">
+        <div class="menu-container">
+            <h2>ПАУЗА</h2>
+            <div class="menu-buttons">
+                <button class="cyber-btn" id="btn-resume">ПРОДОЛЖИТЬ</button>
+                <button class="cyber-btn secondary" id="btn-to-garage">ГАРАЖ</button>
+                <button class="cyber-btn secondary" id="btn-to-menu">В ГЛАВНОЕ МЕНЮ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно сообщения / гонки -->
+    <div id="modal-notification" class="screen hidden" style="background: rgba(0,0,0,0.85); z-index: 200;">
+        <div class="menu-container" style="border-color: #ff5500;">
+            <h2 id="modal-title" style="color: #ff5500; margin-bottom: 15px;">СОБЫТИЕ ЗАВЕРШЕНО</h2>
+            <p id="modal-text" style="margin-bottom: 25px; font-size: 1.1rem;">Вы успешно прошли испытание!</p>
+            <button class="cyber-btn" id="btn-modal-ok">ПРОДОЛЖИТЬ</button>
+        </div>
+    </div>
+
+    <!-- Скрипты игры -->
+    <script src="js/audio.js"></script>
+    <script src="js/cars.js"></script>
+    <script src="js/city.js"></script>
+    <script src="js/traffic.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
