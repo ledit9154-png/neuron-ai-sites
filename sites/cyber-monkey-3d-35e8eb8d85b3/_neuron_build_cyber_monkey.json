@@ -1,0 +1,13 @@
+{
+  "project": "cyber-monkey-3d",
+  "status": "success",
+  "engine": "Three.js",
+  "dimension": "3D",
+  "features": [
+    "Procedural levels",
+    "Web Audio API sound FX",
+    "Mobile joystick and touch support",
+    "Smooth camera follow",
+    "Character run animation"
+  ]
+}

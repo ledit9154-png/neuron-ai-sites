@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "c79d73d1049047d2ad5ffd1d997c8209",
+  "project": "cyber-monkey-3d",
+  "created_at": "2026-12-17T19:56:55.227324+00:00",
+  "files_sha256": {
+    "index.html": "f5fc9947b454ebd6a92def9b02634ec25d23a7c8272f47987162dc5e264ba95b",
+    "css/style.css": "be88554d8221d9276ff854c64708ceda39a1cf873547eb916b810db8927df27b",
+    "js/game.js": "a746a9d6506ce8ff6d71cf9ea03673b2a2133f61a718218704a0634a5ab73acf",
+    "README.md": "9c302d47fdd64e06164e71071363b0d65f83b28974d4bfaf90e8a3ea81443200",
+    "_neuron_build_cyber_monkey.json": "236d75015e7a7e3559203eea74b9b5b13e85c3a98b007b6d2257b7e71ff771a4"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
