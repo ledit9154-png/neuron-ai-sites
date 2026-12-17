@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERTEX CAPITAL — Institutional & High-Net-Worth Investment Broker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- GSAP & ScrollTrigger CDN -->
+    
+<script id="neuron-gsap-counter-runtime">
+(function () {
+  "use strict";
+
+  function initNeuronCounters() {
+    var elements = document.querySelectorAll("[data-count]");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function renderNumber(value, decimals) {
+      return new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function finishCounter(element, target, prefix, suffix, decimals) {
+      element.textContent =
+        prefix + renderNumber(target, decimals) + suffix;
+    }
+
+    function animateCounter(element) {
+      if (element.dataset.neuronCounterDone === "1") return;
+
+      element.dataset.neuronCounterDone = "1";
+
+      var target = Number(element.dataset.count);
+      if (!Number.isFinite(target)) return;
+
+      var prefix = element.dataset.prefix || "";
+      var suffix = element.dataset.suffix || "";
+      var decimals = Number.isInteger(Number(element.dataset.decimals))
+        ? Math.max(0, Math.min(6, Number(element.dataset.decimals)))
+        : (String(element.dataset.count).includes(".") ? 1 : 0);
+
+      var duration = Number(element.dataset.duration) || 2;
+      duration = Math.max(0.2, Math.min(duration, 10));
+
+      if (reduced || !window.gsap) {
+        finishCounter(element, target, prefix, suffix, decimals);
+        return;
+      }
+
+      var state = { value: 0 };
+
+      element.textContent =
+        prefix + renderNumber(0, decimals) + suffix;
+
+      window.gsap.to(state, {
+        value: target,
+        duration: duration,
+        ease: "power2.out",
+        onUpdate: function () {
+          element.textContent =
+            prefix + renderNumber(state.value, decimals) + suffix;
+        },
+        onComplete: function () {
+          finishCounter(element, target, prefix, suffix, decimals);
+        }
+      });
+    }
+
+    if (!elements.length) return;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      elements.forEach(animateCounter);
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    elements.forEach(function (element) {
+      observer.observe(element);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNeuronCounters);
+  } else {
+    initNeuronCounters();
+  }
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+<style id="neuron-motion-library-css-v1">
+
+/* NEURON Motion Library V1 — original dependency-free effects */
+@keyframes neuron-motion-soft-in {
+  from { opacity: 0; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes neuron-motion-glow {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+html.neuron-motion-ready [data-neuron-reveal] {
+  animation: none !important; opacity: 0; transform: translate3d(0,22px,0);
+}
+html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible {
+  opacity: 1; transform: none;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1),
+              transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--neuron-motion-delay,0ms);
+}
+.feature-card,.product-card,.service-card,.project-card,
+.pricing-card,.testimonial-card,.stat-card,.neuron-motion-card {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1),
+              box-shadow .28s ease,border-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .feature-card:hover,.product-card:hover,.service-card:hover,
+  .project-card:hover,.pricing-card:hover,.testimonial-card:hover,
+  .neuron-motion-card:hover { transform: translate3d(0,-5px,0); }
+  .product-card img,.project-card img,.neuron-image-motion {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .product-card:hover img,.project-card:hover img,
+  .neuron-motion-card:hover .neuron-image-motion { transform: scale(1.045); }
+}
+a,button,input,select,textarea,[role="button"] {
+  transition: color .2s ease,background-color .2s ease,border-color .2s ease,
+              box-shadow .2s ease,transform .2s ease;
+}
+button:active,[role="button"]:active { transform: translateY(1px) scale(.985); }
+.neuron-motion-ambient {
+  background-size: 180% 180%;
+  animation: neuron-motion-glow 16s ease-in-out infinite;
+}
+@media(max-width:700px) {
+  html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible { transition-duration:.48s; }
+  .neuron-motion-ambient { animation-duration:24s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  html.neuron-motion-ready [data-neuron-reveal] {
+    opacity:1 !important; transform:none !important;
+    transition:none !important; animation:none !important;
+  }
+  .neuron-motion-ambient { animation:none !important; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+</style>
+
+<style id="neuron-animation-engine-5-css">
+
+/* NEURON AI Animation Engine 5.0 — progressive enhancement */
+[data-neuron-reveal], [data-neuron-hero], [data-neuron-image-reveal] {
+  opacity: 0; transform: translate3d(0, 24px, 0);
+  transition: opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.neuron-motion-visible { opacity: 1 !important; transform: none !important; }
+[data-neuron-tilt] { transform-style: preserve-3d; transition: transform .22s ease, box-shadow .22s ease; }
+[data-neuron-spotlight] { position: relative; isolation: isolate; overflow: hidden; }
+[data-neuron-spotlight]::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: -1; background: radial-gradient(360px circle at var(--neuron-x,50%) var(--neuron-y,50%), rgba(120,150,255,.18), transparent 65%); transition: opacity .25s ease; }
+[data-neuron-spotlight]:hover::after { opacity: 1; }
+[data-neuron-aurora] { background-image: radial-gradient(ellipse at 20% 20%, rgba(111,83,255,.22), transparent 48%), radial-gradient(ellipse at 80% 70%, rgba(0,205,220,.16), transparent 45%); background-size: 160% 160%; animation: neuron-aurora-drift 14s ease-in-out infinite alternate; }
+@keyframes neuron-aurora-drift { from { background-position: 0% 20%; } to { background-position: 100% 80%; } }
+[data-neuron-beam] { position: relative; isolation: isolate; }
+[data-neuron-beam]::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; padding: 1px; background: linear-gradient(115deg, transparent 15%, rgba(125,105,255,.8), rgba(0,220,230,.8), transparent 85%); background-size: 250% 100%; animation: neuron-beam 5s linear infinite; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+@keyframes neuron-beam { to { background-position: 250% 0; } }
+[data-neuron-shimmer] { background-image: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.14) 50%, transparent 65%); background-size: 220% 100%; animation: neuron-shimmer 3.8s ease-in-out infinite; }
+@keyframes neuron-shimmer { 0%,100% { background-position: 120% 0; } 50% { background-position: -120% 0; } }
+[data-neuron-marquee] { overflow: hidden; white-space: nowrap; }
+[data-neuron-marquee] > * { display: inline-flex; animation: neuron-marquee 24s linear infinite; }
+@keyframes neuron-marquee { to { transform: translateX(-50%); } }
+[data-neuron-text-reveal] { animation: neuron-text-in .9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes neuron-text-in { from { opacity: 0; filter: blur(12px); transform: translateY(14px); } to { opacity: 1; filter: blur(0); transform: none; } }
+[data-neuron-glow-border] { box-shadow: 0 0 0 1px rgba(130,120,255,.35), 0 0 28px rgba(100,100,255,.12); transition: box-shadow .3s ease, transform .3s ease; }
+[data-neuron-glow-border]:hover { box-shadow: 0 0 0 1px rgba(130,120,255,.75), 0 0 34px rgba(100,100,255,.28); transform: translateY(-3px); }
+[data-neuron-magnetic] { transition: transform .18s ease-out; }
+[data-neuron-ripple] { position: relative; overflow: hidden; }
+[data-neuron-ripple] .neuron-ripple-wave { position:absolute; border-radius:50%; pointer-events:none; transform:scale(0); background:rgba(255,255,255,.28); animation:neuron-ripple .6s ease-out forwards; }
+@keyframes neuron-ripple { to { transform:scale(1); opacity:0; } }
+[data-neuron-kenburns] img { animation: neuron-kenburns 16s ease-in-out infinite alternate; }
+@keyframes neuron-kenburns { from { transform:scale(1); } to { transform:scale(1.09); } }
+[data-neuron-flip] { transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.7,.2,1); }
+[data-neuron-flip]:hover { transform:rotateY(8deg) rotateX(3deg); }
+[data-neuron-accordion] [data-neuron-accordion-panel] { display:grid; grid-template-rows:0fr; transition:grid-template-rows .35s ease; }
+[data-neuron-accordion][aria-expanded="true"] [data-neuron-accordion-panel] { grid-template-rows:1fr; }
+[data-neuron-accordion-panel] > * { overflow:hidden; }
+@media (prefers-reduced-motion: reduce) {
+  [data-neuron-reveal], [data-neuron-hero], [data-neuron-image-reveal] { opacity:1 !important; transform:none !important; transition:none !important; }
+  [data-neuron-aurora], [data-neuron-beam], [data-neuron-shimmer], [data-neuron-marquee] > *, [data-neuron-text-reveal], [data-neuron-kenburns] img { animation:none !important; }
+  [data-neuron-tilt], [data-neuron-magnetic], [data-neuron-glow-border] { transform:none !important; transition:none !important; }
+}
+
+</style>
+<meta name="neuron-build-id" content="e9d66040302a46cb89b224b158f41753">
+</head>
+<body>
+    <!-- Background Canvas for Particles & Aurora -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Header / Navigation -->
+    <header class="site-header" id="header">
+        <div class="header-container">
+            <a href="#home" class="logo">
+                <span class="logo-icon">V</span>
+                <span class="logo-text">VERTEX <span class="gold">CAPITAL</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu" aria-label="Главное меню">
+                <a href="#home" class="nav-link active" data-target="home">Главная</a>
+                <a href="#markets" class="nav-link" data-target="markets">Рынки</a>
+                <a href="#platform" class="nav-link" data-target="platform">Платформа</a>
+                <a href="#analytics" class="nav-link" data-target="analytics">Аналитика</a>
+                <a href="#pricing" class="nav-link" data-target="pricing">Тарифы</a>
+                <a href="#about" class="nav-link" data-target="about">О нас</a>
+                <a href="#faq" class="nav-link" data-target="faq">FAQ</a>
+                <a href="#contact" class="nav-link" data-target="contact">Контакты</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn-ghost" id="openLoginModal">Войти</button>
+                <button class="btn-primary magnetic-btn" id="openAccountBtn">
+                    <span class="btn-text">Открыть счёт</span>
+                    <span class="ripple"></span>
+                </button>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Меню" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- SECTION 1: HOME / HERO -->
+        <section id="home" class="section hero-section active-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="badge-pill">
+                        <span class="dot"></span> Institutional Grade Liquidity & Execution
+                    </div>
+                    <h1 class="hero-title">
+                        Превосходство <br><span class="gradient-text">в каждом ордере</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Международный инвестиционный брокер для частных инвесторов с высоким капиталом и институциональных трейдеров. Швейцарская надежность, скорость исполнения от 4мс и прямой доступ к мировым биржам.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#pricing" class="btn-primary magnetic-btn btn-glow">
+                            <span class="btn-text">Открыть счёт</span>
+                        </a>
+                        <a href="#platform" class="btn-secondary magnetic-btn">
+                            <span class="btn-text">Изучить платформу</span>
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="14.5" data-prefix="$" data-suffix="B+">0</span>
+                            <span class="stat-label">Объем торгов 24ч</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="4" data-suffix="мс">0</span>
+                            <span class="stat-label">Скорость исполнения</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="99.99" data-suffix="%">0</span>
+                            <span class="stat-label">Аптайм терминала</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="terminal-preview-card glass-panel" data-neuron-tilt>
+                        <div class="terminal-header">
+                            <div class="dots"><span></span><span></span><span></span></div>
+                            <span class="terminal-title">VERTEX PRO TERMINAL // [DEMO FEED]</span>
+                            <span class="live-badge">LIVE</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="asset-row">
+                                <div class="asset-info">
+                                    <strong>XAU/USD</strong>
+                                    <span>Gold Spot</span>
+                                </div>
+                                <div class="asset-price">
+                                    <span class="price">$2,348.50</span>
+                                    <span class="change positive">+1.24%</span>
+                                </div>
+                            </div>
+                            <div class="mini-chart-canvas-wrap">
+                                <canvas id="heroMiniChart" aria-label="Мини график котировок XAU/USD" role="img"></canvas>
+                            </div>
+                            <div class="terminal-footer-metrics">
+                                <div><span>Bid:</span> 2,348.35</div>
+                                <div><span>Ask:</span> 2,348.65</div>
+                                <div class="accent-gold">Spread: 0.3 pips</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: MARKETS -->
+        <section id="markets" class="section markets-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Мировые рынки & Котировки</h2>
+                    <p class="section-desc">Прямой доступ к ликвидности 40+ мировых бирж с мгновенным исполнением. <span class="badge-demo">[DEMO DATA]</span></p>
+                </div>
+
+                <div class="markets-toolbar">
+                    <div class="market-tabs" role="tablist" aria-label="Категории рынков">
+                        <button class="tab-btn active" role="tab" aria-selected="true" data-category="all">Все инструменты</button>
+                        <button class="tab-btn" role="tab" aria-selected="false" data-category="forex">Forex</button>
+                        <button class="tab-btn" role="tab" aria-selected="false" data-category="stocks">Акции</button>
+                        <button class="tab-btn" role="tab" aria-selected="false" data-category="indices">Индексы</button>
+                        <button class="tab-btn" role="tab" aria-selected="false" data-category="commodities">Сырье</button>
+                    </div>
+                    <div class="market-search">
+                        <label for="marketSearchInput" class="sr-only">Поиск по тикеру или названию</label>
+                        <input type="text" id="marketSearchInput" placeholder="Поиск по тикеру или названию...">
+                    </div>
+                </div>
+
+                <div class="markets-table-wrap glass-panel">
+                    <table class="markets-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Инструмент</th>
+                                <th scope="col">Тикер</th>
+                                <th scope="col">Цена Bid</th>
+                                <th scope="col">Цена Ask</th>
+                                <th scope="col">Изменение 24ч</th>
+                                <th scope="col">Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marketsTableBody">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PLATFORM -->
+        <section id="platform" class="section platform-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Vertex Pro — Торговый Терминал Нового Поколения</h2>
+                    <p class="section-desc">Создан профессионалами для тех, кто не приемлет компромиссов в скорости и аналитике.</p>
+                </div>
+
+                <div class="platform-grid">
+                    <div class="platform-card glass-panel" data-neuron-tilt>
+                        <div class="card-icon" aria-hidden="true">⚡</div>
+                        <h3>Ультранизкая задержка</h3>
+                        <p>Прямые оптоволоконные каналы связи с дата-центрами Equinix LD4 и NY4 обеспечивают исполнение ордеров за 4 миллисекунды.</p>
+                    </div>
+                    <div class="platform-card glass-panel" data-neuron-tilt>
+                        <div class="card-icon" aria-hidden="true">📊</div>
+                        <h3>Мультиэкранный анализ</h3>
+                        <p>Продвинутые графики TradingView, 100+ встроенных индикаторов, стакан цен (Level 2) и лента ордеров в реальном времени.</p>
+                    </div>
+                    <div class="platform-card glass-panel" data-neuron-tilt>
+                        <div class="card-icon" aria-hidden="true">🛡️</div>
+                        <h3>Институциональная защита</h3>
+                        <p>Сегментированные счета в первоклассных европейских банках, защита от отрицательного баланса и страхование ответственности.</p>
+                    </div>
+                    <div class="platform-card glass-panel" data-neuron-tilt>
+                        <div class="card-icon" aria-hidden="true">🤖</div>
+                        <h3>Алгоритмический трейдинг</h3>
+                        <p>Полная поддержка советников (EA), VPS-хостинг в подарок для активных трейдеров и FIX API соединение.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ANALYTICS -->
+        <section id="analytics" class="section analytics-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Интерактивная Аналитика & Графики</h2>
+                    <p class="section-desc">Глубокий технический анализ котировок в реальном времени. <span class="badge-demo">[DEMO FEED]</span></p>
+                </div>
+
+                <div class="analytics-container glass-panel">
+                    <div class="analytics-toolbar">
+                        <div class="asset-selector-group">
+                            <label for="analyticsAssetSelect" class="sr-only">Выбор финансового инструмента</label>
+                            <select id="analyticsAssetSelect" aria-label="Выбор финансового инструмента">
+                                <option value="BTCUSD">BTC/USD (Bitcoin)</option>
+                                <option value="EURUSD" selected>EUR/USD (Euro / US Dollar)</option>
+                                <option value="AAPL">AAPL (Apple Inc.)</option>
+                                <option value="SPX500">S&P 500 Index</option>
+                            </select>
+                        </div>
+                        <div class="timeframe-buttons" role="group" aria-label="Временные интервалы">
+                            <button class="tf-btn" data-tf="1H">1H</button>
+                            <button class="tf-btn active" data-tf="1D">1D</button>
+                            <button class="tf-btn" data-tf="1W">1W</button>
+                            <button class="tf-btn" data-tf="1M">1M</button>
+                            <button class="tf-btn" data-tf="1Y">1Y</button>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="mainAnalyticsChart" aria-label="График аналитики финансового актива" role="img"></canvas>
+                    </div>
+                    <div class="analytics-meta">
+                        <div class="meta-card">
+                            <span>Максимум за период</span>
+                            <strong id="metaHigh">$1.0924</strong>
+                        </div>
+                        <div class="meta-card">
+                            <span>Минимум за период</span>
+                            <strong id="metaLow">$1.0782</strong>
+                        </div>
+                        <div class="meta-card">
+                            <span>Объем торгов</span>
+                            <strong id="metaVol">$4.2B</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: PRICING -->
+        <section id="pricing" class="section pricing-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Тарифные планы обслуживания</h2>
+                    <p class="section-desc">Выберите уровень счета, соответствующий вашему торговому стилю и объему капитала.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- Standard -->
+                    <div class="pricing-card glass-panel" data-neuron-tilt>
+                        <div class="plan-badge">Старт</div>
+                        <h3>Standard</h3>
+                        <div class="price-tag">$1,000 <span class="period">мин. депозит</span></div>
+                        <p class="plan-desc">Идеально для частных инвесторов и начинающих трейдеров.</p>
+                        <ul class="plan-features">
+                            <li>✓ Спреды от 1.2 пункта</li>
+                            <li>✓ Кредитное плечо до 1:500</li>
+                            <li>✓ Доступ к MetaTrader 5</li>
+                            <li>✓ Базовая аналитика</li>
+                        </ul>
+                        <button class="btn-secondary select-plan-btn" data-plan="Standard">Выбрать Standard</button>
+                    </div>
+
+                    <!-- Pro (Featured) -->
+                    <div class="pricing-card glass-panel featured" data-neuron-tilt>
+                        <div class="plan-badge gold">Популярный</div>
+                        <h3>Professional</h3>
+                        <div class="price-tag">$25,000 <span class="period">мин. депозит</span></div>
+                        <p class="plan-desc">Для опытных трейдеров и управляющих активами.</p>
+                        <ul class="plan-features">
+                            <li>✓ Спреды от 0.2 пункта</li>
+                            <li>✓ Кредитное плечо до 1:100</li>
+                            <li>✓ Персональный менеджер 24/7</li>
+                            <li>✓ VPS хостинг в подарок</li>
+                        </ul>
+                        <button class="btn-primary select-plan-btn btn-glow" data-plan="Professional">Выбрать Pro</button>
+                    </div>
+
+                    <!-- Institutional -->
+                    <div class="pricing-card glass-panel" data-neuron-tilt>
+                        <div class="plan-badge emerald">VIP</div>
+                        <h3>Institutional</h3>
+                        <div class="price-tag">$250,000 <span class="period">мин. депозит</span></div>
+                        <p class="plan-desc">Максимальные привилегии и прямой доступ к ECN пулу.</p>
+                        <ul class="plan-features">
+                            <li>✓ Сырые спреды от 0.0 пунктов</li>
+                            <li>✓ Выделенный FIX API шлюз</li>
+                            <li>✓ Юридическая поддержка</li>
+                            <li>✓ Индивидуальные условия комиссий</li>
+                        </ul>
+                        <button class="btn-secondary select-plan-btn" data-plan="Institutional">Выбрать VIP</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: ABOUT -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2 class="section-title">О компании Vertex Capital</h2>
+                        <p class="about-lead">
+                            Основанная в Цюрихе в 2014 году, компания Vertex Capital объединяет швейцарские традиции финансовой безопасности с передовыми финтех-разработками Кремниевой долины.
+                        </p>
+                        <p class="about-body">
+                            Мы регулируемся ведущими мировыми финансовыми институтами и обеспечиваем абсолютную прозрачность исполнения ордеров по модели STP/ECN без вмешательства дилингового центра.
+                        </p>
+                        <div class="about-highlights">
+                            <div class="highlight-box">
+                                <strong>$120B+</strong>
+                                <span>Годовой оборот</span>
+                            </div>
+                            <div class="highlight-box">
+                                <strong>150+</strong>
+                                <span>Стран присутствия</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-visual glass-panel" data-neuron-tilt>
+                        <div class="globe-mockup">
+                            <div class="globe-ring r1" aria-hidden="true"></div>
+                            <div class="globe-ring r2" aria-hidden="true"></div>
+                            <div class="globe-ring r3" aria-hidden="true"></div>
+                            <div class="globe-center">VERTEX GLOBAL HQ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: FAQ -->
+        <section id="faq" class="section faq-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Часто задаваемые вопросы</h2>
+                    <p class="section-desc">Всё, что нужно знать о начале сотрудничества с Vertex Capital.</p>
+                </div>
+
+                <div class="faq-accordion">
+                    <div class="faq-item glass-panel">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Как быстро открывается торговый счет?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Стандартная процедура верификации занимает менее 15 минут. После одобрения документов вы сразу получаете доступ к пополнению счета и терминалу.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item glass-panel">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Какова минимальная сумма для вывода средств?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Минимальная сумма вывода составляет всего $50. Вывод средств обрабатывается нашей финансовой службой в течение 2 рабочих часов без комиссий брокера.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item glass-panel">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Регулируется ли деятельность Vertex Capital?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Да, группа компаний Vertex Capital имеет лицензии ведущих регуляторов (FINMA, FCA, CySEC), что гарантирует соблюдение строгих стандартов защиты средств клиентов.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item glass-panel">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Предоставляете ли вы демо-счет для тестирования?</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Конечно. Каждый новый пользователь получает бесплатный демо-счет с виртуальными $100,000 для тестирования торговых стратегий в реальных рыночных условиях.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: CONTACT -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2 class="section-title">Свяжитесь с экспертами</h2>
+                        <p>Наши инвестиционные консультанты доступны 24/7 для решения любых вопросов институционального и частного трейдинга.</p>
+                        <div class="contact-details">
+                            <div class="contact-row">
+                                <span>📍 Адрес:</span>
+                                <strong>Gotthardstrasse 26, 8002 Zürich, Switzerland</strong>
+                            </div>
+                            <div class="contact-row">
+                                <span>📞 Телефон:</span>
+                                <strong><a href="tel:+41445089900">+41 44 508 99 00</a></strong>
+                            </div>
+                            <div class="contact-row">
+                                <span>✉️ Email:</span>
+                                <strong><a href="mailto:vip@vertex-capital.ch">vip@vertex-capital.ch</a></strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form-wrap glass-panel">
+                        <form id="contactForm" class="styled-form" novalidate>
+                            <h3>Запрос на открытие счета</h3>
+                            <div class="form-group">
+                                <label for="clientName">Ваше имя</label>
+                                <input type="text" id="clientName" name="clientName" required placeholder="Александр Смирнов" autocomplete="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="clientEmail">Email</label>
+                                <input type="email" id="clientEmail" name="clientEmail" required placeholder="alex@example.com" autocomplete="email">
+                            </div>
+                            <div class="form-group">
+                                <label for="clientPhone">Телефон</label>
+                                <input type="tel" id="clientPhone" name="clientPhone" required placeholder="+41 79 123 45 67" autocomplete="tel">
+                            </div>
+                            <button type="submit" class="btn-primary btn-glow" style="width:100%">
+                                <span class="btn-text">Отправить запрос</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="#home" class="logo">
+                    <span class="logo-icon">V</span>
+                    <span class="logo-text">VERTEX <span class="gold">CAPITAL</span></span>
+                </a>
+                <p class="footer-desc">Институциональный брокер мирового класса. Все котировки и графики носят демонстрационный характер [DEMO DATA].</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="#markets">Рынки</a></li>
+                    <li><a href="#platform">Платформа</a></li>
+                    <li><a href="#analytics">Аналитика</a></li>
+                    <li><a href="#pricing">Тарифы</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Регулирование</h4>
+                <p class="footer-small">Vertex Capital Group authorised and regulated by FINMA (Licence #70491), FCA and CySEC. High risk warning: Margin trading carries high risk.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 VERTEX CAPITAL HOLDING AG. All rights reserved. [DEMO ENVIRONMENT]</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals & Toasts -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box glass-panel" id="accountModal">
+            <button class="modal-close" id="closeModal" aria-label="Закрыть окно">&times;</button>
+            <h3 id="modalTitle">Открытие счета в Vertex Capital</h3>
+            <p id="modalSubtitle">Заполните данные для создания демонстрационного торгового профиля.</p>
+            <form id="modalForm" class="styled-form" novalidate>
+                <div class="form-group">
+                    <label for="modalPlanSelect">Тип счета</label>
+                    <select id="modalPlanSelect" name="modalPlanSelect">
+                        <option value="Standard">Standard ($1,000)</option>
+                        <option value="Professional" selected>Professional ($25,000)</option>
+                        <option value="Institutional">Institutional ($250,000)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="modalName">ФИО</label>
+                    <input type="text" id="modalName" name="modalName" required placeholder="Артур Пендлтон" autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="modalEmail">Email</label>
+                    <input type="email" id="modalEmail" name="modalEmail" required placeholder="arthur@capital.com" autocomplete="email">
+                </div>
+                <button type="submit" class="btn-primary btn-glow" style="width:100%">
+                    <span class="btn-text">Создать демо-счет</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModalOverlay" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+        <div class="modal-box glass-panel" id="loginModalBox">
+            <button class="modal-close" id="closeLoginModal" aria-label="Закрыть окно">&times;</button>
+            <h3 id="loginModalTitle">Вход в Vertex Pro Terminal</h3>
+            <p>Введите ваши учетные данные институционального кабинета.</p>
+            <form id="loginForm" class="styled-form" novalidate>
+                <div class="form-group">
+                    <label for="loginUser">Email или Login</label>
+                    <input type="text" id="loginUser" name="loginUser" required placeholder="trader@vertex-capital.ch" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="loginPass">Пароль</label>
+                    <input type="password" id="loginPass" name="loginPass" required placeholder="••••••••••••" autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-primary btn-glow" style="width:100%">
+                    <span class="btn-text">Войти в терминал</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-notification" id="toastNotification" role="status" aria-live="polite">
+        <span id="toastText">Успешно выполнено!</span>
+    </div>
+
+    <script src="js/app.js"></script>
+
+
+<script id="neuron-motion-library-runtime-v1">
+(function(){
+ "use strict";
+ function init(){
+  var root=document.documentElement, reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+  var selectors=["main > section","main > article",".hero",".hero-section",
+   ".feature-card",".product-card",".service-card",".project-card",
+   ".pricing-card",".testimonial-card",".stat-card","[data-motion-reveal]"];
+  var nodes=[];
+  try{nodes=Array.prototype.slice.call(document.querySelectorAll(selectors.join(","))).slice(0,80);}catch(e){}
+  if(!nodes.length||reduced||!("IntersectionObserver" in window)){
+   nodes.forEach(function(n){n.classList.add("neuron-motion-visible");});return;
+  }
+  nodes.forEach(function(n,i){
+   n.setAttribute("data-neuron-reveal","");
+   n.style.setProperty("--neuron-motion-delay",(Math.min(i%6,5)*65)+"ms");
+  });
+  root.classList.add("neuron-motion-ready");
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){entry.target.classList.add("neuron-motion-visible");observer.unobserve(entry.target);}
+   });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  nodes.forEach(function(n){observer.observe(n);});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
+
+
+<script id="neuron-animation-engine-5-js">
+
+/* NEURON AI Animation Engine 5.0 — accessible, idempotent runtime */
+(() => {
+  if (window.__NEURON_ANIMATION_ENGINE_5__) return;
+  window.__NEURON_ANIMATION_ENGINE_5__ = true;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealSelector = '[data-neuron-reveal], [data-neuron-hero], [data-neuron-image-reveal], main > section, .hero, .hero-section';
+  const reveal = (root=document) => {
+    const nodes = root.querySelectorAll ? root.querySelectorAll(revealSelector) : [];
+    if (reduce || !('IntersectionObserver' in window)) { nodes.forEach(n => n.classList.add('neuron-motion-visible')); return; }
+    if (!window.__neuronRevealObserver) {
+      window.__neuronRevealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('neuron-motion-visible'); window.__neuronRevealObserver.unobserve(entry.target); }
+      }), { threshold: .12, rootMargin: '0px 0px -5% 0px' });
+    }
+    nodes.forEach((node, index) => {
+      if (node.dataset.neuronObserved) return;
+      node.dataset.neuronObserved = '1';
+      node.style.transitionDelay = Math.min(index % 5, 4) * 65 + 'ms';
+      window.__neuronRevealObserver.observe(node);
+    });
+  };
+  const bind = (root=document) => {
+    if (!root.querySelectorAll) return;
+    root.querySelectorAll('[data-neuron-spotlight]').forEach(el => {
+      if (el.dataset.neuronSpotlightBound) return; el.dataset.neuronSpotlightBound='1';
+      el.addEventListener('pointermove', e => { const r=el.getBoundingClientRect(); el.style.setProperty('--neuron-x',(e.clientX-r.left)+'px'); el.style.setProperty('--neuron-y',(e.clientY-r.top)+'px'); }, {passive:true});
+    });
+    if (!reduce) root.querySelectorAll('[data-neuron-tilt]').forEach(el => {
+      if (el.dataset.neuronTiltBound) return; el.dataset.neuronTiltBound='1';
+      el.addEventListener('pointermove', e => { if(e.pointerType==='touch') return; const r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5; const y=(e.clientY-r.top)/r.height-.5; el.style.transform=`perspective(900px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg) translateY(-2px)`; }, {passive:true});
+      el.addEventListener('pointerleave', () => { el.style.transform=''; });
+    });
+    if (!reduce) root.querySelectorAll('[data-neuron-magnetic]').forEach(el => {
+      if (el.dataset.neuronMagneticBound) return; el.dataset.neuronMagneticBound='1';
+      el.addEventListener('pointermove', e => { if(e.pointerType==='touch') return; const r=el.getBoundingClientRect(); const dx=e.clientX-(r.left+r.width/2); const dy=e.clientY-(r.top+r.height/2); el.style.transform=`translate(${(dx*.12).toFixed(1)}px,${(dy*.12).toFixed(1)}px)`; }, {passive:true});
+      el.addEventListener('pointerleave', () => { el.style.transform=''; });
+    });
+    root.querySelectorAll('[data-neuron-ripple]').forEach(el => {
+      if (el.dataset.neuronRippleBound) return; el.dataset.neuronRippleBound='1';
+      el.addEventListener('click', e => { const r=el.getBoundingClientRect(); const size=Math.max(r.width,r.height)*1.5; const wave=document.createElement('span'); wave.className='neuron-ripple-wave'; wave.style.width=wave.style.height=size+'px'; wave.style.left=(e.clientX-r.left-size/2)+'px'; wave.style.top=(e.clientY-r.top-size/2)+'px'; el.appendChild(wave); wave.addEventListener('animationend',()=>wave.remove(),{once:true}); });
+    });
+    root.querySelectorAll('[data-neuron-accordion]').forEach(el => {
+      if (el.dataset.neuronAccordionBound) return; el.dataset.neuronAccordionBound='1';
+      el.addEventListener('click', () => { const open=el.getAttribute('aria-expanded')==='true'; el.setAttribute('aria-expanded',String(!open)); });
+    });
+  };
+  const start=()=>{ reveal(); bind(); if('MutationObserver' in window){ const mo=new MutationObserver(records=>records.forEach(rec=>rec.addedNodes.forEach(node=>{ if(node.nodeType===1){ reveal(node); bind(node); } }))); mo.observe(document.documentElement,{childList:true,subtree:true}); } };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
+})();
+
+</script>
+</body>
+</html>
