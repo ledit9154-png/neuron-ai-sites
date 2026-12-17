@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velocity Motors | Премиальный автосалон эксклюзивных автомобилей</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+<style id="neuron-motion-library-css-v1">
+
+/* NEURON Motion Library V1 — original dependency-free effects */
+@keyframes neuron-motion-soft-in {
+  from { opacity: 0; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes neuron-motion-glow {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+html.neuron-motion-ready [data-neuron-reveal] {
+  animation: none !important; opacity: 0; transform: translate3d(0,22px,0);
+}
+html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible {
+  opacity: 1; transform: none;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1),
+              transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--neuron-motion-delay,0ms);
+}
+.feature-card,.product-card,.service-card,.project-card,
+.pricing-card,.testimonial-card,.stat-card,.neuron-motion-card {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1),
+              box-shadow .28s ease,border-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .feature-card:hover,.product-card:hover,.service-card:hover,
+  .project-card:hover,.pricing-card:hover,.testimonial-card:hover,
+  .neuron-motion-card:hover { transform: translate3d(0,-5px,0); }
+  .product-card img,.project-card img,.neuron-image-motion {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .product-card:hover img,.project-card:hover img,
+  .neuron-motion-card:hover .neuron-image-motion { transform: scale(1.045); }
+}
+a,button,input,select,textarea,[role="button"] {
+  transition: color .2s ease,background-color .2s ease,border-color .2s ease,
+              box-shadow .2s ease,transform .2s ease;
+}
+button:active,[role="button"]:active { transform: translateY(1px) scale(.985); }
+.neuron-motion-ambient {
+  background-size: 180% 180%;
+  animation: neuron-motion-glow 16s ease-in-out infinite;
+}
+@media(max-width:700px) {
+  html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible { transition-duration:.48s; }
+  .neuron-motion-ambient { animation-duration:24s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  html.neuron-motion-ready [data-neuron-reveal] {
+    opacity:1 !important; transform:none !important;
+    transition:none !important; animation:none !important;
+  }
+  .neuron-motion-ambient { animation:none !important; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="9a1408133b814d199e8413d25be63a5d">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header" id="top">
+        <div class="container header-container">
+            <a href="#top" class="logo">
+                <span class="logo-accent">VELOCITY</span> MOTORS
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#catalog" class="nav-link">Модельный ряд</a>
+                <a href="#tradein" class="nav-link">Трейд-ин</a>
+                <a href="#credit" class="nav-link">Кредит и Лизинг</a>
+                <a href="#advantages" class="nav-link">Преимущества</a>
+                <a href="#reviews" class="nav-link">Отзывы</a>
+                <a href="#contacts" class="nav-link">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <a href="tel:+78005553535" class="header-phone">+7 (800) 555-35-35</a>
+                <button class="btn btn-primary" id="openTestDriveModal">VIP-Тест-драйв</button>
+                <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg-overlay"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="hero-badge">Эксклюзивный автосалон 2025</span>
+                    <h1 class="hero-title">Воплощение <span class="text-gradient">мощи</span> и совершенства</h1>
+                    <p class="hero-desc">Закрытый шоурум премиальных суперкаров, бескомпромиссных внедорожников и технологичных электрокаров с гарантией подлинности и доставкой по всему миру.</p>
+                    <div class="hero-buttons">
+                        <a href="#catalog" class="btn btn-primary btn-lg">Выбрать авто в наличии</a>
+                        <button class="btn btn-outline btn-lg" id="heroTestDriveBtn">Записаться на VIP-тест-драйв</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="45" data-suffix="+">0</span>
+                            <span class="stat-label">Авто в наличии</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="12" data-suffix=" лет">0</span>
+                            <span class="stat-label">На рынке премиум авто</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" data-count="100" data-suffix="%">0</span>
+                            <span class="stat-label">Юридическая чистота</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card-floating">
+                        <span class="badge-spec">Флагман недели</span>
+                        <h3>Apex Phantom GT</h3>
+                        <p>780 л.с. • 2.8с до 100 км/ч</p>
+                    </div>
+                    <div class="hero-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1200&q=80" alt="Премиальный суперкар Velocity Motors" class="hero-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Section -->
+        <section class="catalog-section" id="catalog">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Коллекция 2025</span>
+                    <h2 class="section-title">Модельный ряд в наличии</h2>
+                    <p class="section-desc">Выберите класс автомобиля или воспользуйтесь детальным фильтром по характеристикам.</p>
+                </div>
+
+                <div class="filter-bar">
+                    <button class="filter-tab active" data-filter="all">Все модели</button>
+                    <button class="filter-tab" data-filter="supercar">Суперкары</button>
+                    <button class="filter-tab" data-filter="suv">Внедорожники</button>
+                    <button class="filter-tab" data-filter="electric">Электрокары</button>
+                    <button class="filter-tab" data-filter="sedan">Седаны</button>
+                </div>
+
+                <div class="car-grid" id="carGrid">
+                    <!-- Cars injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Trade-In Section -->
+        <section class="tradein-section" id="tradein">
+            <div class="container">
+                <div class="tradein-grid">
+                    <div class="tradein-info">
+                        <span class="section-subtitle">Мгновенный выкуп и обмен</span>
+                        <h2 class="section-title">Онлайн калькулятор Trade-In</h2>
+                        <p class="section-desc">Узнайте предварительную стоимость вашего текущего автомобиля за 2 минуты. Мы засчитаем его в стоимость нового гиперкара или выплатим наличными в день обращения.</p>
+                        <ul class="tradein-benefits">
+                            <li>✓ Бесплатная профессиональная диагностика в нашем сервисе</li>
+                            <li>✓ Юридическая безопасность и мгновенное переоформление</li>
+                            <li>✓ Доплата за ваш автомобиль до 105% от рыночной стоимости при покупке у нас</li>
+                        </ul>
+                    </div>
+                    <div class="tradein-card">
+                        <form id="tradeInForm" class="calc-form">
+                            <h3>Оцените ваш автомобиль</h3>
+                            <div class="form-group">
+                                <label for="carBrand">Марка и модель</label>
+                                <input type="text" id="carBrand" placeholder="Например: Porsche Cayenne 2021" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="carYear">Год выпуска</label>
+                                    <select id="carYear" required>
+                                        <option value="2025">2025</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2021">2021</option>
+                                        <option value="older">2020 и старше</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="carMileage">Пробег (км)</label>
+                                    <input type="number" id="carMileage" placeholder="45000" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="clientPhone">Ваш номер телефона</label>
+                                <input type="tel" id="clientPhone" placeholder="+7 (999) 000-00-00" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Получить оценку</button>
+                            <div id="tradeInResult" class="calc-result hidden">
+                                <p>Предварительная оценка: <strong id="estimatedPrice">--</strong></p>
+                                <span class="result-note">Менеджер свяжется с вами через 10 минут для подтверждения.</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Credit & Leasing Section -->
+        <section class="credit-section" id="credit">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Финансовые решения</span>
+                    <h2 class="section-title">Кредит и лизинг для бизнеса и частных лиц</h2>
+                    <p class="section-desc">Персональные условия от ведущих банков-партнеров. Одобрение за 30 минут по двум документам.</p>
+                </div>
+                <div class="credit-grid">
+                    <div class="credit-card">
+                        <div class="credit-icon">💼</div>
+                        <h3>Корпоративный лизинг</h3>
+                        <p>Экономия на налогах до 40%. Возврат НДС, оформление на юридическое лицо за 1 день с минимальным пакетом документов.</p>
+                        <ul class="check-list">
+                            <li>Аванс от 10%</li>
+                            <li>Срок до 60 месяцев</li>
+                            <li>Быстрое решение</li>
+                        </ul>
+                        <button class="btn btn-outline btn-full credit-btn" data-plan="Лизинг">Оставить заявку</button>
+                    </div>
+                    <div class="credit-card featured">
+                        <div class="badge-spec">Хит сезона</div>
+                        <div class="credit-icon">⚡</div>
+                        <h3>Автокредит 0.1%</h3>
+                        <p>Специальная государственная программа льготного кредитования и партнерские субсидии от банков.</p>
+                        <ul class="check-list">
+                            <li>Ставка от 0.1% годовых</li>
+                            <li>Первый взнос от 20%</li>
+                            <li>Досрочное погашение без штрафов</li>
+                        </ul>
+                        <button class="btn btn-primary btn-full credit-btn" data-plan="Кредит 0.1%">Рассчитать кредит</button>
+                    </div>
+                    <div class="credit-card">
+                        <div class="credit-icon">🤝</div>
+                        <h3>Рассрочка 0%</h3>
+                        <p>Эксклюзивная программа беспроцентной рассрочки на ограниченную партию автомобилей в шоуруме Velocity.</p>
+                        <ul class="check-list">
+                            <li>Без переплаты</li>
+                            <li>Срок до 24 месяцев</li>
+                            <li>Минимум формальностей</li>
+                        </ul>
+                        <button class="btn btn-outline btn-full credit-btn" data-plan="Рассрочка">Оформить рассрочку</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advantages Section -->
+        <section class="advantages-section" id="advantages">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Преимущества Velocity</span>
+                    <h2 class="section-title">Почему выбирают нас</h2>
+                </div>
+                <div class="advantages-grid">
+                    <div class="advantage-item">
+                        <div class="adv-icon">🛡️</div>
+                        <h3>Официальная гарантия</h3>
+                        <p>Полная юридическая чистота каждого автомобиля, проверка по 150 пунктам и постгарантийное обслуживание в сертифицированном центре.</p>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="adv-icon">🌐</div>
+                        <h3>Доставка по стране</h3>
+                        <p>Бережная транспортировка закрытым эвакуатором в любой регион с полной страховкой груза.</p>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="adv-icon">🔑</div>
+                        <h3>VIP-консьерж сервис</h3>
+                        <p>Персональный менеджер доступен 24/7 для решения любых вопросов, постановки на учет и страхования КАСКО.</p>
+                    </div>
+                    <div class="advantage-item">
+                        <div class="adv-icon">🏆</div>
+                        <h3>Закрытый клуб</h3>
+                        <p>Покупка автомобиля открывает доступ к закрытым трек-дням, автопробегам и светским мероприятиям бренда.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section" id="reviews">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Клиентский опыт</span>
+                    <h2 class="section-title">Что говорят наши владельцы</h2>
+                </div>
+                <div class="reviews-slider">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Клиент" class="review-avatar">
+                            <div>
+                                <h4>Елена Смирнова</h4>
+                                <span>Владелица Aston Martin Vantage</span>
+                            </div>
+                        </div>
+                        <p class="review-text">«Потрясающий уровень сервиса! Выбрала автомобиль в каталоге, приехала в шоурум на чашку кофе — и через 2 часа уже оформляли документы. Отдельная благодарность за оперативность в Trade-In».</p>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Клиент" class="review-avatar">
+                            <div>
+                                <h4>Максим Воронов</h4>
+                                <span>Владелец Porsche 911 Turbo S</span>
+                            </div>
+                        </div>
+                        <p class="review-text">«Искал редкую комплектацию с карбоновым пакетом. Менеджеры Velocity Motors нашли автомобиль в Европе и доставили в Москву ровно в срок. Все чисто, прозрачно и профессионально».</p>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" alt="Клиент" class="review-avatar">
+                            <div>
+                                <h4>Артур Громов</h4>
+                                <span>Предприниматель</span>
+                            </div>
+                        </div>
+                        <p class="review-text">«Оформлял корпоративный лизинг на три внедорожника. Сделка прошла безупречно, налоги оптимизировали идеально. Салон высшего уровня, рекомендую всем ценителям».</p>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacts Section -->
+        <section class="contacts-section" id="contacts">
+            <div class="container">
+                <div class="contacts-grid">
+                    <div class="contacts-info">
+                        <span class="section-subtitle">Шоурум в Москве</span>
+                        <h2 class="section-title">Посетите наше пространство</h2>
+                        <p class="section-desc">Ждем вас в закрытом шоуруме Velocity Motors ежедневно с 10:00 до 22:00. Предварительная запись гарантирует персональное обслуживание.</p>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <span class="c-icon">📍</span>
+                                <div>
+                                    <strong>Адрес:</strong>
+                                    <p>Москва, Кутузовский проспект, 36</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <span class="c-icon">📞</span>
+                                <div>
+                                    <strong>Телефон:</strong>
+                                    <p><a href="tel:+78005553535">+7 (800) 555-35-35</a></p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <span class="c-icon">✉️</span>
+                                <div>
+                                    <strong>Email:</strong>
+                                    <p><a href="mailto:vip@velocity-motors.ru">vip@velocity-motors.ru</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contacts-form-wrap">
+                        <form id="contactForm" class="calc-form">
+                            <h3>Заказать обратный звонок</h3>
+                            <p>Оставьте контакты, и наш персональный консультант свяжется с вами в течение 5 минут.</p>
+                            <div class="form-group">
+                                <label for="contactName">Ваше имя</label>
+                                <input type="text" id="contactName" placeholder="Александр" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactPhone">Телефон</label>
+                                <input type="tel" id="contactPhone" placeholder="+7 (999) 000-00-00" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Жду звонка</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <a href="#top" class="logo">
+                    <span class="logo-accent">VELOCITY</span> MOTORS
+                </a>
+                <p class="footer-slogan">Премиальные автомобили для тех, кто устанавливает свои правила.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Telegram">Telegram</a>
+                    <a href="#" aria-label="WhatsApp">WhatsApp</a>
+                    <a href="#" aria-label="YouTube">YouTube</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ООО «Велосити Моторс». Все права защищены. Предложение не является публичной офертой.</p>
+                <div class="footer-links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Юридическая информация</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-window" id="modalWindow">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div id="modalContent">
+                <!-- Dynamic modal content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toastNotification">
+        <span id="toastText">Заявка успешно отправлена!</span>
+    </div>
+
+    <!-- GSAP 3 -->
+    
+<script id="neuron-gsap-counter-runtime">
+(function () {
+  "use strict";
+
+  function initNeuronCounters() {
+    var elements = document.querySelectorAll("[data-count]");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function renderNumber(value, decimals) {
+      return new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function finishCounter(element, target, prefix, suffix, decimals) {
+      element.textContent =
+        prefix + renderNumber(target, decimals) + suffix;
+    }
+
+    function animateCounter(element) {
+      if (element.dataset.neuronCounterDone === "1") return;
+
+      element.dataset.neuronCounterDone = "1";
+
+      var target = Number(element.dataset.count);
+      if (!Number.isFinite(target)) return;
+
+      var prefix = element.dataset.prefix || "";
+      var suffix = element.dataset.suffix || "";
+      var decimals = Number.isInteger(Number(element.dataset.decimals))
+        ? Math.max(0, Math.min(6, Number(element.dataset.decimals)))
+        : (String(element.dataset.count).includes(".") ? 1 : 0);
+
+      var duration = Number(element.dataset.duration) || 2;
+      duration = Math.max(0.2, Math.min(duration, 10));
+
+      if (reduced || !window.gsap) {
+        finishCounter(element, target, prefix, suffix, decimals);
+        return;
+      }
+
+      var state = { value: 0 };
+
+      element.textContent =
+        prefix + renderNumber(0, decimals) + suffix;
+
+      window.gsap.to(state, {
+        value: target,
+        duration: duration,
+        ease: "power2.out",
+        onUpdate: function () {
+          element.textContent =
+            prefix + renderNumber(state.value, decimals) + suffix;
+        },
+        onComplete: function () {
+          finishCounter(element, target, prefix, suffix, decimals);
+        }
+      });
+    }
+
+    if (!elements.length) return;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      elements.forEach(animateCounter);
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    elements.forEach(function (element) {
+      observer.observe(element);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNeuronCounters);
+  } else {
+    initNeuronCounters();
+  }
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="js/app.js"></script>
+
+
+<script id="neuron-motion-library-runtime-v1">
+(function(){
+ "use strict";
+ function init(){
+  var root=document.documentElement, reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+  var selectors=["main > section","main > article",".hero",".hero-section",
+   ".feature-card",".product-card",".service-card",".project-card",
+   ".pricing-card",".testimonial-card",".stat-card","[data-motion-reveal]"];
+  var nodes=[];
+  try{nodes=Array.prototype.slice.call(document.querySelectorAll(selectors.join(","))).slice(0,80);}catch(e){}
+  if(!nodes.length||reduced||!("IntersectionObserver" in window)){
+   nodes.forEach(function(n){n.classList.add("neuron-motion-visible");});return;
+  }
+  nodes.forEach(function(n,i){
+   n.setAttribute("data-neuron-reveal","");
+   n.style.setProperty("--neuron-motion-delay",(Math.min(i%6,5)*65)+"ms");
+  });
+  root.classList.add("neuron-motion-ready");
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){entry.target.classList.add("neuron-motion-visible");observer.unobserve(entry.target);}
+   });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  nodes.forEach(function(n){observer.observe(n);});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "9a1408133b814d199e8413d25be63a5d",
+  "project": "velocity-motors-showroom",
+  "created_at": "2026-12-17T10:46:17.980124+00:00",
+  "files_sha256": {
+    "index.html": "e4129fd31ee352bee976d7ce96ee4462dd592acf7467532f86a2773d38014cde",
+    "css/style.css": "3b772123e35982d8cbedc03238130649cdd153ddae0f66bbdc8e8d6e4357124f",
+    "js/app.js": "558e260e86d5943913244596e2353f3eae914f8a84e08045c29c694910833f1c",
+    "README.md": "c3dd43d436641aabc31ecbcf106b17fbb09010aa67406d03f23fae1b823b6bdf",
+    "_neuron_build_cf9c1ef3b582.json": "5a40bf0b98d8ebb767824688afd4fa088196f729818a151a82afe07ab201a4b7"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
