@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "627d90220c124448a1ed1b67214f3a4f",
+  "project": "novatech-store",
+  "created_at": "2026-12-18T17:04:14.867103+00:00",
+  "files_sha256": {
+    "index.html": "36a61fb6764d0bb7556f29261cdb5d6cebb9c8d1038af33bc9ef45e022ddcb37",
+    "css/style.css": "fd8b2159ee6c924822f4578ca006552d5f24f3dce21e2163687daafe11f18bda",
+    "js/app.js": "58fb47ca6da2cbf76288e8414b5af56e1f257e20242ac4eb9c3f35176e4741d2",
+    "README.md": "72665ecb20892f32d71d6cfa587d41f0c92ccc477471adb287b0c5cf660cce62"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}

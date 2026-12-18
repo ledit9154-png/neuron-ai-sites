@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NOVATECH | Премиальная электроника</title><link rel="stylesheet" href="css/style.css">
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="627d90220c124448a1ed1b67214f3a4f">
+</head><body><header><nav class="container"><div class="logo">NOVATECH</div><div class="nav-links"><a href="#catalog">Каталог</a><div class="cart-widget">Корзина (<span id="cart-count">0</span>)</div></div></nav></header><main><section id="hero"><canvas id="bg-canvas"></canvas><div class="hero-content"><h1>Будущее уже здесь</h1><p>Технологии, которые меняют жизнь.</p><a href="#catalog" class="btn">Перейти к покупкам</a></div></section><section id="catalog" class="container"><h2>Каталог</h2><div class="filters"><button class="filter-btn active" data-cat="all">Все</button><button class="filter-btn" data-cat="phone">Смартфоны</button><button class="filter-btn" data-cat="laptop">Ноутбуки</button></div><div id="product-grid" class="grid"></div></section></main><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';"></script><script src="js/app.js"></script></body></html>
