@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "9b70eab847994d5faabf0ed52a3f82bf",
+  "project": "aura-coffee-roasters",
+  "created_at": "2026-12-18T08:52:45.068313+00:00",
+  "files_sha256": {
+    "index.html": "0653515843a3d8f27a2bd7b605bda41cd21d9b4a3440b1bb342f113b631376dc",
+    "css/style.css": "a049846547c9a5bff1ba2573b02f48b15aa14407080ff1fe9c07d66e48f7ba42",
+    "js/app.js": "da80168794485b8c16b22652a29d7feb1ec78eb0c618bb559949aa1e05ab3e50",
+    "README.md": "79f6e8229671300b76e9f5b9dbd9f7cee1901746014598cc0ef66b012df9657a"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
