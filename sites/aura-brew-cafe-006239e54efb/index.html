@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Brew — Премиальная кофейня</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+<style id="neuron-motion-library-css-v1">
+
+/* NEURON Motion Library V1 — original dependency-free effects */
+@keyframes neuron-motion-soft-in {
+  from { opacity: 0; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes neuron-motion-glow {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+html.neuron-motion-ready [data-neuron-reveal] {
+  animation: none !important; opacity: 0; transform: translate3d(0,22px,0);
+}
+html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible {
+  opacity: 1; transform: none;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1),
+              transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--neuron-motion-delay,0ms);
+}
+.feature-card,.product-card,.service-card,.project-card,
+.pricing-card,.testimonial-card,.stat-card,.neuron-motion-card {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1),
+              box-shadow .28s ease,border-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .feature-card:hover,.product-card:hover,.service-card:hover,
+  .project-card:hover,.pricing-card:hover,.testimonial-card:hover,
+  .neuron-motion-card:hover { transform: translate3d(0,-5px,0); }
+  .product-card img,.project-card img,.neuron-image-motion {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .product-card:hover img,.project-card:hover img,
+  .neuron-motion-card:hover .neuron-image-motion { transform: scale(1.045); }
+}
+a,button,input,select,textarea,[role="button"] {
+  transition: color .2s ease,background-color .2s ease,border-color .2s ease,
+              box-shadow .2s ease,transform .2s ease;
+}
+button:active,[role="button"]:active { transform: translateY(1px) scale(.985); }
+.neuron-motion-ambient {
+  background-size: 180% 180%;
+  animation: neuron-motion-glow 16s ease-in-out infinite;
+}
+@media(max-width:700px) {
+  html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible { transition-duration:.48s; }
+  .neuron-motion-ambient { animation-duration:24s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  html.neuron-motion-ready [data-neuron-reveal] {
+    opacity:1 !important; transform:none !important;
+    transition:none !important; animation:none !important;
+  }
+  .neuron-motion-ambient { animation:none !important; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+</style>
+
+<style id="neuron-animation-engine-5-1-css">
+
+/* NEURON AI Animation Engine 5.1 — visible, progressive and composable effects */
+html.neuron-animation-ready [data-neuron-reveal],
+html.neuron-animation-ready [data-neuron-hero],
+html.neuron-animation-ready [data-neuron-image-reveal],
+html.neuron-animation-ready [data-neuron-story],
+html.neuron-animation-ready [data-neuron-timeline],
+html.neuron-animation-ready [data-neuron-section-transition] {
+  opacity: 0; transform: translate3d(0, 26px, 0);
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1), transform .72s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+html.neuron-animation-ready .neuron-motion-visible { opacity: 1 !important; }
+html.neuron-animation-ready [data-neuron-reveal].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-hero].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-image-reveal].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-story].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-timeline].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visible { transform: none; }
+[data-neuron-tilt] { transform-style: preserve-3d; transition: transform .22s ease, box-shadow .22s ease; }
+[data-neuron-spotlight],[data-neuron-aurora],[data-neuron-beam],[data-neuron-shimmer],[data-neuron-cursor-glow],[data-neuron-particles] { position:relative; isolation:isolate; }
+.neuron51-effect-layer { position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none; overflow:hidden; }
+.neuron51-spotlight-layer { opacity:0; background:radial-gradient(360px circle at var(--neuron-x,50%) var(--neuron-y,50%),rgba(16,220,160,.24),transparent 68%); transition:opacity .24s ease; }
+[data-neuron-spotlight]:hover .neuron51-spotlight-layer { opacity:1; }
+[data-neuron-aurora] { overflow:hidden; }
+.neuron51-aurora-layer { inset:-25%; opacity:.85; background:radial-gradient(ellipse at 22% 30%,rgba(0,220,150,.22),transparent 42%),radial-gradient(ellipse at 78% 65%,rgba(202,166,80,.14),transparent 43%),radial-gradient(ellipse at 50% 5%,rgba(40,110,95,.18),transparent 48%); background-size:150% 150%; animation:neuron51-aurora 16s ease-in-out infinite alternate; }
+@keyframes neuron51-aurora { from{transform:translate3d(-2%,-1%,0) scale(1);filter:hue-rotate(0deg)} to{transform:translate3d(2%,2%,0) scale(1.08);filter:hue-rotate(18deg)} }
+.neuron51-beam-layer { inset:0; padding:1px; background:linear-gradient(115deg,transparent 12%,rgba(0,230,160,.9),rgba(221,183,95,.85),transparent 88%); background-size:240% 100%; animation:neuron51-beam 4.8s linear infinite; -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
+@keyframes neuron51-beam { to{background-position:240% 0} }
+.neuron51-shimmer-layer { inset:0; transform:translateX(-130%); background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%); animation:neuron51-shimmer 5s ease-in-out infinite; }
+@keyframes neuron51-shimmer { 0%,35%{transform:translateX(-130%)} 75%,100%{transform:translateX(130%)} }
+.neuron51-cursor-layer { opacity:0; background:radial-gradient(260px circle at var(--neuron-x,50%) var(--neuron-y,50%),rgba(0,220,155,.15),transparent 72%); transition:opacity .25s ease; }
+[data-neuron-cursor-glow]:hover .neuron51-cursor-layer { opacity:1; }
+.neuron51-meteor-layer::after { content:""; position:absolute; width:180px;height:1px;top:12%;left:-25%; background:linear-gradient(90deg,transparent,rgba(0,230,165,.85),transparent); transform:rotate(-28deg); animation:neuron51-meteor 8s ease-in-out infinite; }
+@keyframes neuron51-meteor { 0%,65%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)} 72%{opacity:1} 100%{opacity:0;transform:translate3d(150vw,65vh,0) rotate(-28deg)} }
+[data-neuron-marquee] { overflow:hidden; white-space:nowrap; }
+[data-neuron-marquee] > * { display:inline-flex; animation:neuron51-marquee 28s linear infinite; }
+@keyframes neuron51-marquee { to{transform:translateX(-35%)} }
+[data-neuron-text-reveal] { animation:neuron51-text .95s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes neuron51-text { from{opacity:0;filter:blur(13px);transform:translateY(17px)} to{opacity:1;filter:blur(0);transform:none} }
+[data-neuron-scramble] { animation:neuron51-scramble-in .65s steps(5,end) both; }
+@keyframes neuron51-scramble-in { from{opacity:.2;filter:blur(5px);letter-spacing:.12em} to{opacity:1;filter:none;letter-spacing:normal} }
+[data-neuron-glow-border] { position:relative; transition:box-shadow .3s ease, border-color .3s ease; }
+[data-neuron-glow-border]:hover { box-shadow:0 0 0 1px rgba(0,220,155,.65),0 12px 38px rgba(0,210,145,.15); }
+[data-neuron-magnetic] { transition:translate .18s ease-out; }
+[data-neuron-ripple] { position:relative; overflow:hidden; isolation:isolate; }
+[data-neuron-ripple] .neuron-ripple-wave { position:absolute; z-index:3; border-radius:50%; pointer-events:none; transform:scale(0); background:rgba(255,255,255,.34); animation:neuron51-ripple .62s ease-out forwards; }
+@keyframes neuron51-ripple { to{transform:scale(1);opacity:0} }
+[data-neuron-kenburns] { animation:neuron51-kenburns 18s ease-in-out infinite alternate; transform-origin:center; }
+@keyframes neuron51-kenburns { from{transform:scale(1)} to{transform:scale(1.085)} }
+[data-neuron-image-reveal] { clip-path:inset(0 0 0 0 round 10px); }
+[data-neuron-flip] { transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.7,.2,1); cursor:pointer; }
+[data-neuron-flip].is-flipped { transform:perspective(1000px) rotateY(180deg); }
+[data-neuron-flip] .flip-card-inner { transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.7,.2,1); }
+[data-neuron-flip].is-flipped .flip-card-inner { transform:rotateY(180deg); }
+[data-neuron-tabs] [aria-selected="true"], [data-neuron-tabs] .active { transition:background .25s ease,color .25s ease,box-shadow .25s ease; box-shadow:0 5px 20px rgba(0,210,150,.12); }
+[data-neuron-accordion] .faq-answer,[data-neuron-accordion] .faq-content { transition:opacity .28s ease,transform .28s ease; }
+[data-neuron-accordion].active .faq-answer,[data-neuron-accordion][aria-expanded="true"] .faq-answer { opacity:1; transform:translateY(0); }
+[data-neuron-parallax] { background-position:center calc(50% + var(--neuron-parallax-y,0px)); }
+[data-neuron-cursor-glow] { --neuron-x:50%; --neuron-y:50%; }
+[data-neuron-menu] { transition:opacity .25s ease,transform .25s ease; }
+[data-neuron-panel] { transition:opacity .32s ease,transform .32s ease,filter .32s ease; }
+[data-neuron-panel].is-active { animation:neuron51-panel .35s ease both; }
+@keyframes neuron51-panel { from{opacity:.55;transform:translateY(8px);filter:blur(3px)} to{opacity:1;transform:none;filter:none} }
+[data-neuron-toast] { animation:neuron51-toast .35s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes neuron51-toast { from{opacity:0;transform:translateY(12px) scale(.98)} to{opacity:1;transform:none} }
+[data-neuron-section-transition] { transition:clip-path .7s cubic-bezier(.2,.7,.2,1),opacity .7s ease; }
+[data-neuron-svg-draw] path { stroke-dasharray:var(--neuron-path-length,1000); stroke-dashoffset:var(--neuron-path-length,1000); animation:neuron51-draw 2.2s ease forwards; }
+@keyframes neuron51-draw { to{stroke-dashoffset:0} }
+[data-neuron-grid] { background-image:linear-gradient(rgba(0,220,155,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,220,155,.055) 1px,transparent 1px); background-size:34px 34px; animation:neuron51-grid 18s linear infinite; }
+@keyframes neuron51-grid { to{background-position:34px 34px} }
+[data-neuron-particles] { position:relative; overflow:hidden; }
+[data-neuron-liquid] { position:relative; isolation:isolate; overflow:hidden; transition:transform .25s ease,box-shadow .25s ease; }
+[data-neuron-liquid]::before { content:"";position:absolute;inset:-80%;z-index:-1;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 48%);transform:scale(.2);transition:opacity .3s ease,transform .45s ease; }
+[data-neuron-liquid]:hover::before { opacity:1;transform:scale(1); }
+[data-neuron-dock] a,[data-neuron-dock] button { transition:transform .22s ease,filter .22s ease; }
+[data-neuron-dock] a:hover,[data-neuron-dock] button:hover { transform:translateY(-4px) scale(1.06);filter:drop-shadow(0 8px 12px rgba(0,220,155,.18)); }
+[data-neuron-drag-gallery] { cursor:grab; scroll-behavior:smooth; scrollbar-width:none; }
+[data-neuron-drag-gallery]:active { cursor:grabbing; }
+[data-neuron-modal] { transition:opacity .28s ease,transform .28s ease,visibility .28s ease; }
+[data-neuron-modal].active,[data-neuron-modal][aria-hidden="false"] { animation:neuron51-panel .3s ease both; }
+[data-neuron-product] img { transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s ease; }
+[data-neuron-product]:hover img { transform:scale(1.045);filter:saturate(1.08); }
+[data-neuron-story] { scroll-margin-top:12vh; }
+[data-neuron-timeline] { transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1); }
+[data-neuron-canvas] { filter:drop-shadow(0 0 12px rgba(0,220,155,.12)); animation:neuron51-canvas-pulse 8s ease-in-out infinite alternate; }
+@keyframes neuron51-canvas-pulse { to{filter:drop-shadow(0 0 20px rgba(0,220,155,.24))} }
+@media(max-width:700px) { [data-neuron-tilt] { transform:none !important; } [data-neuron-aurora] .neuron51-aurora-layer { animation-duration:24s; } }
+@media(prefers-reduced-motion:reduce) {
+  html.neuron-animation-ready [data-neuron-reveal],html.neuron-animation-ready [data-neuron-hero],html.neuron-animation-ready [data-neuron-image-reveal] { opacity:1!important;transform:none!important;transition:none!important; }
+  [data-neuron-marquee] > *,[data-neuron-text-reveal],[data-neuron-scramble],[data-neuron-kenburns],[data-neuron-svg-draw] path,[data-neuron-toast] { animation:none!important; }
+  [data-neuron-tilt],[data-neuron-magnetic],[data-neuron-flip] { transform:none!important;translate:none!important;transition:none!important; }
+  .neuron51-aurora-layer,.neuron51-beam-layer,.neuron51-shimmer-layer,.neuron51-meteor-layer { animation:none!important; }
+  .neuron51-spotlight-layer,.neuron51-cursor-layer { display:none!important; }
+}
+
+</style>
+<meta name="neuron-build-id" content="cbf9f8a73112477695b7fc520eb91ba2">
+</head>
+<body>
+    <header class="site-header" data-neuron-parallax="">
+        <div class="container header-container">
+            <a href="#" class="logo">☕ Aura Brew</a>
+            <div class="header-actions">
+                <button class="cart-btn" id="cartBtn" aria-label="Корзина">
+                    Корзина <span id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="hero" data-neuron-parallax="" data-neuron-story="">
+            <div class="container">
+                <h1>Ваш утренний ритуал</h1>
+                <p>Спешелти кофе, авторские напитки, свежая обжарка.</p>
+                <a href="#catalog" class="btn btn-primary">Выбрать кофе</a>
+            </div>
+        </section>
+
+        <section class="catalog-section" id="catalog" data-neuron-story="" data-neuron-parallax="">
+            <div class="container">
+                <h2>Наше меню</h2>
+                <div class="filter-bar">
+                    <button class="tab-btn active" data-category="all">Все</button>
+                    <button class="tab-btn" data-category="coffee">Кофе</button>
+                    <button class="tab-btn" data-category="beans">Зерна</button>
+                </div>
+                <div class="product-grid" id="productGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <div class="cart-drawer" id="cartDrawer" aria-hidden="true" data-neuron-menu="">
+        <div class="cart-drawer-header" data-neuron-menu="">
+            <h3>Ваш заказ</h3>
+            <button id="cartCloseBtn" aria-label="Закрыть">×</button>
+        </div>
+        <div class="cart-drawer-body" id="cartDrawerBody" data-neuron-menu=""></div>
+        <div class="cart-drawer-footer" data-neuron-menu="">
+            <div class="total">Итого: <strong id="cartTotalPrice">0 ₽</strong></div>
+            <button class="btn btn-primary" id="checkoutBtn">Оформить заказ</button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+
+
+<script id="neuron-motion-library-runtime-v1">
+(function(){
+ "use strict";
+ function init(){
+  var root=document.documentElement, reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+  var selectors=["main > section","main > article",".hero",".hero-section",
+   ".feature-card",".product-card",".service-card",".project-card",
+   ".pricing-card",".testimonial-card",".stat-card","[data-motion-reveal]"];
+  var nodes=[];
+  try{nodes=Array.prototype.slice.call(document.querySelectorAll(selectors.join(","))).slice(0,80);}catch(e){}
+  if(!nodes.length||reduced||!("IntersectionObserver" in window)){
+   nodes.forEach(function(n){n.classList.add("neuron-motion-visible");});return;
+  }
+  nodes.forEach(function(n,i){
+   n.setAttribute("data-neuron-reveal","");
+   n.style.setProperty("--neuron-motion-delay",(Math.min(i%6,5)*65)+"ms");
+  });
+  root.classList.add("neuron-motion-ready");
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){entry.target.classList.add("neuron-motion-visible");observer.unobserve(entry.target);}
+   });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  nodes.forEach(function(n){observer.observe(n);});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
+
+
+<script id="neuron-animation-engine-5-1-js">
+
+/* NEURON AI Animation Engine 5.1 — idempotent interaction runtime */
+(() => {
+  if (window.__NEURON_ANIMATION_ENGINE_51__) return;
+  window.__NEURON_ANIMATION_ENGINE_51__ = true;
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const qsa = (root, selector) => Array.from((root || document).querySelectorAll(selector));
+  const bindOnce = (el, key, fn) => { if (el.dataset[key]) return; el.dataset[key] = '1'; fn(); };
+  const reveal = (root=document) => {
+    const nodes = qsa(root, '[data-neuron-reveal], [data-neuron-hero], [data-neuron-image-reveal], [data-neuron-story], [data-neuron-timeline], [data-neuron-section-transition]');
+    if (!nodes.length) return;
+    if (reduce || !('IntersectionObserver' in window)) { nodes.forEach(n => n.classList.add('neuron-motion-visible')); return; }
+    document.documentElement.classList.add('neuron-animation-ready');
+    if (!window.__neuron51RevealObserver) window.__neuron51RevealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('neuron-motion-visible'); window.__neuron51RevealObserver.unobserve(entry.target); }
+    }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+    nodes.forEach((node,i) => { if (node.dataset.neuron51Observed) return; node.dataset.neuron51Observed='1'; node.style.transitionDelay=(Math.min(i%5,4)*65)+'ms'; window.__neuron51RevealObserver.observe(node); });
+  };
+  const bind = (root=document) => {
+    if (!root.querySelectorAll) return;
+    const addLayer = (el, className) => {
+      if (el.querySelector(':scope > .' + className)) return;
+      el.style.position = el.style.position || 'relative'; el.style.isolation = 'isolate';
+      const layer = document.createElement('span'); layer.className = 'neuron51-effect-layer ' + className; layer.setAttribute('aria-hidden','true'); el.appendChild(layer);
+    };
+    qsa(root,'[data-neuron-aurora]').forEach(el=>addLayer(el,'neuron51-aurora-layer'));
+    qsa(root,'[data-neuron-spotlight]').forEach(el=>addLayer(el,'neuron51-spotlight-layer'));
+    qsa(root,'[data-neuron-beam]').forEach(el=>addLayer(el,'neuron51-beam-layer'));
+    qsa(root,'[data-neuron-shimmer]').forEach(el=>addLayer(el,'neuron51-shimmer-layer'));
+    qsa(root,'[data-neuron-cursor-glow]').forEach(el=>addLayer(el,'neuron51-cursor-layer'));
+    qsa(root,'[data-neuron-particles]').forEach(el=>addLayer(el,'neuron51-meteor-layer'));
+    qsa(root,'[data-neuron-spotlight], [data-neuron-cursor-glow]').forEach(el => bindOnce(el,'neuron51Pointer',() => {
+      el.addEventListener('pointermove',e => { const r=el.getBoundingClientRect(); el.style.setProperty('--neuron-x',(e.clientX-r.left)+'px'); el.style.setProperty('--neuron-y',(e.clientY-r.top)+'px'); },{passive:true});
+    }));
+    if (!reduce) qsa(root,'[data-neuron-tilt]').forEach(el => bindOnce(el,'neuron51Tilt',() => {
+      el.addEventListener('pointermove',e => { if(e.pointerType==='touch') return; const r=el.getBoundingClientRect(); if(!r.width||!r.height)return; const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5; el.style.transform=`perspective(900px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*7).toFixed(2)}deg) translateY(-2px)`; },{passive:true});
+      el.addEventListener('pointerleave',()=>{el.style.transform='';});
+    }));
+    if (!reduce) qsa(root,'[data-neuron-magnetic]').forEach(el => bindOnce(el,'neuron51Magnetic',() => {
+      el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);el.style.translate=`${(dx*.13).toFixed(1)}px ${(dy*.13).toFixed(1)}px`;},{passive:true});
+      el.addEventListener('pointerleave',()=>{el.style.translate='';});
+    }));
+    qsa(root,'[data-neuron-ripple]').forEach(el => bindOnce(el,'neuron51Ripple',() => {
+      el.addEventListener('click',e=>{const r=el.getBoundingClientRect(),size=Math.max(r.width,r.height)*1.55;const wave=document.createElement('span');wave.className='neuron-ripple-wave';wave.style.width=wave.style.height=size+'px';const x=Number.isFinite(e.clientX)&&e.clientX!==0?e.clientX-r.left:r.width/2,y=Number.isFinite(e.clientY)&&e.clientY!==0?e.clientY-r.top:r.height/2;wave.style.left=(x-size/2)+'px';wave.style.top=(y-size/2)+'px';el.appendChild(wave);wave.addEventListener('animationend',()=>wave.remove(),{once:true});});
+    }));
+    if (!reduce) qsa(root,'[data-neuron-parallax]').forEach(el => bindOnce(el,'neuron51Parallax',()=>{
+      let busy=false;const update=()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),v=Math.max(-24,Math.min(24,(r.top-innerHeight/2)*-.035));el.style.setProperty('--neuron-parallax-y',v.toFixed(1)+'px');busy=false;});};window.addEventListener('scroll',update,{passive:true});update();
+    }));
+    qsa(root,'[data-neuron-flip]').forEach(el=>bindOnce(el,'neuron51Flip',()=>{
+      const toggle=()=>el.classList.toggle('is-flipped');
+      el.addEventListener('click',toggle);
+      el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+      if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');
+      if(!el.hasAttribute('role'))el.setAttribute('role','button');
+    }));
+    qsa(root,'[data-neuron-tabs]').forEach(group=>bindOnce(group,'neuron51Tabs',()=>{
+      group.addEventListener('click',e=>{const tab=e.target.closest('button,[role="tab"]');if(!tab||!group.contains(tab))return;group.querySelectorAll('button,[role="tab"]').forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active));});});
+    }));
+    qsa(root,'[data-neuron-drag-gallery]').forEach(el=>bindOnce(el,'neuron51Gallery',()=>{
+      let down=false,startX=0,left=0;el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;down=true;startX=e.clientX;left=el.scrollLeft;el.setPointerCapture&&el.setPointerCapture(e.pointerId);});
+      el.addEventListener('pointermove',e=>{if(down)el.scrollLeft=left-(e.clientX-startX);});
+      const stop=()=>{down=false;};el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);el.addEventListener('pointerleave',stop);
+    }));
+    qsa(root,'[data-neuron-svg-draw] path').forEach(path=>{if(path.dataset.neuron51Path)return;path.dataset.neuron51Path='1';try{path.style.setProperty('--neuron-path-length',String(path.getTotalLength()));}catch(e){}});
+  };
+  const start=()=>{reveal();bind();if('MutationObserver'in window){const mo=new MutationObserver(records=>records.forEach(rec=>rec.addedNodes.forEach(node=>{if(node.nodeType===1){reveal(node);bind(node);}})));mo.observe(document.documentElement,{childList:true,subtree:true});}};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+
+</script>
+</body>
+</html>

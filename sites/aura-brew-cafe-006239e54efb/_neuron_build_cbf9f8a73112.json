@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "cbf9f8a73112477695b7fc520eb91ba2",
+  "project": "aura-brew-cafe",
+  "created_at": "2026-12-18T16:30:38.462656+00:00",
+  "files_sha256": {
+    "index.html": "ee0b92205321d544af6e8c49e30d4f67ddd00aac3881407af9906e0b24d5dccc",
+    "css/style.css": "ae6dfa2ae015d16412df8aa770088838445f3e4d11a6ad17d5b61e9698b89d59",
+    "js/app.js": "f108808d441ff67051df7d014c8d0443e00000b2b7699066131a3d8ca12ae1e8",
+    "README.md": "7bc2d0ad847c3ad8ab9eea72af449a66baaa9eb101eefb7eef7f39f21fba2cb6"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
