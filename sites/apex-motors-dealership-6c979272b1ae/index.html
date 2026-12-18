@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Motors | Премиальный автосалон и шоурум</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+<style id="neuron-motion-library-css-v1">
+
+/* NEURON Motion Library V1 — original dependency-free effects */
+@keyframes neuron-motion-soft-in {
+  from { opacity: 0; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes neuron-motion-glow {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+html.neuron-motion-ready [data-neuron-reveal] {
+  animation: none !important; opacity: 0; transform: translate3d(0,22px,0);
+}
+html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible {
+  opacity: 1; transform: none;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1),
+              transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--neuron-motion-delay,0ms);
+}
+.feature-card,.product-card,.service-card,.project-card,
+.pricing-card,.testimonial-card,.stat-card,.neuron-motion-card {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1),
+              box-shadow .28s ease,border-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .feature-card:hover,.product-card:hover,.service-card:hover,
+  .project-card:hover,.pricing-card:hover,.testimonial-card:hover,
+  .neuron-motion-card:hover { transform: translate3d(0,-5px,0); }
+  .product-card img,.project-card img,.neuron-image-motion {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .product-card:hover img,.project-card:hover img,
+  .neuron-motion-card:hover .neuron-image-motion { transform: scale(1.045); }
+}
+a,button,input,select,textarea,[role="button"] {
+  transition: color .2s ease,background-color .2s ease,border-color .2s ease,
+              box-shadow .2s ease,transform .2s ease;
+}
+button:active,[role="button"]:active { transform: translateY(1px) scale(.985); }
+.neuron-motion-ambient {
+  background-size: 180% 180%;
+  animation: neuron-motion-glow 16s ease-in-out infinite;
+}
+@media(max-width:700px) {
+  html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible { transition-duration:.48s; }
+  .neuron-motion-ambient { animation-duration:24s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  html.neuron-motion-ready [data-neuron-reveal] {
+    opacity:1 !important; transform:none !important;
+    transition:none !important; animation:none !important;
+  }
+  .neuron-motion-ambient { animation:none !important; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+</style>
+
+<style id="neuron-animation-engine-5-1-css">
+
+/* NEURON AI Animation Engine 5.1 — visible, progressive and composable effects */
+html.neuron-animation-ready [data-neuron-reveal],
+html.neuron-animation-ready [data-neuron-hero],
+html.neuron-animation-ready [data-neuron-image-reveal],
+html.neuron-animation-ready [data-neuron-story],
+html.neuron-animation-ready [data-neuron-timeline],
+html.neuron-animation-ready [data-neuron-section-transition] {
+  opacity: 0; transform: translate3d(0, 26px, 0);
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1), transform .72s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+html.neuron-animation-ready .neuron-motion-visible { opacity: 1 !important; }
+html.neuron-animation-ready [data-neuron-reveal].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-hero].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-image-reveal].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-story].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-timeline].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visible { transform: none; }
+[data-neuron-tilt] { transform-style: preserve-3d; transition: transform .22s ease, box-shadow .22s ease; }
+[data-neuron-spotlight],[data-neuron-aurora],[data-neuron-beam],[data-neuron-shimmer],[data-neuron-cursor-glow],[data-neuron-particles] { position:relative; isolation:isolate; }
+.neuron51-effect-layer { position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none; overflow:hidden; }
+.neuron51-spotlight-layer { opacity:0; background:radial-gradient(360px circle at var(--neuron-x,50%) var(--neuron-y,50%),rgba(16,220,160,.24),transparent 68%); transition:opacity .24s ease; }
+[data-neuron-spotlight]:hover .neuron51-spotlight-layer { opacity:1; }
+[data-neuron-aurora] { overflow:hidden; }
+.neuron51-aurora-layer { inset:-25%; opacity:.85; background:radial-gradient(ellipse at 22% 30%,rgba(0,220,150,.22),transparent 42%),radial-gradient(ellipse at 78% 65%,rgba(202,166,80,.14),transparent 43%),radial-gradient(ellipse at 50% 5%,rgba(40,110,95,.18),transparent 48%); background-size:150% 150%; animation:neuron51-aurora 16s ease-in-out infinite alternate; }
+@keyframes neuron51-aurora { from{transform:translate3d(-2%,-1%,0) scale(1);filter:hue-rotate(0deg)} to{transform:translate3d(2%,2%,0) scale(1.08);filter:hue-rotate(18deg)} }
+.neuron51-beam-layer { inset:0; padding:1px; background:linear-gradient(115deg,transparent 12%,rgba(0,230,160,.9),rgba(221,183,95,.85),transparent 88%); background-size:240% 100%; animation:neuron51-beam 4.8s linear infinite; -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
+@keyframes neuron51-beam { to{background-position:240% 0} }
+.neuron51-shimmer-layer { inset:0; transform:translateX(-130%); background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%); animation:neuron51-shimmer 5s ease-in-out infinite; }
+@keyframes neuron51-shimmer { 0%,35%{transform:translateX(-130%)} 75%,100%{transform:translateX(130%)} }
+.neuron51-cursor-layer { opacity:0; background:radial-gradient(260px circle at var(--neuron-x,50%) var(--neuron-y,50%),rgba(0,220,155,.15),transparent 72%); transition:opacity .25s ease; }
+[data-neuron-cursor-glow]:hover .neuron51-cursor-layer { opacity:1; }
+.neuron51-meteor-layer::after { content:""; position:absolute; width:180px;height:1px;top:12%;left:-25%; background:linear-gradient(90deg,transparent,rgba(0,230,165,.85),transparent); transform:rotate(-28deg); animation:neuron51-meteor 8s ease-in-out infinite; }
+@keyframes neuron51-meteor { 0%,65%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)} 72%{opacity:1} 100%{opacity:0;transform:translate3d(150vw,65vh,0) rotate(-28deg)} }
+[data-neuron-marquee] { overflow:hidden; white-space:nowrap; }
+[data-neuron-marquee] > * { display:inline-flex; animation:neuron51-marquee 28s linear infinite; }
+@keyframes neuron51-marquee { to{transform:translateX(-35%)} }
+[data-neuron-text-reveal] { animation:neuron51-text .95s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes neuron51-text { from{opacity:0;filter:blur(13px);transform:translateY(17px)} to{opacity:1;filter:blur(0);transform:none} }
+[data-neuron-scramble] { animation:neuron51-scramble-in .65s steps(5,end) both; }
+@keyframes neuron51-scramble-in { from{opacity:.2;filter:blur(5px);letter-spacing:.12em} to{opacity:1;filter:none;letter-spacing:normal} }
+[data-neuron-glow-border] { position:relative; transition:box-shadow .3s ease, border-color .3s ease; }
+[data-neuron-glow-border]:hover { box-shadow:0 0 0 1px rgba(0,220,155,.65),0 12px 38px rgba(0,210,145,.15); }
+[data-neuron-magnetic] { transition:translate .18s ease-out; }
+[data-neuron-ripple] { position:relative; overflow:hidden; isolation:isolate; }
+[data-neuron-ripple] .neuron-ripple-wave { position:absolute; z-index:3; border-radius:50%; pointer-events:none; transform:scale(0); background:rgba(255,255,255,.34); animation:neuron51-ripple .62s ease-out forwards; }
+@keyframes neuron51-ripple { to{transform:scale(1);opacity:0} }
+[data-neuron-kenburns] { animation:neuron51-kenburns 18s ease-in-out infinite alternate; transform-origin:center; }
+@keyframes neuron51-kenburns { from{transform:scale(1)} to{transform:scale(1.085)} }
+[data-neuron-image-reveal] { clip-path:inset(0 0 0 0 round 10px); }
+[data-neuron-flip] { transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.7,.2,1); cursor:pointer; }
+[data-neuron-flip].is-flipped { transform:perspective(1000px) rotateY(180deg); }
+[data-neuron-flip] .flip-card-inner { transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.7,.2,1); }
+[data-neuron-flip].is-flipped .flip-card-inner { transform:rotateY(180deg); }
+[data-neuron-tabs] [aria-selected="true"], [data-neuron-tabs] .active { transition:background .25s ease,color .25s ease,box-shadow .25s ease; box-shadow:0 5px 20px rgba(0,210,150,.12); }
+[data-neuron-accordion] .faq-answer,[data-neuron-accordion] .faq-content { transition:opacity .28s ease,transform .28s ease; }
+[data-neuron-accordion].active .faq-answer,[data-neuron-accordion][aria-expanded="true"] .faq-answer { opacity:1; transform:translateY(0); }
+[data-neuron-parallax] { background-position:center calc(50% + var(--neuron-parallax-y,0px)); }
+[data-neuron-cursor-glow] { --neuron-x:50%; --neuron-y:50%; }
+[data-neuron-menu] { transition:opacity .25s ease,transform .25s ease; }
+[data-neuron-panel] { transition:opacity .32s ease,transform .32s ease,filter .32s ease; }
+[data-neuron-panel].is-active { animation:neuron51-panel .35s ease both; }
+@keyframes neuron51-panel { from{opacity:.55;transform:translateY(8px);filter:blur(3px)} to{opacity:1;transform:none;filter:none} }
+[data-neuron-toast] { animation:neuron51-toast .35s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes neuron51-toast { from{opacity:0;transform:translateY(12px) scale(.98)} to{opacity:1;transform:none} }
+[data-neuron-section-transition] { transition:clip-path .7s cubic-bezier(.2,.7,.2,1),opacity .7s ease; }
+[data-neuron-svg-draw] path { stroke-dasharray:var(--neuron-path-length,1000); stroke-dashoffset:var(--neuron-path-length,1000); animation:neuron51-draw 2.2s ease forwards; }
+@keyframes neuron51-draw { to{stroke-dashoffset:0} }
+[data-neuron-grid] { background-image:linear-gradient(rgba(0,220,155,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,220,155,.055) 1px,transparent 1px); background-size:34px 34px; animation:neuron51-grid 18s linear infinite; }
+@keyframes neuron51-grid { to{background-position:34px 34px} }
+[data-neuron-particles] { position:relative; overflow:hidden; }
+[data-neuron-liquid] { position:relative; isolation:isolate; overflow:hidden; transition:transform .25s ease,box-shadow .25s ease; }
+[data-neuron-liquid]::before { content:"";position:absolute;inset:-80%;z-index:-1;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 48%);transform:scale(.2);transition:opacity .3s ease,transform .45s ease; }
+[data-neuron-liquid]:hover::before { opacity:1;transform:scale(1); }
+[data-neuron-dock] a,[data-neuron-dock] button { transition:transform .22s ease,filter .22s ease; }
+[data-neuron-dock] a:hover,[data-neuron-dock] button:hover { transform:translateY(-4px) scale(1.06);filter:drop-shadow(0 8px 12px rgba(0,220,155,.18)); }
+[data-neuron-drag-gallery] { cursor:grab; scroll-behavior:smooth; scrollbar-width:none; }
+[data-neuron-drag-gallery]:active { cursor:grabbing; }
+[data-neuron-modal] { transition:opacity .28s ease,transform .28s ease,visibility .28s ease; }
+[data-neuron-modal].active,[data-neuron-modal][aria-hidden="false"] { animation:neuron51-panel .3s ease both; }
+[data-neuron-product] img { transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s ease; }
+[data-neuron-product]:hover img { transform:scale(1.045);filter:saturate(1.08); }
+[data-neuron-story] { scroll-margin-top:12vh; }
+[data-neuron-timeline] { transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1); }
+[data-neuron-canvas] { filter:drop-shadow(0 0 12px rgba(0,220,155,.12)); animation:neuron51-canvas-pulse 8s ease-in-out infinite alternate; }
+@keyframes neuron51-canvas-pulse { to{filter:drop-shadow(0 0 20px rgba(0,220,155,.24))} }
+@media(max-width:700px) { [data-neuron-tilt] { transform:none !important; } [data-neuron-aurora] .neuron51-aurora-layer { animation-duration:24s; } }
+@media(prefers-reduced-motion:reduce) {
+  html.neuron-animation-ready [data-neuron-reveal],html.neuron-animation-ready [data-neuron-hero],html.neuron-animation-ready [data-neuron-image-reveal] { opacity:1!important;transform:none!important;transition:none!important; }
+  [data-neuron-marquee] > *,[data-neuron-text-reveal],[data-neuron-scramble],[data-neuron-kenburns],[data-neuron-svg-draw] path,[data-neuron-toast] { animation:none!important; }
+  [data-neuron-tilt],[data-neuron-magnetic],[data-neuron-flip] { transform:none!important;translate:none!important;transition:none!important; }
+  .neuron51-aurora-layer,.neuron51-beam-layer,.neuron51-shimmer-layer,.neuron51-meteor-layer { animation:none!important; }
+  .neuron51-spotlight-layer,.neuron51-cursor-layer { display:none!important; }
+}
+
+</style>
+<meta name="neuron-build-id" content="d541fc92dbf9488eb3b275d1fb94f05d">
+</head>
+<body class="bg-[#0A0D14] text-[#F1F5F9] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-[#3B82F6] selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#0A0D14]/80 backdrop-blur-md border-b border-white/10 transition-all duration-300" id="header" data-neuron-parallax="">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group" aria-label="Apex Motors Главная">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] flex items-center justify-center shadow-lg shadow-blue-500/30 group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-blue-400 bg-clip-text text-transparent">APEX MOTORS</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#catalog" class="hover:text-white transition-colors">Каталог авто</a>
+                <a href="#calculator" class="hover:text-white transition-colors">Калькулятор автокредита</a>
+                <a href="#tradein" class="hover:text-white transition-colors">Trade-In</a>
+                <a href="#benefits" class="hover:text-white transition-colors">Преимущества</a>
+                <a href="#contacts" class="hover:text-white transition-colors">Контакты</a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-4">
+                <a href="tel:+74959998877" class="text-sm font-semibold text-slate-200 hover:text-blue-400 transition-colors flex items-center gap-2">
+                    <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    +7 (495) 999-88-77
+                </a>
+                <button onclick="openModal('Заказать звонок', 'Оставьте заявку, и наш менеджер перезвонит вам в течение 5 минут.')" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition-all active:scale-95">
+                    Обратный звонок
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 focus:outline-none" aria-label="Открыть меню">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-[#0D121F] border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+            <a href="#catalog" class="block py-2 text-slate-300 hover:text-white font-medium mobile-link">Каталог авто</a>
+            <a href="#calculator" class="block py-2 text-slate-300 hover:text-white font-medium mobile-link">Калькулятор автокредита</a>
+            <a href="#tradein" class="block py-2 text-slate-300 hover:text-white font-medium mobile-link">Trade-In</a>
+            <a href="#benefits" class="block py-2 text-slate-300 hover:text-white font-medium mobile-link">Преимущества</a>
+            <a href="#contacts" class="block py-2 text-slate-300 hover:text-white font-medium mobile-link">Контакты</a>
+            <div class="pt-2 border-t border-white/10 flex flex-col gap-3">
+                <a href="tel:+74959998877" class="text-sm font-semibold text-blue-400">+7 (495) 999-88-77</a>
+                <button onclick="openModal('Заказать звонок', 'Оставьте заявку, и наш менеджер перезвонит вам в течение 5 минут.')" class="w-full py-3 rounded-xl bg-blue-600 text-white font-semibold text-center">Обратный звонок</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center justify-center pt-28 pb-20 overflow-hidden" data-neuron-hero data-neuron-section-transition="" data-neuron-parallax="">
+        <!-- Hero Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85" alt="Премиальный спортивный автомобиль в шоуруме Apex Motors" class="w-full h-full object-cover object-center scale-105 animate-subtle-zoom" data-neuron-image-reveal="">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0A0D14] via-[#0A0D14]/90 to-[#0A0D14]/50"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0D14] via-transparent to-[#0A0D14]/80"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold mb-6 tracking-wide uppercase">
+                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                    Официальный дилер премиум-класса
+                </div>
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight mb-6" data-neuron-text-reveal data-neuron-hero="">
+                    Будущее автоиндустрии <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-cyan-400 bg-clip-text text-transparent">уже здесь</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-300 mb-8 leading-relaxed">
+                    Широкий выбор новых автомобилей и с пробегом. Профессиональный сервис, выгодные программы кредитования, лизинга и мгновенный Trade-In за 1 час.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#catalog" class="px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-center shadow-xl shadow-blue-600/30 transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+                        Смотреть каталог
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                    <a href="#testdrive" class="px-8 py-4 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 text-white font-bold text-center border border-white/10 backdrop-blur-md transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+                        Записаться на тест-драйв
+                    </a>
+                </div>
+
+                <!-- Trust badges in hero -->
+                <div class="grid grid-cols-3 gap-6 mt-16 pt-8 border-t border-white/10">
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-white" data-count="500" data-suffix="+">500+</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Авто в наличии</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-white" data-count="15" data-suffix=" лет">15 лет</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">На рынке Москвы</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-white" data-count="4" data-decimals="1" data-suffix="%">4.9%</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Мин. ставка по кредиту</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="py-24 bg-[#080B13] relative" data-neuron-section-transition="" data-neuron-parallax="">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-blue-400 font-semibold text-sm tracking-widest uppercase">Наш автопарк</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Доступные автомобили</h2>
+                </div>
+                <p class="text-slate-400 mt-4 md:mt-0 max-w-md">
+                    Все автомобили проходят строгую юридическую и техническую проверку. Возможна покупка за наличные, в кредит или Trade-In.
+                </p>
+            </div>
+
+            <!-- Filters & Search Toolbar -->
+            <div class="bg-[#111622] p-4 sm:p-6 rounded-2xl border border-white/10 mb-10 flex flex-col lg:flex-row gap-4 items-center justify-between">
+                <div class="flex flex-wrap gap-2 w-full lg:w-auto" id="categoryFilters">
+                    <button data-filter="all" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-sm transition-all filter-btn active">Все авто</button>
+                    <button data-filter="suv" class="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition-all filter-btn">Внедорожники</button>
+                    <button data-filter="sedan" class="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition-all filter-btn">Седаны</button>
+                    <button data-filter="electric" class="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition-all filter-btn">Электрокары</button>
+                    <button data-filter="sport" class="px-5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition-all filter-btn">Спорткары</button>
+                </div>
+
+                <div class="w-full lg:w-72 relative">
+                    <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" id="carSearch" placeholder="Поиск по модели или бренду..." class="w-full bg-[#0A0D14] border border-white/10 rounded-xl pl-12 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-all">
+                </div>
+            </div>
+
+            <!-- Cars Grid -->
+            <div id="carGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Dynamically populated via JS -->
+            </div>
+
+            <!-- Empty State (hidden by default) -->
+            <div id="emptyState" class="hidden text-center py-20">
+                <div class="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Автомобили не найдены</h3>
+                <p class="text-slate-400 text-sm">По вашему запросу ничего не найдено. Попробуйте изменить параметры поиска.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loan Calculator Section -->
+    <section id="calculator" class="py-24 bg-[#0A0D14] border-t border-white/10 relative overflow-hidden" data-neuron-section-transition="" data-neuron-parallax="">
+        <div class="absolute -left-40 top-1/2 -translate-y-1/2 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-blue-400 font-semibold text-sm tracking-widest uppercase">Финансовые услуги</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Калькулятор автокредита</h2>
+                <p class="text-slate-400 mt-4">Рассчитайте ежемесячный платеж и подайте заявку на кредит в один клик по ставке от 4.9% годовых.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 bg-[#111622] p-6 sm:p-10 rounded-3xl border border-white/10 shadow-2xl">
+                <!-- Controls -->
+                <div class="lg:col-span-7 space-y-8">
+                    <!-- Car Price Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="text-sm font-semibold text-slate-300">Стоимость автомобиля</label>
+                            <span id="priceValue" class="text-xl font-extrabold text-blue-400">5 000 000 ₽</span>
+                        </div>
+                        <input type="range" id="carPriceInput" min="1500000" max="20000000" step="100000" value="5000000" class="w-full accent-blue-500 bg-slate-800 h-2 rounded-lg cursor-pointer">
+                        <div class="flex justify-between text-xs text-slate-500 mt-1">
+                            <span>1.5 млн ₽</span>
+                            <span>20 млн ₽</span>
+                        </div>
+                    </div>
+
+                    <!-- Initial Payment Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="text-sm font-semibold text-slate-300">Первоначальный взнос</label>
+                            <span id="initialValue" class="text-xl font-extrabold text-blue-400">1 500 000 ₽ (30%)</span>
+                        </div>
+                        <input type="range" id="initialInput" min="300000" max="10000000" step="50000" value="1500000" class="w-full accent-blue-500 bg-slate-800 h-2 rounded-lg cursor-pointer">
+                    </div>
+
+                    <!-- Loan Term Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="text-sm font-semibold text-slate-300">Срок кредита</label>
+                            <span id="termValue" class="text-xl font-extrabold text-blue-400">5 лет (60 мес.)</span>
+                        </div>
+                        <input type="range" id="termInput" min="1" max="7" step="1" value="5" class="w-full accent-blue-500 bg-slate-800 h-2 rounded-lg cursor-pointer">
+                    </div>
+
+                    <!-- Interest Rate (fixed display) -->
+                    <div class="flex items-center justify-between p-4 rounded-xl bg-slate-800/50 border border-white/5">
+                        <span class="text-sm text-slate-300">Процентная ставка по госпрограмме</span>
+                        <span class="text-lg font-bold text-emerald-400">4.9% годовых</span>
+                    </div>
+                </div>
+
+                <!-- Result Panel -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-blue-950/50 to-slate-900 p-8 rounded-2xl border border-blue-500/20 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-6">Расчет кредита</h3>
+                        <div class="space-y-4 mb-8">
+                            <div class="flex justify-between items-center pb-4 border-b border-white/10">
+                                <span class="text-slate-400 text-sm">Сумма кредита</span>
+                                <span id="loanAmountResult" class="font-bold text-white">3 500 000 ₽</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-4 border-b border-white/10">
+                                <span class="text-slate-400 text-sm">Ежемесячный платеж</span>
+                                <span id="monthlyPaymentResult" class="text-2xl font-extrabold text-blue-400">65 920 ₽/мес</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-400 text-sm">Необходимый доход</span>
+                                <span id="requiredIncomeResult" class="font-bold text-emerald-400">от 85 000 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="openModal('Заявка на автокредит', 'Ваш расчет успешно сформирован. Заполните данные для отправки в 10 банков-партнеров.')" class="w-full py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-center shadow-lg shadow-blue-600/30 transition-all hover:scale-[1.02] active:scale-98">
+                        Подать заявку на кредит
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trade-In Section -->
+    <section id="tradein" class="py-24 bg-[#080B13] relative" data-neuron-section-transition="" data-neuron-parallax="">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-blue-400 font-semibold text-sm tracking-widest uppercase">Быстро и честно</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-6">Обменяйте свой автомобиль по системе Trade-In</h2>
+                    <p class="text-slate-300 mb-8 leading-relaxed">
+                        Сдайте ваш старый автомобиль в качестве первоначального взноса за новый или получите деньги в день обращения. Честная оценка по рыночной стоимости без скрытых комиссий.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold flex-shrink-0">1</div>
+                            <div>
+                                <h4 class="font-bold text-white">Бесплатная диагностика</h4>
+                                <p class="text-slate-400 text-sm">Проверка кузова, подвески и двигателя за 30 минут.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold flex-shrink-0">2</div>
+                            <div>
+                                <h4 class="font-bold text-white">Максимальная оценка</h4>
+                                <p class="text-slate-400 text-sm">Предлагаем до 95% от рыночной стоимости автомобиля.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold flex-shrink-0">3</div>
+                            <div>
+                                <h4 class="font-bold text-white">Юридическая чистота</h4>
+                                <p class="text-slate-400 text-sm">Берем на себя все заботы по переоформлению в ГИБДД.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openModal('Оценка по Trade-In', 'Заполните данные вашего автомобиля, и эксперты оценят его предварительно онлайн.')" class="px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-xl shadow-blue-600/30 transition-all hover:scale-105">
+                        Оценить мой автомобиль
+                    </button>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute inset-0 bg-blue-500/10 rounded-3xl blur-2xl"></div>
+                    <img src="https://images.unsplash.com/photo-1555353540-64580b51c258?auto=format&fit=crop&w=1000&q=80" alt="Оценка автомобиля в Apex Motors" class="relative rounded-3xl border border-white/10 shadow-2xl object-cover w-full h-[450px]" data-neuron-image-reveal="">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-24 bg-[#0A0D14] border-t border-white/10" data-neuron-section-transition="" data-neuron-parallax="">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-blue-400 font-semibold text-sm tracking-widest uppercase">Почему выбирают нас</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Преимущества Apex Motors</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-[#111622] p-8 rounded-3xl border border-white/10 hover:border-blue-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-600/10 text-blue-400 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                        🛡️
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Гарантия юридической чистоты</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Каждый автомобиль проходит тщательную проверку по базам ГИБДД, залогов и угона.</p>
+                </div>
+
+                <div class="bg-[#111622] p-8 rounded-3xl border border-white/10 hover:border-blue-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-600/10 text-blue-400 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                        ⚡
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Выдача за 1 день</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Оформление документов, одобрение кредита и выдача ключей происходят в день обращения.</p>
+                </div>
+
+                <div class="bg-[#111622] p-8 rounded-3xl border border-white/10 hover:border-blue-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-600/10 text-blue-400 flex items-center justify-center text-2xl font-bold mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                        🔧
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Собственный сервис</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Современный сервисный центр с сертифицированными мастерами и оригинальными запчастями.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Test Drive Section / Callout -->
+    <section id="testdrive" class="py-20 bg-gradient-to-r from-blue-900/40 via-[#0A0D14] to-blue-950/40 border-y border-white/10" data-neuron-section-transition="" data-neuron-parallax="">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-white mb-6">Испытайте автомобиль в движении</h2>
+            <p class="text-slate-300 text-lg mb-8 max-w-2xl mx-auto">
+                Запишитесь на бесплатный тест-драйв любой модели из нашего каталога в удобное для вас время.
+            </p>
+            <button onclick="openModal('Запись на тест-драйв', 'Выберите удобную дату и время тест-драйва выбранного автомобиля.')" class="px-10 py-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-lg shadow-xl shadow-blue-600/30 transition-all hover:scale-105">
+                Записаться на тест-драйв
+            </button>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contacts" class="py-24 bg-[#0A0D14]" data-neuron-section-transition="" data-neuron-parallax="">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <span class="text-blue-400 font-semibold text-sm tracking-widest uppercase">Как нас найти</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-6">Контакты автосалона</h2>
+                    <p class="text-slate-400 mb-8">Ждем вас в нашем современном шоуруме ежедневно с 9:00 до 21:00 без выходных.</p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold flex-shrink-0">
+                                📍
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Адрес шоурума</h4>
+                                <p class="text-slate-400 text-sm mt-1">Москва, Ленинградский проспект, 39с1</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold flex-shrink-0">
+                                📞
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Телефон</h4>
+                                <p class="text-slate-400 text-sm mt-1">+7 (495) 999-88-77 (ежедневно с 9:00 до 21:00)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold flex-shrink-0">
+                                ✉️
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Email</h4>
+                                <p class="text-slate-400 text-sm mt-1">info@apex-motors.ru</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-[#111622] p-8 rounded-3xl border border-white/10">
+                    <h3 class="text-xl font-bold text-white mb-6">Остались вопросы? Напишите нам</h3>
+                    <form id="contactForm" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">Ваше имя</label>
+                            <input type="text" required placeholder="Иван" class="w-full bg-[#0A0D14] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">Телефон</label>
+                            <input type="tel" required placeholder="+7 (999) 000-00-00" class="w-full bg-[#0A0D14] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">Сообщение</label>
+                            <textarea rows="4" placeholder="Какой автомобиль вас интересует?" class="w-full bg-[#0A0D14] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-600/30 transition-all">
+                            Отправить сообщение
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#06080E] border-t border-white/10 py-12 text-slate-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-sm">A</div>
+                <span class="text-white font-bold tracking-tight">APEX MOTORS</span>
+            </div>
+            <p>© 2026 Apex Motors. Все права защищены. Официальный дилер.</p>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-slate-300 transition-colors">Политика конфиденциальности</a>
+                <a href="#" class="hover:text-slate-300 transition-colors">Условия продажи</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Modal -->
+    <div id="appModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden">
+        <div class="bg-[#111622] border border-white/10 rounded-3xl max-w-md w-full p-8 relative shadow-2xl animate-scale-in">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-slate-400 hover:text-white p-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <h3 id="modalTitle" class="text-2xl font-bold text-white mb-2" data-neuron-text-reveal="">Заявка принята</h3>
+            <p id="modalDesc" class="text-slate-400 text-sm mb-6">Спасибо! Наш менеджер свяжется с вами в ближайшее время.</p>
+
+            <form id="modalForm" onsubmit="handleModalSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">Ваше имя</label>
+                    <input type="text" required placeholder="Алексей" class="w-full bg-[#0A0D14] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-2">Номер телефона</label>
+                    <input type="tel" required placeholder="+7 (999) 123-45-67" class="w-full bg-[#0A0D14] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500">
+                </div>
+                <button type="submit" class="w-full py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-600/30 transition-all">
+                    Подтвердить заявку
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-32 transition-transform duration-300">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <div>
+            <h4 class="font-bold">Успешно отправлено!</h4>
+            <p class="text-xs text-emerald-100">Менеджер свяжется с вами в течение 5 минут.</p>
+        </div>
+    </div>
+
+    <script id="neuron-gsap-core" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+<script id="neuron-gsap-counter-runtime">
+(function () {
+  "use strict";
+
+  function initNeuronCounters() {
+    var elements = document.querySelectorAll("[data-count]");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function renderNumber(value, decimals) {
+      return new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function finishCounter(element, target, prefix, suffix, decimals) {
+      element.textContent =
+        prefix + renderNumber(target, decimals) + suffix;
+    }
+
+    function animateCounter(element) {
+      if (element.dataset.neuronCounterDone === "1") return;
+
+      element.dataset.neuronCounterDone = "1";
+
+      var target = Number(element.dataset.count);
+      if (!Number.isFinite(target)) return;
+
+      var prefix = element.dataset.prefix || "";
+      var suffix = element.dataset.suffix || "";
+      var decimals = Number.isInteger(Number(element.dataset.decimals))
+        ? Math.max(0, Math.min(6, Number(element.dataset.decimals)))
+        : (String(element.dataset.count).includes(".") ? 1 : 0);
+
+      var duration = Number(element.dataset.duration) || 2;
+      duration = Math.max(0.2, Math.min(duration, 10));
+
+      if (reduced || !window.gsap) {
+        finishCounter(element, target, prefix, suffix, decimals);
+        return;
+      }
+
+      var state = { value: 0 };
+
+      element.textContent =
+        prefix + renderNumber(0, decimals) + suffix;
+
+      window.gsap.to(state, {
+        value: target,
+        duration: duration,
+        ease: "power2.out",
+        onUpdate: function () {
+          element.textContent =
+            prefix + renderNumber(state.value, decimals) + suffix;
+        },
+        onComplete: function () {
+          finishCounter(element, target, prefix, suffix, decimals);
+        }
+      });
+    }
+
+    if (!elements.length) return;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      elements.forEach(animateCounter);
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    elements.forEach(function (element) {
+      observer.observe(element);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNeuronCounters);
+  } else {
+    initNeuronCounters();
+  }
+})();
+</script>
+<script src="js/main.js"></script>
+
+
+<script id="neuron-motion-library-runtime-v1">
+(function(){
+ "use strict";
+ function init(){
+  var root=document.documentElement, reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+  var selectors=["main > section","main > article",".hero",".hero-section",
+   ".feature-card",".product-card",".service-card",".project-card",
+   ".pricing-card",".testimonial-card",".stat-card","[data-motion-reveal]"];
+  var nodes=[];
+  try{nodes=Array.prototype.slice.call(document.querySelectorAll(selectors.join(","))).slice(0,80);}catch(e){}
+  if(!nodes.length||reduced||!("IntersectionObserver" in window)){
+   nodes.forEach(function(n){n.classList.add("neuron-motion-visible");});return;
+  }
+  nodes.forEach(function(n,i){
+   n.setAttribute("data-neuron-reveal","");
+   n.style.setProperty("--neuron-motion-delay",(Math.min(i%6,5)*65)+"ms");
+  });
+  root.classList.add("neuron-motion-ready");
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){entry.target.classList.add("neuron-motion-visible");observer.unobserve(entry.target);}
+   });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  nodes.forEach(function(n){observer.observe(n);});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
+
+
+<script id="neuron-animation-engine-5-1-js">
+
+/* NEURON AI Animation Engine 5.1 — idempotent interaction runtime */
+(() => {
+  if (window.__NEURON_ANIMATION_ENGINE_51__) return;
+  window.__NEURON_ANIMATION_ENGINE_51__ = true;
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const qsa = (root, selector) => Array.from((root || document).querySelectorAll(selector));
+  const bindOnce = (el, key, fn) => { if (el.dataset[key]) return; el.dataset[key] = '1'; fn(); };
+  const reveal = (root=document) => {
+    const nodes = qsa(root, '[data-neuron-reveal], [data-neuron-hero], [data-neuron-image-reveal], [data-neuron-story], [data-neuron-timeline], [data-neuron-section-transition]');
+    if (!nodes.length) return;
+    if (reduce || !('IntersectionObserver' in window)) { nodes.forEach(n => n.classList.add('neuron-motion-visible')); return; }
+    document.documentElement.classList.add('neuron-animation-ready');
+    if (!window.__neuron51RevealObserver) window.__neuron51RevealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('neuron-motion-visible'); window.__neuron51RevealObserver.unobserve(entry.target); }
+    }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+    nodes.forEach((node,i) => { if (node.dataset.neuron51Observed) return; node.dataset.neuron51Observed='1'; node.style.transitionDelay=(Math.min(i%5,4)*65)+'ms'; window.__neuron51RevealObserver.observe(node); });
+  };
+  const bind = (root=document) => {
+    if (!root.querySelectorAll) return;
+    const addLayer = (el, className) => {
+      if (el.querySelector(':scope > .' + className)) return;
+      el.style.position = el.style.position || 'relative'; el.style.isolation = 'isolate';
+      const layer = document.createElement('span'); layer.className = 'neuron51-effect-layer ' + className; layer.setAttribute('aria-hidden','true'); el.appendChild(layer);
+    };
+    qsa(root,'[data-neuron-aurora]').forEach(el=>addLayer(el,'neuron51-aurora-layer'));
+    qsa(root,'[data-neuron-spotlight]').forEach(el=>addLayer(el,'neuron51-spotlight-layer'));
+    qsa(root,'[data-neuron-beam]').forEach(el=>addLayer(el,'neuron51-beam-layer'));
+    qsa(root,'[data-neuron-shimmer]').forEach(el=>addLayer(el,'neuron51-shimmer-layer'));
+    qsa(root,'[data-neuron-cursor-glow]').forEach(el=>addLayer(el,'neuron51-cursor-layer'));
+    qsa(root,'[data-neuron-particles]').forEach(el=>addLayer(el,'neuron51-meteor-layer'));
+    qsa(root,'[data-neuron-spotlight], [data-neuron-cursor-glow]').forEach(el => bindOnce(el,'neuron51Pointer',() => {
+      el.addEventListener('pointermove',e => { const r=el.getBoundingClientRect(); el.style.setProperty('--neuron-x',(e.clientX-r.left)+'px'); el.style.setProperty('--neuron-y',(e.clientY-r.top)+'px'); },{passive:true});
+    }));
+    if (!reduce) qsa(root,'[data-neuron-tilt]').forEach(el => bindOnce(el,'neuron51Tilt',() => {
+      el.addEventListener('pointermove',e => { if(e.pointerType==='touch') return; const r=el.getBoundingClientRect(); if(!r.width||!r.height)return; const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5; el.style.transform=`perspective(900px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*7).toFixed(2)}deg) translateY(-2px)`; },{passive:true});
+      el.addEventListener('pointerleave',()=>{el.style.transform='';});
+    }));
+    if (!reduce) qsa(root,'[data-neuron-magnetic]').forEach(el => bindOnce(el,'neuron51Magnetic',() => {
+      el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);el.style.translate=`${(dx*.13).toFixed(1)}px ${(dy*.13).toFixed(1)}px`;},{passive:true});
+      el.addEventListener('pointerleave',()=>{el.style.translate='';});
+    }));
+    qsa(root,'[data-neuron-ripple]').forEach(el => bindOnce(el,'neuron51Ripple',() => {
+      el.addEventListener('click',e=>{const r=el.getBoundingClientRect(),size=Math.max(r.width,r.height)*1.55;const wave=document.createElement('span');wave.className='neuron-ripple-wave';wave.style.width=wave.style.height=size+'px';const x=Number.isFinite(e.clientX)&&e.clientX!==0?e.clientX-r.left:r.width/2,y=Number.isFinite(e.clientY)&&e.clientY!==0?e.clientY-r.top:r.height/2;wave.style.left=(x-size/2)+'px';wave.style.top=(y-size/2)+'px';el.appendChild(wave);wave.addEventListener('animationend',()=>wave.remove(),{once:true});});
+    }));
+    if (!reduce) qsa(root,'[data-neuron-parallax]').forEach(el => bindOnce(el,'neuron51Parallax',()=>{
+      let busy=false;const update=()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),v=Math.max(-24,Math.min(24,(r.top-innerHeight/2)*-.035));el.style.setProperty('--neuron-parallax-y',v.toFixed(1)+'px');busy=false;});};window.addEventListener('scroll',update,{passive:true});update();
+    }));
+    qsa(root,'[data-neuron-flip]').forEach(el=>bindOnce(el,'neuron51Flip',()=>{
+      const toggle=()=>el.classList.toggle('is-flipped');
+      el.addEventListener('click',toggle);
+      el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+      if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');
+      if(!el.hasAttribute('role'))el.setAttribute('role','button');
+    }));
+    qsa(root,'[data-neuron-tabs]').forEach(group=>bindOnce(group,'neuron51Tabs',()=>{
+      group.addEventListener('click',e=>{const tab=e.target.closest('button,[role="tab"]');if(!tab||!group.contains(tab))return;group.querySelectorAll('button,[role="tab"]').forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active));});});
+    }));
+    qsa(root,'[data-neuron-drag-gallery]').forEach(el=>bindOnce(el,'neuron51Gallery',()=>{
+      let down=false,startX=0,left=0;el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;down=true;startX=e.clientX;left=el.scrollLeft;el.setPointerCapture&&el.setPointerCapture(e.pointerId);});
+      el.addEventListener('pointermove',e=>{if(down)el.scrollLeft=left-(e.clientX-startX);});
+      const stop=()=>{down=false;};el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);el.addEventListener('pointerleave',stop);
+    }));
+    qsa(root,'[data-neuron-svg-draw] path').forEach(path=>{if(path.dataset.neuron51Path)return;path.dataset.neuron51Path='1';try{path.style.setProperty('--neuron-path-length',String(path.getTotalLength()));}catch(e){}});
+  };
+  const start=()=>{reveal();bind();if('MutationObserver'in window){const mo=new MutationObserver(records=>records.forEach(rec=>rec.addedNodes.forEach(node=>{if(node.nodeType===1){reveal(node);bind(node);}})));mo.observe(document.documentElement,{childList:true,subtree:true});}};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+
+</script>
+</body>
+</html>
