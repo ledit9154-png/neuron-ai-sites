@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "e8d142dd627542319b6f384dad2023a1",
+  "project": "youtube-media-platform",
+  "created_at": "2026-12-19T22:15:38.206685+00:00",
+  "files_sha256": {
+    "index.html": "cb1018c5aa1a7a0cb8caf1153553d6c97b41462367dcbd8ab1474a19a8c1ddd4",
+    "css/style.css": "3590baed4175802bdaee61adbb6d305fa833e783a870a608cca9229206f5de2b",
+    "js/app.js": "75aff5134944205d3621c2b09867c15c2e08b4590de5fc0b8841361e5114370a",
+    "README.md": "98be633e41c8e980eb6afb77f874538e4ad3ac042cdb3354e553c621c3304bc3"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
