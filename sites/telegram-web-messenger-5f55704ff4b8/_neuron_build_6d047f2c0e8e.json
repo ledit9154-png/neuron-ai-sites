@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "6d047f2c0e8e4ed8b538605f5e4929c2",
+  "project": "telegram-web-messenger",
+  "created_at": "2026-12-19T11:20:10.206127+00:00",
+  "files_sha256": {
+    "index.html": "a5ed4ab76bb524d081acdae5f75f689f5df31ac549d539362ceb2797359e77e5",
+    "css/style.css": "9249bb29c8f76738d11ebdd0626118e18cc5d7a1a940943280fc063eb399a695",
+    "js/app.js": "4514f584fc3a2e30b15d2c2556a1d1546b014ed655eff5d8f895da1e1b70781f",
+    "README.md": "7236f67c47e452127b201ba7853a8a45956ffb03fd1da9fa763f4cc4c54c1018"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
