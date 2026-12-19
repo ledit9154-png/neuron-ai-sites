@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "7fb347253a684e2ca0e929c42d6adc8e",
+  "project": "avito-clone-3f6e54d5",
+  "created_at": "2026-12-19T11:28:55.926037+00:00",
+  "files_sha256": {
+    "index.html": "6956df4632cfe5e6ee7fb8e54c1257aad72d15340b6c725d9f936eccc15338a8",
+    "css/style.css": "fc66e76c62bca3cc83a12c01d6286bab2dea7462685ded2c2b34dab4f805dd52",
+    "js/app.js": "098db1c17b130984d0a8ec070995209de4bf0832d61c7743c967b044bea0f155",
+    "README.md": "11902062602f590649847c4fda6ea33bb0f818497aacca62139b85885669de78"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
