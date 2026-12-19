@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "17a4a8d7cb2143f487f3a83c9b4a3780",
+  "project": "aegis-prime-markets",
+  "created_at": "2026-12-19T11:37:24.772759+00:00",
+  "files_sha256": {
+    "index.html": "17638ec5e8f86ed26a6ab5118db786dcf2efd133d9e888ac9bbe78430cce10b2",
+    "css/style.css": "3b8c826049b0b470859cc04ed06eb7117ba78b56b27363f6dbcd4c8233ba474b",
+    "js/app.js": "08f01df55c5f4f8d6e9f533f0eaa69f8693cd5e16d793c81f9463b831d0ee064",
+    "README.md": "3dfac4d83888d2353b7e0923b81cfb4c107971d22127bc9d65cca0b00f8e453b"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
