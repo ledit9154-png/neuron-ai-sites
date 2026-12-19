@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "56a43b822fa1457e9cb27ba8de95b3d4",
+  "project": "nexus-pulse-saas-platform",
+  "created_at": "2026-12-19T16:38:55.879548+00:00",
+  "files_sha256": {
+    "index.html": "72470f9640c0270f7e2774f2b28302b27557a2fede504b615b51520207cea2e0",
+    "css/style.css": "0a6a57a9c0b6ace2cd82ecd66874fa2ff3722ce4e8a5f96a1688ef58395b1977",
+    "js/app.js": "d83fea6c3e4eb4a6d3177a9a4118db3106a40a93f3b3a2e16b09cf0690f25f47",
+    "README.md": "f5dbf998cbc8fd7933f6b825d7cb98ac38d955944dc7a3524f34e0132e16a859"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
