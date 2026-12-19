@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "631f68e36b114fdc9f1dd57f4538e700",
+  "project": "aurum-motors-car-dealership",
+  "created_at": "2026-12-19T15:24:29.553924+00:00",
+  "files_sha256": {
+    "index.html": "e5aee4326912022b3c8098ab4883bbdd4842d5cf6fb358f69cddfcb22cb18015",
+    "css/style.css": "f73a7b22f029e60b95305f043147fdb04ed9b34fdc1a4980255677a5678355b9",
+    "js/app.js": "afb6ce013080d00f7c0227af3e97b3448ebb304e93390e04a5a746e373777f35",
+    "README.md": "9e242af419e810378005aa8445b7f65b685ca74dd9d88176aab6be57ad2bdefb"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
