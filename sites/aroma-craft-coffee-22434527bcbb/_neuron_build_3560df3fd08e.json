@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "3560df3fd08e4cfdbf2e14df40a49dd7",
+  "project": "aroma-craft-coffee",
+  "created_at": "2026-12-19T11:01:07.642276+00:00",
+  "files_sha256": {
+    "index.html": "b04edb77e7f9affe3d1a1a4a2e4076b94d69f1b31058272b1af7908788e44068",
+    "css/style.css": "d596326ffb2699b41e5a14b2d3cfbc2772d4c058dcdf912ec54a0b63591cb9d0",
+    "js/app.js": "61c8e00145ac0a9a8a3e80268d8f5c189fe2fd0b0905fefcce3977d99be11ffc",
+    "README.md": "2551d71f41181710d833019ff58c1c168fd7f7921758d2b12aa4f78fa8341b2d"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
