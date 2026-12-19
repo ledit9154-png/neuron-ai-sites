@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "07b2752a508c40a6a12cb94140ec7c61",
+  "project": "aegis-prime-crypto-exchange",
+  "created_at": "2026-12-19T14:59:40.996464+00:00",
+  "files_sha256": {
+    "index.html": "3c5cf69a13d6881b5ca5322211dbf610fe64d49b62fc8e2c856f5c61b731d1bf",
+    "css/style.css": "3e4a2f8dad171f1720fd353115c3e0be6b944a21f2ba7212937253c5f6c001ee",
+    "js/app.js": "2bad51af340a0553df05a073bd9a6e20e21eca751788f13528b00e22f4f5d8aa",
+    "README.md": "523b4362e5ad4840947e1434da080d5829494ff20a6d0f1c3ddcafa2d9511578"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
