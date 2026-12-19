@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "65b219e0581f4ebd9dc316abd7b4dd2a",
+  "project": "tiktok-creator-hub",
+  "created_at": "2026-12-19T16:49:11.580919+00:00",
+  "files_sha256": {
+    "index.html": "3556667ec56699ae1e997b772394e9d3fc8ffe3008352dc2888fb51bfb0053bc",
+    "css/style.css": "e6a2e0453756129c791b67787a010c9dfa659b605f64bdf5ff87a58f01a7fc86",
+    "js/app.js": "460c82c0fa7dc6de9146bd67896da94c1a1c29bccca2af4d503e46aa341009c5",
+    "README.md": "2fee913ce284e6d55d8bb9415f901aa31cffe129e3924af1f648124ea3244605"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
