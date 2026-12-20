@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "a8f32d0363fc43dc8e4278802e0a474b",
+  "project": "aroma-craft-coffee-salon",
+  "created_at": "2026-12-20T09:03:33.622930+00:00",
+  "files_sha256": {
+    "index.html": "df68b2654afb23a4c81f7863523d2a182864d603cbaa393aeba0287f2f5931e9",
+    "css/style.css": "a5320025c10b984ce8e347fcacc2a15b1ba46a99573c5e8459504e93895aad5a",
+    "js/app.js": "9520474b8fc103b0c3c2da143be2118587414fdd6cd90dd112c3c62546ea4ccf",
+    "README.md": "2224c4b850d853292892adaf6cbfdbf1ccdb8f22308c3971dc6228ba4bbc393f"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
