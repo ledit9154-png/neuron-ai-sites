@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "aaa28cc432b04cb2904aa1ae9572a458",
+  "project": "noir-coffee-specialty-cdd72c4d",
+  "created_at": "2026-12-20T15:06:23.862215+00:00",
+  "files_sha256": {
+    "index.html": "fddc5af7eefe2e2e21e43f2f04380ef580b62c6e329891404c6c44d52e4d4dfd",
+    "css/style.css": "15b87c67a7f0fd73a8f23759b3d0bb597769f1f79aff0432fafbfc4eab732d44",
+    "js/app.js": "ac276798090587f2aaaf88bfb72cc14a2b6538f67d2ab9dd505a8d1e8068ab2a",
+    "README.md": "e6afdb8d06d7b0637b157c8015f2e41268fd442555daadb393e455c0d7a21642"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
