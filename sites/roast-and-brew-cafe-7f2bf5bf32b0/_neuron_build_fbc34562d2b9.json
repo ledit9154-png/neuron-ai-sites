@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "fbc34562d2b94951b8b2a4c1bf6a9729",
+  "project": "roast-and-brew-cafe",
+  "created_at": "2026-12-20T15:43:35.029994+00:00",
+  "files_sha256": {
+    "index.html": "e290010844de73be4af26cb87fed53aa88f776e84ddcc721502418f1ebb842d0",
+    "css/style.css": "075e180a3e2d337cfe63788613264141c951112f6b10891b70c2167975f5a8ef",
+    "js/app.js": "66a0dde8c1f518a892b506421650c869b7b9c80ea34c1a01389b892a7db9b4e9",
+    "README.md": "5a41198f874bda3bf4c0df567491d052fbe92684cc82c09a623722b1aea3d663"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
