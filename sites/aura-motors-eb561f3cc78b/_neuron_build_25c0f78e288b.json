@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "25c0f78e288b4d88b68fe509fed94ec1",
+  "project": "aura-motors",
+  "created_at": "2026-12-20T09:34:35.517489+00:00",
+  "files_sha256": {
+    "README.md": "374e76045b23d5666398bd0dda2e90662f5bdb5524ad45c97f6ee226df4a276d",
+    "index.html": "1f62047dc830592bc6076ddcef7dbcc453b6415b3cbaeb0f987a50916d086621",
+    "css/style.css": "6dbf36c491715a633c3e34a4babc717c1d801451602cfc2478b8c57738a680a9",
+    "js/app.js": "24381f3444e84822f6e4be19c331b62e361d89d4205405ca86c5b96915ce4bed"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
