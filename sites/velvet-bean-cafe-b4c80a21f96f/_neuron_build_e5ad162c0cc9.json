@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "e5ad162c0cc94164904784bb055ab6e7",
+  "project": "velvet-bean-cafe",
+  "created_at": "2026-12-20T09:23:49.760024+00:00",
+  "files_sha256": {
+    "index.html": "aa038de8d7abc8542e9c20b2ca1a7d8d91c76366206a5886973f4325daf74e70",
+    "css/style.css": "0e1a63adfd7a16b11255716b0eb439fb2ac6acb07ba0452d29d6782d4e040fb0",
+    "js/app.js": "aebe9dc9919829d6b4cc0acdb4f5a7ff23a75ca2bbb75ac6dfefbdc67c146655",
+    "README.md": "76aa5d6df5bed3ba1169f1d031910a33a8656dda8a64466244626d0a8905fa82"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
