@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "5f9df17c7ef944b79303605af2249d5f",
+  "project": "coca-cola-global",
+  "created_at": "2026-12-20T13:11:53.022509+00:00",
+  "files_sha256": {
+    "index.html": "ce82536f924813eae83b01df3240388206980508d11ef0a2b7304a28c21aef71",
+    "css/style.css": "e661493ad372a2c5345f9d7aa762f1ff5a92091be9ef0da2c245d2ac4b94d1e0",
+    "js/app.js": "d9c5658cc6c678d79de87e5b65ab1793248c35f46a409158ec1efc624388d7b6",
+    "README.md": "5f8929920a6b3e8585ac0f515d6f121eccb9b683737bff20bb7a236ad02d9579"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
