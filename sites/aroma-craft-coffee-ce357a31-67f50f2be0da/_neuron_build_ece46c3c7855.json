@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "ece46c3c785544139f1d9d4b667be644",
+  "project": "aroma-craft-coffee-ce357a31",
+  "created_at": "2026-12-21T15:07:50.858759+00:00",
+  "files_sha256": {
+    "index.html": "46783cf4929a406d75fa7dabd4aceba43113c994649fa8b0f339185b2ccd5ed5",
+    "css/style.css": "47c3babe3fc9b6803c590c750aa6730069957d4408196376e01e33313c8b6714",
+    "js/app.js": "732971401902d230aea96dd25176cf1c2bfc15c36b483753b1504fdcd266685c",
+    "README.md": "9c40b8718de9d06ec9b2f29421427fcb692e19d555918f671ecf8d82e6c53b3f",
+    "_neuron_build_bbed7eb52ebe.json": "a5cd82b5b2f5f0ce325ffa29ce2246626e73c3f080cb83b3b5836145ad5fe926"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}

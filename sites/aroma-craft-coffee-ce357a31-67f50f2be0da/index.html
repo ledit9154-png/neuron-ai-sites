@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aroma Craft — Спешелти кофейня и обжарка кофе</title>
+    <title>Aroma Craft — Премиальная кофейная эстетика</title>
     <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 
 <style id="neuron-motion-baseline">
 
@@ -206,154 +207,69 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
 }
 
 </style>
-<meta name="neuron-build-id" content="bbed7eb52ebe41d199f1829008e5f9c3">
+<meta name="neuron-build-id" content="ece46c3c785544139f1d9d4b667be644">
 </head>
 <body>
-    <header class="header">
+    <header class="header" data-neuron-parallax="">
         <div class="container header-container">
-            <a href="#hero" class="logo" data-neuron-ripple="">Aroma<span>Craft</span></a>
+            <a href="#hero" class="logo">Aroma<span>Craft</span></a>
             <nav class="nav" id="main-nav">
-                <a href="#menu" class="nav-link" data-neuron-ripple="">Меню</a>
-                <a href="#beans" class="nav-link" data-neuron-ripple="">Зерна</a>
-                <a href="#about" class="nav-link" data-neuron-ripple="">О нас</a>
-                <a href="#contacts" class="nav-link" data-neuron-ripple="">Контакты</a>
+                <a href="#menu" class="nav-link">Меню</a>
+                <a href="#beans" class="nav-link">Зерна</a>
+                <a href="#about" class="nav-link">О нас</a>
+                <a href="#contacts" class="nav-link">Контакты</a>
             </nav>
-            <div class="actions">
-                <button class="btn-cart" id="cart-btn" aria-label="Открыть корзину" data-neuron-ripple="">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"></path></svg>
-                    <span>Корзина</span>
-                    <span id="cart-count" class="badge">0</span>
-                </button>
-                <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Открыть мобильное меню" data-neuron-ripple="">
-                    <span></span><span></span><span></span>
-                </button>
-            </div>
+            <button class="btn-cart" id="cart-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"></path></svg>
+                <span id="cart-count">0</span>
+            </button>
         </div>
     </header>
 
     <main>
-        <section id="hero" class="hero">
-            <div class="container hero-content" data-neuron-image-reveal="" data-neuron-reveal="">
-                <span class="hero-subtitle">Ремесленная обжарка & спешелти кофе</span>
+        <section id="hero" class="hero" data-neuron-parallax="" data-neuron-canvas="" data-neuron-story="">
+            <div class="container hero-content" data-neuron-parallax="" data-neuron-canvas="" data-neuron-story="">
+                <span class="hero-badge">Мастерство обжарки</span>
                 <h1>Искусство в каждой чашке</h1>
-                <p>Отборное зерно со всего мира, ручная обжарка на ростере премиум-класса и мастерство бариста для вашего идеального утра.</p>
-                <div class="hero-actions" data-neuron-image-reveal="">
-                    <a href="#menu" class="btn btn-primary" data-neuron-ripple="">Смотреть меню</a>
-                    <a href="#beans" class="btn btn-outline" data-neuron-ripple="">Наши зерна</a>
+                <p>Мы превращаем отборные зерна спешелти класса в симфонию вкуса. Попробуйте идеальный кофе, созданный специально для вас.</p>
+                <div class="hero-actions" data-neuron-parallax="" data-neuron-canvas="" data-neuron-story="">
+                    <a href="#menu" class="btn btn-primary">Смотреть меню</a>
+                    <a href="#beans" class="btn btn-outline">Выбрать кофе</a>
                 </div>
             </div>
         </section>
 
-        <section id="menu" class="menu-section" data-neuron-reveal="">
+        <section id="menu" class="menu-section" data-neuron-story="" data-neuron-parallax="">
             <div class="container">
-                <div class="section-header" data-neuron-reveal="">
-                    <h2>Наше меню</h2>
-                    <p>Выберите любимый напиток или свежий десерт</p>
+                <div class="section-header" data-neuron-story="">
+                    <h2>Коллекция вкусов</h2>
                 </div>
-                <div class="tabs" role="tablist">
-                    <button class="tab-btn active" data-cat="coffee" role="tab" aria-selected="true" data-neuron-ripple="">Кофе</button>
-                    <button class="tab-btn" data-cat="desserts" role="tab" aria-selected="false" data-neuron-ripple="">Десерты</button>
-                    <button class="tab-btn" data-cat="tea" role="tab" aria-selected="false" data-neuron-ripple="">Чай и авторское</button>
+                <div class="tabs">
+                    <button class="tab-btn active" data-cat="coffee">Кофе</button>
+                    <button class="tab-btn" data-cat="desserts">Десерты</button>
                 </div>
-                <div class="menu-grid" id="menu-grid">
-                    <!-- Динамически заполняется через JS -->
-                </div>
+                <div class="menu-grid" id="menu-grid"></div>
             </div>
         </section>
 
-        <section id="beans" class="beans-section" data-neuron-reveal="">
-            <div class="container">
-                <div class="section-header" data-neuron-reveal="">
-                    <h2>Кофейные зерна домой</h2>
-                    <p>Свежая обжарка каждую неделю. Помол под любой метод заваривания.</p>
-                </div>
-                <div class="beans-grid" id="beans-grid">
-                    <!-- Заполняется через JS -->
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="about-section" data-neuron-reveal="">
+        <section id="about" class="about-section" data-neuron-story="" data-neuron-parallax="">
             <div class="container about-container">
                 <div class="about-text">
-                    <h2>Философия Aroma Craft</h2>
-                    <p>Мы верим, что кофе — это не просто утренний стимулятор, а целый мир вкусов, ароматов и традиций. Каждое зерно проходит строгий контроль качества от фермы до вашей чашки.</p>
-                    <ul class="about-features">
-                        <li>100% арабика высшей категории</li>
-                        <li>Прямые поставки с микро-ферм</li>
-                        <li>Экологичная биоразлагаемая упаковка</li>
-                    </ul>
+                    <h2>Философия качества</h2>
+                    <p>Наш ростер — сердце Aroma Craft. Мы следим за каждым этапом: от выбора фермерского зерна до бережной обжарки, раскрывающей уникальный профиль каждой ягоды.</p>
                 </div>
-                <div class="about-image" data-neuron-image-reveal="">
-                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Процесс приготовления кофе бариста" loading="lazy" data-neuron-image-reveal="">
-                </div>
-            </div>
-        </section>
-
-        <section id="contacts" class="contacts-section" data-neuron-reveal="">
-            <div class="container contacts-container">
-                <div class="contacts-info">
-                    <h2>Ждем вас в гости</h2>
-                    <p class="contact-item"><strong>Адрес:</strong> г. Москва, ул. Кофейная, д. 12</p>
-                    <p class="contact-item"><strong>Часы работы:</strong> Пн-Пт: 07:30 – 21:00, Сб-Вс: 08:30 – 22:00</p>
-                    <p class="contact-item"><strong>Телефон:</strong> <a href="tel:+74951234567" data-neuron-ripple="">+7 (495) 123-45-67</a></p>
-                    <p class="contact-item"><strong>Email:</strong> <a href="mailto:hello@aromacraft.coffee" data-neuron-ripple="">hello@aromacraft.coffee</a></p>
-                </div>
-                <div class="contacts-form-wrap">
-                    <h3>Связаться с нами</h3>
-                    <form id="contact-form" class="contact-form">
-                        <div class="form-group">
-                            <label for="name">Ваше имя</label>
-                            <input type="text" id="name" name="name" required placeholder="Алексей">
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email или Телефон</label>
-                            <input type="text" id="email" name="email" required placeholder="+7 (...)">
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Сообщение</label>
-                            <textarea id="message" name="message" rows="4" required placeholder="Ваш вопрос или отзыв..."></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-block" data-neuron-ripple="">Отправить сообщение</button>
-                    </form>
+                <div class="about-visual" data-neuron-parallax="">
+                    <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=800&q=80" alt="Процесс обжарки кофе">
                 </div>
             </div>
         </section>
     </main>
 
     <footer class="footer">
-        <div class="container footer-content" data-neuron-reveal="">
-            <p>&copy; 2024 Aroma Craft Coffee. Все права защищены.</p>
-            <div class="social-links">
-                <a href="https://t.me" target="_blank" rel="noopener" aria-label="Telegram">Telegram</a>
-                <a href="https://vk.com" target="_blank" rel="noopener" aria-label="VKontakte">VK</a>
-            </div>
+        <div class="container">
+            <p>&copy; 2024 Aroma Craft. Создано с любовью к кофейной культуре.</p>
         </div>
     </footer>
-
-    <!-- Модальное окно корзины -->
-    <div class="modal" id="cart-modal" aria-hidden="true">
-        <div class="modal-backdrop" id="modal-backdrop"></div>
-        <div class="modal-content" data-neuron-reveal="">
-            <div class="modal-header">
-                <h3>Ваш заказ</h3>
-                <button class="modal-close" id="modal-close" aria-label="Закрыть корзину">&times;</button>
-            </div>
-            <div class="modal-body" id="cart-items-container">
-                <p class="empty-cart-msg">Ваша корзина пока пуста</p>
-            </div>
-            <div class="modal-footer" id="cart-footer" style="display: none;">
-                <div class="cart-total">
-                    <span>Итого:</span>
-                    <strong id="cart-total-price">0 ₽</strong>
-                </div>
-                <button class="btn btn-primary btn-block" id="checkout-btn" data-neuron-ripple="">Оформить заказ</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Уведомление -->
-    <div class="toast" id="toast" role="status" aria-live="polite">Товар добавлен в корзину</div>
 
     <script src="js/app.js"></script>
 
