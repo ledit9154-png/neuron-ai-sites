@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "7633e28584734680b763d714850647c0",
+  "project": "playerok-marketplace",
+  "created_at": "2026-12-21T17:25:09.376068+00:00",
+  "files_sha256": {
+    "index.html": "4bc564fa6d44843f03509648f4a60e809852168b58939fc6eec9cfd576a3d3e7",
+    "css/style.css": "53111c8124e494e2c5eacae1e2988a1584a2c1c723b0a1c64b830da762238269",
+    "js/app.js": "2e8b4a841451b9a5f05d3329a417f518e02a72fe3badf012f54cb69487674a8d",
+    "README.md": "18de086f477386ea4339e7b0bad86b058cf47cf1550bd68ae2bbbad5c12ab176",
+    "_neuron_build_playerok.json": "be63668daf31bcf5ac520a86184f6287c5106f20aa9d364f510baa5b2642d29b"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
