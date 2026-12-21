@@ -1,0 +1,37 @@
+:root {
+    --bg: #0A0A0B;
+    --surface: #151517;
+    --accent: #007AFF;
+    --text: #FFFFFF;
+    --text-muted: #9CA3AF;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+header { padding: 2rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: rgba(10,10,11,0.9); z-index: 100; }
+nav { display: flex; gap: 3rem; align-items: center; }
+.logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; }
+ul { list-style: none; display: flex; gap: 2rem; }
+a { color: var(--text); text-decoration: none; font-weight: 500; }
+
+.cta-button { background: var(--accent); color: white; padding: 0.8rem 1.5rem; border: none; border-radius: 8px; cursor: pointer; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.cta-button:hover { transform: scale(1.05); }
+
+.hero { display: flex; padding: 4rem 5%; align-items: center; gap: 4rem; min-height: 80vh; }
+.hero-content { flex: 1; }
+.hero-content h1 { font-size: 3.5rem; margin-bottom: 1.5rem; line-height: 1.1; }
+.hero-image { flex: 1; }
+.hero-image img { width: 100%; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+
+.catalog { padding: 4rem 5%; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 2rem; }
+.card { background: var(--surface); padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); transition: border-color 0.3s; }
+.card:hover { border-color: var(--accent); }
+.card img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem; }
+
+.contact-section { padding: 4rem 5%; text-align: center; }
+#contact-form { display: flex; flex-direction: column; gap: 1rem; max-width: 400px; margin: 2rem auto; }
+input { padding: 1rem; border-radius: 8px; border: 1px solid #333; background: #000; color: white; }
+
+@media (max-width: 768px) { .hero { flex-direction: column; } nav ul { display: none; } .hero-content h1 { font-size: 2rem; } }

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "477742b6374e454aae9218b38806e9bf",
+  "project": "apex-motors-dealership-769d52f1",
+  "created_at": "2026-12-21T15:20:42.605057+00:00",
+  "files_sha256": {
+    "index.html": "c5675a75d8f8641d9654d2139b46529fee8e83d22759d5090c9e78bafc3ce0ff",
+    "css/style.css": "39957c74bdabd0081c332f019525d026215c5993fb4689f3ebb5448e12c64676",
+    "js/app.js": "c9ce7622c0a115a4e25140b9f9b166aa515c9a944ddbc2f8b1d69a096007faf5",
+    "README.md": "230dca550b561252df13d57a86d922e8bb81246125ae42c790254b50c0f778ad"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
