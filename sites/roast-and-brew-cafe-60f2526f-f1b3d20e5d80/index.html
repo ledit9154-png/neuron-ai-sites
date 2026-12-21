@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <meta name="neuron-build-id" content="b26ad64fb63b4dd4b63397dfe4cc331e">
 
 <style id="neuron-motion-baseline">
 
@@ -210,20 +211,19 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
 }
 
 </style>
-<meta name="neuron-build-id" content="47c0ebb4d79c4ec8a7c4edfdab65e904">
 </head>
 <body>
     <!-- Верхняя панель уведомлений / тост -->
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
     <!-- Навигация -->
-    <header class="header" id="header" data-neuron-parallax="">
+    <header class="header" id="header">
         <div class="container header-container">
             <a href="#hero" class="logo">
-                <span class="logo-icon">☕</span>
+                <span class="logo-icon" aria-hidden="true">☕</span>
                 <span class="logo-text">Symphony</span>
             </a>
-            <nav class="nav" id="nav">
+            <nav class="nav" id="nav" aria-label="Основная навигация" data-neuron-menu="">
                 <a href="#hero" class="nav-link active">Главная</a>
                 <a href="#menu" class="nav-link">Меню кофейни</a>
                 <a href="#store" class="nav-link">Зерна и помол</a>
@@ -233,16 +233,16 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                 <a href="#contacts" class="nav-link">Контакты</a>
             </nav>
             <div class="header-actions">
-                <button class="wishlist-btn" id="wishlist-btn" aria-label="Открыть избранное">
+                <button class="wishlist-btn" id="wishlist-btn" aria-label="Открыть избранное" data-neuron-ripple="" data-neuron-tabs="">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
                     <span class="wishlist-badge" id="wishlist-badge">0</span>
                 </button>
-                <button class="cart-btn" id="cart-btn" aria-label="Открыть корзину">
+                <button class="cart-btn" id="cart-btn" aria-label="Открыть корзину" data-neuron-ripple="" data-neuron-tabs="">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                     <span class="cart-badge" id="cart-badge">0</span>
                 </button>
-                <a href="#reservation" class="btn btn-primary header-reserve-btn">Забронировать</a>
-                <button class="burger-btn" id="burger-btn" aria-label="Мобильное меню">
+                <a href="#reservation" class="btn btn-primary header-reserve-btn" data-neuron-ripple="">Забронировать</a>
+                <button class="burger-btn" id="burger-btn" aria-label="Мобильное меню" aria-expanded="false" data-neuron-ripple="" data-neuron-tabs="">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -253,30 +253,30 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
 
     <main>
         <!-- Hero Секция -->
-        <section class="hero" id="hero" data-neuron-parallax="" data-neuron-story="" data-neuron-spotlight="">
-            <div class="hero-bg-overlay" data-neuron-parallax="" data-neuron-story=""></div>
-            <div class="container hero-content" data-neuron-parallax="" data-neuron-story="">
-                <div class="hero-badge" data-neuron-parallax="" data-neuron-story="">Свежая обжарка каждую неделю</div>
+        <section class="hero" id="hero">
+            <div class="hero-bg-overlay" aria-hidden="true" data-neuron-image-reveal=""></div>
+            <div class="container hero-content" data-neuron-image-reveal="">
+                <div class="hero-badge" data-neuron-image-reveal="">Свежая обжарка каждую неделю</div>
                 <h1 class="hero-title">Искусство в каждой чашке</h1>
                 <p class="hero-description">
                     Зерна класса Specialty со всего мира, бережная фермерская обжарка на ростере Diedrich и безупречный эспрессо-бар в сердце города.
                 </p>
-                <div class="hero-buttons" data-neuron-parallax="" data-neuron-story="">
-                    <a href="#menu" class="btn btn-primary">Смотреть меню</a>
-                    <a href="#store" class="btn btn-outline">Выбрать зерно</a>
+                <div class="hero-buttons" data-neuron-image-reveal="">
+                    <a href="#menu" class="btn btn-primary" data-neuron-ripple="">Смотреть меню</a>
+                    <a href="#store" class="btn btn-outline" data-neuron-ripple="">Выбрать зерно</a>
                 </div>
-                <div class="hero-features" data-neuron-parallax="" data-neuron-story="" data-neuron-spotlight="">
-                    <div class="feature-item" data-neuron-story="" data-neuron-spotlight="">
+                <div class="hero-features" data-neuron-image-reveal="">
+                    <div class="feature-item">
                         <span class="feature-num">100%</span>
                         <span class="feature-label">Arabica Specialty</span>
                     </div>
-                    <div class="feature-divider" data-neuron-story="" data-neuron-spotlight=""></div>
-                    <div class="feature-item" data-neuron-spotlight="" data-neuron-story="">
+                    <div class="feature-divider" aria-hidden="true"></div>
+                    <div class="feature-item">
                         <span class="feature-num">24h</span>
                         <span class="feature-label">После обжарки до чашки</span>
                     </div>
-                    <div class="feature-divider" data-neuron-spotlight="" data-neuron-story=""></div>
-                    <div class="feature-item" data-neuron-spotlight="" data-neuron-story="">
+                    <div class="feature-divider" aria-hidden="true"></div>
+                    <div class="feature-item">
                         <span class="feature-num">4.9★</span>
                         <span class="feature-label">Рейтинг гостей</span>
                     </div>
@@ -285,9 +285,9 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         </section>
 
         <!-- Интерактивное меню напитков -->
-        <section class="menu-section" id="menu" data-neuron-parallax="" data-neuron-story="" data-neuron-spotlight="">
+        <section class="menu-section" id="menu">
             <div class="container">
-                <div class="section-header" data-neuron-story="">
+                <div class="section-header">
                     <span class="section-subtitle">Авторская рецептура</span>
                     <h2 class="section-title">Интерактивное меню</h2>
                     <p class="section-desc">Выберите любимый напиток или десерт. Мы используем альтернативное молоко и свежайшие ингредиенты.</p>
@@ -296,32 +296,32 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                 <!-- Поиск по каталогу -->
                 <div class="search-filter-wrapper">
                     <div class="search-box">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                         <input type="text" id="global-search" placeholder="Начните ввод для поиска по меню и каталогу зерен..." aria-label="Поиск по меню и каталогу">
-                        <button class="search-clear-btn" id="search-clear" title="Сбросить поиск">&times;</button>
+                        <button class="search-clear-btn" id="search-clear" title="Сбросить поиск" aria-label="Сбросить поиск" data-neuron-ripple="" data-neuron-tabs="">&times;</button>
                     </div>
                 </div>
 
                 <!-- Табы категорий меню -->
-                <div class="menu-tabs" role="tablist">
-                    <button class="tab-btn active" data-category="all" role="tab">Все позиции</button>
-                    <button class="tab-btn" data-category="espresso" role="tab">Эспрессо-бар</button>
-                    <button class="tab-btn" data-category="filter" role="tab">Фильтр и воронка</button>
-                    <button class="tab-btn" data-category="tea" role="tab">Авторские чаи</button>
-                    <button class="tab-btn" data-category="bakery" role="tab">Выпечка и десерты</button>
+                <div class="menu-tabs" role="tablist" aria-label="Категории меню" data-neuron-menu="" data-neuron-tabs="">
+                    <button class="tab-btn active" data-category="all" role="tab" aria-selected="true" data-neuron-ripple="" data-neuron-tabs="">Все позиции</button>
+                    <button class="tab-btn" data-category="espresso" role="tab" aria-selected="false" data-neuron-tabs="" data-neuron-ripple="">Эспрессо-бар</button>
+                    <button class="tab-btn" data-category="filter" role="tab" aria-selected="false" data-neuron-tabs="" data-neuron-ripple="">Фильтр и воронка</button>
+                    <button class="tab-btn" data-category="tea" role="tab" aria-selected="false" data-neuron-tabs="" data-neuron-ripple="">Авторские чаи</button>
+                    <button class="tab-btn" data-category="bakery" role="tab" aria-selected="false" data-neuron-tabs="" data-neuron-ripple="">Выпечка и десерты</button>
                 </div>
 
                 <!-- Сетка меню -->
-                <div class="menu-grid" id="menu-grid">
+                <div class="menu-grid" id="menu-grid" data-neuron-menu="">
                     <!-- Динамически заполняется через JS -->
                 </div>
             </div>
         </section>
 
         <!-- Магазин свежей обжарки зерен -->
-        <section class="store-section" id="store" data-neuron-parallax="" data-neuron-story="" data-neuron-spotlight="">
+        <section class="store-section" id="store">
             <div class="container">
-                <div class="section-header" data-neuron-story="">
+                <div class="section-header">
                     <span class="section-subtitle">Магазин свежей обжарки</span>
                     <h2 class="section-title">Зерна для вашей кофеварки</h2>
                     <p class="section-desc">Выберите страну происхождения, степень обжарки и помол. Мы упакуем зерно в пачку с клапаном дегазации.</p>
@@ -347,11 +347,11 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                         </select>
                     </div>
                     <div class="filter-group">
-                        <button class="btn btn-secondary" id="reset-filters-btn">Сбросить фильтры</button>
+                        <button class="btn btn-secondary" id="reset-filters-btn" type="button" data-neuron-ripple="" data-neuron-tabs="">Сбросить фильтры</button>
                     </div>
                 </div>
 
-                <!-- Сетка товаров магазина (минимум 4 карточки) -->
+                <!-- Сетка товаров магазина -->
                 <div class="store-grid" id="store-grid">
                     <!-- Динамически заполняется через JS -->
                 </div>
@@ -359,7 +359,7 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         </section>
 
         <!-- Философия бренда -->
-        <section class="philosophy-section" id="roast" data-neuron-parallax="" data-neuron-story="" data-neuron-spotlight="">
+        <section class="philosophy-section" id="roast">
             <div class="container philosophy-grid">
                 <div class="philosophy-content">
                     <span class="section-subtitle">Философия качества</span>
@@ -369,20 +369,20 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                     </p>
                     <ul class="philosophy-list">
                         <li>
-                            <span class="check-icon">✓</span> Зерна категории Specialty (от 84 баллов по SCA)
+                            <span class="check-icon" aria-hidden="true">✓</span> Зерна категории Specialty (от 84 баллов по SCA)
                         </li>
                         <li>
-                            <span class="check-icon">✓</span> Экологичная упаковка с зип-локом и дегазационным клапаном
+                            <span class="check-icon" aria-hidden="true">✓</span> Экологичная упаковка с зип-локом и дегазационным клапаном
                         </li>
                         <li>
-                            <span class="check-icon">✓</span> Бесплатный помол под любой метод заваривания при заказе
+                            <span class="check-icon" aria-hidden="true">✓</span> Бесплатный помол под любой метод заваривания при заказе
                         </li>
                     </ul>
-                    <a href="#store" class="btn btn-primary">Перейти к каталогу зерен</a>
+                    <a href="#store" class="btn btn-primary" data-neuron-ripple="">Перейти к каталогу зерен</a>
                 </div>
-                <div class="philosophy-image-wrapper" data-neuron-parallax="">
-                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1000&auto=format&fit=crop" alt="Обжарка зерен кофе" class="philosophy-img" loading="lazy">
-                    <div class="philosophy-badge-float">
+                <div class="philosophy-image-wrapper" data-neuron-image-reveal="">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1000&auto=format&fit=crop" alt="Обжарка зерен кофе в ростере" class="philosophy-img" loading="lazy" data-neuron-image-reveal="">
+                    <div class="philosophy-badge-float" aria-hidden="true">
                         <span class="float-num">7 лет</span>
                         <span class="float-text">Мастерства и отбора зерен</span>
                     </div>
@@ -391,24 +391,24 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         </section>
 
         <!-- Атмосфера -->
-        <section class="atmosphere-section" id="atmosphere" data-neuron-parallax="" data-neuron-story="" data-neuron-spotlight="">
+        <section class="atmosphere-section" id="atmosphere">
             <div class="container">
-                <div class="section-header" data-neuron-story="">
+                <div class="section-header">
                     <span class="section-subtitle">#symphonycoffee</span>
                     <h2 class="section-title">Атмосфера в Symphony</h2>
                     <p class="section-desc">Уютное пространство для работы, встреч и неспешного наслаждения кофе.</p>
                 </div>
                 <div class="atmosphere-grid">
-                    <div class="atmosphere-card" data-neuron-spotlight="">
-                        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=800&auto=format&fit=crop" alt="Уютные уголки кофейни" loading="lazy">
+                    <div class="atmosphere-card">
+                        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=800&auto=format&fit=crop" alt="Уютный интерьер кофейни с мягким освещением" loading="lazy" data-neuron-image-reveal="">
                         <div class="atmosphere-caption">Уютные уголки</div>
                     </div>
-                    <div class="atmosphere-card" data-neuron-spotlight="">
-                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop" alt="Свежая выпечка" loading="lazy">
+                    <div class="atmosphere-card">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop" alt="Витрина со свежей выпечкой" loading="lazy" data-neuron-image-reveal="">
                         <div class="atmosphere-caption">Свежая выпечка</div>
                     </div>
-                    <div class="atmosphere-card" data-neuron-spotlight="">
-                        <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=800&auto=format&fit=crop" alt="Латте-арт" loading="lazy">
+                    <div class="atmosphere-card">
+                        <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=800&auto=format&fit=crop" alt="Процесс создания латте-арт" loading="lazy" data-neuron-image-reveal="">
                         <div class="atmosphere-caption">Латте-арт</div>
                     </div>
                 </div>
@@ -416,7 +416,7 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         </section>
 
         <!-- Бронирование столика -->
-        <section class="reservation-section" id="reservation" data-neuron-parallax="" data-neuron-story="" data-neuron-spotlight="">
+        <section class="reservation-section" id="reservation">
             <div class="container reservation-container">
                 <div class="reservation-info">
                     <span class="section-subtitle">Ждем вас в гости</span>
@@ -426,14 +426,14 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                     </p>
                     <div class="reservation-perks">
                         <div class="perk">
-                            <span class="perk-icon">⚡</span>
+                            <span class="perk-icon" aria-hidden="true">⚡</span>
                             <div>
                                 <h4>Быстро</h4>
                                 <p>Подтверждение за 2 минуты</p>
                             </div>
                         </div>
                         <div class="perk">
-                            <span class="perk-icon">☕</span>
+                            <span class="perk-icon" aria-hidden="true">☕</span>
                             <div>
                                 <h4>Комплимент</h4>
                                 <p>Чашка фильтра при брони</p>
@@ -443,16 +443,16 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                 </div>
 
                 <div class="reservation-form-wrapper">
-                    <form id="reservation-form" class="reservation-form">
+                    <form id="reservation-form" class="reservation-form" novalidate>
                         <div class="form-group">
                             <label for="res-name">Ваше имя *</label>
-                            <input type="text" id="res-name" required placeholder="Александр">
-                            <span class="error-msg" id="err-res-name"></span>
+                            <input type="text" id="res-name" required placeholder="Александр" autocomplete="name">
+                            <span class="error-msg" id="err-res-name" aria-live="polite"></span>
                         </div>
                         <div class="form-group">
                             <label for="res-phone">Телефон *</label>
-                            <input type="tel" id="res-phone" required placeholder="+7 (999) 000-00-00">
-                            <span class="error-msg" id="err-res-phone"></span>
+                            <input type="tel" id="res-phone" required placeholder="+7 (999) 000-00-00" autocomplete="tel">
+                            <span class="error-msg" id="err-res-phone" aria-live="polite"></span>
                         </div>
                         <div class="form-row">
                             <div class="form-group">
@@ -483,7 +483,7 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                                 <option value="5+">Компания (от 5 человек)</option>
                             </select>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-block">Забронировать столик</button>
+                        <button type="submit" class="btn btn-primary btn-block" data-neuron-ripple="" data-neuron-tabs="">Забронировать столик</button>
                         <div id="reservation-status" class="form-status" aria-live="polite"></div>
                     </form>
                 </div>
@@ -491,30 +491,30 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         </section>
 
         <!-- Контакты и карта -->
-        <section class="contacts-section" id="contacts" data-neuron-parallax="" data-neuron-story="" data-neuron-spotlight="">
+        <section class="contacts-section" id="contacts">
             <div class="container contacts-grid">
                 <div class="contacts-info">
                     <span class="section-subtitle">Как нас найти</span>
                     <h2 class="section-title">Контакты и режим работы</h2>
                     
-                    <div class="contact-card-item" data-neuron-spotlight="">
-                        <div class="contact-icon">📍</div>
+                    <div class="contact-card-item">
+                        <div class="contact-icon" aria-hidden="true">📍</div>
                         <div>
                             <h4>Адрес кофейни</h4>
                             <p>ул. Кофейная, д. 12, Москва (м. Чистые Пруды)</p>
                         </div>
                     </div>
 
-                    <div class="contact-card-item" data-neuron-spotlight="">
-                        <div class="contact-icon">🕒</div>
+                    <div class="contact-card-item">
+                        <div class="contact-icon" aria-hidden="true">🕒</div>
                         <div>
                             <h4>Время работы</h4>
                             <p>Пн–Пт: 08:00 – 22:00<br>Сб–Вс: 09:00 – 23:00</p>
                         </div>
                     </div>
 
-                    <div class="contact-card-item" data-neuron-spotlight="">
-                        <div class="contact-icon">📞</div>
+                    <div class="contact-card-item">
+                        <div class="contact-icon" aria-hidden="true">📞</div>
                         <div>
                             <h4>Телефон для связи</h4>
                             <p><a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
@@ -525,10 +525,10 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                 <div class="map-container">
                     <div class="map-placeholder">
                         <div class="map-content">
-                            <span class="map-pin">☕</span>
+                            <span class="map-pin" aria-hidden="true">☕</span>
                             <h3>Symphony Coffee</h3>
                             <p>Интерактивная карта Москвы (ул. Кофейная, 12)</p>
-                            <a href="https://yandex.ru/maps" target="_blank" rel="noopener" class="btn btn-outline">Открыть на карте</a>
+                            <a href="https://yandex.ru/maps" target="_blank" rel="noopener" class="btn btn-outline" data-neuron-ripple="">Открыть на карте</a>
                         </div>
                     </div>
                 </div>
@@ -541,7 +541,7 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         <div class="container footer-content">
             <div class="footer-col">
                 <a href="#hero" class="logo footer-logo">
-                    <span class="logo-icon">☕</span>
+                    <span class="logo-icon" aria-hidden="true">☕</span>
                     <span class="logo-text">Symphony</span>
                 </a>
                 <p class="footer-desc">Специалитет кофе и собственная обжарка для тех, кто ценит чистоту вкуса и атмосферу.</p>
@@ -558,10 +558,10 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
             <div class="footer-col">
                 <h4>Категории зерен</h4>
                 <ul>
-                    <li><a href="#store" onclick="window.filterByOrigin('Эфиопия')">Эфиопия Иргачефф</a></li>
-                    <li><a href="#store" onclick="window.filterByOrigin('Колумбия')">Колумбия Супремо</a></li>
-                    <li><a href="#store" onclick="window.filterByOrigin('Кения')">Кения АА</a></li>
-                    <li><a href="#store" onclick="window.filterByOrigin('Бразилия')">Бразилия Серрадо</a></li>
+                    <li><a href="#store" data-origin="Эфиопия">Эфиопия Иргачефф</a></li>
+                    <li><a href="#store" data-origin="Колумбия">Колумбия Супремо</a></li>
+                    <li><a href="#store" data-origin="Кения">Кения АА</a></li>
+                    <li><a href="#store" data-origin="Бразилия">Бразилия Серрадо</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -579,11 +579,11 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
     </footer>
 
     <!-- Модальное окно корзины и оформления заказа -->
-    <div class="modal-backdrop" id="cart-modal" aria-hidden="true">
-        <div class="modal-dialog" role="dialog" aria-labelledby="cart-title">
+    <div class="modal-backdrop" id="cart-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="modal-dialog">
             <div class="modal-header">
                 <h3 id="cart-title">Ваш заказ</h3>
-                <button class="modal-close" id="cart-close" aria-label="Закрыть корзину">&times;</button>
+                <button class="modal-close" id="cart-close" aria-label="Закрыть корзину" data-neuron-tabs="">&times;</button>
             </div>
             <div class="modal-body">
                 <div id="cart-items-container" class="cart-items-list">
@@ -599,21 +599,21 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                 <!-- Форма оформления демонстрационного заказа -->
                 <div class="checkout-form-wrapper" id="checkout-form-wrapper">
                     <h4>Оформление заказа</h4>
-                    <form id="checkout-form">
+                    <form id="checkout-form" novalidate>
                         <div class="form-group">
                             <label for="chk-name">Имя *</label>
-                            <input type="text" id="chk-name" required placeholder="Ваше имя">
+                            <input type="text" id="chk-name" required placeholder="Ваше имя" autocomplete="name">
                         </div>
                         <div class="form-group">
                             <label for="chk-phone">Телефон *</label>
-                            <input type="tel" id="chk-phone" required placeholder="+7 (999) 000-00-00">
+                            <input type="tel" id="chk-phone" required placeholder="+7 (999) 000-00-00" autocomplete="tel">
                         </div>
                         <div class="form-group">
                             <label for="chk-address">Адрес доставки или самовывоз *</label>
                             <input type="text" id="chk-address" required placeholder="ул. Арбат, д. 1, кв. 10 / Самовывоз">
                         </div>
-                        <button type="submit" class="btn btn-primary btn-block">Оформить демонстрационный заказ</button>
-                        <p class="form-disclaimer">* Демонстрационный режим: реальная оплата и автоматическое списание не производятся.</p>
+                        <button type="submit" class="btn btn-primary btn-block" data-neuron-tabs="" data-neuron-ripple="">Оформить демонстрационный заказ</button>
+                        <p class="form-disclaimer">* Демонстрационный режим: реальная оплата и автоматическое списание не производятся. Заявка готовится к отправке на сервер.</p>
                         <div id="checkout-status" class="form-status" aria-live="polite"></div>
                     </form>
                 </div>
@@ -622,11 +622,11 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
     </div>
 
     <!-- Модальное окно избранного (Wishlist) -->
-    <div class="modal-backdrop" id="wishlist-modal" aria-hidden="true">
-        <div class="modal-dialog" role="dialog" aria-labelledby="wishlist-title">
+    <div class="modal-backdrop" id="wishlist-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wishlist-title">
+        <div class="modal-dialog">
             <div class="modal-header">
                 <h3 id="wishlist-title">Избранное</h3>
-                <button class="modal-close" id="wishlist-close" aria-label="Закрыть избранное">&times;</button>
+                <button class="modal-close" id="wishlist-close" aria-label="Закрыть избранное" data-neuron-tabs="">&times;</button>
             </div>
             <div class="modal-body">
                 <div id="wishlist-items-container" class="cart-items-list">
@@ -636,12 +636,12 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         </div>
     </div>
 
-    <!-- Модальное окно подробного просмотра товара -->
-    <div class="modal-backdrop" id="product-modal" aria-hidden="true">
-        <div class="modal-dialog product-modal-dialog" role="dialog" aria-labelledby="modal-prod-title">
-            <button class="modal-close" id="product-close" aria-label="Закрыть">&times;</button>
-            <div class="modal-product-content" id="modal-product-content">
-                <!-- Заполняется динамически -->
+    <!-- Модальное окно быстрого просмотра товара -->
+    <div class="modal-backdrop" id="product-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" data-neuron-product="">
+        <div class="modal-dialog product-modal-dialog" data-neuron-product="">
+            <button class="modal-close" id="product-close" aria-label="Закрыть просмотр" data-neuron-tabs="">&times;</button>
+            <div class="product-modal-content" id="product-modal-body" data-neuron-product="">
+                <!-- Динамически заполняется через JS -->
             </div>
         </div>
     </div>

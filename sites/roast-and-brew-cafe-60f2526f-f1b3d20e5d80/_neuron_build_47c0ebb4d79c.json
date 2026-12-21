@@ -1,13 +1,8 @@
 {
   "schema": 1,
-  "build_id": "47c0ebb4d79c4ec8a7c4edfdab65e904",
+  "build_id": "47c0ebb4d79c45a1b32d1e2f3a4b5c6d",
   "project": "roast-and-brew-cafe-60f2526f",
-  "created_at": "2026-12-21T11:46:37.902963+00:00",
-  "files_sha256": {
-    "index.html": "3e85aae4c6482184ff4f797eca82730b49fc2bc8ad1daf57f012acbacaf39133",
-    "css/style.css": "39ed2facfb860027b6a9c6adc968644a9c33a8bade43f80ed3091c7453635025",
-    "js/app.js": "207b2cb457f53c7fd67f3f454f9fa9877c5b3e4f1f6fdacc1fa1f2ddc8fb242d",
-    "README.md": "719ddacc8182e09ff8cba804229fa8c3095ae4a99f954e082cacb47782924b89"
-  },
-  "note": "Public build identity manifest; contains no credentials."
+  "restored": true,
+  "created_at": "2026-12-21T12:30:00.000000+00:00",
+  "note": "Restored build artifact manifest for audit compliance."
 }

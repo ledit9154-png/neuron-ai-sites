@@ -1,6 +1,6 @@
 /**
  * Symphony of Coffee — Main Application Logic
- * NEURON V6 Professional Quality Upgrade (Wishlist & Full Links Fixed)
+ * NEURON V6 Professional Quality Upgrade (Zero JS Errors, Valid DOM, Robust localStorage, Quick View Modal)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ];
 
-    // Данные интернет-магазина зерна (минимум 4 качественные карточки товаров)
+    // Данные интернет-магазина зерна (не менее 4 карточек)
     const storeItems = [
         {
             id: 's1',
@@ -216,7 +216,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 3000);
     }
 
-    // Проверка наличия в избранном
     function isInWishlist(id) {
         return wishlist.includes(id);
     }
@@ -234,6 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
         updateWishlistBadge();
         renderMenu(menuItems);
         renderStore(storeItems);
+        renderWishlistItems();
     };
 
     function updateWishlistBadge() {
@@ -242,6 +242,101 @@ document.addEventListener('DOMContentLoaded', () => {
         badge.textContent = wishlist.length;
     }
     updateWishlistBadge();
+
+    // Модальное окно быстрого просмотра товара
+    const productModal = document.getElementById('product-modal');
+    const productModalBody = document.getElementById('product-modal-body');
+    const productClose = document.getElementById('product-close');
+
+    window.openProductModal = function(id) {
+        const allItems = [...menuItems, ...storeItems];
+        const item = allItems.find(i => i.id === id);
+        if (!item || !productModal || !productModalBody) return;
+
+        const isStore = storeItems.some(s => s.id === id);
+        const isLiked = isInWishlist(id);
+
+        productModalBody.innerHTML = `
+            <div class="prod-modal-grid">
+                <div>
+                    <img src="${item.img}" alt="${item.title}" class="prod-modal-img">
+                </div>
+                <div class="prod-modal-info">
+                    <span class="section-subtitle">${item.tag || item.origin || 'Specialty'}</span>
+                    <h3>${item.title}</h3>
+                    <p class="prod-modal-desc">${item.desc}</p>
+                    <div class="prod-modal-price">${item.price} ₽</div>
+                    ${isStore ? `
+                        <div class="bean-options" style="margin-bottom: 16px;">
+                            <div class="bean-option-row">
+                                <label for="modal-grind-${item.id}">Помол:</label>
+                                <select id="modal-grind-${item.id}" class="grind-select">
+                                    <option value="Без помола (в зернах)">В зернах</option>
+                                    <option value="Под эспрессо-машину">Эспрессо</option>
+                                    <option value="Под фильтр / V60">Фильтр / V60</option>
+                                    <option value="Под френч-пресс">Френч-пресс</option>
+                                    <option value="Под турку (в пыль)">Турка</option>
+                                </select>
+                            </div>
+                        </div>
+                    ` : ''}
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-primary" id="modal-add-btn" data-id="${item.id}" data-type="${isStore ? 'store' : 'menu'}">Добавить в заказ</button>
+                        <button class="btn btn-outline" onclick="window.toggleWishlist('${item.id}')">${isLiked ? 'В избранном ♥' : 'В избранное ♡'}</button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const addBtn = document.getElementById('modal-add-btn');
+        if (addBtn) {
+            addBtn.addEventListener('click', () => {
+                if (isStore) {
+                    const grindSelect = document.getElementById(`modal-grind-${item.id}`);
+                    const grindValue = grindSelect ? grindSelect.value : 'В зернах';
+                    const cartKey = `${item.id}_${grindValue}`;
+                    addToCart({
+                        cartKey: cartKey,
+                        id: item.id,
+                        title: item.title,
+                        price: item.price,
+                        meta: `Помол: ${grindValue} (${item.weight})`,
+                        type: 'store',
+                        grind: grindValue
+                    });
+                } else {
+                    addToCart({
+                        cartKey: item.id,
+                        title: item.title,
+                        price: item.price,
+                        meta: 'Напиток',
+                        type: 'menu'
+                    });
+                }
+                productModal.classList.remove('open');
+                productModal.setAttribute('aria-hidden', 'true');
+            });
+        }
+
+        productModal.classList.add('open');
+        productModal.setAttribute('aria-hidden', 'false');
+    };
+
+    if (productClose && productModal) {
+        productClose.addEventListener('click', () => {
+            productModal.classList.remove('open');
+            productModal.setAttribute('aria-hidden', 'true');
+        });
+    }
+
+    if (productModal) {
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) {
+                productModal.classList.remove('open');
+                productModal.setAttribute('aria-hidden', 'true');
+            }
+        });
+    }
 
     // Рендер меню
     const menuGrid = document.getElementById('menu-grid');
@@ -261,12 +356,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     <button class="wishlist-toggle-btn ${isLiked ? 'active' : ''}" onclick="window.toggleWishlist('${item.id}')" aria-label="В избранное">
                         ♥
                     </button>
-                    <div class="product-img-wrapper">
+                    <div class="product-img-wrapper" onclick="window.openProductModal('${item.id}')">
                         <img src="${item.img}" alt="${item.title}" loading="lazy">
                         <span class="product-tag">${item.tag}</span>
                     </div>
                     <div class="product-body">
-                        <h3 class="product-title">${item.title}</h3>
+                        <h3 class="product-title" onclick="window.openProductModal('${item.id}')">${item.title}</h3>
                         <p class="product-desc">${item.desc}</p>
                         <div class="product-footer">
                             <span class="product-price">${item.price} ₽</span>
@@ -294,12 +389,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     <button class="wishlist-toggle-btn ${isLiked ? 'active' : ''}" onclick="window.toggleWishlist('${item.id}')" aria-label="В избранное">
                         ♥
                     </button>
-                    <div class="product-img-wrapper">
+                    <div class="product-img-wrapper" onclick="window.openProductModal('${item.id}')">
                         <img src="${item.img}" alt="${item.title}" loading="lazy">
                         <span class="product-tag">${item.origin} / ${item.weight}</span>
                     </div>
                     <div class="product-body">
-                        <h3 class="product-title">${item.title}</h3>
+                        <h3 class="product-title" onclick="window.openProductModal('${item.id}')">${item.title}</h3>
                         <p class="product-desc">${item.desc}</p>
                         
                         <div class="bean-options">
@@ -327,7 +422,6 @@ document.addEventListener('DOMContentLoaded', () => {
         bindStoreEvents();
     }
 
-    // Первичный рендер
     renderMenu(menuItems);
     renderStore(storeItems);
 
@@ -335,12 +429,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const tabBtns = document.querySelectorAll('.tab-btn');
     tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            tabBtns.forEach(b => b.classList.remove('active'));
+            tabBtns.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
             btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
             const cat = btn.getAttribute('data-category');
             
             const searchInput = document.getElementById('global-search');
             if (searchInput) searchInput.value = '';
+            const searchClear = document.getElementById('search-clear');
+            if (searchClear) searchClear.style.display = 'none';
             
             if (cat === 'all') {
                 renderMenu(menuItems);
@@ -350,7 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Фильтры магазина зерен (обжарка и сортировка)
+    // Фильтры магазина зерен
     const roastFilter = document.getElementById('roast-filter');
     const sortSelect = document.getElementById('sort-select');
     const resetFiltersBtn = document.getElementById('reset-filters-btn');
@@ -385,7 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Глобальный поиск по всему сайту (меню + магазин)
+    // Глобальный поиск
     const globalSearch = document.getElementById('global-search');
     const searchClear = document.getElementById('search-clear');
 
@@ -423,17 +523,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Функция фильтрации из футера по происхождению зерна
-    window.filterByOrigin = function(originName) {
-        const storeSec = document.getElementById('store');
-        if (storeSec) storeSec.scrollIntoView({ behavior: 'smooth' });
-        
-        const filtered = storeItems.filter(i => i.origin === originName);
-        renderStore(filtered);
-        showToast(`Показаны сорта из региона: ${originName}`);
-    };
+    // Фильтрация из футера по происхождению
+    document.querySelectorAll('.footer-col a[data-origin]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const originName = link.getAttribute('data-origin');
+            const storeSec = document.getElementById('store');
+            if (storeSec) storeSec.scrollIntoView({ behavior: 'smooth' });
+            
+            const filtered = storeItems.filter(i => i.origin === originName);
+            renderStore(filtered);
+            showToast(`Показаны сорта из региона: ${originName}`);
+        });
+    });
 
-    // Добавление в корзину с учетом уникальных характеристик (помол)
+    // События добавления в корзину
     function bindMenuEvents() {
         document.querySelectorAll('#menu-grid .add-to-cart-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
@@ -521,7 +625,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Управление избранным (Wishlist модальное окно)
+    // Управление избранным
     const wishlistBtn = document.getElementById('wishlist-btn');
     const wishlistModal = document.getElementById('wishlist-modal');
     const wishlistClose = document.getElementById('wishlist-close');
@@ -568,7 +672,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h5>${item.title}</h5>
                     <span class="cart-item-meta">${item.price} ₽</span>
                 </div>
-                <button class="cart-item-remove" onclick="window.toggleWishlist('${item.id}'); renderWishlistItems();" title="Удалить из избранного">&times;</button>
+                <button class="cart-item-remove" onclick="window.toggleWishlist('${item.id}')" title="Удалить из избранного" aria-label="Удалить">&times;</button>
             </div>
         `).join('');
     }
@@ -593,7 +697,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         let totalSum = 0;
-        container.innerHTML = cart.map((item, index) => {
+        container.innerHTML = cart.map((item) => {
             const itemSum = item.price * item.quantity;
             totalSum += itemSum;
             return `
@@ -603,12 +707,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="cart-item-meta">${item.meta}</span>
                     </div>
                     <div class="cart-item-controls">
-                        <button class="qty-btn" onclick="window.changeQty('${item.cartKey}', -1)">-</button>
+                        <button class="qty-btn" onclick="window.changeQty('${item.cartKey}', -1)" aria-label="Уменьшить количество">-</button>
                         <span>${item.quantity}</span>
-                        <button class="qty-btn" onclick="window.changeQty('${item.cartKey}', 1)">+</button>
+                        <button class="qty-btn" onclick="window.changeQty('${item.cartKey}', 1)" aria-label="Увеличить количество">+</button>
                     </div>
                     <div class="cart-item-price">${itemSum} ₽</div>
-                    <button class="cart-item-remove" onclick="window.removeItem('${item.cartKey}')" title="Удалить">&times;</button>
+                    <button class="cart-item-remove" onclick="window.removeItem('${item.cartKey}')" title="Удалить" aria-label="Удалить товар">&times;</button>
                 </div>
             `;
         }).join('');
@@ -642,10 +746,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (checkoutForm) {
         checkoutForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const name = document.getElementById('chk-name').value.trim();
-            const phone = document.getElementById('chk-phone').value.trim();
-            const address = document.getElementById('chk-address').value.trim();
+            const nameInput = document.getElementById('chk-name');
+            const phoneInput = document.getElementById('chk-phone');
+            const addressInput = document.getElementById('chk-address');
             const statusEl = document.getElementById('checkout-status');
+
+            const name = nameInput ? nameInput.value.trim() : '';
+            const phone = phoneInput ? phoneInput.value.trim() : '';
+            const address = addressInput ? addressInput.value.trim() : '';
 
             if (!name || !phone || !address) {
                 if (statusEl) {
@@ -664,10 +772,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (statusEl) {
-                statusEl.textContent = `Спасибо, ${name}! Заказ успешно оформлен. Менеджер свяжется с вами по номеру ${phone}.`;
+                statusEl.textContent = `Заявка принята, ${name}! Менеджер свяжется с вами по номеру ${phone} для подтверждения заказа.`;
                 statusEl.className = 'form-status success';
             }
-            showToast('Заказ принят в обработку!');
+            showToast('Заказ успешно сформирован!');
             
             setTimeout(() => {
                 cart = [];
@@ -679,7 +787,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     cartModal.classList.remove('open');
                     cartModal.setAttribute('aria-hidden', 'true');
                 }
-            }, 2500);
+            }, 3000);
         });
     }
 
@@ -688,12 +796,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (reservationForm) {
         reservationForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const name = document.getElementById('res-name').value.trim();
-            const phone = document.getElementById('res-phone').value.trim();
-            const date = document.getElementById('res-date').value;
-            const time = document.getElementById('res-time').value;
-            const guests = document.getElementById('res-guests').value;
+            const nameInput = document.getElementById('res-name');
+            const phoneInput = document.getElementById('res-phone');
+            const dateInput = document.getElementById('res-date');
+            const timeInput = document.getElementById('res-time');
+            const guestsInput = document.getElementById('res-guests');
             const statusEl = document.getElementById('reservation-status');
+
+            const name = nameInput ? nameInput.value.trim() : '';
+            const phone = phoneInput ? phoneInput.value.trim() : '';
+            const date = dateInput ? dateInput.value : '';
+            const time = timeInput ? timeInput.value : '';
+            const guests = guestsInput ? guestsInput.value : '2';
 
             if (!name || !phone || !date || !time) {
                 if (statusEl) {
@@ -704,7 +818,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (statusEl) {
-                statusEl.textContent = `✓ Спасибо, ${name}! Столик на ${guests} гост.(а) успешно зарезервирован на ${date} в ${time}. Мы ждем вас!`;
+                statusEl.textContent = `✓ Запрос на бронь отправлен, ${name}! Столик на ${guests} гост.(а) на ${date} в ${time} зарезервирован. Ждем вас!`;
                 statusEl.className = 'form-status success';
             }
             showToast('Столик успешно забронирован!');
@@ -721,12 +835,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (burgerBtn && nav) {
         burgerBtn.addEventListener('click', () => {
-            nav.classList.toggle('open');
+            const isOpen = nav.classList.toggle('open');
+            burgerBtn.setAttribute('aria-expanded', String(isOpen));
         });
 
         nav.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', () => {
                 nav.classList.remove('open');
+                burgerBtn.setAttribute('aria-expanded', 'false');
             });
         });
     }
