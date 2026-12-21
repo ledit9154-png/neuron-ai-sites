@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "992a866b2e9e4f57aa0173055aa72e07",
+  "project": "coffee-roastery-site",
+  "created_at": "2026-12-21T15:32:52.734818+00:00",
+  "files_sha256": {
+    "index.html": "932aac35ee0eb1cd6dd72ee3d47c0936b57d3afcddeb19e0d0a3b373246ec583",
+    "css/style.css": "fabe5c7e4b257cdd7d309668da947b402b797cb6677704cf1fc2d85753a29892",
+    "js/app.js": "901868d8abdd5e21358e470408aed0f784382276415de3515dc75243274e4f9c",
+    "README.md": "2a62cc01d6a8c07f476af258214b671e8bf3cedde0991b14cb089855f815480b"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
