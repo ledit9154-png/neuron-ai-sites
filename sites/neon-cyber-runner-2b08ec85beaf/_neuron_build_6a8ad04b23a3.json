@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "6a8ad04b23a34f4f8ac571c2e2277701",
+  "project": "neon-cyber-runner",
+  "created_at": "2026-12-21T21:33:00.112143+00:00",
+  "files_sha256": {
+    "index.html": "cb09afe8499e17c9cf140663f5aa4c1443005d1f85737b76f04d1dac7e691747",
+    "css/style.css": "5c24f32eaada3c31f19258980ed39286277f47020ea94679838d5e22f8c400cb",
+    "js/game.js": "2dc228a87b16c4be5afc8ba6329049d5c31eeb9785609baba147cdc6063710fb",
+    "README.md": "fe76a87d1644660fe981c3d88a301384d46536cbd1c3f7311aae7579799ea74d"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
