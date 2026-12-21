@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "f7ef08194a8d43f0842a5da41a8e3a8f",
+  "project": "nexus-crypto-exchange-c4071350",
+  "created_at": "2026-12-21T12:52:07.555754+00:00",
+  "files_sha256": {
+    "index.html": "0cf96e72ba695efaaf54c2a4faeff37538deb8085d4fe036dfd2767addd22920",
+    "css/style.css": "55c64feca80455190db5a50ed9e1ddbb90e2a000a1547f91409a94ad2a517382",
+    "js/app.js": "07e63114cdf58303ff9d00f685e75e9ac441ff690025ac6e12c2f5dc9ec8ab16",
+    "README.md": "7d1c656f7c22a7454e8d2b62ba9c8189721ddc3dfb858f5ed77962757579c701",
+    "ASSET_CREDITS.md": "0bdb4c3ea0fb001df91d0ee5abef47d0bf247d8aac46546f9beef5066d40f34d"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
