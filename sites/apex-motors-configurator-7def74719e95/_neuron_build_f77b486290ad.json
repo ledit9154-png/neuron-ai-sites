@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "f77b486290ad4718869d77c7d8e0c010",
+  "project": "apex-motors-configurator",
+  "created_at": "2026-12-21T17:13:05.327620+00:00",
+  "files_sha256": {
+    "index.html": "1a98574ac2aba10d537debe1a3bea680de3b8c8c0d44a8b2bd760a34b60f7bfb",
+    "css/style.css": "e24f4d8b03243448f82b98cbdb1504339b5aba602fa5a7d06744b0afa3c3774e",
+    "js/app.js": "3215b46e184303a447103891a4173c388d72fdba2faafba36d47dc224b003ef5",
+    "README.md": "18b6f758c45c9c7c5f4419a65b2dea0b233e80a96e73c3c84f8303b6c143cbe2",
+    "_neuron_build_e38a29b1f48f.json": "ffb2b581340bca0fae37b518df7bc55ad280a0d72f19b59f7fda087cf5f4f7da"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
