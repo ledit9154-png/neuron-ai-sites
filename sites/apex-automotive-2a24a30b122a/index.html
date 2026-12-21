@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX AUTOMOTIVE | Precision & Power</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+<style id="neuron-motion-library-css-v1">
+
+/* NEURON Motion Library V1 — original dependency-free effects */
+@keyframes neuron-motion-soft-in {
+  from { opacity: 0; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes neuron-motion-glow {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+html.neuron-motion-ready [data-neuron-reveal] {
+  animation: none !important; opacity: 0; transform: translate3d(0,22px,0);
+}
+html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible {
+  opacity: 1; transform: none;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1),
+              transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--neuron-motion-delay,0ms);
+}
+.feature-card,.product-card,.service-card,.project-card,
+.pricing-card,.testimonial-card,.stat-card,.neuron-motion-card {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1),
+              box-shadow .28s ease,border-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .feature-card:hover,.product-card:hover,.service-card:hover,
+  .project-card:hover,.pricing-card:hover,.testimonial-card:hover,
+  .neuron-motion-card:hover { transform: translate3d(0,-5px,0); }
+  .product-card img,.project-card img,.neuron-image-motion {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .product-card:hover img,.project-card:hover img,
+  .neuron-motion-card:hover .neuron-image-motion { transform: scale(1.045); }
+}
+a,button,input,select,textarea,[role="button"] {
+  transition: color .2s ease,background-color .2s ease,border-color .2s ease,
+              box-shadow .2s ease,transform .2s ease;
+}
+button:active,[role="button"]:active { transform: translateY(1px) scale(.985); }
+.neuron-motion-ambient {
+  background-size: 180% 180%;
+  animation: neuron-motion-glow 16s ease-in-out infinite;
+}
+@media(max-width:700px) {
+  html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible { transition-duration:.48s; }
+  .neuron-motion-ambient { animation-duration:24s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  html.neuron-motion-ready [data-neuron-reveal] {
+    opacity:1 !important; transform:none !important;
+    transition:none !important; animation:none !important;
+  }
+  .neuron-motion-ambient { animation:none !important; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+</style>
+
+<style id="neuron-animation-engine-5-1-css">
+
+/* NEURON AI Animation Engine 5.1 — visible, progressive and composable effects */
+html.neuron-animation-ready [data-neuron-reveal],
+html.neuron-animation-ready [data-neuron-hero],
+html.neuron-animation-ready [data-neuron-image-reveal],
+html.neuron-animation-ready [data-neuron-story],
+html.neuron-animation-ready [data-neuron-timeline],
+html.neuron-animation-ready [data-neuron-section-transition] {
+  opacity: 0; transform: translate3d(0, 26px, 0);
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1), transform .72s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+html.neuron-animation-ready .neuron-motion-visible { opacity: 1 !important; }
+html.neuron-animation-ready [data-neuron-reveal].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-hero].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-image-reveal].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-story].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-timeline].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visible { transform: none; }
+[data-neuron-tilt] { transform-style: preserve-3d; transition: transform .22s ease, box-shadow .22s ease; }
+[data-neuron-spotlight],[data-neuron-aurora],[data-neuron-beam],[data-neuron-shimmer],[data-neuron-cursor-glow],[data-neuron-particles] { position:relative; isolation:isolate; }
+.neuron51-effect-layer { position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none; overflow:hidden; }
+.neuron51-spotlight-layer { opacity:0; background:radial-gradient(360px circle at var(--neuron-x,50%) var(--neuron-y,50%),rgba(16,220,160,.24),transparent 68%); transition:opacity .24s ease; }
+[data-neuron-spotlight]:hover .neuron51-spotlight-layer { opacity:1; }
+[data-neuron-aurora] { overflow:hidden; }
+.neuron51-aurora-layer { inset:-25%; opacity:.85; background:radial-gradient(ellipse at 22% 30%,rgba(0,220,150,.22),transparent 42%),radial-gradient(ellipse at 78% 65%,rgba(202,166,80,.14),transparent 43%),radial-gradient(ellipse at 50% 5%,rgba(40,110,95,.18),transparent 48%); background-size:150% 150%; animation:neuron51-aurora 16s ease-in-out infinite alternate; }
+@keyframes neuron51-aurora { from{transform:translate3d(-2%,-1%,0) scale(1);filter:hue-rotate(0deg)} to{transform:translate3d(2%,2%,0) scale(1.08);filter:hue-rotate(18deg)} }
+.neuron51-beam-layer { inset:0; padding:1px; background:linear-gradient(115deg,transparent 12%,rgba(0,230,160,.9),rgba(221,183,95,.85),transparent 88%); background-size:240% 100%; animation:neuron51-beam 4.8s linear infinite; -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
+@keyframes neuron51-beam { to{background-position:240% 0} }
+.neuron51-shimmer-layer { inset:0; transform:translateX(-130%); background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%); animation:neuron51-shimmer 5s ease-in-out infinite; }
+@keyframes neuron51-shimmer { 0%,35%{transform:translateX(-130%)} 75%,100%{transform:translateX(130%)} }
+.neuron51-cursor-layer { opacity:0; background:radial-gradient(260px circle at var(--neuron-x,50%) var(--neuron-y,50%),rgba(0,220,155,.15),transparent 72%); transition:opacity .25s ease; }
+[data-neuron-cursor-glow]:hover .neuron51-cursor-layer { opacity:1; }
+.neuron51-meteor-layer::after { content:""; position:absolute; width:180px;height:1px;top:12%;left:-25%; background:linear-gradient(90deg,transparent,rgba(0,230,165,.85),transparent); transform:rotate(-28deg); animation:neuron51-meteor 8s ease-in-out infinite; }
+@keyframes neuron51-meteor { 0%,65%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)} 72%{opacity:1} 100%{opacity:0;transform:translate3d(150vw,65vh,0) rotate(-28deg)} }
+[data-neuron-marquee] { overflow:hidden; white-space:nowrap; }
+[data-neuron-marquee] > * { display:inline-flex; animation:neuron51-marquee 28s linear infinite; }
+@keyframes neuron51-marquee { to{transform:translateX(-35%)} }
+[data-neuron-text-reveal] { animation:neuron51-text .95s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes neuron51-text { from{opacity:0;filter:blur(13px);transform:translateY(17px)} to{opacity:1;filter:blur(0);transform:none} }
+[data-neuron-scramble] { animation:neuron51-scramble-in .65s steps(5,end) both; }
+@keyframes neuron51-scramble-in { from{opacity:.2;filter:blur(5px);letter-spacing:.12em} to{opacity:1;filter:none;letter-spacing:normal} }
+[data-neuron-glow-border] { position:relative; transition:box-shadow .3s ease, border-color .3s ease; }
+[data-neuron-glow-border]:hover { box-shadow:0 0 0 1px rgba(0,220,155,.65),0 12px 38px rgba(0,210,145,.15); }
+[data-neuron-magnetic] { transition:translate .18s ease-out; }
+[data-neuron-ripple] { position:relative; overflow:hidden; isolation:isolate; }
+[data-neuron-ripple] .neuron-ripple-wave { position:absolute; z-index:3; border-radius:50%; pointer-events:none; transform:scale(0); background:rgba(255,255,255,.34); animation:neuron51-ripple .62s ease-out forwards; }
+@keyframes neuron51-ripple { to{transform:scale(1);opacity:0} }
+[data-neuron-kenburns] { animation:neuron51-kenburns 18s ease-in-out infinite alternate; transform-origin:center; }
+@keyframes neuron51-kenburns { from{transform:scale(1)} to{transform:scale(1.085)} }
+[data-neuron-image-reveal] { clip-path:inset(0 0 0 0 round 10px); }
+[data-neuron-flip] { transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.7,.2,1); cursor:pointer; }
+[data-neuron-flip].is-flipped { transform:perspective(1000px) rotateY(180deg); }
+[data-neuron-flip] .flip-card-inner { transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.7,.2,1); }
+[data-neuron-flip].is-flipped .flip-card-inner { transform:rotateY(180deg); }
+[data-neuron-tabs] [aria-selected="true"], [data-neuron-tabs] .active { transition:background .25s ease,color .25s ease,box-shadow .25s ease; box-shadow:0 5px 20px rgba(0,210,150,.12); }
+[data-neuron-accordion] .faq-answer,[data-neuron-accordion] .faq-content { transition:opacity .28s ease,transform .28s ease; }
+[data-neuron-accordion].active .faq-answer,[data-neuron-accordion][aria-expanded="true"] .faq-answer { opacity:1; transform:translateY(0); }
+[data-neuron-parallax] { background-position:center calc(50% + var(--neuron-parallax-y,0px)); }
+[data-neuron-cursor-glow] { --neuron-x:50%; --neuron-y:50%; }
+[data-neuron-menu] { transition:opacity .25s ease,transform .25s ease; }
+[data-neuron-panel] { transition:opacity .32s ease,transform .32s ease,filter .32s ease; }
+[data-neuron-panel].is-active { animation:neuron51-panel .35s ease both; }
+@keyframes neuron51-panel { from{opacity:.55;transform:translateY(8px);filter:blur(3px)} to{opacity:1;transform:none;filter:none} }
+[data-neuron-toast] { animation:neuron51-toast .35s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes neuron51-toast { from{opacity:0;transform:translateY(12px) scale(.98)} to{opacity:1;transform:none} }
+[data-neuron-section-transition] { transition:clip-path .7s cubic-bezier(.2,.7,.2,1),opacity .7s ease; }
+[data-neuron-svg-draw] path { stroke-dasharray:var(--neuron-path-length,1000); stroke-dashoffset:var(--neuron-path-length,1000); animation:neuron51-draw 2.2s ease forwards; }
+@keyframes neuron51-draw { to{stroke-dashoffset:0} }
+[data-neuron-grid] { background-image:linear-gradient(rgba(0,220,155,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,220,155,.055) 1px,transparent 1px); background-size:34px 34px; animation:neuron51-grid 18s linear infinite; }
+@keyframes neuron51-grid { to{background-position:34px 34px} }
+[data-neuron-particles] { position:relative; overflow:hidden; }
+[data-neuron-liquid] { position:relative; isolation:isolate; overflow:hidden; transition:transform .25s ease,box-shadow .25s ease; }
+[data-neuron-liquid]::before { content:"";position:absolute;inset:-80%;z-index:-1;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 48%);transform:scale(.2);transition:opacity .3s ease,transform .45s ease; }
+[data-neuron-liquid]:hover::before { opacity:1;transform:scale(1); }
+[data-neuron-dock] a,[data-neuron-dock] button { transition:transform .22s ease,filter .22s ease; }
+[data-neuron-dock] a:hover,[data-neuron-dock] button:hover { transform:translateY(-4px) scale(1.06);filter:drop-shadow(0 8px 12px rgba(0,220,155,.18)); }
+[data-neuron-drag-gallery] { cursor:grab; scroll-behavior:smooth; scrollbar-width:none; }
+[data-neuron-drag-gallery]:active { cursor:grabbing; }
+[data-neuron-modal] { transition:opacity .28s ease,transform .28s ease,visibility .28s ease; }
+[data-neuron-modal].active,[data-neuron-modal][aria-hidden="false"] { animation:neuron51-panel .3s ease both; }
+[data-neuron-product] img { transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s ease; }
+[data-neuron-product]:hover img { transform:scale(1.045);filter:saturate(1.08); }
+[data-neuron-story] { scroll-margin-top:12vh; }
+[data-neuron-timeline] { transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1); }
+[data-neuron-canvas] { filter:drop-shadow(0 0 12px rgba(0,220,155,.12)); animation:neuron51-canvas-pulse 8s ease-in-out infinite alternate; }
+@keyframes neuron51-canvas-pulse { to{filter:drop-shadow(0 0 20px rgba(0,220,155,.24))} }
+@media(max-width:700px) { [data-neuron-tilt] { transform:none !important; } [data-neuron-aurora] .neuron51-aurora-layer { animation-duration:24s; } }
+@media(prefers-reduced-motion:reduce) {
+  html.neuron-animation-ready [data-neuron-reveal],html.neuron-animation-ready [data-neuron-hero],html.neuron-animation-ready [data-neuron-image-reveal] { opacity:1!important;transform:none!important;transition:none!important; }
+  [data-neuron-marquee] > *,[data-neuron-text-reveal],[data-neuron-scramble],[data-neuron-kenburns],[data-neuron-svg-draw] path,[data-neuron-toast] { animation:none!important; }
+  [data-neuron-tilt],[data-neuron-magnetic],[data-neuron-flip] { transform:none!important;translate:none!important;transition:none!important; }
+  .neuron51-aurora-layer,.neuron51-beam-layer,.neuron51-shimmer-layer,.neuron51-meteor-layer { animation:none!important; }
+  .neuron51-spotlight-layer,.neuron51-cursor-layer { display:none!important; }
+}
+
+</style>
+<meta name="neuron-build-id" content="1dda23c9695c44f2bb8824697e1450bd">
+</head>
+<body>
+    <div class="cursor-glow"></div>
+    
+    <!-- Header -->
+    <header class="header" data-neuron-parallax="">
+        <div class="header-container">
+            <a href="#hero" class="logo">
+                <span class="logo-accent">APEX</span> AUTOMOTIVE
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#models" class="nav-link">Models</a>
+                <a href="#configurator" class="nav-link">Configurator</a>
+                <a href="#specs" class="nav-link">Performance</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#contact" class="nav-link">Inquire</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn btn-outline" id="openSavedModal" aria-label="View Saved Specifications">Saved Spec (<span id="savedCount">0</span>)</button>
+                <a href="#configurator" class="btn btn-primary">Configure</a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero" data-neuron-parallax="" data-neuron-canvas="" data-neuron-story="" data-neuron-hero="">
+            <div class="hero-bg" data-neuron-parallax="" data-neuron-canvas="" data-neuron-story="" data-neuron-hero="">
+                <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=2000&q=85" alt="Apex Hypercar Hero" class="hero-img" data-neuron-parallax="">
+                <div class="hero-gradient" data-neuron-parallax="" data-neuron-canvas="" data-neuron-story="" data-neuron-hero=""></div>
+            </div>
+            <div class="hero-content" data-neuron-parallax="" data-neuron-canvas="" data-neuron-story="" data-neuron-hero="">
+                <div class="hero-badge" data-speed="0.8" data-neuron-parallax="" data-neuron-canvas="" data-neuron-story="" data-neuron-hero="">APEX FLAGSHIP SERIES</div>
+                <h1 class="hero-title" data-speed="1.1" data-neuron-hero="">APEX GT-9 <span class="title-outline">RS</span></h1>
+                <p class="hero-desc">Engineered for pure aerodynamic dominance and uncompromised track telemetry. 1,180 horsepower of twin-turbocharged hybrid fury.</p>
+                <div class="hero-cta" data-neuron-parallax="" data-neuron-canvas="" data-neuron-story="" data-neuron-hero="">
+                    <a href="#configurator" class="btn btn-primary btn-glow">Configure Your Car</a>
+                    <a href="#specs" class="btn btn-glass">Explore Specs</a>
+                </div>
+            </div>
+            <div class="hero-stats-bar" data-neuron-parallax="" data-neuron-canvas="" data-neuron-story="" data-neuron-hero="">
+                <div class="stat-pill">
+                    <span class="stat-val">1,180 HP</span>
+                    <span class="stat-lbl">Max Power</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-val">2.2s</span>
+                    <span class="stat-lbl">0-100 km/h</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-val">415 km/h</span>
+                    <span class="stat-lbl">Top Speed</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Model Selector & Interactive 3D/Visualizer -->
+        <section id="models" class="model-section" data-neuron-story="" data-neuron-parallax="">
+            <div class="section-header" data-neuron-story="">
+                <span class="sub-title">THE LINEUP</span>
+                <h2>SELECT YOUR MACHINE</h2>
+                <p>Switch models to load specific performance metrics and interactive 3D studio environments.</p>
+            </div>
+
+            <div class="model-tabs">
+                <button class="model-tab active" data-model="gt9">GT-9 RS Coupé</button>
+                <button class="model-tab" data-model="spider">GT-9 Spider</button>
+                <button class="model-tab" data-model="track">GT-R Pista</button>
+            </div>
+
+            <div class="interactive-viewer-container">
+                <div class="viewer-sidebar">
+                    <div class="control-group">
+                        <h3>Exterior Paint</h3>
+                        <div class="color-swatches" id="paintSwatches">
+                            <button class="swatch active" data-color="#111111" data-name="Obsidian Black" style="background: #111111;" aria-label="Obsidian Black"></button>
+                            <button class="swatch" data-color="#FF5500" data-name="Apex Orange" style="background: #FF5500;" aria-label="Apex Orange"></button>
+                            <button class="swatch" data-color="#E5E5E5" data-name="Silver Titanium" style="background: #E5E5E5;" aria-label="Silver Titanium"></button>
+                            <button class="swatch" data-color="#0F2M59" data-name="Midnight Cobalt" style="background: #0F2M59;" aria-label="Midnight Cobalt"></button>
+                            <button class="swatch" data-color="#5D001E" data-name="Burgundy Noir" style="background: #5D001E;" aria-label="Burgundy Noir"></button>
+                        </div>
+                        <span class="selected-label" id="selectedPaintName">Obsidian Black</span>
+                    </div>
+
+                    <div class="control-group">
+                        <h3>Wheel Design</h3>
+                        <div class="wheel-options" id="wheelOptions">
+                            <button class="wheel-btn active" data-wheel="Forged Aero" data-price="0">Forged Aero</button>
+                            <button class="wheel-btn" data-wheel="Carbon Monoblock" data-price="4500">Carbon Monoblock</button>
+                            <button class="wheel-btn" data-wheel="Center-Lock Magnesium" data-price="7200">Center-Lock Magnesium</button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h3>Lighting & Aero</h3>
+                        <div class="toggle-group">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="headlightToggle" checked>
+                                <span class="toggle-custom"></span>
+                                Matrix LED Headlights
+                            </label>
+                            <label class="toggle-label">
+                                <input type="checkbox" id="aeroToggle" checked>
+                                <span class="toggle-custom"></span>
+                                Active Rear Wing
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="viewer-canvas-wrap" data-neuron-canvas="">
+                    <div id="threeContainer"></div>
+                    <div class="viewer-overlay-info">
+                        <span class="live-badge">Interactive 3D Studio</span>
+                        <p class="viewer-hint">Drag to rotate • Pinch/Scroll to zoom</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Configurator Section -->
+        <section id="configurator" class="configurator-section" data-neuron-story="" data-neuron-parallax="">
+            <div class="section-header" data-neuron-story="">
+                <span class="sub-title">BESPOKE STUDIO</span>
+                <h2>CONFIGURATION & PRICING</h2>
+                <p>Customize every detail of your Apex vehicle and calculate the total investment.</p>
+            </div>
+
+            <div class="config-grid">
+                <div class="config-options-panel">
+                    <div class="config-step">
+                        <h3>1. Trim Package</h3>
+                        <div class="option-cards" id="trimOptions" data-neuron-tilt="">
+                            <div class="option-card active" data-trim="Pure Track" data-price="0" data-neuron-tilt="">
+                                <h4>Pure Track</h4>
+                                <p>Standard aerodynamic carbon package, Alcantara cockpit.</p>
+                                <span class="price-tag">Included</span>
+                            </div>
+                            <div class="option-card" data-trim="Apex Competizione" data-price="32000" data-neuron-tilt="">
+                                <h4>Apex Competizione</h4>
+                                <p>Full carbon chassis, titanium exhaust, track telemetry.</p>
+                                <span class="price-tag">+$32,000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-step">
+                        <h3>2. Interior Leather & Stitching</h3>
+                        <div class="option-cards" id="interiorOptions" data-neuron-tilt="">
+                            <div class="option-card active" data-interior="Obsidian Alcantara" data-price="0" data-neuron-tilt="">
+                                <h4>Obsidian Alcantara</h4>
+                                <p>Dark micro-suede with stealth stitching.</p>
+                                <span class="price-tag">Included</span>
+                            </div>
+                            <div class="option-card" data-interior="Cognac Nappa Leather" data-price="6500" data-neuron-tilt="">
+                                <h4>Cognac Nappa</h4>
+                                <p>Hand-crafted Tuscan leather with diamond quilting.</p>
+                                <span class="price-tag">+$6,500</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-step">
+                        <h3>3. Performance Packages</h3>
+                        <div class="addon-list" id="addonOptions">
+                            <label class="addon-item">
+                                <input type="checkbox" class="addon-checkbox" data-price="18500" data-name="Carbon Ceramic Brakes">
+                                <div class="addon-info">
+                                    <h4>Carbon Ceramic Brakes</h4>
+                                    <p>Track-spec fade-free stopping power with orange calipers.</p>
+                                </div>
+                                <span class="addon-price">+$18,500</span>
+                            </label>
+                            <label class="addon-item">
+                                <input type="checkbox" class="addon-checkbox" data-price="12000" data-name="Front Axle Lift System">
+                                <div class="addon-info">
+                                    <h4>Front Axle Lift System</h4>
+                                    <p>Hydraulic nose lift for speed bumps and steep inclines.</p>
+                                </div>
+                                <span class="addon-price">+$12,000</span>
+                            </label>
+                            <label class="addon-item">
+                                <input type="checkbox" class="addon-checkbox" data-price="9500" data-name="Bespoke Titanium Exhaust">
+                                <div class="addon-info">
+                                    <h4>Bespoke Titanium Exhaust</h4>
+                                    <p>Weight reduction by 14kg with an intoxicating high-RPM wail.</p>
+                                </div>
+                                <span class="addon-price">+$9,500</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="config-summary-card" data-neuron-tilt="">
+                    <h3>Summary of Spec</h3>
+                    <div class="summary-item">
+                        <span>Base Model (<span id="sumModelName">GT-9 RS</span>)</span>
+                        <span id="sumBasePrice">$345,000</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Exterior Color</span>
+                        <span id="sumColor">Obsidian Black</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Wheels</span>
+                        <span id="sumWheels">Forged Aero</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Trim & Interior</span>
+                        <span id="sumInterior">Pure Track / Alcantara</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Selected Add-ons</span>
+                        <span id="sumAddons">None</span>
+                    </div>
+                    <hr class="summary-divider">
+                    <div class="summary-total">
+                        <span>Total Estimated Price</span>
+                        <span class="total-price-val" id="totalPrice">$345,000</span>
+                    </div>
+                    <div class="summary-actions">
+                        <button class="btn btn-primary btn-full" id="saveConfigBtn">Save Configuration</button>
+                        <button class="btn btn-outline btn-full" id="resetConfigBtn">Reset Options</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Specifications Section -->
+        <section id="specs" class="specs-section" data-neuron-story="" data-neuron-parallax="">
+            <div class="section-header" data-neuron-story="">
+                <span class="sub-title">ENGINEERING EXCELLENCE</span>
+                <h2>TECHNICAL SPECIFICATIONS</h2>
+                <p>Uncompromising numbers forged in the wind tunnel and tested at the Nürburgring.</p>
+            </div>
+
+            <div class="specs-grid">
+                <div class="spec-card" data-neuron-tilt="">
+                    <div class="spec-icon">⚡</div>
+                    <span class="spec-label">Max Power</span>
+                    <span class="spec-value" data-count="1180" data-suffix=" HP">0</span>
+                    <p class="spec-desc">Twin-turbo V8 paired with dual axial-flux electric motors.</p>
+                </div>
+                <div class="spec-card" data-neuron-tilt="">
+                    <div class="spec-icon">🚀</div>
+                    <span class="spec-label">Acceleration</span>
+                    <span class="spec-value" data-count="2.2" data-suffix="s" data-decimals="1">0</span>
+                    <p class="spec-desc">0 to 100 km/h with instantaneous electric torque vectoring.</p>
+                </div>
+                <div class="spec-card" data-neuron-tilt="">
+                    <div class="spec-icon">🏁</div>
+                    <span class="spec-label">Top Speed</span>
+                    <span class="spec-value" data-count="415" data-suffix=" km/h">0</span>
+                    <p class="spec-desc">Aero-optimized low-drag mode with active rear stabilizer.</p>
+                </div>
+                <div class="spec-card" data-neuron-tilt="">
+                    <div class="spec-icon">⚙️</div>
+                    <span class="spec-label">Engine Type</span>
+                    <span class="spec-value-text">4.0L Twin-Turbo V8 Hybrid</span>
+                    <p class="spec-desc">Dry sump lubrication with 9,000 RPM redline ceiling.</p>
+                </div>
+                <div class="spec-card" data-neuron-tilt="">
+                    <div class="spec-icon">🛞</div>
+                    <span class="spec-label">Drivetrain</span>
+                    <span class="spec-value-text">AWD Torque Vectoring</span>
+                    <p class="spec-desc">Rear-biased intelligent distribution with e-diff lock.</p>
+                </div>
+                <div class="spec-card" data-neuron-tilt="">
+                    <div class="spec-icon">🔋</div>
+                    <span class="spec-label">Electric Range</span>
+                    <span class="spec-value" data-count="55" data-suffix=" km">0</span>
+                    <p class="spec-desc">Pure EV city cruising mode charged via regenerative braking.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="gallery-section" data-neuron-story="" data-neuron-parallax="">
+            <div class="section-header" data-neuron-story="">
+                <span class="sub-title">VISUAL ARCHIVE</span>
+                <h2>CRAFTED IN CARBON & LIGHT</h2>
+                <p>Explore high-resolution imagery of the Apex lineup in motion and repose.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item" data-img="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1600&q=85">
+                    <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80" alt="Apex GT-9 Front Profile" loading="lazy">
+                    <div class="gallery-caption"><span>01</span> // Aerodynamic Front Fascia</div>
+                </div>
+                <div class="gallery-item" data-img="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1600&q=85">
+                    <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=800&q=80" alt="Cockpit Interior" loading="lazy">
+                    <div class="gallery-caption"><span>02</span> // Driver-Centric Cockpit</div>
+                </div>
+                <div class="gallery-item" data-img="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1600&q=85">
+                    <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80" alt="Rear Wing & Exhaust" loading="lazy">
+                    <div class="gallery-caption"><span>03</span> // Active Rear Wing & Titan Tips</div>
+                </div>
+                <div class="gallery-item" data-img="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=85">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Rolling Shot" loading="lazy">
+                    <div class="gallery-caption"><span>04</span> // Dynamic Track Session</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact / Consultation Section -->
+        <section id="contact" class="contact-section" data-neuron-story="" data-neuron-parallax="">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <span class="sub-title">PRIVATE CONCIERGE</span>
+                    <h2>SECURE YOUR ALLOCATION</h2>
+                    <p>Apex vehicles are built in strictly limited annual batches. Connect with our private client division for allocation status, private viewings, and custom bespoke requests.</p>
+                    <div class="contact-details">
+                        <div class="detail-item">
+                            <strong>Global Headquarters</strong>
+                            <span>Apex Motorwerks, Stuttgart, Germany</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Direct Private Line</strong>
+                            <a href="tel:+4971190110">+49 711 901 100</a>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Concierge Email</strong>
+                            <a href="mailto:concierge@apex-automotive.com">concierge@apex-automotive.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="inquiryForm">
+                    <h3>Request Private Consultation</h3>
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" required placeholder="Alexander Vance">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailAddr">Email Address</label>
+                        <input type="email" id="emailAddr" required placeholder="a.vance@domain.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNum">Phone Number</label>
+                        <input type="tel" id="phoneNum" required placeholder="+1 (555) 019-2834">
+                    </div>
+                    <div class="form-group">
+                        <label for="modelInterest">Model of Interest</label>
+                        <select id="modelInterest">
+                            <option value="GT-9 RS">GT-9 RS Coupé ($345,000)</option>
+                            <option value="GT-9 Spider">GT-9 Spider ($375,000)</option>
+                            <option value="GT-R Pista">GT-R Pista ($420,000)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Submit Private Inquiry</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#hero" class="logo">
+                    <span class="logo-accent">APEX</span> AUTOMOTIVE
+                </a>
+                <p>Redefining high-performance automotive engineering through uncompromising design and hybrid supremacy.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <a href="#models">Models</a>
+                <a href="#configurator">Configurator</a>
+                <a href="#specs">Performance</a>
+                <a href="#gallery">Gallery</a>
+            </div>
+            <div class="footer-links">
+                <h4>Legal & Privacy</h4>
+                <a href="#" id="privacyLink">Privacy Policy</a>
+                <a href="#" id="cookieLink">Cookie Preferences</a>
+                <a href="#" id="wltpLink">WLTP Compliance</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 APEX AUTOMOTIVE AG. All rights reserved. Designed for supreme driving dynamics.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged Image" data-neuron-parallax="">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close Lightbox">&times;</button>
+        <img src="" alt="Enlarged View" id="lightboxImg">
+    </div>
+
+    <!-- Saved Configurations Modal -->
+    <div class="modal" id="savedModal" role="dialog" aria-modal="true" aria-labelledby="savedModalTitle">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose" aria-label="Close Saved Configurations">&times;</button>
+            <h3 id="savedModalTitle">Your Saved Configurations</h3>
+            <div class="saved-list" id="savedList">
+                <p class="empty-msg">No saved configurations yet. Use the configurator to save your bespoke build.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toastNotification" role="status" aria-live="polite">
+        <span id="toastText">Configuration saved successfully!</span>
+    </div>
+
+    <!-- External Scripts -->
+    
+<script id="neuron-gsap-counter-runtime">
+(function () {
+  "use strict";
+
+  function initNeuronCounters() {
+    var elements = document.querySelectorAll("[data-count]");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function renderNumber(value, decimals) {
+      return new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function finishCounter(element, target, prefix, suffix, decimals) {
+      element.textContent =
+        prefix + renderNumber(target, decimals) + suffix;
+    }
+
+    function animateCounter(element) {
+      if (element.dataset.neuronCounterDone === "1") return;
+
+      element.dataset.neuronCounterDone = "1";
+
+      var target = Number(element.dataset.count);
+      if (!Number.isFinite(target)) return;
+
+      var prefix = element.dataset.prefix || "";
+      var suffix = element.dataset.suffix || "";
+      var decimals = Number.isInteger(Number(element.dataset.decimals))
+        ? Math.max(0, Math.min(6, Number(element.dataset.decimals)))
+        : (String(element.dataset.count).includes(".") ? 1 : 0);
+
+      var duration = Number(element.dataset.duration) || 2;
+      duration = Math.max(0.2, Math.min(duration, 10));
+
+      if (reduced || !window.gsap) {
+        finishCounter(element, target, prefix, suffix, decimals);
+        return;
+      }
+
+      var state = { value: 0 };
+
+      element.textContent =
+        prefix + renderNumber(0, decimals) + suffix;
+
+      window.gsap.to(state, {
+        value: target,
+        duration: duration,
+        ease: "power2.out",
+        onUpdate: function () {
+          element.textContent =
+            prefix + renderNumber(state.value, decimals) + suffix;
+        },
+        onComplete: function () {
+          finishCounter(element, target, prefix, suffix, decimals);
+        }
+      });
+    }
+
+    if (!elements.length) return;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      elements.forEach(animateCounter);
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    elements.forEach(function (element) {
+      observer.observe(element);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNeuronCounters);
+  } else {
+    initNeuronCounters();
+  }
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="js/app.js"></script>
+
+
+<script id="neuron-motion-library-runtime-v1">
+(function(){
+ "use strict";
+ function init(){
+  var root=document.documentElement, reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+  var selectors=["main > section","main > article",".hero",".hero-section",
+   ".feature-card",".product-card",".service-card",".project-card",
+   ".pricing-card",".testimonial-card",".stat-card","[data-motion-reveal]"];
+  var nodes=[];
+  try{nodes=Array.prototype.slice.call(document.querySelectorAll(selectors.join(","))).slice(0,80);}catch(e){}
+  if(!nodes.length||reduced||!("IntersectionObserver" in window)){
+   nodes.forEach(function(n){n.classList.add("neuron-motion-visible");});return;
+  }
+  nodes.forEach(function(n,i){
+   n.setAttribute("data-neuron-reveal","");
+   n.style.setProperty("--neuron-motion-delay",(Math.min(i%6,5)*65)+"ms");
+  });
+  root.classList.add("neuron-motion-ready");
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){entry.target.classList.add("neuron-motion-visible");observer.unobserve(entry.target);}
+   });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  nodes.forEach(function(n){observer.observe(n);});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
+
+
+<script id="neuron-animation-engine-5-1-js">
+
+/* NEURON AI Animation Engine 5.1 — idempotent interaction runtime */
+(() => {
+  if (window.__NEURON_ANIMATION_ENGINE_51__) return;
+  window.__NEURON_ANIMATION_ENGINE_51__ = true;
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const qsa = (root, selector) => Array.from((root || document).querySelectorAll(selector));
+  const bindOnce = (el, key, fn) => { if (el.dataset[key]) return; el.dataset[key] = '1'; fn(); };
+  const reveal = (root=document) => {
+    const nodes = qsa(root, '[data-neuron-reveal], [data-neuron-hero], [data-neuron-image-reveal], [data-neuron-story], [data-neuron-timeline], [data-neuron-section-transition]');
+    if (!nodes.length) return;
+    if (reduce || !('IntersectionObserver' in window)) { nodes.forEach(n => n.classList.add('neuron-motion-visible')); return; }
+    document.documentElement.classList.add('neuron-animation-ready');
+    if (!window.__neuron51RevealObserver) window.__neuron51RevealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('neuron-motion-visible'); window.__neuron51RevealObserver.unobserve(entry.target); }
+    }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+    nodes.forEach((node,i) => { if (node.dataset.neuron51Observed) return; node.dataset.neuron51Observed='1'; node.style.transitionDelay=(Math.min(i%5,4)*65)+'ms'; window.__neuron51RevealObserver.observe(node); });
+  };
+  const bind = (root=document) => {
+    if (!root.querySelectorAll) return;
+    const addLayer = (el, className) => {
+      if (el.querySelector(':scope > .' + className)) return;
+      el.style.position = el.style.position || 'relative'; el.style.isolation = 'isolate';
+      const layer = document.createElement('span'); layer.className = 'neuron51-effect-layer ' + className; layer.setAttribute('aria-hidden','true'); el.appendChild(layer);
+    };
+    qsa(root,'[data-neuron-aurora]').forEach(el=>addLayer(el,'neuron51-aurora-layer'));
+    qsa(root,'[data-neuron-spotlight]').forEach(el=>addLayer(el,'neuron51-spotlight-layer'));
+    qsa(root,'[data-neuron-beam]').forEach(el=>addLayer(el,'neuron51-beam-layer'));
+    qsa(root,'[data-neuron-shimmer]').forEach(el=>addLayer(el,'neuron51-shimmer-layer'));
+    qsa(root,'[data-neuron-cursor-glow]').forEach(el=>addLayer(el,'neuron51-cursor-layer'));
+    qsa(root,'[data-neuron-particles]').forEach(el=>addLayer(el,'neuron51-meteor-layer'));
+    qsa(root,'[data-neuron-spotlight], [data-neuron-cursor-glow]').forEach(el => bindOnce(el,'neuron51Pointer',() => {
+      el.addEventListener('pointermove',e => { const r=el.getBoundingClientRect(); el.style.setProperty('--neuron-x',(e.clientX-r.left)+'px'); el.style.setProperty('--neuron-y',(e.clientY-r.top)+'px'); },{passive:true});
+    }));
+    if (!reduce) qsa(root,'[data-neuron-tilt]').forEach(el => bindOnce(el,'neuron51Tilt',() => {
+      el.addEventListener('pointermove',e => { if(e.pointerType==='touch') return; const r=el.getBoundingClientRect(); if(!r.width||!r.height)return; const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5; el.style.transform=`perspective(900px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*7).toFixed(2)}deg) translateY(-2px)`; },{passive:true});
+      el.addEventListener('pointerleave',()=>{el.style.transform='';});
+    }));
+    if (!reduce) qsa(root,'[data-neuron-magnetic]').forEach(el => bindOnce(el,'neuron51Magnetic',() => {
+      el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);el.style.translate=`${(dx*.13).toFixed(1)}px ${(dy*.13).toFixed(1)}px`;},{passive:true});
+      el.addEventListener('pointerleave',()=>{el.style.translate='';});
+    }));
+    qsa(root,'[data-neuron-ripple]').forEach(el => bindOnce(el,'neuron51Ripple',() => {
+      el.addEventListener('click',e=>{const r=el.getBoundingClientRect(),size=Math.max(r.width,r.height)*1.55;const wave=document.createElement('span');wave.className='neuron-ripple-wave';wave.style.width=wave.style.height=size+'px';const x=Number.isFinite(e.clientX)&&e.clientX!==0?e.clientX-r.left:r.width/2,y=Number.isFinite(e.clientY)&&e.clientY!==0?e.clientY-r.top:r.height/2;wave.style.left=(x-size/2)+'px';wave.style.top=(y-size/2)+'px';el.appendChild(wave);wave.addEventListener('animationend',()=>wave.remove(),{once:true});});
+    }));
+    if (!reduce) qsa(root,'[data-neuron-parallax]').forEach(el => bindOnce(el,'neuron51Parallax',()=>{
+      let busy=false;const update=()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),v=Math.max(-24,Math.min(24,(r.top-innerHeight/2)*-.035));el.style.setProperty('--neuron-parallax-y',v.toFixed(1)+'px');busy=false;});};window.addEventListener('scroll',update,{passive:true});update();
+    }));
+    qsa(root,'[data-neuron-flip]').forEach(el=>bindOnce(el,'neuron51Flip',()=>{
+      const toggle=()=>el.classList.toggle('is-flipped');
+      el.addEventListener('click',toggle);
+      el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+      if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');
+      if(!el.hasAttribute('role'))el.setAttribute('role','button');
+    }));
+    qsa(root,'[data-neuron-tabs]').forEach(group=>bindOnce(group,'neuron51Tabs',()=>{
+      group.addEventListener('click',e=>{const tab=e.target.closest('button,[role="tab"]');if(!tab||!group.contains(tab))return;group.querySelectorAll('button,[role="tab"]').forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active));});});
+    }));
+    qsa(root,'[data-neuron-drag-gallery]').forEach(el=>bindOnce(el,'neuron51Gallery',()=>{
+      let down=false,startX=0,left=0;el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;down=true;startX=e.clientX;left=el.scrollLeft;el.setPointerCapture&&el.setPointerCapture(e.pointerId);});
+      el.addEventListener('pointermove',e=>{if(down)el.scrollLeft=left-(e.clientX-startX);});
+      const stop=()=>{down=false;};el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);el.addEventListener('pointerleave',stop);
+    }));
+    qsa(root,'[data-neuron-svg-draw] path').forEach(path=>{if(path.dataset.neuron51Path)return;path.dataset.neuron51Path='1';try{path.style.setProperty('--neuron-path-length',String(path.getTotalLength()));}catch(e){}});
+  };
+  const start=()=>{reveal();bind();if('MutationObserver'in window){const mo=new MutationObserver(records=>records.forEach(rec=>rec.addedNodes.forEach(node=>{if(node.nodeType===1){reveal(node);bind(node);}})));mo.observe(document.documentElement,{childList:true,subtree:true});}};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+
+</script>
+</body>
+</html>

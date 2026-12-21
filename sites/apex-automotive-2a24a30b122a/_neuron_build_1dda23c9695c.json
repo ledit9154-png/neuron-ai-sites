@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "1dda23c9695c44f2bb8824697e1450bd",
+  "project": "apex-automotive",
+  "created_at": "2026-12-21T16:25:56.345758+00:00",
+  "files_sha256": {
+    "index.html": "f0c8d4a9a321e6b2fd10591fc34b85b141f693c82ae359076cc408c3cf829282",
+    "css/style.css": "63426fa084995ff0645bae9c46f5bd3185d11742dd9b199b16ef94ca9d62f8f9",
+    "js/app.js": "94652857333257c5eb69075dcd00052e359eb0028b2bb85ea8a8e7190b6c1f15",
+    "README.md": "9628a016fee1a28b104e91928356e6939b062e6b67f562b366da154a098ff17e"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
