@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "d1c429c756754727b083fc5a8e9ac9b5",
+  "project": "koff-and-bloom",
+  "created_at": "2026-12-21T16:48:14.149513+00:00",
+  "files_sha256": {
+    "index.html": "7d166815350175e2ed0c4128baecd4c7d5762fcb87709e29c3a0f29e2c6ee98e",
+    "css/style.css": "2281b2d0a343d27f2fcd07b9bf4526475a157e2427a8bfc337fdcc2124af0d94",
+    "js/app.js": "3243c3f239c1c6baa35e2db4ca488ffd57de24a2a34bd6d1285fa45583bb43b9",
+    "README.md": "9d0f486b99f801a6e14dba85e2919d62f0ff620b4d57ce8172388ddad95699a1"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
