@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "7dd4163bb40f4f4599ecb235e3ac2303",
+  "project": "aura-motors-luxury-showroom",
+  "created_at": "2026-12-22T10:18:20.827038+00:00",
+  "files_sha256": {
+    "index.html": "bb10363aeab23dad1ce7ba177da48f4f1cae0830891fbd3f10959c33b9e88f25",
+    "css/style.css": "7f5cdd1c8561787e9292ce756b3e96554219685f98628c54e303ea9ea8b98dda",
+    "js/app.js": "bf0fdf6eb43997d094926b2e1b8562baddd823081ab0d4bb283369ab6785f424",
+    "README.md": "51e44e7f698ca05ae04b3e5289695b2961af191c94f696f3c6900a658e763eec"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
