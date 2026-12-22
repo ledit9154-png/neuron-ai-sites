@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEON DISTRICT: Open World Racing</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Three.js CDN with fallback check -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';"></script>
+    <!-- GLTFLoader & OrbitControls for robust 3D model loading and camera management -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" onerror="this.onerror=null;this.src='https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js';"></script>
+
+<style id="neuron-motion-baseline">
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+</style>
+<meta name="neuron-build-id" content="21bf86d97b0748be8b7028b16099dcf4">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="loader-logo">⚡</div>
+            <h1>NEON DISTRICT</h1>
+            <p>Загрузка 3D движка и ночного мегаполиса...</p>
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen">
+        <div class="menu-container">
+            <h1 class="neon-title">NEON DISTRICT</h1>
+            <p class="subtitle">OPEN WORLD RACING</p>
+            <div class="menu-buttons">
+                <button id="btn-start" class="btn neon-btn">НАЧАТЬ ГОНКУ</button>
+                <button id="btn-garage" class="btn neon-btn">ГАРАЖ</button>
+                <button id="btn-settings" class="btn neon-btn">НАСТРОЙКИ</button>
+            </div>
+            <div class="menu-hints">
+                <p>💡 <strong>ПК:</strong> WASD / Стрелки + Shift (Нитро), P (Пауза)</p>
+                <p>📱 <strong>Android / iOS:</strong> Экранные сенсорные кнопки</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Garage Screen -->
+    <div id="garage-screen" class="screen hidden">
+        <div class="garage-container">
+            <h2>ГАРАЖ И ВЫБОР АВТО</h2>
+            <div class="car-showcase">
+                <div class="car-card active" data-car="0">
+                    <h3>APEX V8</h3>
+                    <p class="car-spec">Макс. скорость: 280 км/ч</p>
+                    <p class="car-spec">Ускорение: Высокое</p>
+                </div>
+                <div class="car-card" data-car="1">
+                    <h3>CYBER GT</h3>
+                    <p class="car-spec">Макс. скорость: 340 км/ч</p>
+                    <p class="car-spec">Ускорение: Экстремальное</p>
+                </div>
+            </div>
+            <button id="btn-garage-back" class="btn neon-btn">НАЗАД</button>
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings-screen" class="screen hidden">
+        <div class="settings-container">
+            <h2>НАСТРОЙКИ</h2>
+            <div class="setting-item">
+                <label for="graphics-quality">Качество графики:</label>
+                <select id="graphics-quality">
+                    <option value="high">Высокое (Тени + Свет)</option>
+                    <option value="medium" selected>Среднее</option>
+                    <option value="low">Низкое (Оптимизация)</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label for="volume-slider">Звуковые эффекты:</label>
+                <input type="range" id="volume-slider" min="0" max="100" value="80">
+            </div>
+            <button id="btn-settings-back" class="btn neon-btn">НАЗАД</button>
+        </div>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pause-screen" class="screen hidden">
+        <div class="pause-container">
+            <h2>ПАУЗА</h2>
+            <div class="menu-buttons">
+                <button id="btn-resume" class="btn neon-btn">ПРОДОЛЖИТЬ</button>
+                <button id="btn-restart" class="btn neon-btn">ПЕРЕЗАПУСК</button>
+                <button id="btn-menu" class="btn neon-btn">В МЕНЮ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameover-screen" class="screen hidden">
+        <div class="pause-container">
+            <h2 style="color: #ff007f; text-shadow: 0 0 15px #ff007f;">АВАРИЯ!</h2>
+            <p id="final-score-text" style="margin: 15px 0; font-size: 1.2rem;">Счет: 0</p>
+            <div class="menu-buttons">
+                <button id="btn-gameover-restart" class="btn neon-btn">ИГРАТЬ СНОВА</button>
+                <button id="btn-gameover-menu" class="btn neon-btn">В МЕНЮ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HUD Overlay -->
+    <div id="hud" class="hidden">
+        <div id="hud-top">
+            <div class="hud-block">
+                <span class="label">СКОРОСТЬ</span>
+                <span id="speedometer">0</span> <small>КМ/Ч</small>
+            </div>
+            <div class="hud-block">
+                <span class="label">ОЧКИ</span>
+                <span id="score-display">0</span>
+            </div>
+            <div class="hud-block">
+                <span class="label">НИТРО</span>
+                <div class="nitro-bar"><div id="nitro-fill"></div></div>
+            </div>
+            <button id="btn-pause-ingame" class="icon-btn" aria-label="Пауза">⏸</button>
+        </div>
+
+        <!-- Mobile Touch Controls -->
+        <div id="mobile-controls">
+            <div class="steering-pad">
+                <button id="btn-left" class="touch-btn" aria-label="Влево">◀</button>
+                <button id="btn-right" class="touch-btn" aria-label="Вправо">▶</button>
+            </div>
+            <div class="action-pad">
+                <button id="btn-nitro" class="touch-btn nitro-btn">NITRO</button>
+                <button id="btn-brake" class="touch-btn brake-btn">ТОРМОЗ</button>
+                <button id="btn-gas" class="touch-btn gas-btn">ГАЗ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Game Logic -->
+    <script src="js/game.js"></script>
+</body>
+</html>

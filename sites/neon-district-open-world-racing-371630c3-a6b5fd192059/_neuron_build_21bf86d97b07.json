@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "build_id": "21bf86d97b0748be8b7028b16099dcf4",
+  "project": "neon-district-open-world-racing-371630c3",
+  "created_at": "2026-12-22T18:28:35.824919+00:00",
+  "files_sha256": {
+    "index.html": "726ce8ddd4e6235b3e0891af1eb4306880ee3dcc41d7cc791bc5f729e47ae64e",
+    "css/style.css": "42c198b55708cc832c91034f4062d68c60e99e555a87231261fb8de07355b960",
+    "js/game.js": "ffeb03b358d66e6c98b576ca73bfb00367e3ca8d6a577ab0b610670c9a61d542",
+    "models/apex_v8.glb": "a180bb3c2162fba9a1c01278d2232cfb5fe40330b6f142a57c079d07a07a4121",
+    "models/cyber_gt.glb": "013e943e077439bb981d3b9cda550c1fa1981150c8ef29aa011e7a964f59403a",
+    "README.md": "a797626a95bfd23f8bfc7c12d2a27553e160355d55f4e03294d4aceac2c18656",
+    "ASSET_CREDITS.md": "edc627be59b43e41c111e3777bcbf18a33984d01610ae97ff2124f7f4afd3547"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
