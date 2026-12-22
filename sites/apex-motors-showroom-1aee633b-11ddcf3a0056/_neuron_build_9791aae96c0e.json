@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "9791aae96c0e409bade88535d3e49230",
+  "project": "apex-motors-showroom-1aee633b",
+  "created_at": "2026-12-22T15:00:29.859639+00:00",
+  "files_sha256": {
+    "index.html": "7336b3f312d88a543c06a987f1ecd242aa464332b94f2b17d476a0b2ec647ea5",
+    "css/style.css": "a51e7cc7b427d0472c17690df2ae42bc7f429a7626acaa670de032159b026aa2",
+    "js/app.js": "32cd109d75f1986efa9a253949d72825333b3a0674e8d80776d97eb3a3e93427",
+    "README.md": "679f6b4aa0c06de5d5e43c08a8a55362be6d7909dd48a7a2ba3324544ce86668"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
