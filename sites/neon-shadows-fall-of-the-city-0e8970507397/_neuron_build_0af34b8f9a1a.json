@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "0af34b8f9a1a416a94009dc7d7f523cf",
+  "project": "neon-shadows-fall-of-the-city",
+  "created_at": "2026-12-22T17:55:12.737531+00:00",
+  "files_sha256": {
+    "index.html": "b0b71a92eb03b3c043cea442d8fe27fcab189ae0b0063beee1dad6571789d9b1",
+    "css/style.css": "6466a846a51c8c696d9dc1e39df9231721a7ceb198e6cc76ea220fac43e40599",
+    "js/game.js": "286fd071ee13a3ac8cbe3b2453d038c852364b969e15fc68cff618a21ba19f2e",
+    "README.md": "92b46b8d99495c162bb68ddd190a9d8871154f69a3c88d3c4c9bb57717783508",
+    "ASSET_CREDITS.md": "30d814c4e956d1672b42df61cd7787e2ebe9c13c06cc22f64fdbaf81a03a8135"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
