@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "4297321d6d554cbe9fa9c91870df9060",
+  "project": "neon-city-racing-3d",
+  "created_at": "2026-12-22T16:59:06.912753+00:00",
+  "files_sha256": {
+    "index.html": "6fd6794099fc9fe9ea242ec7e074a8083c2f45eeda50629818b6c57aaef651be",
+    "css/style.css": "1fa78e6b56cb932edd430a78c5559e9026a7078fa9790e29fd42db1b4921e5c0",
+    "js/game.js": "70f3894bcc4e9724664bfbd00629f83d2bc3162a8e77b32818245b89434abe23",
+    "README.md": "3374056a0cb333fd9c6f3c078d747da5bf74e6e65f230c9c7740d468a6a82c94",
+    "ASSET_CREDITS.md": "a251906f346a19fe32ef7b8c07b2c4076f3bd50eee1ed71dd173a1e8aadc1382"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}

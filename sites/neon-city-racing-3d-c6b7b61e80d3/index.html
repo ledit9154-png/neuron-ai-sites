@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon City Racing 3D</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';"></script>
+    <!-- GLTFLoader CDN for 3D model support -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" onerror="this.onerror=null;this.src='https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js';"></script>
+
+<style id="neuron-motion-baseline">
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+</style>
+<meta name="neuron-build-id" content="4297321d6d554cbe9fa9c91870df9060">
+</head>
+<body>
+    <!-- Game Canvas Container -->
+    <div id="canvas-container"></div>
+
+    <!-- UI Overlay -->
+    <div id="ui-layer">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-content">
+                <h1 class="neon-title">NEON CITY RACING</h1>
+                <p class="subtitle">Open World Night Drive & Traffic Escape</p>
+                <div class="menu-buttons">
+                    <button id="start-btn" class="neon-btn primary">ИГРАТЬ СТАРТ</button>
+                    <button id="controls-btn" class="neon-btn secondary">УПРАВЛЕНИЕ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls Modal -->
+        <div id="controls-screen" class="screen">
+            <div class="menu-content">
+                <h2>ПРАВИЛА И УПРАВЛЕНИЕ</h2>
+                <div class="controls-info">
+                    <p><strong>ПК:</strong> W / Стрелка Вверх — Газ</p>
+                    <p><strong>ПК:</strong> S / Стрелка Вниз — Тормоз / Задний ход</p>
+                    <p><strong>ПК:</strong> A / D / Стрелки Влево-Вправо — Повороты</p>
+                    <p><strong>ПК:</strong> SHIFT — Нитро ускорение</p>
+                    <p><strong>ПК:</strong> ESC — Пауза</p>
+                    <p><strong>Мобильный:</strong> Виртуальные кнопки на экране</p>
+                </div>
+                <button id="back-btn" class="neon-btn secondary">НАЗАД</button>
+            </div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pause-screen" class="screen">
+            <div class="menu-content">
+                <h2>ПАУЗА</h2>
+                <div class="menu-buttons">
+                    <button id="resume-btn" class="neon-btn primary">ПРОДОЛЖИТЬ</button>
+                    <button id="pause-restart-btn" class="neon-btn secondary">ЗАНОВО</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen">
+            <div class="menu-content">
+                <h2 class="danger-title">АВАРИЯ!</h2>
+                <p>Ваша машина разбита в ночном городе.</p>
+                <div class="final-stats">
+                    <p>Счёт: <span id="final-score">0</span></p>
+                    <p>Рекорд: <span id="final-highscore">0</span></p>
+                </div>
+                <div class="menu-buttons">
+                    <button id="restart-btn" class="neon-btn primary">ЕЩЕ РАЗ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- In-Game HUD -->
+        <div id="hud" class="hidden">
+            <div class="hud-top">
+                <div class="hud-box">
+                    <span class="label">СЧЁТ</span>
+                    <span id="score-val" class="value">0</span>
+                </div>
+                <div class="hud-box">
+                    <span class="label">СКОРОСТЬ</span>
+                    <span id="speed-val" class="value">0</span> <span class="unit">КМ/Ч</span>
+                </div>
+                <button id="hud-pause-btn" class="icon-btn" aria-label="Пауза">⏸</button>
+            </div>
+
+            <div class="hud-bottom">
+                <div class="nitro-container">
+                    <div class="label">НИТРО (SHIFT)</div>
+                    <div class="nitro-bar-bg">
+                        <div id="nitro-bar" class="nitro-bar-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Mobile Touch Controls -->
+                <div id="mobile-controls">
+                    <div class="steering-group">
+                        <button id="btn-left" class="touch-btn" aria-label="Влево">◀</button>
+                        <button id="btn-right" class="touch-btn" aria-label="Вправо">▶</button>
+                    </div>
+                    <div class="action-group">
+                        <button id="btn-nitro" class="touch-btn nitro" aria-label="Нитро">N</button>
+                        <button id="btn-brake" class="touch-btn brake" aria-label="Тормоз">🛑</button>
+                        <button id="btn-gas" class="touch-btn gas" aria-label="Газ">⚡</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
