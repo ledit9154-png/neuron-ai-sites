@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SHADOW RUNNER: NEON CITY</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Phaser 3 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/phaser@3.60.0/dist/phaser.min.js';"></script>
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="29d763975b464245a40c7bf381842443">
+</head>
+<body>
+    <div id="app">
+        <!-- Canvas container -->
+        <div id="game-container"></div>
+
+        <!-- HTML UI Overlay -->
+        <div id="ui-layer">
+            <!-- Main Menu -->
+            <div id="main-menu" class="screen active">
+                <div class="neon-bg-fx"></div>
+                <div class="title-container">
+                    <h1 class="glitch-title" data-text="SHADOW RUNNER">SHADOW RUNNER</h1>
+                    <h2 class="neon-subtitle">NEON CITY 2077</h2>
+                </div>
+                <div class="menu-buttons">
+                    <button id="btn-play" class="neon-btn primary"><span>ИГРАТЬ</span></button>
+                    <button id="btn-levels" class="neon-btn"><span>УРОВНИ</span></button>
+                    <button id="btn-settings" class="neon-btn"><span>НАСТРОЙКИ</span></button>
+                </div>
+                <div class="footer-credits">NEURON AI ENGINE • PHASER 3</div>
+            </div>
+
+            <!-- Level Select Screen -->
+            <div id="levels-screen" class="screen">
+                <h2 class="screen-title">ВЫБОР СЕКТОРА</h2>
+                <div class="levels-grid">
+                    <button class="level-card" data-level="1">
+                        <span class="lvl-num">01</span>
+                        <span class="lvl-name">УЛИЦЫ НИЖНЕГО ГОРОДА</span>
+                        <span class="lvl-desc">Дождь, дроны и неоновые трущобы</span>
+                    </button>
+                    <button class="level-card" data-level="2">
+                        <span class="lvl-num">02</span>
+                        <span class="lvl-name">КРЫШИ СИНДИКАТА</span>
+                        <span class="lvl-desc">Высотная безопасность и лазеры</span>
+                    </button>
+                    <button class="level-card" data-level="3">
+                        <span class="lvl-num">03</span>
+                        <span class="lvl-name">КИБЕР ЯДРО</span>
+                        <span class="lvl-desc">Глубокий киберпространственный комплекс</span>
+                    </button>
+                </div>
+                <button id="btn-back-levels" class="neon-btn small"><span>НАЗАД</span></button>
+            </div>
+
+            <!-- Settings Screen -->
+            <div id="settings-screen" class="screen">
+                <h2 class="screen-title">НАСТРОЙКИ</h2>
+                <div class="settings-panel">
+                    <div class="setting-row">
+                        <span>Звук и Музыка</span>
+                        <button id="toggle-audio" class="neon-toggle active">ВКЛ</button>
+                    </div>
+                    <div class="setting-row">
+                        <span>Эффекты частиц</span>
+                        <button id="toggle-fx" class="neon-toggle active">ВКЛ</button>
+                    </div>
+                    <div class="setting-row">
+                        <span>Сенсорные кнопки</span>
+                        <button id="toggle-touch" class="neon-toggle active">АВТО</button>
+                    </div>
+                </div>
+                <button id="btn-back-settings" class="neon-btn small"><span>НАЗАД</span></button>
+            </div>
+
+            <!-- HUD -->
+            <div id="hud" class="screen">
+                <div class="hud-top">
+                    <div class="hud-group">
+                        <div class="hud-label">ЗДОРОВЬЕ</div>
+                        <div id="hud-hearts" class="hearts-container">❤️❤️❤️</div>
+                    </div>
+                    <div class="hud-group">
+                        <div class="hud-label">СЧЕТ</div>
+                        <div id="hud-score" class="hud-value">000000</div>
+                    </div>
+                    <div class="hud-group">
+                        <div class="hud-label">КРЕДИТЫ</div>
+                        <div id="hud-coins" class="hud-value">💎 0</div>
+                    </div>
+                    <div class="hud-group">
+                        <button id="btn-pause" class="icon-btn">⏸</button>
+                    </div>
+                </div>
+                <div class="hud-bottom">
+                    <div class="progress-bar-container">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <div id="hud-combo" class="hud-combo">КОМБО x1</div>
+                </div>
+
+                <!-- Mobile Touch Controls -->
+                <div id="mobile-controls">
+                    <div class="touch-group-left">
+                        <button id="touch-slide" class="touch-btn">СКОЛЬЖЕНИЕ</button>
+                        <button id="touch-dash" class="touch-btn">РЫВОК</button>
+                    </div>
+                    <div class="touch-group-right">
+                        <button id="touch-jump" class="touch-btn primary">ПРЫЖОК</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pause Menu -->
+            <div id="pause-screen" class="screen">
+                <h2 class="screen-title">ПАУЗА</h2>
+                <div class="menu-buttons">
+                    <button id="btn-resume" class="neon-btn primary"><span>ПРОДОЛЖИТЬ</span></button>
+                    <button id="btn-restart" class="neon-btn"><span>ПЕРЕЗАПУСК</span></button>
+                    <button id="btn-quit" class="neon-btn"><span>В МЕНЮ</span></button>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="gameover-screen" class="screen">
+                <div class="glitch-over">СИСТЕМА ОТКЛЮЧЕНА</div>
+                <div class="final-stats">
+                    <p>Счет: <span id="go-score">0</span></p>
+                    <p>Кредитов собрано: <span id="go-coins">0</span></p>
+                </div>
+                <div class="menu-buttons">
+                    <button id="btn-retry" class="neon-btn primary"><span>ПОВТОРИТЬ</span></button>
+                    <button id="btn-gameover-quit" class="neon-btn"><span>В МЕНЮ</span></button>
+                </div>
+            </div>
+
+            <!-- Victory Screen -->
+            <div id="victory-screen" class="screen">
+                <div class="victory-title">СЕКТОР ЗАХВАЧЕН</div>
+                <p class="victory-subtitle">МИССИЯ УСПЕШНО ЗАВЕРШЕНА</p>
+                <div class="final-stats">
+                    <p>Итоговый счет: <span id="vic-score">0</span></p>
+                    <p>Собрано кредитов: <span id="vic-coins">0</span></p>
+                </div>
+                <div class="menu-buttons">
+                    <button id="btn-next-level" class="neon-btn primary"><span>СЛЕДУЮЩИЙ СЕКТОР</span></button>
+                    <button id="btn-victory-quit" class="neon-btn"><span>В МЕНЮ</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
