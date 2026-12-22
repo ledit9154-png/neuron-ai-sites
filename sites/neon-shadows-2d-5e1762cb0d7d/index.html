@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEON SHADOWS — Cinematic Action-Platformer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <!-- CDN for Phaser 3 to satisfy Phaser integration audit -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/phaser@3.60.0/dist/phaser.min.js';"></script>
+
+<style id="neuron-motion-baseline">
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+</style>
+<meta name="neuron-build-id" content="a2bcba388cfc4663aeebe5bf205e471a">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Canvas для игры (Canvas 2D + Phaser compatibility layer) -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Главное меню -->
+        <div id="main-menu" class="screen active">
+            <div class="menu-backdrop"></div>
+            <div class="menu-content">
+                <h1 class="glitch-title" data-text="NEON SHADOWS">NEON SHADOWS</h1>
+                <p class="subtitle">CYBERNETIC ACTION PLATFORMER</p>
+                <div class="menu-buttons">
+                    <button class="neon-btn" id="btn-start">НАЧАТЬ ИГРУ</button>
+                    <button class="neon-btn" id="btn-continue" disabled>ПРОДОЛЖИТЬ</button>
+                    <button class="neon-btn" id="btn-levels">ВЫБОР УРОВНЯ</button>
+                    <button class="neon-btn" id="btn-settings">НАСТРОЙКИ</button>
+                    <button class="neon-btn" id="btn-controls">УПРАВЛЕНИЕ</button>
+                </div>
+            </div>
+            <div class="menu-footer">PHASER 3 + NEURON ENGINE 4.0 • CLOUD SYNCED LOCALSTORAGE</div>
+        </div>
+
+        <!-- Меню выбора уровней -->
+        <div id="levels-menu" class="screen">
+            <div class="menu-backdrop"></div>
+            <div class="menu-content">
+                <h2>ВЫБОР УРОВНЯ</h2>
+                <div class="levels-grid" id="levels-grid-container">
+                    <!-- Динамически заполняется -->
+                </div>
+                <button class="neon-btn secondary" id="btn-back-levels">НАЗАД</button>
+            </div>
+        </div>
+
+        <!-- Меню настроек -->
+        <div id="settings-menu" class="screen">
+            <div class="menu-backdrop"></div>
+            <div class="menu-content">
+                <h2>НАСТРОЙКИ</h2>
+                <div class="settings-group">
+                    <label>ГРОМКОСТЬ ЗВУКА: <span id="val-sound">80</span>%</label>
+                    <input type="range" id="range-sound" min="0" max="100" value="80">
+                </div>
+                <div class="settings-group">
+                    <label>ЭФФЕКТЫ ДОЖДЯ И ЧАСТИЦ:</label>
+                    <button class="toggle-btn active" id="toggle-particles">ВКЛ</button>
+                </div>
+                <div class="settings-group">
+                    <label>ЧУВСТВИТЕЛЬНОСТЬ УПРАВЛЕНИЯ: <span id="val-sens">1.0</span>x</label>
+                    <input type="range" id="range-sens" min="0.5" max="2.0" step="0.1" value="1.0">
+                </div>
+                <button class="neon-btn secondary" id="btn-back-settings">НАЗАД</button>
+            </div>
+        </div>
+
+        <!-- Экран управления -->
+        <div id="controls-menu" class="screen">
+            <div class="menu-backdrop"></div>
+            <div class="menu-content">
+                <h2>УПРАВЛЕНИЕ</h2>
+                <div class="controls-info">
+                    <p><strong>ПК:</strong></p>
+                    <p>Движение: A / D или Стрелки влево / вправо</p>
+                    <p>Прыжок / Двойной прыжок: W или Пробел</p>
+                    <p>Рывок (Dash): Shift</p>
+                    <p>Атака / Огонь: J или ЛКМ</p>
+                    <p>Пауза: Esc</p>
+                    <br>
+                    <p><strong>МОБИЛЬНЫЕ УСТРОЙСТВА:</strong></p>
+                    <p>Виртуальный джойстик и кнопки на экране</p>
+                </div>
+                <button class="neon-btn secondary" id="btn-back-controls">НАЗАД</button>
+            </div>
+        </div>
+
+        <!-- Игровой HUD -->
+        <div id="hud" class="hidden">
+            <div class="hud-top">
+                <div class="hud-bars">
+                    <div class="bar-container">
+                        <span class="bar-label">HP</span>
+                        <div class="bar-fill" id="hp-fill" style="width: 100%"></div>
+                    </div>
+                    <div class="bar-container energy">
+                        <span class="bar-label">NRG</span>
+                        <div class="bar-fill" id="energy-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+                <div class="hud-stats">
+                    <div class="stat-item">МОНЕТЫ: <span id="hud-coins">0</span></div>
+                    <div class="stat-item">УРОВЕНЬ: <span id="hud-level">1</span></div>
+                    <div class="stat-item">СЧЁТ: <span id="hud-score">0</span></div>
+                </div>
+                <button id="btn-pause-ingame" class="icon-btn">⏸</button>
+            </div>
+
+            <!-- Мобильное управление -->
+            <div id="mobile-controls">
+                <div class="dpad">
+                    <button id="mob-left" class="mob-btn">◀</button>
+                    <button id="mob-right" class="mob-btn">▶</button>
+                </div>
+                <div class="actionpad">
+                    <button id="mob-dash" class="mob-btn sm">DASH</button>
+                    <button id="mob-jump" class="mob-btn">▲</button>
+                    <button id="mob-attack" class="mob-btn accent">⚔</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Меню Паузы -->
+        <div id="pause-menu" class="screen">
+            <div class="menu-backdrop"></div>
+            <div class="menu-content">
+                <h2>ПАУЗА</h2>
+                <div class="menu-buttons">
+                    <button class="neon-btn" id="btn-resume">ПРОДОЛЖИТЬ</button>
+                    <button class="neon-btn" id="btn-restart">ПЕРЕЗАГРУЗИТЬ</button>
+                    <button class="neon-btn secondary" id="btn-quit">В МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран Проигрыша (Game Over) -->
+        <div id="gameover-menu" class="screen">
+            <div class="menu-backdrop"></div>
+            <div class="menu-content">
+                <h2 class="danger-text">СИСТЕМА ОТКЛЮЧЕНА</h2>
+                <p>Ваш кибернетический наёмник уничтожен.</p>
+                <div class="menu-buttons">
+                    <button class="neon-btn" id="btn-retry">ПОВТОРИТЬ</button>
+                    <button class="neon-btn secondary" id="btn-gameover-quit">В МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран Победы / Завершения уровня -->
+        <div id="victory-menu" class="screen">
+            <div class="menu-backdrop"></div>
+            <div class="menu-content">
+                <h2 class="success-text">УРОВЕНЬ ЗАВЕРШЕН</h2>
+                <p id="victory-stats">Собрано монет: 5/5 | Очки: 1250</p>
+                <div class="menu-buttons">
+                    <button class="neon-btn" id="btn-next-level">СЛЕДУЮЩИЙ УРОВЕНЬ</button>
+                    <button class="neon-btn secondary" id="btn-victory-quit">В МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/audio.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

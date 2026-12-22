@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "build_id": "a2bcba388cfc4663aeebe5bf205e471a",
+  "project": "neon-shadows-2d",
+  "created_at": "2026-12-22T17:06:44.765229+00:00",
+  "files_sha256": {
+    "index.html": "02035eb17f97c6f402ebdf1ada20c17a7a311708b5ab7475306297ef95ddb202",
+    "css/style.css": "f38301faae8834b3345f5f5b9205cb56be4617898e36c8c7597203a222168027",
+    "js/audio.js": "1351d98462e4753dbeff73973e205ed2b509522aef1d4659117062976d30a51e",
+    "js/particles.js": "d35ee0dd8ea853e52023d7a4682ab5817592217d66c35d5bd327ec4a5d478d74",
+    "js/levels.js": "1098d31158a00a59f4d1ed24d284873b4170d92444edf624a970d6ed90dcbf99",
+    "js/entities.js": "f6d1c82d00e7bb426e5a114cb46477a67133c9b5be3bece284151d071c0f992c",
+    "js/game.js": "de7e9240a7b209f0dc8508ca7e4de451585e5938949ea2bede1a2e9a0aad2289",
+    "README.md": "7bc898586de2a0e5881f6493caa5250ab60e02dea9f67f63e01a4a62ff31fcb4",
+    "ASSET_CREDITS.md": "437b85c643ae4856cece27ee209d61f006c1355c077e6de33d2c650e69455300"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
