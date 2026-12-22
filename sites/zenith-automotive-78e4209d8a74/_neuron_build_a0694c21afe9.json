@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "a0694c21afe94f07b99a75a42e93edd0",
+  "project": "zenith-automotive",
+  "created_at": "2026-12-22T10:47:23.302374+00:00",
+  "files_sha256": {
+    "index.html": "8f68230be6798e953d91ac8c0ee6ccee056af482f15b7c9d2c4d2d4d6e66119b",
+    "css/style.css": "8d471c69937522ca9c3e90b70433a962b1b2e73c001ec5aab5fbfdc2f775bfe0",
+    "js/app.js": "2521db7201b17eed1b1f433dee06ec648304a848eb702d62738cef9779b0e8b4",
+    "README.md": "9f321199940bbd7c3037758ace36a51de61a0b507fe1a7fa288d36170bd31e3c",
+    "ASSET_CREDITS.md": "1390f3f7152c76d70690f927fffa45638f5a87a390d5ce89d2131a9b60304b03"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}

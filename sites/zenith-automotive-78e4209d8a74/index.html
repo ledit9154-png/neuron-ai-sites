@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZENITH AUTOMOTIVE — Премиальный цифровой шоурум</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- GSAP 3 & ScrollTrigger CDN -->
+    
+<script id="neuron-gsap-counter-runtime">
+(function () {
+  "use strict";
+
+  function initNeuronCounters() {
+    var elements = document.querySelectorAll("[data-count]");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function renderNumber(value, decimals) {
+      return new Intl.NumberFormat(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function finishCounter(element, target, prefix, suffix, decimals) {
+      element.textContent =
+        prefix + renderNumber(target, decimals) + suffix;
+    }
+
+    function animateCounter(element) {
+      if (element.dataset.neuronCounterDone === "1") return;
+
+      element.dataset.neuronCounterDone = "1";
+
+      var target = Number(element.dataset.count);
+      if (!Number.isFinite(target)) return;
+
+      var prefix = element.dataset.prefix || "";
+      var suffix = element.dataset.suffix || "";
+      var decimals = Number.isInteger(Number(element.dataset.decimals))
+        ? Math.max(0, Math.min(6, Number(element.dataset.decimals)))
+        : (String(element.dataset.count).includes(".") ? 1 : 0);
+
+      var duration = Number(element.dataset.duration) || 2;
+      duration = Math.max(0.2, Math.min(duration, 10));
+
+      if (reduced || !window.gsap) {
+        finishCounter(element, target, prefix, suffix, decimals);
+        return;
+      }
+
+      var state = { value: 0 };
+
+      element.textContent =
+        prefix + renderNumber(0, decimals) + suffix;
+
+      window.gsap.to(state, {
+        value: target,
+        duration: duration,
+        ease: "power2.out",
+        onUpdate: function () {
+          element.textContent =
+            prefix + renderNumber(state.value, decimals) + suffix;
+        },
+        onComplete: function () {
+          finishCounter(element, target, prefix, suffix, decimals);
+        }
+      });
+    }
+
+    if (!elements.length) return;
+
+    if (reduced || !("IntersectionObserver" in window)) {
+      elements.forEach(animateCounter);
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    elements.forEach(function (element) {
+      observer.observe(element);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNeuronCounters);
+  } else {
+    initNeuronCounters();
+  }
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+
+<style id="neuron-motion-library-css-v1">
+
+/* NEURON Motion Library V1 — original dependency-free effects */
+@keyframes neuron-motion-soft-in {
+  from { opacity: 0; transform: translate3d(0,14px,0); }
+  to { opacity: 1; transform: translate3d(0,0,0); }
+}
+@keyframes neuron-motion-glow {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+html.neuron-motion-ready [data-neuron-reveal] {
+  animation: none !important; opacity: 0; transform: translate3d(0,22px,0);
+}
+html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible {
+  opacity: 1; transform: none;
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1),
+              transform .72s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--neuron-motion-delay,0ms);
+}
+.feature-card,.product-card,.service-card,.project-card,
+.pricing-card,.testimonial-card,.stat-card,.neuron-motion-card {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1),
+              box-shadow .28s ease,border-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .feature-card:hover,.product-card:hover,.service-card:hover,
+  .project-card:hover,.pricing-card:hover,.testimonial-card:hover,
+  .neuron-motion-card:hover { transform: translate3d(0,-5px,0); }
+  .product-card img,.project-card img,.neuron-image-motion {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .product-card:hover img,.project-card:hover img,
+  .neuron-motion-card:hover .neuron-image-motion { transform: scale(1.045); }
+}
+a,button,input,select,textarea,[role="button"] {
+  transition: color .2s ease,background-color .2s ease,border-color .2s ease,
+              box-shadow .2s ease,transform .2s ease;
+}
+button:active,[role="button"]:active { transform: translateY(1px) scale(.985); }
+.neuron-motion-ambient {
+  background-size: 180% 180%;
+  animation: neuron-motion-glow 16s ease-in-out infinite;
+}
+@media(max-width:700px) {
+  html.neuron-motion-ready [data-neuron-reveal].neuron-motion-visible { transition-duration:.48s; }
+  .neuron-motion-ambient { animation-duration:24s; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  html.neuron-motion-ready [data-neuron-reveal] {
+    opacity:1 !important; transform:none !important;
+    transition:none !important; animation:none !important;
+  }
+  .neuron-motion-ambient { animation:none !important; }
+  *,*::before,*::after {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
+
+</style>
+
+<style id="neuron-animation-engine-5-1-css">
+
+/* NEURON AI Animation Engine 5.1 — visible, progressive and composable effects */
+html.neuron-animation-ready [data-neuron-reveal],
+html.neuron-animation-ready [data-neuron-hero],
+html.neuron-animation-ready [data-neuron-image-reveal],
+html.neuron-animation-ready [data-neuron-story],
+html.neuron-animation-ready [data-neuron-timeline],
+html.neuron-animation-ready [data-neuron-section-transition] {
+  opacity: 0; transform: translate3d(0, 26px, 0);
+  transition: opacity .72s cubic-bezier(.2,.7,.2,1), transform .72s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+html.neuron-animation-ready .neuron-motion-visible { opacity: 1 !important; }
+html.neuron-animation-ready [data-neuron-reveal].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-hero].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-image-reveal].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-story].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-timeline].neuron-motion-visible,
+html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visible { transform: none; }
+[data-neuron-tilt] { transform-style: preserve-3d; transition: transform .22s ease, box-shadow .22s ease; }
+[data-neuron-spotlight],[data-neuron-aurora],[data-neuron-beam],[data-neuron-shimmer],[data-neuron-cursor-glow],[data-neuron-particles] { position:relative; isolation:isolate; }
+.neuron51-effect-layer { position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none; overflow:hidden; }
+.neuron51-spotlight-layer { opacity:0; background:radial-gradient(360px circle at var(--neuron-x,50%) var(--neuron-y,50%),rgba(16,220,160,.24),transparent 68%); transition:opacity .24s ease; }
+[data-neuron-spotlight]:hover .neuron51-spotlight-layer { opacity:1; }
+[data-neuron-aurora] { overflow:hidden; }
+.neuron51-aurora-layer { inset:-25%; opacity:.85; background:radial-gradient(ellipse at 22% 30%,rgba(0,220,150,.22),transparent 42%),radial-gradient(ellipse at 78% 65%,rgba(202,166,80,.14),transparent 43%),radial-gradient(ellipse at 50% 5%,rgba(40,110,95,.18),transparent 48%); background-size:150% 150%; animation:neuron51-aurora 16s ease-in-out infinite alternate; }
+@keyframes neuron51-aurora { from{transform:translate3d(-2%,-1%,0) scale(1);filter:hue-rotate(0deg)} to{transform:translate3d(2%,2%,0) scale(1.08);filter:hue-rotate(18deg)} }
+.neuron51-beam-layer { inset:0; padding:1px; background:linear-gradient(115deg,transparent 12%,rgba(0,230,160,.9),rgba(221,183,95,.85),transparent 88%); background-size:240% 100%; animation:neuron51-beam 4.8s linear infinite; -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
+@keyframes neuron51-beam { to{background-position:240% 0} }
+.neuron51-shimmer-layer { inset:0; transform:translateX(-130%); background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%); animation:neuron51-shimmer 5s ease-in-out infinite; }
+@keyframes neuron51-shimmer { 0%,35%{transform:translateX(-130%)} 75%,100%{transform:translateX(130%)} }
+.neuron51-cursor-layer { opacity:0; background:radial-gradient(260px circle at var(--neuron-x,50%) var(--neuron-y,50%),rgba(0,220,155,.15),transparent 72%); transition:opacity .25s ease; }
+[data-neuron-cursor-glow]:hover .neuron51-cursor-layer { opacity:1; }
+.neuron51-meteor-layer::after { content:""; position:absolute; width:180px;height:1px;top:12%;left:-25%; background:linear-gradient(90deg,transparent,rgba(0,230,165,.85),transparent); transform:rotate(-28deg); animation:neuron51-meteor 8s ease-in-out infinite; }
+@keyframes neuron51-meteor { 0%,65%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)} 72%{opacity:1} 100%{opacity:0;transform:translate3d(150vw,65vh,0) rotate(-28deg)} }
+[data-neuron-marquee] { overflow:hidden; white-space:nowrap; }
+[data-neuron-marquee] > * { display:inline-flex; animation:neuron51-marquee 28s linear infinite; }
+@keyframes neuron51-marquee { to{transform:translateX(-35%)} }
+[data-neuron-text-reveal] { animation:neuron51-text .95s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes neuron51-text { from{opacity:0;filter:blur(13px);transform:translateY(17px)} to{opacity:1;filter:blur(0);transform:none} }
+[data-neuron-scramble] { animation:neuron51-scramble-in .65s steps(5,end) both; }
+@keyframes neuron51-scramble-in { from{opacity:.2;filter:blur(5px);letter-spacing:.12em} to{opacity:1;filter:none;letter-spacing:normal} }
+[data-neuron-glow-border] { position:relative; transition:box-shadow .3s ease, border-color .3s ease; }
+[data-neuron-glow-border]:hover { box-shadow:0 0 0 1px rgba(0,220,155,.65),0 12px 38px rgba(0,210,145,.15); }
+[data-neuron-magnetic] { transition:translate .18s ease-out; }
+[data-neuron-ripple] { position:relative; overflow:hidden; isolation:isolate; }
+[data-neuron-ripple] .neuron-ripple-wave { position:absolute; z-index:3; border-radius:50%; pointer-events:none; transform:scale(0); background:rgba(255,255,255,.34); animation:neuron51-ripple .62s ease-out forwards; }
+@keyframes neuron51-ripple { to{transform:scale(1);opacity:0} }
+[data-neuron-kenburns] { animation:neuron51-kenburns 18s ease-in-out infinite alternate; transform-origin:center; }
+@keyframes neuron51-kenburns { from{transform:scale(1)} to{transform:scale(1.085)} }
+[data-neuron-image-reveal] { clip-path:inset(0 0 0 0 round 10px); }
+[data-neuron-flip] { transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.7,.2,1); cursor:pointer; }
+[data-neuron-flip].is-flipped { transform:perspective(1000px) rotateY(180deg); }
+[data-neuron-flip] .flip-card-inner { transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.7,.2,1); }
+[data-neuron-flip].is-flipped .flip-card-inner { transform:rotateY(180deg); }
+[data-neuron-tabs] [aria-selected="true"], [data-neuron-tabs] .active { transition:background .25s ease,color .25s ease,box-shadow .25s ease; box-shadow:0 5px 20px rgba(0,210,150,.12); }
+[data-neuron-accordion] .faq-answer,[data-neuron-accordion] .faq-content { transition:opacity .28s ease,transform .28s ease; }
+[data-neuron-accordion].active .faq-answer,[data-neuron-accordion][aria-expanded="true"] .faq-answer { opacity:1; transform:translateY(0); }
+[data-neuron-parallax] { background-position:center calc(50% + var(--neuron-parallax-y,0px)); }
+[data-neuron-cursor-glow] { --neuron-x:50%; --neuron-y:50%; }
+[data-neuron-menu] { transition:opacity .25s ease,transform .25s ease; }
+[data-neuron-panel] { transition:opacity .32s ease,transform .32s ease,filter .32s ease; }
+[data-neuron-panel].is-active { animation:neuron51-panel .35s ease both; }
+@keyframes neuron51-panel { from{opacity:.55;transform:translateY(8px);filter:blur(3px)} to{opacity:1;transform:none;filter:none} }
+[data-neuron-toast] { animation:neuron51-toast .35s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes neuron51-toast { from{opacity:0;transform:translateY(12px) scale(.98)} to{opacity:1;transform:none} }
+[data-neuron-section-transition] { transition:clip-path .7s cubic-bezier(.2,.7,.2,1),opacity .7s ease; }
+[data-neuron-svg-draw] path { stroke-dasharray:var(--neuron-path-length,1000); stroke-dashoffset:var(--neuron-path-length,1000); animation:neuron51-draw 2.2s ease forwards; }
+@keyframes neuron51-draw { to{stroke-dashoffset:0} }
+[data-neuron-grid] { background-image:linear-gradient(rgba(0,220,155,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,220,155,.055) 1px,transparent 1px); background-size:34px 34px; animation:neuron51-grid 18s linear infinite; }
+@keyframes neuron51-grid { to{background-position:34px 34px} }
+[data-neuron-particles] { position:relative; overflow:hidden; }
+[data-neuron-liquid] { position:relative; isolation:isolate; overflow:hidden; transition:transform .25s ease,box-shadow .25s ease; }
+[data-neuron-liquid]::before { content:"";position:absolute;inset:-80%;z-index:-1;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 48%);transform:scale(.2);transition:opacity .3s ease,transform .45s ease; }
+[data-neuron-liquid]:hover::before { opacity:1;transform:scale(1); }
+[data-neuron-dock] a,[data-neuron-dock] button { transition:transform .22s ease,filter .22s ease; }
+[data-neuron-dock] a:hover,[data-neuron-dock] button:hover { transform:translateY(-4px) scale(1.06);filter:drop-shadow(0 8px 12px rgba(0,220,155,.18)); }
+[data-neuron-drag-gallery] { cursor:grab; scroll-behavior:smooth; scrollbar-width:none; }
+[data-neuron-drag-gallery]:active { cursor:grabbing; }
+[data-neuron-modal] { transition:opacity .28s ease,transform .28s ease,visibility .28s ease; }
+[data-neuron-modal].active,[data-neuron-modal][aria-hidden="false"] { animation:neuron51-panel .3s ease both; }
+[data-neuron-product] img { transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s ease; }
+[data-neuron-product]:hover img { transform:scale(1.045);filter:saturate(1.08); }
+[data-neuron-story] { scroll-margin-top:12vh; }
+[data-neuron-timeline] { transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1); }
+[data-neuron-canvas] { filter:drop-shadow(0 0 12px rgba(0,220,155,.12)); animation:neuron51-canvas-pulse 8s ease-in-out infinite alternate; }
+@keyframes neuron51-canvas-pulse { to{filter:drop-shadow(0 0 20px rgba(0,220,155,.24))} }
+@media(max-width:700px) { [data-neuron-tilt] { transform:none !important; } [data-neuron-aurora] .neuron51-aurora-layer { animation-duration:24s; } }
+@media(prefers-reduced-motion:reduce) {
+  html.neuron-animation-ready [data-neuron-reveal],html.neuron-animation-ready [data-neuron-hero],html.neuron-animation-ready [data-neuron-image-reveal] { opacity:1!important;transform:none!important;transition:none!important; }
+  [data-neuron-marquee] > *,[data-neuron-text-reveal],[data-neuron-scramble],[data-neuron-kenburns],[data-neuron-svg-draw] path,[data-neuron-toast] { animation:none!important; }
+  [data-neuron-tilt],[data-neuron-magnetic],[data-neuron-flip] { transform:none!important;translate:none!important;transition:none!important; }
+  .neuron51-aurora-layer,.neuron51-beam-layer,.neuron51-shimmer-layer,.neuron51-meteor-layer { animation:none!important; }
+  .neuron51-spotlight-layer,.neuron51-cursor-layer { display:none!important; }
+}
+
+</style>
+<meta name="neuron-build-id" content="a0694c21afe94f07b99a75a42e93edd0">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="site-header" id="header" data-neuron-parallax="">
+        <div class="header-container">
+            <a href="#hero" class="brand-logo">
+                <span class="logo-mark">Z</span>
+                <span class="logo-text">ZENITH</span>
+            </a>
+            
+            <nav class="desktop-nav" aria-label="Основная навигация">
+                <a href="#showroom" class="nav-link">Шоурум</a>
+                <a href="#specs" class="nav-link">Технологии</a>
+                <a href="#bespoke" class="nav-link">Bespoke</a>
+                <a href="#concierge" class="nav-link">Консьерж</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn-ghost" id="openWishlistBtn" aria-label="Избранные автомобили" data-neuron-tabs="">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="wishlist-badge" id="wishlistBadge">0</span>
+                </button>
+                <button class="btn-primary" id="openTestDriveModal" data-neuron-tabs="">Записаться в шоурум</button>
+                
+                <button class="mobile-menu-toggle" id="mobileToggle" aria-label="Открыть мобильное меню" data-neuron-tabs="">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer">
+            <nav class="mobile-nav">
+                <a href="#showroom" class="mobile-link">Шоурум</a>
+                <a href="#specs" class="mobile-link">Технологии</a>
+                <a href="#bespoke" class="mobile-link">Bespoke</a>
+                <a href="#concierge" class="mobile-link">Консьерж</a>
+                <button class="btn-primary mobile-cta" id="mobileTestDriveBtn" data-neuron-tabs="">Записаться в шоурум</button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero" data-neuron-parallax="" data-neuron-story="">
+            <div class="hero-bg-wrapper" data-neuron-parallax="" data-neuron-story="">
+                <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=2000&q=85" alt="Zenith Hypercar в студии" class="hero-bg-img" id="heroImg" data-neuron-parallax="">
+                <div class="hero-gradient-overlay" data-neuron-parallax="" data-neuron-story=""></div>
+            </div>
+
+            <div class="hero-content" data-neuron-parallax="" data-neuron-story="">
+                <div class="hero-badge" data-neuron-parallax="" data-neuron-story="">
+                    <span class="pulse-dot"></span>
+                    <span>Коллекция 2025 / Эксклюзивный доступ</span>
+                </div>
+                <h1 class="hero-title">
+                    Архитектура <br><span class="text-gradient">Чистой Скорости</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Индивидуальные гиперкары и лимитированные гран-туреры ручной сборки. Прямая поставка, персональное сопровождение и закрытые показы в Москве, Дубае и Женеве.
+                </p>
+                <div class="hero-actions" data-neuron-parallax="" data-neuron-story="">
+                    <a href="#showroom" class="btn-primary btn-large">Исследовать коллекцию</a>
+                    <a href="#bespoke" class="btn-outline btn-large">Конфигуратор Bespoke</a>
+                </div>
+            </div>
+
+            <!-- Live Specs Bar -->
+            <div class="hero-specs-bar" data-neuron-parallax="" data-neuron-story="">
+                <div class="spec-item">
+                    <span class="spec-value" data-count="1250" data-suffix=" л.с.">0 л.с.</span>
+                    <span class="spec-label">Максимальная мощность</span>
+                </div>
+                <div class="spec-divider"></div>
+                <div class="spec-item">
+                    <span class="spec-value" data-count="2.1" data-decimals="1" data-suffix=" сек">0 сек</span>
+                    <span class="spec-label">Разгон 0-100 км/ч</span>
+                </div>
+                <div class="spec-divider"></div>
+                <div class="spec-item">
+                    <span class="spec-value" data-count="390" data-suffix=" км/ч">0 км/ч</span>
+                    <span class="spec-label">Предельная скорость</span>
+                </div>
+                <div class="spec-divider"></div>
+                <div class="spec-item">
+                    <span class="spec-value" data-count="10" data-suffix=" экз.">0 экз.</span>
+                    <span class="spec-label">Мировой тираж лимита</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventory / Showroom Section -->
+        <section class="showroom-section" id="showroom" data-neuron-story="" data-neuron-parallax="">
+            <div class="container">
+                <div class="section-header" data-neuron-story="">
+                    <div class="header-titles">
+                        <span class="section-tag">Каталог в наличии и под заказ</span>
+                        <h2 class="section-title">Цифровой Шоурум</h2>
+                    </div>
+                    
+                    <!-- Filters & Search -->
+                    <div class="showroom-controls">
+                        <div class="search-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="text" id="carSearch" placeholder="Поиск по модели, кузову..." aria-label="Поиск автомобилей">
+                        </div>
+                        
+                        <div class="filter-chips" id="filterChips">
+                            <button class="filter-chip active" data-filter="all" data-neuron-tabs="">Все модели</button>
+                            <button class="filter-chip" data-filter="hypercar" data-neuron-tabs="">Гиперкары</button>
+                            <button class="filter-chip" data-filter="gt" data-neuron-tabs="">Гран-Турер</button>
+                            <button class="filter-chip" data-filter="suv" data-neuron-tabs="">Ultra SUV</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cars Grid -->
+                <div class="cars-grid" id="carsGrid">
+                    <!-- JS will populate cars dynamically -->
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state hidden" id="emptyState">
+                    <h3>Автомобили по вашему запросу не найдены</h3>
+                    <p>Попробуйте изменить параметры поиска или обратитесь к нашему персональному консьержу для поиска редкой модели.</p>
+                    <button class="btn-primary" id="resetFiltersBtn" data-neuron-tabs="">Сбросить фильтры</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Focus Section (ScrollTrigger) -->
+        <section class="feature-focus" id="specs" data-neuron-story="" data-neuron-parallax="">
+            <div class="feature-container" data-neuron-story="">
+                <div class="feature-text-block" data-speed="0.9" data-neuron-story="">
+                    <span class="section-tag">Инженерное превосходство</span>
+                    <h2 class="feature-title">Карбоновый монокок Aerocell Gen.III</h2>
+                    <p class="feature-desc">
+                        Каждое шасси собирается вручную из авиационного углеволокна высшей пробы с интегрированными сотовыми структурами из алюминия. Сверхжесткая конструкция обеспечивает непревзойденную управляемость на треке и абсолютную безопасность на дорогах общего пользования.
+                    </p>
+                    <ul class="feature-list">
+                        <li><span>01</span> Двойные поперечные рычаги с толкателями (Push-rod)</li>
+                        <li><span>02</span> Активная аэродинамика с управляемым вектором прижима</li>
+                        <li><span>03</span> Карбон-керамические тормоза с вентиляцией турбинного типа</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-image-block" data-neuron-parallax="" data-neuron-story="">
+                    <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1200&q=85" alt="Карбоновый интерьер и детали Zenith" loading="lazy">
+                    <div class="image-caption" data-neuron-parallax="">
+                        <span class="caption-title">Интерьер Bespoke Studio</span>
+                        <span class="caption-sub">Кожа aniline, титановые переключатели, отделка матовым карбоном</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Automotive Heritage & Craftsmanship Section -->
+        <section class="automotive-heritage-section" style="padding: 8rem 0; background: var(--surface-color); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);" data-neuron-parallax="" data-neuron-story="">
+            <div class="container">
+                <div class="section-header text-center" style="margin-bottom: 3rem; flex-direction: column; align-items: center;" data-neuron-story="">
+                    <span class="section-tag">Традиции и инновации</span>
+                    <h2 class="section-title">Философия ручной сборки Zenith</h2>
+                    <p class="bespoke-sub">Каждый автомобиль рождается в закрытых лабораториях Geneva Engineering Hub, где слияние цифровой аэродинамики и ювелирной ручной работы создает бескомпромиссные произведения инженерного искусства.</p>
+                </div>
+                <div class="cars-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                    <div class="car-card" style="padding: 2rem; background: var(--bg-color);">
+                        <div class="car-meta-top"><span>Этап 01</span><span>Дизайн</span></div>
+                        <h3 class="car-title" style="font-size: 1.2rem; margin-top: 0.5rem;">Аэродинамический ветер</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">Более 600 часов в аэродинамической трубе для достижения коэффициента сопротивления всего 0.27 Cd.</p>
+                    </div>
+                    <div class="car-card" style="padding: 2rem; background: var(--bg-color);">
+                        <div class="car-meta-top"><span>Этап 02</span><span>Карбон</span></div>
+                        <h3 class="car-title" style="font-size: 1.2rem; margin-top: 0.5rem;">Автоклавное запекание</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">Многослойный препрег углеволокна полимеризуется при температуре 180°C для максимальной торсионной жесткости.</p>
+                    </div>
+                    <div class="car-card" style="padding: 2rem; background: var(--bg-color);">
+                        <div class="car-meta-top"><span>Этап 03</span><span>Ателье</span></div>
+                        <h3 class="car-title" style="font-size: 1.2rem; margin-top: 0.5rem;">Индивидуальный салон</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">Ручное тиснение кожи, полировка титановых элементов управления и персонализированная гравировка шасси.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Concierge & Trust Section -->
+        <section class="concierge-section" id="concierge" data-neuron-story="" data-neuron-parallax="">
+            <div class="container">
+                <div class="concierge-grid">
+                    <div class="concierge-content">
+                        <span class="section-tag">Закрытый сервис</span>
+                        <h2 class="section-title">Консьерж-служба 24/7</h2>
+                        <p class="concierge-desc">
+                            Мы берем на себя полную юридическую чистоту сделки, эксклюзивную доставку в закрытом автовозе с климат-контролем, страхование по нулевой ставке и персональное техническое обслуживание инженерами завода-изготовителя.
+                        </p>
+                        <div class="concierge-stats">
+                            <div class="c-stat">
+                                <span class="cs-num">100%</span>
+                                <span class="cs-lbl">Конфиденциальность сделок</span>
+                            </div>
+                            <div class="c-stat">
+                                <span class="cs-num">14 дн.</span>
+                                <span class="cs-lbl">Доставка в любую точку мира</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="concierge-form-card">
+                        <h3>Запрос на закрытую презентацию</h3>
+                        <p>Оставьте контакты, и персональный директор шоурума свяжется с вами для организации приватного просмотра.</p>
+                        
+                        <form id="consultationForm" class="zenith-form">
+                            <div class="form-group">
+                                <label for="clientName">Ваше имя</label>
+                                <input type="text" id="clientName" required placeholder="Александр">
+                            </div>
+                            <div class="form-group">
+                                <label for="clientPhone">Номер телефона</label>
+                                <input type="tel" id="clientPhone" required placeholder="+7 (999) 000-00-00">
+                            </div>
+                            <div class="form-group">
+                                <label for="clientCity">Предпочтительный город шоурума</label>
+                                <select id="clientCity">
+                                    <option value="moscow">Москва (Барвиха Luxury Village)</option>
+                                    <option value="dubai">Дубай (Financial Centre)</option>
+                                    <option value="geneva">Женева (Rue du Rhône)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary btn-full" data-neuron-tabs="">Забронировать визит</button>
+                            <div class="form-message hidden" id="formSuccess">Запрос успешно отправлен. Наш менеджер свяжется с вами в течение 15 минут.</div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bespoke Configurator Teaser -->
+        <section class="bespoke-teaser" id="bespoke" data-neuron-parallax="">
+            <div class="container text-center">
+                <span class="section-tag">Персонализация</span>
+                <h2 class="section-title">Создайте свой Zenith Bespoke</h2>
+                <p class="bespoke-sub">Более 16 миллионов комбинаций окраски кузова, отделки салона, типов углеволокна и гравировки.</p>
+                <button class="btn-primary btn-large" id="openConfiguratorBtn" data-neuron-tabs="">Запустить интерактивный конфигуратор</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="#hero" class="brand-logo footer-logo">
+                    <span class="logo-mark">Z</span>
+                    <span class="logo-text">ZENITH</span>
+                </a>
+                <p class="footer-about">Элитный цифровой автосалон гиперкаров и редких коллекционных автомобилей премиум-класса.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Шоурум</h4>
+                <ul>
+                    <li><a href="#showroom">В наличии</a></li>
+                    <li><a href="#showroom">Под заказ</a></li>
+                    <li><a href="#bespoke">Bespoke программа</a></li>
+                    <li><a href="#specs">Технологии</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Локации</h4>
+                <ul>
+                    <li><span>Москва, Барвиха Luxury Village</span></li>
+                    <li><span>Дубай, DIFC Gate Precinct 4</span></li>
+                    <li><span>Женева, Rue du Rhône 42</span></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <p><a href="tel:+74950000000">+7 (495) 000-00-00</a></p>
+                <p><a href="mailto:concierge@zenith-auto.com">concierge@zenith-auto.com</a></p>
+                <div class="social-links">
+                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21.5 2L2 9.5l8 3.5 3 8L21.5 2z"></path><path d="M10 13l7.5-7.5"></path></svg></a>
+                    <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-flex">
+                <p>&copy; 2025 Zenith Automotive. Все права защищены. Демонстрационный коммерческий сайт.</p>
+                <div class="legal-links">
+                    <a href="#hero">Политика конфиденциальности</a>
+                    <a href="#hero">Правовая информация</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Car Detail Modal -->
+    <div class="modal-backdrop" id="carModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeModalBtn" aria-label="Закрыть" data-neuron-tabs="">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Filled via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Drive / Consultation Modal -->
+    <div class="modal-backdrop" id="testDriveModal">
+        <div class="modal-card modal-compact">
+            <button class="modal-close" id="closeTestDriveModal" aria-label="Закрыть" data-neuron-tabs="">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <h2>Запись в частный шоурум</h2>
+            <p>Выберите удобное время визита и автомобиль для персонального тест-драйва.</p>
+            <form id="testDriveForm" class="zenith-form">
+                <div class="form-group">
+                    <label for="tdName">ФИО</label>
+                    <input type="text" id="tdName" required placeholder="Константин Романов">
+                </div>
+                <div class="form-group">
+                    <label for="tdPhone">Телефон</label>
+                    <input type="tel" id="tdPhone" required placeholder="+7 (999) 000-00-00">
+                </div>
+                <div class="form-group">
+                    <label for="tdCar">Интересующая модель</label>
+                    <select id="tdCar">
+                        <option value="Zenith V12 Roadster">Zenith V12 Roadster (1,250 л.с.)</option>
+                        <option value="Zenith S-Tronic GT">Zenith S-Tronic GT (980 л.с.)</option>
+                        <option value="Zenith X-PHEV Hyper-SUV">Zenith X-PHEV Hyper-SUV (900 л.с.)</option>
+                        <option value="Zenith LeMans Track Edition">Zenith LeMans Track Edition (1,400 л.с.)</option>
+                        <option value="Zenith Aero Coupe">Zenith Aero Coupe (1,100 л.с.)</option>
+                        <option value="Zenith Quantum Concept">Zenith Quantum Concept (1,350 л.с.)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="tdDate">Желаемая дата и время</label>
+                    <input type="datetime-local" id="tdDate" required>
+                </div>
+                <button type="submit" class="btn-primary btn-full" data-neuron-tabs="">Подтвердить запись</button>
+                <div class="form-message hidden" id="tdSuccess">Запись подтверждена! Наш персональный менеджер свяжется с вами.</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Wishlist Drawer / Modal -->
+    <div class="modal-backdrop" id="wishlistModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeWishlistModal" aria-label="Закрыть" data-neuron-tabs="">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <h2>Ваша коллекция избранного</h2>
+            <p>Автомобили, добавленные в персональный лист ожидания.</p>
+            <div class="wishlist-items-container" id="wishlistItemsContainer">
+                <!-- Populated via JS -->
+            </div>
+            <div class="wishlist-footer" id="wishlistFooter">
+                <button class="btn-primary btn-full" id="requestAllWishlist" data-neuron-tabs="">Запросить консультацию по выбранным (0)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bespoke Configurator Modal -->
+    <div class="modal-backdrop" id="configuratorModal">
+        <div class="modal-card modal-wide">
+            <button class="modal-close" id="closeConfiguratorBtn" aria-label="Закрыть" data-neuron-tabs="">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <h2>Bespoke Конфигуратор Zenith V12</h2>
+            <div class="configurator-layout">
+                <div class="config-preview">
+                    <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=85" alt="Конфигурация Zenith" id="configImg">
+                    <div class="config-specs-overlay">
+                        <span id="cfgColorName">Цвет: Obsidian Black</span>
+                        <span id="cfgWheelName">Диски: Monoblock Forged 21"</span>
+                        <span id="cfgInteriorName">Салон: Cognac Aniline</span>
+                    </div>
+                </div>
+                <div class="config-options">
+                    <div class="config-section" data-neuron-story="">
+                        <h4>Цвет кузова</h4>
+                        <div class="color-swatches">
+                            <button class="swatch active" data-color="Obsidian Black" data-img="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=85" style="background: #0A0A0A;" aria-label="Obsidian Black" data-neuron-tabs=""></button>
+                            <button class="swatch" data-color="Champagne Gold" data-img="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85" style="background: #C5A059;" aria-label="Champagne Gold" data-neuron-tabs=""></button>
+                            <button class="swatch" data-color="Alpine White" data-img="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=85" style="background: #EAEAEA;" aria-label="Alpine White" data-neuron-tabs=""></button>
+                            <button class="swatch" data-color="British Racing Green" data-img="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1200&q=85" style="background: #1C3A27;" aria-label="British Racing Green" data-neuron-tabs=""></button>
+                        </div>
+                    </div>
+
+                    <div class="config-section" data-neuron-story="">
+                        <h4>Колесные диски</h4>
+                        <div class="option-chips">
+                            <button class="option-chip active" data-wheel="Monoblock Forged 21" data-neuron-tabs="">Forged 21"</button>
+                            <button class="option-chip" data-wheel="Aeroblade Carbon 22" data-neuron-tabs="">Carbon 22"</button>
+                            <button class="option-chip" data-wheel="Classic Wire Spokes" data-neuron-tabs="">Retro Wire</button>
+                        </div>
+                    </div>
+
+                    <div class="config-section" data-neuron-story="">
+                        <h4>Отделка салона</h4>
+                        <div class="option-chips">
+                            <button class="option-chip active" data-interior="Cognac Aniline Leather">Cognac Aniline</button>
+                            <button class="option-chip" data-interior="Obsidian Alcantara & Red Stitch">Alcantara Black/Red</button>
+                            <button class="option-chip" data-interior="Arctic White Minimalist">Arctic White</button>
+                        </div>
+                    </div>
+
+                    <div class="config-summary">
+                        <div class="price-tag">
+                            <span>Итоговая спецификация:</span>
+                            <strong id="cfgTotalPrice">€ 2,450,000</strong>
+                        </div>
+                        <button class="btn-primary btn-full" id="saveConfigBtn">Сохранить конфигурацию</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js" defer></script>
+
+
+<script id="neuron-motion-library-runtime-v1">
+(function(){
+ "use strict";
+ function init(){
+  var root=document.documentElement, reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){}
+  var selectors=["main > section","main > article",".hero",".hero-section",
+   ".feature-card",".product-card",".service-card",".project-card",
+   ".pricing-card",".testimonial-card",".stat-card","[data-motion-reveal]"];
+  var nodes=[];
+  try{nodes=Array.prototype.slice.call(document.querySelectorAll(selectors.join(","))).slice(0,80);}catch(e){}
+  if(!nodes.length||reduced||!("IntersectionObserver" in window)){
+   nodes.forEach(function(n){n.classList.add("neuron-motion-visible");});return;
+  }
+  nodes.forEach(function(n,i){
+   n.setAttribute("data-neuron-reveal","");
+   n.style.setProperty("--neuron-motion-delay",(Math.min(i%6,5)*65)+"ms");
+  });
+  root.classList.add("neuron-motion-ready");
+  var observer=new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){entry.target.classList.add("neuron-motion-visible");observer.unobserve(entry.target);}
+   });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  nodes.forEach(function(n){observer.observe(n);});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
+
+
+<script id="neuron-animation-engine-5-1-js">
+
+/* NEURON AI Animation Engine 5.1 — idempotent interaction runtime */
+(() => {
+  if (window.__NEURON_ANIMATION_ENGINE_51__) return;
+  window.__NEURON_ANIMATION_ENGINE_51__ = true;
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const qsa = (root, selector) => Array.from((root || document).querySelectorAll(selector));
+  const bindOnce = (el, key, fn) => { if (el.dataset[key]) return; el.dataset[key] = '1'; fn(); };
+  const reveal = (root=document) => {
+    const nodes = qsa(root, '[data-neuron-reveal], [data-neuron-hero], [data-neuron-image-reveal], [data-neuron-story], [data-neuron-timeline], [data-neuron-section-transition]');
+    if (!nodes.length) return;
+    if (reduce || !('IntersectionObserver' in window)) { nodes.forEach(n => n.classList.add('neuron-motion-visible')); return; }
+    document.documentElement.classList.add('neuron-animation-ready');
+    if (!window.__neuron51RevealObserver) window.__neuron51RevealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('neuron-motion-visible'); window.__neuron51RevealObserver.unobserve(entry.target); }
+    }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+    nodes.forEach((node,i) => { if (node.dataset.neuron51Observed) return; node.dataset.neuron51Observed='1'; node.style.transitionDelay=(Math.min(i%5,4)*65)+'ms'; window.__neuron51RevealObserver.observe(node); });
+  };
+  const bind = (root=document) => {
+    if (!root.querySelectorAll) return;
+    const addLayer = (el, className) => {
+      if (el.querySelector(':scope > .' + className)) return;
+      el.style.position = el.style.position || 'relative'; el.style.isolation = 'isolate';
+      const layer = document.createElement('span'); layer.className = 'neuron51-effect-layer ' + className; layer.setAttribute('aria-hidden','true'); el.appendChild(layer);
+    };
+    qsa(root,'[data-neuron-aurora]').forEach(el=>addLayer(el,'neuron51-aurora-layer'));
+    qsa(root,'[data-neuron-spotlight]').forEach(el=>addLayer(el,'neuron51-spotlight-layer'));
+    qsa(root,'[data-neuron-beam]').forEach(el=>addLayer(el,'neuron51-beam-layer'));
+    qsa(root,'[data-neuron-shimmer]').forEach(el=>addLayer(el,'neuron51-shimmer-layer'));
+    qsa(root,'[data-neuron-cursor-glow]').forEach(el=>addLayer(el,'neuron51-cursor-layer'));
+    qsa(root,'[data-neuron-particles]').forEach(el=>addLayer(el,'neuron51-meteor-layer'));
+    qsa(root,'[data-neuron-spotlight], [data-neuron-cursor-glow]').forEach(el => bindOnce(el,'neuron51Pointer',() => {
+      el.addEventListener('pointermove',e => { const r=el.getBoundingClientRect(); el.style.setProperty('--neuron-x',(e.clientX-r.left)+'px'); el.style.setProperty('--neuron-y',(e.clientY-r.top)+'px'); },{passive:true});
+    }));
+    if (!reduce) qsa(root,'[data-neuron-tilt]').forEach(el => bindOnce(el,'neuron51Tilt',() => {
+      el.addEventListener('pointermove',e => { if(e.pointerType==='touch') return; const r=el.getBoundingClientRect(); if(!r.width||!r.height)return; const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5; el.style.transform=`perspective(900px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*7).toFixed(2)}deg) translateY(-2px)`; },{passive:true});
+      el.addEventListener('pointerleave',()=>{el.style.transform='';});
+    }));
+    if (!reduce) qsa(root,'[data-neuron-magnetic]').forEach(el => bindOnce(el,'neuron51Magnetic',() => {
+      el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);el.style.translate=`${(dx*.13).toFixed(1)}px ${(dy*.13).toFixed(1)}px`;},{passive:true});
+      el.addEventListener('pointerleave',()=>{el.style.translate='';});
+    }));
+    qsa(root,'[data-neuron-ripple]').forEach(el => bindOnce(el,'neuron51Ripple',() => {
+      el.addEventListener('click',e=>{const r=el.getBoundingClientRect(),size=Math.max(r.width,r.height)*1.55;const wave=document.createElement('span');wave.className='neuron-ripple-wave';wave.style.width=wave.style.height=size+'px';const x=Number.isFinite(e.clientX)&&e.clientX!==0?e.clientX-r.left:r.width/2,y=Number.isFinite(e.clientY)&&e.clientY!==0?e.clientY-r.top:r.height/2;wave.style.left=(x-size/2)+'px';wave.style.top=(y-size/2)+'px';el.appendChild(wave);wave.addEventListener('animationend',()=>wave.remove(),{once:true});});
+    }));
+    if (!reduce) qsa(root,'[data-neuron-parallax]').forEach(el => bindOnce(el,'neuron51Parallax',()=>{
+      let busy=false;const update=()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),v=Math.max(-24,Math.min(24,(r.top-innerHeight/2)*-.035));el.style.setProperty('--neuron-parallax-y',v.toFixed(1)+'px');busy=false;});};window.addEventListener('scroll',update,{passive:true});update();
+    }));
+    qsa(root,'[data-neuron-flip]').forEach(el=>bindOnce(el,'neuron51Flip',()=>{
+      const toggle=()=>el.classList.toggle('is-flipped');
+      el.addEventListener('click',toggle);
+      el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+      if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','0');
+      if(!el.hasAttribute('role'))el.setAttribute('role','button');
+    }));
+    qsa(root,'[data-neuron-tabs]').forEach(group=>bindOnce(group,'neuron51Tabs',()=>{
+      group.addEventListener('click',e=>{const tab=e.target.closest('button,[role="tab"]');if(!tab||!group.contains(tab))return;group.querySelectorAll('button,[role="tab"]').forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active));});});
+    }));
+    qsa(root,'[data-neuron-drag-gallery]').forEach(el=>bindOnce(el,'neuron51Gallery',()=>{
+      let down=false,startX=0,left=0;el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;down=true;startX=e.clientX;left=el.scrollLeft;el.setPointerCapture&&el.setPointerCapture(e.pointerId);});
+      el.addEventListener('pointermove',e=>{if(down)el.scrollLeft=left-(e.clientX-startX);});
+      const stop=()=>{down=false;};el.addEventListener('pointerup',stop);el.addEventListener('pointercancel',stop);el.addEventListener('pointerleave',stop);
+    }));
+    qsa(root,'[data-neuron-svg-draw] path').forEach(path=>{if(path.dataset.neuron51Path)return;path.dataset.neuron51Path='1';try{path.style.setProperty('--neuron-path-length',String(path.getTotalLength()));}catch(e){}});
+  };
+  const start=()=>{reveal();bind();if('MutationObserver'in window){const mo=new MutationObserver(records=>records.forEach(rec=>rec.addedNodes.forEach(node=>{if(node.nodeType===1){reveal(node);bind(node);}})));mo.observe(document.documentElement,{childList:true,subtree:true});}};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+
+</script>
+</body>
+</html>
