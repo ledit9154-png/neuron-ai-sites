@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "730b6cba09a34bd2923b310d08210858",
+  "project": "aura-motors-dealership",
+  "created_at": "2026-12-23T16:25:47.630407+00:00",
+  "files_sha256": {
+    "index.html": "36ab5b27655d82b0ae65866a971383c68da0328e5152ef5037cfae8a2c94ae18",
+    "css/style.css": "0a80ce28c159bba00b403e2aac103fe40f6e90f9458c69a8f62732fcd226a98a",
+    "js/app.js": "7eca041cba3c8566ec31c79166789fca692398b626bea00df25e6d85d198b54f",
+    "README.md": "ae39c9c0a07f4580b84313cc74b7842da83a9a359ea9379db28acdcc4b98dffd"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
