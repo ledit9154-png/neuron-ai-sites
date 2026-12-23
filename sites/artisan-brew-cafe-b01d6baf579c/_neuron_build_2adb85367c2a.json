@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "2adb85367c2a43ddbaaf0d220178a8ba",
+  "project": "artisan-brew-cafe",
+  "created_at": "2026-12-23T10:39:42.814377+00:00",
+  "files_sha256": {
+    "index.html": "7a3dae3b0e50ad3fe16f496c0b7c53d60a6a3fd25d384e72ef480112a503a79a",
+    "css/style.css": "c4f953d2e34a3baa40a93e2ffe8128cb6e2bc2a6e5c38e5f3448826382bf959c",
+    "js/app.js": "1e20e5f5209987607234634dced0abfaf31b7fd447cf5a120b8811b10825cdfd",
+    "README.md": "812e046110742c0c1500eec2e0a76e3edd84456eef4633317e2bb9431bb61216"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
