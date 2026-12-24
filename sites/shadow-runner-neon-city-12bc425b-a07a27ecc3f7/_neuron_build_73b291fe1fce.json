@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "73b291fe1fce449cad8b5ab8b371e513",
+  "project": "shadow-runner-neon-city-12bc425b",
+  "created_at": "2026-12-24T12:18:36.912045+00:00",
+  "files_sha256": {
+    "index.html": "0301bea54ce76141798002ccbc5531708c704a1ec16d9b14961fac3940b07813",
+    "css/style.css": "e9d92a800960b8182870e919360e32102e260c2e50cef4254d2d01949ce597ec",
+    "js/game.js": "fa6ff7bd7cc4e34bf8957d0fd8dbc5dc22d2927ef5dabda6ebe0d16000055d22",
+    "README.md": "63cae22ea464c2fd1e9caeadc8fcd68bde21ddf1fa7ed3c751f6a506fdb8e043",
+    "ASSET_CREDITS.md": "062b7c28ac092b0fd98bd5709b421c0cdecfd4d7f474f76a41de2a7e484eeea9"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}

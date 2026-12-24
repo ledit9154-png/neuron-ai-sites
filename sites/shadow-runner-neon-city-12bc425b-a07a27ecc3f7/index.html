@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SHADOW RUNNER: NEON CITY</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Phaser 3 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/phaser@3.60.0/dist/phaser.min.js';"></script>
+
+<style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
+@keyframes neuron-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes neuron-soft-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html { scroll-behavior: smooth; }
+body { animation: neuron-soft-in .55s ease-out both; }
+header, main > section, main > article, .hero, .hero-section,
+.feature-card, .product-card, .service-card, .project-card,
+.pricing-card, .testimonial-card, .stat-card {
+  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
+}
+main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
+main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
+a, button, input, select, textarea, [role="button"] {
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
+    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+button:hover, [role="button"]:hover { transform: translateY(-2px); }
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+</style>
+<meta name="neuron-build-id" content="73b291fe1fce449cad8b5ab8b371e513">
+</head>
+<body>
+    <div id="game-container">
+        <!-- HTML UI Overlay -->
+        <div id="hud" class="game-ui hidden">
+            <div class="hud-left">
+                <div class="hud-item">УРОВЕНЬ: <span id="ui-level">1</span>/3</div>
+                <div class="hud-item">ОЧКИ: <span id="ui-score">0</span></div>
+                <div class="hud-item">МОНЕТЫ: <span id="ui-coins">0</span>/10</div>
+            </div>
+            <div class="hud-center">
+                <div class="hud-health" id="ui-health">♥♥♥</div>
+            </div>
+            <div class="hud-right">
+                <button id="pause-btn" class="neon-btn icon-btn" aria-label="Пауза">⏸</button>
+            </div>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="game-menu">
+            <div class="menu-content">
+                <h1 class="neon-title">SHADOW RUNNER</h1>
+                <h2 class="neon-subtitle">NEON CITY</h2>
+                <p class="menu-desc">Пройдите сквозь кибернетические уровни ночного мегаполиса, собирайте дата-монеты и избегайте дронов-стражей!</p>
+                <div class="menu-buttons">
+                    <button id="start-btn" class="neon-btn primary-btn">НАЧАТЬ ИГРУ</button>
+                    <button id="levels-btn" class="neon-btn">ВЫБОР УРОВНЯ</button>
+                </div>
+                <div class="high-score-display">РЕКОРД: <span id="menu-highscore">0</span></div>
+            </div>
+        </div>
+
+        <!-- Level Select Menu -->
+        <div id="level-menu" class="game-menu hidden">
+            <div class="menu-content">
+                <h2 class="neon-title">ВЫБОР УРОВНЯ</h2>
+                <div class="level-grid">
+                    <button class="neon-btn level-select-btn" data-level="1">УРОВЕНЬ 1<br><small>Нижние кварталы</small></button>
+                    <button class="neon-btn level-select-btn" data-level="2">УРОВЕНЬ 2<br><small>Неоновые крыши</small></button>
+                    <button class="neon-btn level-select-btn" data-level="3">УРОВЕНЬ 3<br><small>Квантовая цитадель</small></button>
+                </div>
+                <button id="back-to-menu" class="neon-btn">НАЗАД</button>
+            </div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pause-menu" class="game-menu hidden">
+            <div class="menu-content">
+                <h2 class="neon-title">ПАУЗА</h2>
+                <div class="menu-buttons">
+                    <button id="resume-btn" class="neon-btn primary-btn">ПРОДОЛЖИТЬ</button>
+                    <button id="restart-btn" class="neon-btn">ПЕРЕЗАПУСК</button>
+                    <button id="quit-btn" class="neon-btn">В МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over / Victory Menu -->
+        <div id="end-menu" class="game-menu hidden">
+            <div class="menu-content">
+                <h2 id="end-title" class="neon-title">МИССИЯ ПРОВАЛЕНА</h2>
+                <p id="end-stats" class="menu-desc">Очки: 0 | Монеты: 0</p>
+                <div class="menu-buttons">
+                    <button id="retry-btn" class="neon-btn primary-btn">ПОВТОРИТЬ</button>
+                    <button id="menu-return-btn" class="neon-btn">ГЛАВНОЕ МЕНЮ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Virtual Controls -->
+        <div id="mobile-controls" class="mobile-controls">
+            <div class="controls-left">
+                <button id="btn-left" class="touch-btn" data-game-control="left">◀</button>
+                <button id="btn-right" class="touch-btn" data-game-control="right">▶</button>
+            </div>
+            <div class="controls-right">
+                <button id="btn-jump" class="touch-btn jump-touch" data-game-control="jump">▲</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
