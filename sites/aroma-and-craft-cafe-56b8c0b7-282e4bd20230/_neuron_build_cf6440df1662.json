@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "cf6440df16624841ab5f19c0bcb0695d",
+  "project": "aroma-and-craft-cafe-56b8c0b7",
+  "created_at": "2026-12-26T23:25:17.839882+00:00",
+  "files_sha256": {
+    "index.html": "7a157befa24bb7354818b9764110434f3fefc257baf335b7bedd2767934d2893",
+    "css/style.css": "002244c11fda8814cfef59fb80cdaa703f95afc9056e70fa270a7943469acc8e",
+    "js/app.js": "5549722b268bb1ee5fdff401b83ac85c176e3943891e4923fcfcb3869c272311",
+    "README.md": "d6de62985f78e295b00f0091dd236be96ec2a04cdc30f0a0dce365eb3eda90d4"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
