@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build_id": "a8a9a5688bf040188d6e73a2b3d407dd",
+  "project": "vavilov-group-audit-fix",
+  "created_at": "2026-12-31T10:59:27.313615+00:00",
+  "files_sha256": {
+    "README.md": "7e28abde469dfd00f4c0ceb4aff49b712779f5e663da2365d0762da4676ced13",
+    "index.html": "ac44804af2a63347df379ef261a6ca464b003ffcebc90f16e60b1e2a54f271ae",
+    "css/style.css": "8533c76fc5761fd1f4e18f9576c2b2add691139a70c5d55ee0a178683e6ae494",
+    "js/main.js": "db56dbd091f69308fd75600de7f5d5b9ace7e41b8597ec0c6ab8face4496216d",
+    "_neuron_build_5425cc0b137e.json": "8b39a730681fa8d68e9da9917aa1526c9c23c2ab15de7170a82830d14f8eb981"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
