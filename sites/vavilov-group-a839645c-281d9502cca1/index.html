@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VAVILOV GROUP — Строительство загородных домов и недвижимость в Москве и МО</title>
+    <title>VAVILOV GROUP — Дома из полистиролбетона, каркасные дома и операции с недвижимостью</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 
 <style id="neuron-motion-baseline">
+
+/* NEURON AI motion baseline: dependency-free and accessible */
 @keyframes neuron-rise-in {
   from { opacity: 0; transform: translate3d(0, 18px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -34,7 +36,7 @@ a, button, input, select, textarea, [role="button"] {
 button:hover, [role="button"]:hover { transform: translateY(-2px); }
 a:focus-visible, button:focus-visible, input:focus-visible,
 select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
-  outline: 2px solid var(--accent); outline-offset: 4px; box-shadow: 0 0 0 4px rgba(197, 168, 128, 0.35);
+  outline: 2px solid currentColor; outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
@@ -43,9 +45,12 @@ select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
     transition-duration: .01ms !important; scroll-behavior: auto !important;
   }
 }
+
 </style>
 
 <style id="neuron-motion-library-css-v1">
+
+/* NEURON Motion Library V1 — original dependency-free effects */
 @keyframes neuron-motion-soft-in {
   from { opacity: 0; transform: translate3d(0,14px,0); }
   to { opacity: 1; transform: translate3d(0,0,0); }
@@ -101,44 +106,6 @@ button:active,[role="button"]:active { transform: translateY(1px) scale(.985); }
   *,*::before,*::after {
     scroll-behavior:auto !important; animation-duration:.01ms !important;
     animation-iteration-count:1 !important; transition-duration:.01ms !important;
-  }
-}
-</style>
-
-<style id="neuron-motion-baseline">
-
-/* NEURON AI motion baseline: dependency-free and accessible */
-@keyframes neuron-rise-in {
-  from { opacity: 0; transform: translate3d(0, 18px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-@keyframes neuron-soft-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-html { scroll-behavior: smooth; }
-body { animation: neuron-soft-in .55s ease-out both; }
-header, main > section, main > article, .hero, .hero-section,
-.feature-card, .product-card, .service-card, .project-card,
-.pricing-card, .testimonial-card, .stat-card {
-  animation: neuron-rise-in .65s cubic-bezier(.2,.7,.2,1) both;
-}
-main > section:nth-of-type(2), .feature-card:nth-child(2n), .product-card:nth-child(2n) { animation-delay: .08s; }
-main > section:nth-of-type(3), .feature-card:nth-child(3n), .product-card:nth-child(3n) { animation-delay: .14s; }
-a, button, input, select, textarea, [role="button"] {
-  transition: color .2s ease, background-color .2s ease, border-color .2s ease,
-    box-shadow .2s ease, transform .2s ease, opacity .2s ease;
-}
-button:hover, [role="button"]:hover { transform: translateY(-2px); }
-a:focus-visible, button:focus-visible, input:focus-visible,
-select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
-  outline: 2px solid currentColor; outline-offset: 3px;
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto !important; }
-  *, *::before, *::after {
-    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important; scroll-behavior: auto !important;
   }
 }
 
@@ -242,29 +209,30 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
 }
 
 </style>
-<meta name="neuron-build-id" content="ac57ab8bafc84fe2a86cf43c2a2b4bc6">
+<meta name="neuron-build-id" content="705ea7af133a4ac198ad1603cab9e0d6">
 </head>
 <body>
     <!-- Шапка сайта -->
-    <header class="header" id="header">
+    <header class="header" id="header" data-neuron-parallax="">
         <div class="container header-container">
             <a href="#hero" class="logo">
                 <span class="logo-brand">VAVILOV</span>
                 <span class="logo-sub">GROUP</span>
             </a>
             <nav class="nav" id="navMenu">
-                <a href="#about" class="nav-link">О компании</a>
-                <a href="#services" class="nav-link">Услуги и цены</a>
+                <a href="#about" class="nav-link">О нас</a>
+                <a href="#founder" class="nav-link">Основатель</a>
                 <a href="#construction" class="nav-link">Строительство</a>
-                <a href="#portfolio" class="nav-link">Портфолио</a>
-                <a href="#domclick" class="nav-link">Домклик</a>
-                <a href="#calculator" class="nav-link">Калькулятор</a>
+                <a href="#team" class="nav-link">Команда</a>
+                <a href="#realty" class="nav-link">Недвижимость</a>
+                <a href="#steps" class="nav-link">Этапы</a>
+                <a href="#faq" class="nav-link">Вопросы</a>
                 <a href="#contacts" class="nav-link">Контакты</a>
             </nav>
             <div class="header-contact">
                 <a href="tel:+79267770514" class="header-phone">+7 (926) 777-05-14</a>
             </div>
-            <button class="burger" id="burgerBtn" aria-label="Меню">
+            <button class="burger" id="burgerBtn" aria-label="Меню" data-neuron-tabs="">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -276,336 +244,485 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         <!-- Hero Секция -->
         <section class="hero" id="hero" data-neuron-parallax="" data-neuron-story="">
             <div class="hero-bg" data-neuron-parallax="" data-neuron-story="">
-                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80" alt="Элитное загородное строительство Vavilov Group">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80" alt="Дома из полистиролбетона и каркасные дома Vavilov Group" loading="lazy" width="2000" height="1333">
                 <div class="hero-overlay" data-neuron-parallax="" data-neuron-story=""></div>
             </div>
             <div class="container hero-content" data-neuron-parallax="" data-neuron-story="">
-                <div class="hero-badge" data-neuron-parallax="" data-neuron-story="">Строительство и девелопмент полного цикла</div>
-                <h1 class="hero-title">VAVILOV GROUP</h1>
-                <p class="hero-subtitle">Агентство недвижимости и строительный подрядчик в Москве и Московской области. Купля-продажа жилья, подбор участков и элитное загородное строительство.</p>
+                <span class="hero-badge">VAVILOV GROUP</span>
+                <h1 class="hero-title">Дома из полистиролбетона, каркасные дома и операции с недвижимостью</h1>
+                <p class="hero-subtitle">Строительство домов из полистиролбетона от 50 000 ₽/м² и каркасных домов от 35 000 ₽/м², подбор участка, сопровождение сделок с недвижимостью в Москве и МО.</p>
                 <div class="hero-actions" data-neuron-parallax="" data-neuron-story="">
-                    <a href="tel:+79267770514" class="btn btn-primary">+7 (926) 777-05-14</a>
-                    <a href="#services" class="btn btn-outline">Смотреть услуги и цены</a>
-                    <a href="#calculator" class="btn btn-outline">Рассчитать смету</a>
+                    <a href="#construction" class="btn btn-primary">Рассчитать стоимость дома</a>
+                    <a href="tel:+79267770514" class="btn btn-outline">+7 (926) 777-05-14</a>
+                    <button type="button" class="btn btn-outline" id="openConsultModal" data-neuron-tabs="">Заказать консультацию</button>
                 </div>
-                <div class="hero-features-bar" data-neuron-parallax="" data-neuron-story="">
-                    <div class="feature-item" data-neuron-story="">
-                        <span class="f-num">от 35 000 ₽</span>
-                        <span class="f-label">Каркасные дома за м²</span>
+                <div class="hero-stats" data-neuron-parallax="" data-neuron-story="">
+                    <div class="stat-box">
+                        <span class="stat-num">с 2008</span>
+                        <span class="stat-label">в недвижимости</span>
                     </div>
-                    <div class="feature-item">
-                        <span class="f-num">от 50 000 ₽</span>
-                        <span class="f-label">Полистиролбетон за м²</span>
+                    <div class="stat-box">
+                        <span class="stat-num">300+</span>
+                        <span class="stat-label">сделок</span>
                     </div>
-                    <div class="feature-item">
-                        <span class="f-num">Офис на Дмитровском</span>
-                        <span class="f-label">Шоссе, 71Б</span>
+                    <div class="stat-box">
+                        <span class="stat-num">3–4 мес.</span>
+                        <span class="stat-label">дом из полистиролбетона</span>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- О компании -->
-        <section class="section about-section" id="about">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">О нас</span>
-                    <h2 class="section-title">Надежный партнер в сфере недвижимости и девелопмента</h2>
-                </div>
-                <div class="about-grid">
-                    <div class="about-text">
-                        <p class="lead-text">VAVILOV GROUP объединяет многолетний опыт работы на рынке недвижимости Москвы и Московской области с передовыми технологиями индивидуального загородного строительства.</p>
-                        <p>Мы сопровождаем клиентов на всех этапах: от юридической проверки и подбора земельного участка до возведения энергоэффективного дома «под ключ» и ввода объекта в эксплуатацию.</p>
-                        <div class="about-highlights">
-                            <div class="highlight-box">
-                                <h4>Аккредитация на Домклик</h4>
-                                <p>Официальный партнер ведущих банков, гарантия безопасных расчетов и выгодных ипотечных ставок.</p>
-                            </div>
-                            <div class="highlight-box">
-                                <h4>Профессиональный офис</h4>
-                                <p>Наш офис расположен в удобной локации на Дмитровском шоссе, где проводятся детальные консультации и согласования проектов.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="about-image-wrap" data-neuron-parallax="">
-                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80" alt="Архитектура Vavilov Group" loading="lazy">
+                    <div class="stat-box">
+                        <span class="stat-num">50 лет</span>
+                        <span class="stat-label">срок службы дома</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Услуги и цены -->
-        <section class="section services-section" id="services">
+        <!-- Основатель VAVILOV GROUP -->
+        <section class="section founder-section" id="founder" data-neuron-story="" data-neuron-parallax="">
             <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">Направления деятельности</span>
-                    <h2 class="section-title">Услуги, цены и характеристики</h2>
-                    <p class="section-desc">Полный комплекс услуг в области купли-продажи недвижимости и капитального строительства.</p>
-                </div>
-                <div class="services-grid">
-                    <div class="service-card">
-                        <div class="card-image">
-                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="Недвижимость и сделки" loading="lazy">
+                <div class="founder-grid">
+                    <div class="founder-text">
+                        <span class="section-tag">Основатель VAVILOV GROUP</span>
+                        <h2 class="section-title">Вадим Вавилов</h2>
+                        <p class="lead-text">Меня зовут Вадим Вавилов. С 2008 года я в недвижимости — за это время проведено более 300 сделок.</p>
+                        <p>Сегодня VAVILOV GROUP — это команда архитекторов, строителей, технадзора, риелторов и юристов. Я отвечаю за ключевые решения. Команда — за то, чтобы каждый этап был сделан вовремя и правильно.</p>
+                    </div>
+                    <div class="founder-card">
+                        <div class="f-card-inner">
+                            <h3>Комплексный подход</h3>
+                            <p>Можно прийти к нам как за домом, так и за помощью с покупкой или продажей недвижимости.</p>
+                            <p>А если нужно и то, и другое — подберём участок, спроектируем и построим на нём дом.</p>
                         </div>
-                        <div class="card-body">
-                            <span class="card-cat">Недвижимость</span>
-                            <h3>Купля-продажа и обмен жилья</h3>
-                            <p>Профессиональный подбор объектов недвижимости в Москве и Московской области, полный спектр услуг по покупке, продаже, обмену квартир и загородных домов.</p>
-                            <ul class="card-list">
-                                <li>Проверка юридической чистоты</li>
-                                <li>Сопровождение сделок любой сложности</li>
-                                <li>Оценка и предпродажная подготовка</li>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Чем мы занимаемся -->
+        <section class="section directions-section" id="about" data-neuron-story="" data-neuron-parallax="">
+            <div class="container">
+                <div class="section-header" data-neuron-story="">
+                    <span class="section-tag">Чем мы занимаемся</span>
+                    <h2 class="section-title">Два направления, которые дополняют друг друга</h2>
+                </div>
+                <div class="directions-grid">
+                    <div class="dir-card">
+                        <span class="dir-num">01</span>
+                        <h3>Строительство домов</h3>
+                        <p>От подбора участка до регистрации готового дома.</p>
+                    </div>
+                    <div class="dir-card">
+                        <span class="dir-num">02</span>
+                        <h3>Операции с недвижимостью</h3>
+                        <p>Подбор, продажа домов и сопровождение сделок.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Строительство домов -->
+        <section class="section construction-section" id="construction" data-neuron-parallax="" data-neuron-story="">
+            <div class="container">
+                <div class="section-header" data-neuron-story="">
+                    <span class="section-tag">Строительство домов</span>
+                    <h2 class="section-title">Две технологии — под ваш участок и бюджет</h2>
+                    <p class="section-desc">Мы строим двумя способами. На консультации поможем выбрать, что подойдёт именно вам — по бюджету, срокам и типу участка.</p>
+                </div>
+
+                <div class="tech-grid">
+                    <!-- Полистиролбетон -->
+                    <div class="tech-card featured" data-neuron-story="">
+                        <div class="tech-header">
+                            <span class="tech-price-tag">от 50 000 ₽/м²</span>
+                            <h3>Каркасно-монолитный дом из полистиролбетона</h3>
+                        </div>
+                        <div class="tech-body">
+                            <p class="tech-desc"><strong>Что это такое:</strong> Каркасно-монолитная технология с заливкой полистиролбетона в несъёмную опалубку. Разработана в рамках Федеральной целевой программы «Жилище» в 1996–1998 гг., запатентована.</p>
+                            <h4>Что это значит для вас:</h4>
+                            <ul class="tech-benefits">
+                                <li><strong>Тепло:</strong> Полистиролбетон сочетает прочность бетона и теплоизоляцию пенопласта. Экономия на отоплении.</li>
+                                <li><strong>Быстро:</strong> Стены возводятся в 2–3 раза быстрее кирпичной кладки.</li>
+                                <li><strong>Безопасно:</strong> Материал не горит (группа Г1), не грызут мыши, нет плесени и грибка.</li>
+                                <li><strong>Дышит:</strong> Паропроницаемость полистиролбетона и дерева практически одинакова.</li>
+                                <li><strong>Долговечно:</strong> Срок службы — не менее 50 лет.</li>
                             </ul>
-                            <div class="card-footer">
-                                <a href="tel:+79267770514" class="service-phone-link">📞 +7 (926) 777-05-14</a>
+                            <div class="tech-params">
+                                <p><strong>Фундамент:</strong> по грунту. Тип основания подбираем после геологии участка.</p>
+                                <p><strong>Предсказуемо по цене:</strong> Фиксированная стоимость в договоре — без «доплатите потом».</p>
+                                <p><strong>Срок:</strong> 3–4 месяца — тёплый контур.</p>
+                                <p><strong>Стоимость:</strong> от 50 000 ₽/м² — тёплый контур. Точная цена — после осмотра участка и уточнения проекта.</p>
+                                <p><strong>Условия по температуре:</strong> заливка полистиролбетона — при температуре не ниже +5 °C. При более низкой температуре работы возможны при возведении мобильного теплового контура.</p>
+                                <p><strong>Кому подходит:</strong> тем, кто хочет капитальный тёплый дом с быстрыми сроками и понятной ценой.</p>
                             </div>
+                        </div>
+                        <div class="tech-footer">
+                            <a href="tel:+79267770514" class="phone-link">+7 (926) 777-05-14</a>
                         </div>
                     </div>
 
-                    <div class="service-card">
-                        <div class="card-image">
-                            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="Земельные участки" loading="lazy">
+                    <!-- Каркасные дома -->
+                    <div class="tech-card">
+                        <div class="tech-header">
+                            <span class="tech-price-tag">от 35 000 ₽/м²</span>
+                            <h3>Каркасные дома</h3>
                         </div>
-                        <div class="card-body">
-                            <span class="card-cat">Земельные участки</span>
-                            <h3>Подбор участков под строительство</h3>
-                            <p>Поиск и подбор оптимальных земельных участков в Подмосковье с учетом транспортной доступности, коммуникаций и градостроительных норм.</p>
-                            <ul class="card-list">
-                                <li>Анализ документов и статуса земли</li>
-                                <li>Проверка возможности подключения коммуникаций</li>
-                                <li>Оценка геологии и рельефа</li>
+                        <div class="tech-body">
+                            <p class="tech-desc"><strong>Что это такое:</strong> Классическая каркасная технология — деревянный каркас с утеплением и обшивкой. Один из самых популярных форматов в Подмосковье.</p>
+                            <h4>Что это значит для вас:</h4>
+                            <ul class="tech-benefits">
+                                <li><strong>Быстро:</strong> Строительство каркасного дома — от 3 месяцев.</li>
+                                <li><strong>Экономично:</strong> Одна из самых доступных технологий в ИЖС.</li>
+                                <li><strong>Гибко:</strong> Легко адаптируется под любой проект и участок.</li>
+                                <li><strong>Тепло:</strong> При правильном утеплении — отличные показатели энергоэффективности.</li>
                             </ul>
-                            <div class="card-footer">
-                                <a href="tel:+79267770514" class="service-phone-link">📞 +7 (926) 777-05-14</a>
+                            <div class="tech-params">
+                                <p><strong>Фундамент:</strong> по грунту. Тип основания подбираем после геологии участка, без лишних затрат.</p>
+                                <p><strong>Стоимость:</strong> от 35 000 ₽/м². Точная цена — после осмотра участка и уточнения проекта.</p>
+                                <p><strong>Кому подходит:</strong> тем, кто хочет дом быстро и с минимальным бюджетом, либо строит на участке со сложным рельефом.</p>
                             </div>
+                        </div>
+                        <div class="tech-footer">
+                            <a href="tel:+79267770514" class="phone-link">+7 (926) 777-05-14</a>
                         </div>
                     </div>
+                </div>
 
-                    <div class="service-card">
-                        <div class="card-image">
-                            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Строительство домов" loading="lazy">
-                        </div>
-                        <div class="card-body">
-                            <span class="card-cat">Строительный подрядчик</span>
-                            <h3>Строительство загородных домов</h3>
-                            <p>Возведение надежных загородных коттеджей и домов по современным технологиям в Москве и Московской области.</p>
-                            <ul class="card-list">
-                                <li>Каркасные дома — от 35 000 ₽/м²</li>
-                                <li>Дома из полистиролбетона — от 50 000 ₽/м²</li>
-                                <li>Строительный контроль и гарантия качества</li>
-                            </ul>
-                            <div class="card-footer">
-                                <a href="tel:+79267770514" class="service-phone-link">📞 +7 (926) 777-05-14</a>
-                            </div>
-                        </div>
+                <!-- Сравнение технологий -->
+                <div class="comparison-wrap">
+                    <h3 class="text-center mb-4">Сравнение технологий</h3>
+                    <div class="table-responsive" data-neuron-tabs="">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Параметр</th>
+                                    <th>Каркасно-монолитный из полистиролбетона</th>
+                                    <th>Каркас</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Цена</strong></td>
+                                    <td>от 50 000 ₽/м²</td>
+                                    <td>от 35 000 ₽/м²</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Срок строительства</strong></td>
+                                    <td>3–4 мес. (тёплый контур)</td>
+                                    <td>от 3 мес.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Срок службы</strong></td>
+                                    <td>50+ лет</td>
+                                    <td>30–50 лет</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Теплоизоляция</strong></td>
+                                    <td>высокая</td>
+                                    <td>высокая (при качественном утеплении)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Зимнее строительство</strong></td>
+                                    <td>при +5 °C и выше; ниже — мобильный тепловой контур</td>
+                                    <td>круглый год</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Кому подходит</strong></td>
+                                    <td>капитальный дом «на века»</td>
+                                    <td>быстрый и бюджетный вариант</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Строительство детали -->
-        <section class="section construction-section" id="construction">
+        <!-- Интерактивный калькулятор стоимости дома -->
+        <section class="section calc-section" id="calculator" data-neuron-parallax="" data-neuron-story="">
             <div class="container">
-                <div class="construction-wrapper">
-                    <div class="construction-content">
-                        <span class="section-tag">Технологии и цены</span>
-                        <h2>Строительство загородных домов под ключ</h2>
-                        <p>Как аккредитованный строительный подрядчик в Москве и Московской области, VAVILOV GROUP предлагает проверенные технологии домостроения с фиксированной стоимостью и гарантией.</p>
-                        <div class="tech-cards">
-                            <div class="tech-box">
-                                <div class="tech-icon">🏗️</div>
-                                <h4>Дома из полистиролбетона</h4>
-                                <p class="tech-price">от 50 000 ₽ / м²</p>
-                                <p>Высокая теплоизоляция, долговечность, прочность и экологичность материала. Идеально для круглогодичного проживания.</p>
-                            </div>
-                            <div class="tech-box">
-                                <div class="tech-icon">🪵</div>
-                                <h4>Каркасные дома</h4>
-                                <p class="tech-price">от 35 000 ₽ / м²</p>
-                                <p>Быстрые сроки возведения, энергоэффективность, сейсмоустойчивость и широкий простор для архитектурных решений.</p>
-                            </div>
-                        </div>
-                        <div class="construction-phone-box">
-                            <p>Узнать точную смету и сроки для вашего проекта:</p>
-                            <a href="tel:+79267770514" class="phone-big">+7 (926) 777-05-14</a>
-                        </div>
-                    </div>
-                    <div class="construction-image">
-                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80" alt="Строительство домов Vavilov Group" loading="lazy">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Портфолио реализованных проектов -->
-        <section class="section portfolio-section" id="portfolio">
-            <div class="container">
-                <div class="section-header text-center">
-                    <span class="section-tag">Реализованные объекты</span>
-                    <h2 class="section-title">Архитектурное портфолио VAVILOV GROUP</h2>
-                    <p class="section-desc">Примеры возведенных загородных резиденций и коттеджей в престижных районах Московской области.</p>
-                </div>
-                <div class="portfolio-grid">
-                    <div class="portfolio-item">
-                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80" alt="Коттедж в Подмосковье" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <h3>Резиденция «Дмитровский»</h3>
-                            <p>Площадь: 240 м² • Полистиролбетон</p>
-                        </div>
-                    </div>
-                    <div class="portfolio-item">
-                        <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=80" alt="Каркасный дом в МО" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <h3>Загородный дом «Истра»</h3>
-                            <p>Площадь: 180 м² • Каркасная технология</p>
-                        </div>
-                    </div>
-                    <div class="portfolio-item">
-                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Современная вилла" loading="lazy">
-                        <div class="portfolio-overlay">
-                            <h3>Вилла «Северная»</h3>
-                            <p>Площадь: 320 м² • Индивидуальный проект</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Интерактивный калькулятор сметы -->
-        <section class="section calculator-section" id="calculator">
-            <div class="container">
-                <div class="section-header text-center">
-                    <span class="section-tag">Расчет стоимости</span>
-                    <h2 class="section-title">Онлайн-калькулятор сметы строительства</h2>
-                    <p class="section-desc">Ориентировочный расчет стоимости возведения коробки дома по вашим параметрам.</p>
+                <div class="section-header text-center" data-neuron-story="">
+                    <span class="section-tag">Калькулятор</span>
+                    <h2 class="section-title">Предварительный расчет стоимости дома</h2>
+                    <p class="section-desc">Укажите ориентир по площади и выберите технологию, чтобы узнать примерную стоимость строительства.</p>
                 </div>
                 <div class="calc-box">
-                    <div class="calc-form">
-                        <div class="calc-group">
-                            <label for="calcTech">Технология строительства:</label>
-                            <select id="calcTech">
-                                <option value="35000">Каркасный дом (от 35 000 ₽/м²)</option>
-                                <option value="50000">Дом из полистиролбетона (от 50 000 ₽/м²)</option>
-                            </select>
-                        </div>
-                        <div class="calc-group">
-                            <label for="calcArea">Площадь дома (м²): <span id="areaVal">150</span> м²</label>
-                            <input type="range" id="calcArea" min="60" max="500" step="10" value="150">
-                        </div>
-                        <div class="calc-result">
-                            <span>Предварительная стоимость:</span>
-                            <h3 id="totalPrice">5 250 000 ₽</h3>
-                            <p class="calc-note">* Точная смета формируется после утверждения проекта и геологических изысканий.</p>
-                        </div>
-                        <a href="tel:+79267770514" class="btn btn-primary btn-block">Заказать детальный расчет сметы</a>
+                    <div class="calc-row">
+                        <label for="calcArea">Площадь дома (м²): <output id="calcAreaVal">120</output> м²</label>
+                        <input type="range" id="calcArea" min="60" max="350" step="10" value="120">
+                    </div>
+                    <div class="calc-row">
+                        <label for="calcTech">Технология строительства:</label>
+                        <select id="calcTech">
+                            <option value="50000">Каркасно-монолитный из полистиролбетона (от 50 000 ₽/м²)</option>
+                            <option value="35000">Каркасный дом (от 35 000 ₽/м²)</option>
+                        </select>
+                    </div>
+                    <div class="calc-result">
+                        <span>Ориентировочная стоимость:</span>
+                        <strong id="calcTotal">6 000 000 ₽</strong>
+                    </div>
+                    <p class="calc-note">* Расчет является предварительным. Точная смета формируется после утверждения проекта и геологии участка.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Наша команда -->
+        <section class="section team-section" id="team" data-neuron-parallax="" data-neuron-story="">
+            <div class="container">
+                <div class="section-header text-center" data-neuron-story="">
+                    <span class="section-tag">Команда</span>
+                    <h2 class="section-title">Наша команда</h2>
+                    <p class="section-desc">Работу ведут профильные специалисты — каждый отвечает за своё направление.</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-icon">📐</div>
+                        <h3>Архитекторы</h3>
+                        <p>Проектируют дом под ваш участок, бюджет и образ жизни.</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-icon">🏗️</div>
+                        <h3>Строители</h3>
+                        <p>Возводят дома из полистиролбетона и каркасные. Работают по технологии, а не «на глаз».</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-icon">📋</div>
+                        <h3>Технадзор</h3>
+                        <p>Контролирует качество на каждом этапе: от фундамента до кровли.</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-icon">🤝</div>
+                        <h3>Риелторы</h3>
+                        <p>Подбирают объекты и участки, знают рынок Москвы и МО.</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-icon">⚖️</div>
+                        <h3>Юристы</h3>
+                        <p>Проверяют чистоту сделок и документов, ведут сопровождение до регистрации.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Секция Домклик -->
-        <section class="section domclick-section" id="domclick">
+        <!-- Операции с недвижимостью -->
+        <section class="section realty-section" id="realty" data-neuron-parallax="" data-neuron-story="">
             <div class="container">
-                <div class="domclick-card">
-                    <div class="domclick-info">
-                        <span class="section-tag">Партнерская сеть</span>
-                        <h2>VAVILOV GROUP на Домклик</h2>
-                        <p>Подробности и каталог подрядчика доступны на официальной странице Вавилов Групп на Домклик. Мы помогаем оформить ипотеку на строительство или покупку готового загородного дома на выгодных условиях.</p>
-                        <ul class="domclick-features">
-                            <li>✓ Официальная аккредитация подрядчика</li>
-                            <li>✓ Пониженные ипотечные ставки от банков-партнеров</li>
-                            <li>✓ Безопасная электронная регистрация сделки</li>
+                <div class="section-header" data-neuron-story="">
+                    <span class="section-tag">Недвижимость</span>
+                    <h2 class="section-title">Операции с недвижимостью</h2>
+                </div>
+                <div class="realty-grid">
+                    <div class="realty-card">
+                        <h3>Сопровождение сделок</h3>
+                        <p class="realty-price">Стоимость: 3%</p>
+                        <p>С 2008 года проведено более 300 сделок — дома и земельные участки. Помогаем купить или продать объект без рисков: проверяем юридическую чистоту и ведём сделку до регистрации в Росреестре.</p>
+                        <ul class="check-list">
+                            <li>Подбор объектов под ваш запрос и бюджет</li>
+                            <li>Юридическая проверка документов</li>
+                            <li>Сопровождение расчетов и регистрации</li>
                         </ul>
-                        <div class="domclick-contact-action">
-                            <a href="tel:+79267770514" class="btn btn-primary">Связаться с менеджером: +7 (926) 777-05-14</a>
-                        </div>
                     </div>
-                    <div class="domclick-logo-area">
-                        <div class="domclick-badge-big">
-                            <span>DOMCLICK</span>
-                            <p>Официальный партнер</p>
-                        </div>
+                    <div class="realty-card">
+                        <h3>Подбор участка под строительство</h3>
+                        <p class="realty-price">Индивидуальный расчет</p>
+                        <p>Подбираем земельные участки с учетом геологии, транспортной доступности, инфраструктуры и возможности возведения выбранного типа дома.</p>
+                        <ul class="check-list">
+                            <li>Оценка пятна застройки</li>
+                            <li>Анализ коммуникаций и подъездных путей</li>
+                            <li>Проверка юридической чистоты участка</li>
+                        </ul>
+                    </div>
+                    <div class="realty-card">
+                        <h3>Юридическое сопровождение</h3>
+                        <p class="realty-price">от 150 000 ₽</p>
+                        <p>Комплексная защита ваших интересов при оформлении сделок с недвижимостью и земельными участками любой сложности.</p>
+                        <ul class="check-list">
+                            <li>Составление и экспертиза договоров</li>
+                            <li>Представление интересов в инстанциях</li>
+                            <li>Регистрация прав собственности</li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Смежные проекты -->
-        <section class="section other-projects">
+        <!-- Почему нам доверяют в недвижимости -->
+        <section class="section trust-section" data-neuron-parallax="" data-neuron-story="">
             <div class="container">
-                <div class="section-header text-center">
-                    <span class="section-tag">Группа проектов</span>
-                    <h2 class="section-title">Другие проекты со схожим названием в регионе</h2>
-                    <p class="section-desc">Обратите внимание на другие известные организации Москвы и Московской области.</p>
+                <div class="section-header text-center" data-neuron-story="">
+                    <span class="section-tag">Преимущества</span>
+                    <h2 class="section-title">Почему нам доверяют в недвижимости</h2>
                 </div>
-                <div class="projects-grid">
-                    <div class="project-box">
-                        <h3>Vavilov Club</h3>
-                        <p class="proj-desc">Велнес-центр и салон красоты в Москве.</p>
-                        <p class="proj-addr">📍 ул. Дмитрия Ульянова, 6, корп. 1</p>
-                        <span class="proj-note">Карточка представлена на Яндекс Картах</span>
+                <div class="trust-grid">
+                    <div class="trust-item">
+                        <h3>Смотрим глазами строителей</h3>
+                        <p>Оцениваем не только бумаги, но и реальное состояние объекта, конструктивные особенности и скрытые дефекты.</p>
                     </div>
-                    <div class="project-box">
-                        <h3>Боксерский клуб «ВАВИЛОВ»</h3>
-                        <p class="proj-desc">Профессиональные секции единоборств для взрослых и детей.</p>
-                        <p class="proj-addr">📍 г. Видное, ул. Ольховая, 8<br>📍 г. Москва, ул. Архитектора Власова, 6</p>
-                        <span class="proj-note">Спортивные клубы единоборств</span>
+                    <div class="trust-item">
+                        <h3>Юристы в команде</h3>
+                        <p>Каждая сделка проверяется профессиональными юристами с многолетним опытом в сфере ИЖС и жилой недвижимости.</p>
+                    </div>
+                    <div class="trust-item">
+                        <h3>Оплата официально</h3>
+                        <p>Прозрачные расчеты, официальные договоры и полное документальное сопровождение каждого этапа.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Как мы работаем -->
+        <section class="section steps-section" id="steps" data-neuron-parallax="" data-neuron-story="">
+            <div class="container">
+                <div class="section-header text-center" data-neuron-story="">
+                    <span class="section-tag">Процесс</span>
+                    <h2 class="section-title">Как мы работаем</h2>
+                    <p class="section-desc">8 понятных шагов от вашей заявки до результата.</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <span class="s-num">01</span>
+                        <h4>Заявка</h4>
+                        <p>Вы оставляете заявку или звоните нам.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="s-num">02</span>
+                        <h4>Консультация</h4>
+                        <p>Обсуждаем задачи, бюджет и технологии.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="s-num">03</span>
+                        <h4>Выезд</h4>
+                        <p>Осмотр участка или объекта на месте.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="s-num">04</span>
+                        <h4>Выбор решения</h4>
+                        <p>Утверждаем проект и план действий.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="s-num">05</span>
+                        <h4>Расчёт</h4>
+                        <p>Составляем подробную и честную смету.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="s-num">06</span>
+                        <h4>Договор</h4>
+                        <p>Подписываем официальный договор.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="s-num">07</span>
+                        <h4>Работа</h4>
+                        <p>Строим дом или проводим сделку.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="s-num">08</span>
+                        <h4>Результат</h4>
+                        <p>Вы получаете готовый дом или документы.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section faq-section" id="faq" data-neuron-parallax="" data-neuron-story="">
+            <div class="container">
+                <div class="section-header text-center" data-neuron-story="">
+                    <span class="section-tag">Вопросы и ответы</span>
+                    <h2 class="section-title">Часто задаваемые вопросы</h2>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-q">Сколько времени занимает строительство дома из полистиролбетона?</div>
+                        <div class="faq-a">
+                            <p>Возведение тёплого контура дома из полистиролбетона по каркасно-монолитной технологии занимает в среднем 3–4 месяца.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">Какова стоимость сопровождения сделок с недвижимостью?</div>
+                        <div class="faq-a">
+                            <p>Стоимость сопровождения сделок купли-продажи составляет 3% от стоимости объекта.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">Какова стоимость юридического сопровождения?</div>
+                        <div class="faq-a">
+                            <p>Стоимость юридического сопровождения сделок и документов начинается от 150 000 ₽.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">Можно ли строить дом из полистиролбетона зимой?</div>
+                        <div class="faq-a">
+                            <p>Заливка полистиролбетона выполняется при температуре не ниже +5 °C. При более низкой температуре работы возможны при возведении мобильного теплового контура.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">Какой срок службы у домов из полистиролбетона?</div>
+                        <div class="faq-a">
+                            <p>Срок службы капитального дома из полистиролбетона составляет не менее 50 лет.</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Контакты -->
-        <section class="section contacts-section" id="contacts">
+        <section class="section contacts-section" id="contacts" data-neuron-parallax="">
             <div class="container">
                 <div class="section-header text-center">
-                    <span class="section-tag">Свяжитесь с нами</span>
-                    <h2 class="section-title">Центральный офис VAVILOV GROUP</h2>
-                    <p class="section-desc">Ждем вас в нашем офисе для обсуждения вашего проекта и консультации по недвижимости.</p>
+                    <span class="section-tag">Контакты</span>
+                    <h2 class="section-title">Свяжитесь с нами</h2>
                 </div>
                 <div class="contacts-grid">
-                    <div class="contact-info-card">
-                        <div class="c-item">
-                            <div class="c-icon">📍</div>
-                            <div>
-                                <h4>Адрес офиса</h4>
-                                <p>Дмитровское шоссе, 71Б</p>
-                            </div>
+                    <div class="contact-info">
+                        <div class="ci-item">
+                            <h4>Телефон</h4>
+                            <p><a href="tel:+79267770514">+7 (926) 777-05-14</a></p>
                         </div>
-                        <div class="c-item">
-                            <div class="c-icon">📞</div>
-                            <div>
-                                <h4>Телефон</h4>
-                                <p><a href="tel:+79267770514">+7 (926) 777-05-14</a></p>
-                            </div>
+                        <div class="ci-item">
+                            <h4>Направления</h4>
+                            <p>Строительство домов из полистиролбетона и каркасных домов, подбор участков, операции с недвижимостью в Москве и МО.</p>
                         </div>
-                        <div class="c-item">
-                            <div class="c-icon">⏰</div>
-                            <div>
-                                <h4>График работы</h4>
-                                <p>Пн–Пт: 10:00–19:00<br>Сб–Вс: 11:00–18:00</p>
-                            </div>
-                        </div>
-                        <div class="c-item">
-                            <div class="c-icon">💼</div>
-                            <div>
-                                <h4>Направления</h4>
-                                <p>Недвижимость, участки, строительство (каркасные и полистиролбетонные дома)</p>
-                            </div>
+                        <div class="ci-item">
+                            <h4>Реквизиты</h4>
+                            <p>VAVILOV GROUP • Официальная оплата по договору • Все расчеты производятся в соответствии с законодательством РФ.</p>
                         </div>
                     </div>
-                    <div class="contact-map-card">
-                        <div class="map-visual">
-                            <div class="map-pin-pulse"></div>
-                            <h4>Офис на Дмитровском шоссе, 71Б</h4>
-                            <p>Москва и Московская область</p>
-                            <a href="tel:+79267770514" class="btn btn-primary mt-3">Позвонить в офис</a>
-                        </div>
+                    <div class="contact-box-call">
+                        <h3>Готовы обсудить ваш проект или сделку?</h3>
+                        <p>Позвоните нам или сохраните номер для связи со специалистами.</p>
+                        <a href="tel:+79267770514" class="btn btn-primary">+7 (926) 777-05-14</a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
+
+    <!-- Модальное окно консультации -->
+    <div class="modal-overlay" id="consultModal" aria-hidden="true">
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" id="closeModal" aria-label="Закрыть" data-neuron-tabs="">
+                <span>&times;</span>
+            </button>
+            <h3>Заказать консультацию</h3>
+            <p>Заполните форму, и мы свяжемся с вами в ближайшее время.</p>
+            <form id="consultForm" class="consult-form">
+                <div class="form-group">
+                    <label for="clientName">Ваше имя</label>
+                    <input type="text" id="clientName" required placeholder="Иван">
+                </div>
+                <div class="form-group">
+                    <label for="clientPhone">Номер телефона</label>
+                    <input type="tel" id="clientPhone" required placeholder="+7 (999) 000-00-00">
+                </div>
+                <button type="submit" class="btn btn-primary w-100" data-neuron-tabs="">Отправить заявку (Демо)</button>
+                <p class="form-notice">Нажимая кнопку, вы соглашаетесь с условиями обработки персональных данных.</p>
+            </form>
+            <div id="formSuccess" class="form-success" style="display: none;">
+                <h4>Спасибо за заявку!</h4>
+                <p>Мы свяжемся с вами в течение 15 минут.</p>
+            </div>
+        </div>
+    </div>
 
     <!-- Футер -->
     <footer class="footer">
@@ -615,25 +732,24 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                     <span class="logo-brand">VAVILOV</span>
                     <span class="logo-sub">GROUP</span>
                 </a>
-                <p>Строительный подрядчик и агентство недвижимости в Москве и Московской области.</p>
+                <p>Дома из полистиролбетона, каркасные дома и операции с недвижимостью в Москве и МО.</p>
             </div>
             <div class="footer-col">
                 <h4>Навигация</h4>
                 <ul>
-                    <li><a href="#about">О компании</a></li>
-                    <li><a href="#services">Услуги и цены</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#founder">Основатель</a></li>
                     <li><a href="#construction">Строительство</a></li>
-                    <li><a href="#portfolio">Портфолио</a></li>
-                    <li><a href="#domclick">Домклик</a></li>
-                    <li><a href="#calculator">Калькулятор</a></li>
-                    <li><a href="#contacts">Контакты</a></li>
+                    <li><a href="#team">Команда</a></li>
+                    <li><a href="#realty">Недвижимость</a></li>
+                    <li><a href="#steps">Этапы</a></li>
+                    <li><a href="#faq">Вопросы</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>Контакты офиса</h4>
-                <p>Дмитровское шоссе, 71Б</p>
+                <h4>Контакты</h4>
                 <p><a href="tel:+79267770514">+7 (926) 777-05-14</a></p>
-                <p>Пн–Пт 10:00–19:00, Сб–Вс 11:00–18:00</p>
+                <p>Работаем с 2008 года • 300+ сделок</p>
             </div>
         </div>
         <div class="footer-bottom">
