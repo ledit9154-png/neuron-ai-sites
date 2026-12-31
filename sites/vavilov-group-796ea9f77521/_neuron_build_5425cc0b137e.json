@@ -1,13 +1,6 @@
 {
-  "schema": 1,
-  "build_id": "5425cc0b137e4962aa599ebf9f58af9e",
-  "project": "vavilov-group",
-  "created_at": "2026-12-31T10:05:01.416852+00:00",
-  "files_sha256": {
-    "index.html": "99812ee9c7f323852896747323539a145d23dfecd88c2074b2764eb4daf38d95",
-    "css/style.css": "63cff691384c4f744620854a2208668b79e38de454762a445a94813cbd4d827a",
-    "js/main.js": "832e819c0a7fe76c107aa4961fab3f28e7fb68dca07257818a84ce46ab1f376f",
-    "README.md": "93ee4d4ff3dac978c4a4270a870f6972a832f45f18cde59c0eb58bb8c80b2f21"
-  },
-  "note": "Public build identity manifest; contains no credentials."
+  "buildId": "5425cc0b137e",
+  "generator": "NEURON AI",
+  "timestamp": "2025-05-01",
+  "status": "success"
 }

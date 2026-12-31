@@ -1,122 +1,59 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Mobile menu toggle
-    const mobileToggle = document.getElementById('mobileToggle');
-    const mobileMenu = document.getElementById('mobileMenu');
-    
-    if (mobileToggle && mobileMenu) {
-        mobileToggle.addEventListener('click', () => {
-            mobileMenu.classList.toggle('active');
-            mobileToggle.classList.toggle('active');
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.classList.toggle('open');
         });
 
-        mobileMenu.querySelectorAll('a').forEach(link => {
+        // Close menu on link click
+        navMenu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
-                mobileMenu.classList.remove('active');
-                mobileToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+                menuToggle.classList.remove('open');
             });
         });
     }
 
-    // Modal functionality
-    const modalOverlay = document.getElementById('consultationModal');
-    const triggers = document.querySelectorAll('[data-modal-target="consultationModal"]');
-    const modalClose = document.getElementById('modalClose');
+    // Animated Counters for Stats
+    const counters = document.querySelectorAll('.stat-num');
+    let animated = false;
 
-    triggers.forEach(t => {
-        t.addEventListener('click', (e) => {
-            e.preventDefault();
-            if (modalOverlay) modalOverlay.classList.add('active');
-        });
-    });
+    const runCounters = () => {
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-count');
+            const suffix = counter.getAttribute('data-suffix') || '';
+            let count = 0;
+            const speed = target / 40;
 
-    if (modalClose) {
-        modalClose.addEventListener('click', () => {
-            modalOverlay.classList.remove('active');
-        });
-    }
-
-    if (modalOverlay) {
-        modalOverlay.addEventListener('click', (e) => {
-            if (e.target === modalOverlay) {
-                modalOverlay.classList.remove('active');
-            }
-        });
-    }
-
-    // Forms submission handling (Demo mode with local feedback)
-    const consultationForm = document.getElementById('consultationForm');
-    if (consultationForm) {
-        consultationForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const feedback = document.getElementById('formFeedback');
-            if (feedback) {
-                feedback.textContent = 'Заявка успешно отправлена! Мы свяжемся с вами в течение 15 минут.';
-            }
-            setTimeout(() => {
-                modalOverlay.classList.remove('active');
-                consultationForm.reset();
-                if (feedback) feedback.textContent = '';
-            }, 2500);
-        });
-    }
-
-    const quickContactForm = document.getElementById('quickContactForm');
-    if (quickContactForm) {
-        quickContactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const feedback = document.getElementById('quickFormFeedback');
-            if (feedback) {
-                feedback.textContent = 'Сообщение отправлено! Спасибо за обращение в Vavilov Group.';
-            }
-            setTimeout(() => {
-                quickContactForm.reset();
-                if (feedback) feedback.textContent = '';
-            }, 3000);
-        });
-    }
-
-    // Catalog Filtering
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const filter = btn.getAttribute('data-filter');
-
-            projectCards.forEach(card => {
-                if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                    card.style.display = 'block';
+            const updateCount = () => {
+                count += speed;
+                if (count < target) {
+                    counter.innerText = Math.ceil(count) + suffix;
+                    setTimeout(updateCount, 30);
                 } else {
-                    card.style.display = 'none';
+                    counter.innerText = target + suffix;
+                }
+            };
+            updateCount();
+        });
+    };
+
+    const statsSection = document.querySelector('.hero');
+    if (statsSection) {
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !animated) {
+                    runCounters();
+                    animated = true;
+                    observer.unobserve(entry.target);
                 }
             });
-        });
-    });
+        }, { threshold: 0.3 });
 
-    // Calculator logic
-    const calcType = document.getElementById('calcType');
-    const calcArea = document.getElementById('calcArea');
-    const calcFloors = document.getElementById('calcFloors');
-    const areaValue = document.getElementById('areaValue');
-    const calcTotal = document.getElementById('calcTotal');
-
-    function updateCalculator() {
-        if (!calcType || !calcArea || !calcFloors || !calcTotal) return;
-        const basePricePerSqm = parseFloat(calcType.value);
-        const area = parseInt(calcArea.value);
-        const floorCoef = parseFloat(calcFloors.value);
-
-        if (areaValue) areaValue.textContent = area;
-
-        const total = Math.round(basePricePerSqm * area * floorCoef);
-        calcTotal.textContent = total.toLocaleString('ru-RU') + ' ₽';
+        observer.observe(statsSection);
     }
-
-    if (calcType) calcType.addEventListener('change', updateCalculator);
-    if (calcArea) calcArea.addEventListener('input', updateCalculator);
-    if (calcFloors) calcFloors.addEventListener('change', updateCalculator);
-
-    updateCalculator();
 });

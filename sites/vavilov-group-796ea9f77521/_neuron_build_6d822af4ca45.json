@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "build_id": "6d822af4ca45487282420a0ad5b82077",
+  "project": "vavilov-group",
+  "created_at": "2026-12-31T10:16:07.474505+00:00",
+  "files_sha256": {
+    "index.html": "c755fc45d6555f9ff97f0e1361f950f028dff0e20d38107c9898088dec39aab3",
+    "css/style.css": "9ba4592b37fd0f2e7a1bf9bd031101c5910a54190d9949949118681966637ed2",
+    "js/script.js": "0be133751bb181f884abbd3888dcd0c342230a359b259deae6e8a73a7a8d7186",
+    "js/main.js": "0be133751bb181f884abbd3888dcd0c342230a359b259deae6e8a73a7a8d7186",
+    "_neuron_build_5425cc0b137e.json": "1fd02d795199e4dda0a00d3c70b7d7360f2a03c5b12925d80a62c793076289ce",
+    "README.md": "8715a64bed3d256cf9790b48756abe473930190b66bb8e56c71521df1f6425e2"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
