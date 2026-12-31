@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "2d6fe34065f149f4a1b4a9a26bfbe4a0",
+  "project": "vavilov-group-a839645c-d2b328c2",
+  "created_at": "2026-12-31T10:45:54.975407+00:00",
+  "files_sha256": {
+    "index.html": "70732b6674ec52702d5fa33b6c613197ad074907d7b9e84b3b66b0d192a4d726",
+    "css/style.css": "1151187797452a61a2e29928f0b0efc407b3e46d73dd00febe62bf6c85033702",
+    "js/main.js": "25b2356cefe08ef61867bd43897b3b8089c265a962b69d60411244c469f1a01e",
+    "README.md": "185e1f0aee94d9a0f31344b5ba3b22eec47296d75d807c9f258a54a6f3c6f53c"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
