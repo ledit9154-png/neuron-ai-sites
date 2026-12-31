@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "build_id": "d83e7348c73b4e7fb974937bc339a2c2",
+  "project": "vavilov-group-restored",
+  "created_at": "2026-12-31T11:51:00.434383+00:00",
+  "files_sha256": {
+    "index.html": "3338af26e778f359b7f7784e0a716a624d916150d90ede9d4b6a0f73af95bbca",
+    "css/style.css": "e4294f680bf955c8ce8009fef381b5dbe0c62551788969b8afe6618b8687ca9f",
+    "js/main.js": "b8167e475c9a337888a5055740de0253aa77a95c3770d6aa4bf142dd95bc32ea",
+    "README.md": "b1ec2847a0ac2bb87f932c95ceb8179340cf8539f15ca8a13055e10621f4793b"
+  },
+  "note": "Public build identity manifest; contains no credentials."
+}
