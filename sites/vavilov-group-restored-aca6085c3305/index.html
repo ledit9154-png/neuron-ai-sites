@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VAVILOV GROUP — Дома из полистиролбетона, каркасные дома и операции с недвижимостью</title>
-    <meta name="description" content="VAVILOV GROUP: строительство загородных домов, подбор участков, юридическое сопровождение сделок в Москве и МО.">
+    <title>VAVILOV GROUP — Строительство домов и операции с недвижимостью</title>
+    <meta name="description" content="VAVILOV GROUP: строительство загородных домов из полистиролбетона и каркасных технологий, подбор участков, юридическое сопровождение сделок в Москве и МО с 2008 года.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 
 <style id="neuron-motion-baseline">
@@ -41,14 +41,6 @@ select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
-  body { animation: none !important; }
-  header, main > section, main > article, .hero, .hero-section,
-  .feature-card, .product-card, .service-card, .project-card,
-  .pricing-card, .testimonial-card, .stat-card {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
   *, *::before, *::after {
     animation-duration: .01ms !important; animation-iteration-count: 1 !important;
     transition-duration: .01ms !important; scroll-behavior: auto !important;
@@ -218,25 +210,27 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
 }
 
 </style>
-<meta name="neuron-build-id" content="d83e7348c73b4e7fb974937bc339a2c2">
+<meta name="neuron-build-id" content="206cd93e97d1423188bfe0777c94dace">
 </head>
 <body>
     <!-- Header -->
     <header class="header" id="header" data-neuron-parallax="">
         <div class="container header-container">
-            <a href="#header" class="logo">
+            <a href="#hero" class="logo">
                 <span class="logo-primary">VAVILOV</span> <span class="logo-secondary">GROUP</span>
             </a>
-            <nav class="nav" id="mainNav">
-                <a href="#about" class="nav-link">О нас</a>
+            <nav class="nav" id="mainNav" aria-label="Главная навигация">
+                <a href="#about" class="nav-link">О компании</a>
                 <a href="#construction" class="nav-link">Строительство</a>
-                <a href="#team" class="nav-link">Команда</a>
+                <a href="#calculator" class="nav-link">Калькулятор</a>
                 <a href="#realestate" class="nav-link">Недвижимость</a>
+                <a href="#team" class="nav-link">Команда</a>
                 <a href="#steps" class="nav-link">Этапы</a>
-                <a href="#faq" class="nav-link">Вопросы</a>
+                <a href="#faq" class="nav-link">FAQ</a>
             </nav>
-            <div class="header-contacts" id="headerContacts">
+            <div class="header-contacts">
                 <a href="tel:+79267770514" class="phone-link">+7 (926) 777-05-14</a>
+                <button class="btn btn-primary header-cta" id="openConsultModal">Заказать звонок</button>
             </div>
             <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">
                 <span></span>
@@ -248,25 +242,29 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
 
     <main>
         <!-- Hero Section -->
-        <section class="hero" data-neuron-parallax="" data-neuron-story="" data-neuron-section-transition="">
-            <div class="hero-bg-overlay" data-neuron-parallax="" data-neuron-story="" data-neuron-kenburns="" data-neuron-image-reveal=""></div>
-            <div class="container hero-container" data-neuron-parallax="" data-neuron-story="" data-neuron-kenburns="" data-neuron-image-reveal="">
-                <div class="hero-content" data-neuron-parallax="" data-neuron-story="" data-neuron-kenburns="" data-neuron-image-reveal="">
-                    <div class="hero-badge" data-neuron-parallax="" data-neuron-story="" data-neuron-kenburns="" data-neuron-image-reveal="">с 2008 в недвижимости</div>
-                    <h1>Дома из полистиролбетона, каркасные дома и операции с недвижимостью</h1>
-                    <p class="hero-subtitle">Два дополняющих друг друга направления: строительство надёжных загородных домов под ключ и профессиональные операции с недвижимостью в Москве и МО.</p>
-                    <div class="hero-actions" data-neuron-parallax="" data-neuron-story="" data-neuron-kenburns="" data-neuron-image-reveal="">
-                        <a href="#construction" class="btn btn-primary">Рассчитать стоимость дома</a>
-                        <a href="#realestate" class="btn btn-outline">Подобрать недвижимость</a>
+        <section class="hero" id="hero" data-neuron-hero="" data-neuron-parallax="">
+            <div class="hero-bg-overlay" data-neuron-hero="" data-neuron-parallax=""></div>
+            <div class="hero-glow-sphere sphere-1" data-neuron-hero="" data-neuron-parallax=""></div>
+            <div class="hero-glow-sphere sphere-2" data-neuron-hero="" data-neuron-parallax=""></div>
+            <div class="container hero-container" data-neuron-hero="" data-neuron-parallax="">
+                <div class="hero-content" data-neuron-hero="" data-neuron-parallax="">
+                    <div class="hero-badge" data-neuron-hero="" data-neuron-parallax="">
+                        <span class="badge-dot"></span> С 2008 года в недвижимости и строительстве
                     </div>
-                    <div class="hero-stats" data-neuron-parallax="" data-neuron-story="" data-neuron-kenburns="" data-neuron-image-reveal="">
+                    <h1 data-neuron-text-reveal="" data-neuron-hero="">Строительство домов и операции с недвижимостью</h1>
+                    <p class="hero-subtitle" data-neuron-text-reveal="">Два ключевых направления: возведение надёжных загородных домов под ключ и профессиональное сопровождение сделок любой сложности в Москве и Московской области.</p>
+                    <div class="hero-actions" data-neuron-hero="" data-neuron-parallax="">
+                        <a href="#construction" class="btn btn-primary">Выбрать технологию дома</a>
+                        <a href="#calculator" class="btn btn-outline">Рассчитать стоимость</a>
+                    </div>
+                    <div class="hero-stats" data-neuron-hero="" data-neuron-parallax="">
                         <div class="stat-item">
                             <span class="stat-number" data-count="300" data-suffix="+">300+</span>
-                            <span class="stat-label">сделок</span>
+                            <span class="stat-label">проведенных сделок</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-number">3–4 мес.</span>
-                            <span class="stat-label">дом из полистиролбетона</span>
+                            <span class="stat-number" data-count="3" data-suffix="–4 мес.">3–4 мес.</span>
+                            <span class="stat-label">тёплый контур дома</span>
                         </div>
                         <div class="stat-item">
                             <span class="stat-number" data-count="50" data-suffix=" лет">50 лет</span>
@@ -274,29 +272,45 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                         </div>
                     </div>
                 </div>
+                <div class="hero-visual" data-neuron-hero="" data-neuron-parallax="">
+                    <div class="floating-card card-top">
+                        <div class="fc-icon">🏗️</div>
+                        <div>
+                            <strong>Гарантия качества</strong>
+                            <span>Технический надзор 24/7</span>
+                        </div>
+                    </div>
+                    <div class="floating-card card-bottom">
+                        <div class="fc-icon">⚖️</div>
+                        <div>
+                            <strong>Юридическая чистота</strong>
+                            <span>Проверка каждого объекта</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- About Founder Section -->
-        <section class="section about-founder" id="about" data-neuron-story="" data-neuron-section-transition="" data-neuron-parallax="">
+        <section class="section about-founder" id="about" data-neuron-parallax="">
             <div class="container">
                 <div class="founder-grid">
                     <div class="founder-text">
-                        <span class="section-tag">Основатель VAVILOV GROUP</span>
+                        <span class="section-tag">Основатель компании</span>
                         <h2>Меня зовут Вадим Вавилов</h2>
-                        <p class="founder-lead">С 2008 года я в недвижимости — за это время проведено более 300 сделок.</p>
-                        <p>Сегодня VAVILOV GROUP — это команда архитекторов, строителей, технадзора, риелторов и юристов. Я отвечаю за ключевые решения. Команда — за то, чтобы каждый этап был сделан вовремя и правильно.</p>
+                        <p class="founder-lead">С 2008 года я профессионально занимаюсь недвижимостью — за это время успешно проведено более 300 сделок.</p>
+                        <p>Сегодня VAVILOV GROUP объединяет профильных специалистов: архитекторов, строителей, инженеров технадзора, риелторов и юристов. Я лично контролирую принятие ключевых решений на каждом проекте, а команда отвечает за безупречное выполнение задач в срок.</p>
                         <div class="founder-quote">
-                            <p>«Мы смотрим на любые объекты глазами опытных строителей и проверяем юридическую чистоту на каждом этапе»</p>
+                            <p>«Мы смотрим на любые объекты глазами опытных строителей и проверяем абсолютную юридическую чистоту на каждом этапе»</p>
                         </div>
                     </div>
-                    <div class="founder-image-card" data-neuron-parallax="" data-neuron-kenburns="" data-neuron-image-reveal="">
+                    <div class="founder-image-card" data-neuron-parallax="">
                         <div class="founder-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" alt="Вадим Вавилов — основатель VAVILOV GROUP" loading="lazy" data-neuron-kenburns="" data-neuron-image-reveal="">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" alt="Вадим Вавилов — основатель VAVILOV GROUP" loading="lazy">
                         </div>
                         <div class="founder-card-badge">
                             <span>Вадим Вавилов</span>
-                            <small>Основатель компании</small>
+                            <small>Основатель VAVILOV GROUP</small>
                         </div>
                     </div>
                 </div>
@@ -304,82 +318,72 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         </section>
 
         <!-- Services Overview -->
-        <section class="section services-overview" data-neuron-section-transition="" data-neuron-story="" data-neuron-parallax="">
+        <section class="section services-overview" data-neuron-parallax="">
             <div class="container">
-                <div class="section-header text-center" data-neuron-story="">
-                    <span class="section-tag">Чем мы занимаемся</span>
-                    <h2>Два направления, которые дополняют друг друга</h2>
+                <div class="section-header text-center">
+                    <span class="section-tag">Направления деятельности</span>
+                    <h2>Комплексный подход к загородной жизни</h2>
+                    <p>Полный спектр услуг от поиска земельного участка до сдачи готового коттеджа с фиксацией сметы в договоре.</p>
                 </div>
                 <div class="services-grid">
                     <div class="service-card">
                         <div class="service-number">01</div>
-                        <h3>Строительство домов</h3>
-                        <p>От подбора участка до регистрации готового дома. Воплощаем проекты под ваш бюджет и образ жизни.</p>
+                        <h3>Строительство загородных домов</h3>
+                        <p>Полный цикл работ: от аудита участка и проектирования до сдачи готового дома под ключ с фиксированной сметой в договоре.</p>
                         <ul class="service-list">
                             <li>Каркасно-монолитный полистиролбетон</li>
                             <li>Классические каркасные дома</li>
-                            <li>Индивидуальное проектирование</li>
+                            <li>Индивидуальные архитектурные решения</li>
                         </ul>
                     </div>
                     <div class="service-card">
                         <div class="service-number">02</div>
                         <h3>Операции с недвижимостью</h3>
-                        <p>Профессиональный подбор, продажа домов и полное юридическое сопровождение сделок.</p>
+                        <p>Профессиональный подбор участков, покупка и продажа загородных объектов, экспертное юридическое сопровождение сделок.</p>
                         <ul class="service-list">
-                            <li>Сопровождение сделок (3%)</li>
-                            <li>Юридическое сопровождение (от 150 000 ₽)</li>
-                            <li>Подбор участка под строительство</li>
+                            <li>Сопровождение сделок (3% от стоимости)</li>
+                            <li>Юридическая проверка (от 150 000 ₽)</li>
+                            <li>Профессиональный подбор земельных участков</li>
                         </ul>
                     </div>
-                </div>
-                <div class="services-banner">
-                    <p>Можно прийти к нам как за домом, так и за помощью с покупкой или продажей недвижимости. А если нужно и то, и другое — подберём участок, спроектируем и построим на нём дом.</p>
                 </div>
             </div>
         </section>
 
         <!-- Construction Technologies -->
-        <section class="section construction" id="construction" data-neuron-section-transition="" data-neuron-story="" data-neuron-parallax="">
+        <section class="section construction" id="construction" data-neuron-parallax="">
             <div class="container">
-                <div class="section-header text-center" data-neuron-story="">
-                    <span class="section-tag">Строительство домов</span>
-                    <h2>Две технологии — под ваш участок и бюджет</h2>
-                    <p>На консультации поможем выбрать, что подойдёт именно вам — по бюджету, срокам и типу участка.</p>
+                <div class="section-header text-center">
+                    <span class="section-tag">Строительные технологии</span>
+                    <h2>Две проверенные технологии под ваш бюджет и задачи</h2>
+                    <p>Помогаем определиться с оптимальным вариантом на первой консультации с учётом геологии участка.</p>
                 </div>
 
                 <div class="tech-grid">
                     <!-- Technology 1 -->
-                    <div class="tech-card featured" data-neuron-story="">
+                    <div class="tech-card featured">
                         <div class="tech-header">
                             <span class="tech-price">от 50 000 ₽/м²</span>
                             <h3>Каркасно-монолитный дом из полистиролбетона</h3>
                         </div>
-                        <div class="tech-image" data-neuron-kenburns="" data-neuron-image-reveal="" data-neuron-parallax="">
-                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" alt="Дом из полистиролбетона" loading="lazy" data-neuron-kenburns="" data-neuron-image-reveal="">
+                        <div class="tech-image" data-neuron-parallax="">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" alt="Дом из полистиролбетона" loading="lazy">
                         </div>
                         <div class="tech-body">
-                            <p class="tech-desc"><strong>Что это такое:</strong> Каркасно-монолитная технология с заливкой полистиролбетона в несъёмную опалубку. Проверенное решение для капитального загородного строительства.</p>
-                            <h4 class="tech-list-title">Что это значит для вас:</h4>
+                            <p class="tech-desc"><strong>Что это такое:</strong> Каркасно-монолитная технология с заливкой полистиролбетона в несъёмную опалубку. Идеальный выбор для капитального загородного дома.</p>
+                            <h4 class="tech-list-title">Преимущества технологии:</h4>
                             <ul class="tech-features">
-                                <li><strong>Тепло.</strong> Полистиролбетон сочетает прочность бетона и теплоизоляцию пенопласта. Экономия на отоплении.</li>
-                                <li><strong>Быстро.</strong> Стены возводятся в 2–3 раза быстрее кирпичной кладки.</li>
-                                <li><strong>Безопасно.</strong> Материал не горит (группа Г1), не подвержен гниению, нет плесени и грибка.</li>
-                                <li><strong>Дышит.</strong> Паропроницаемость материала способствует созданию комфортного микроклимата.</li>
-                                <li><strong>Долговечно.</strong> Срок службы — не менее 50 лет.</li>
+                                <li><strong>Теплоизоляция.</strong> Сочетание прочности бетона и свойств утеплителя. Значительная экономия на отоплении.</li>
+                                <li><strong>Скорость.</strong> Возведение стен в 2–3 раза быстрее стандартной кирпичной кладки.</li>
+                                <li><strong>Безопасность.</strong> Материал не поддерживает горение (группа Г1), устойчив к влаге, плесени и грибку.</li>
+                                <li><strong>Микроклимат.</strong> Паропроницаемость материала обеспечивает естественный воздухообмен.</li>
+                                <li><strong>Долговечность.</strong> Срок службы капитальной конструкции — от 50 лет.</li>
                             </ul>
                             <div class="tech-params">
-                                <div class="param-item">
-                                    <span>Фундамент:</span> По грунту (подбор по геологии)
-                                </div>
-                                <div class="param-item">
-                                    <span>Цена в договоре:</span> Фиксированная без доплат
-                                </div>
-                                <div class="param-item">
-                                    <span>Срок (тёплый контур):</span> 3–4 месяца
-                                </div>
-                                <div class="param-item">
-                                    <span>Зимние работы:</span> При температуре не ниже +5 °C (или мобильный тепловой контур)
-                                </div>
+                                <div class="param-item"><span>Фундамент:</span> По грунту (индивидуальный подбор по геологии)</div>
+                                <div class="param-item"><span>Стоимость:</span> Фиксированная смета в договоре</div>
+                                <div class="param-item"><span>Срок (тёплый контур):</span> 3–4 месяца</div>
+                                <div class="param-item"><span>Зимнее строительство:</span> При температуре не ниже +5 °C (или мобильный тепловой контур)</div>
                             </div>
                         </div>
                     </div>
@@ -388,33 +392,25 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                     <div class="tech-card">
                         <div class="tech-header">
                             <span class="tech-price">от 35 000 ₽/м²</span>
-                            <h3>Каркасные дома</h3>
+                            <h3>Каркасные загородные дома</h3>
                         </div>
-                        <div class="tech-image" data-neuron-parallax="" data-neuron-kenburns="" data-neuron-image-reveal="">
-                            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80" alt="Каркасный загородный дом" loading="lazy" data-neuron-kenburns="" data-neuron-image-reveal="">
+                        <div class="tech-image" data-neuron-parallax="">
+                            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80" alt="Каркасный дом" loading="lazy">
                         </div>
                         <div class="tech-body">
-                            <p class="tech-desc"><strong>Что это такое:</strong> Классическая каркасная технология — деревянный каркас с качественным утеплением и обшивкой. Один из самых популярных форматов в Подмосковье.</p>
-                            <h4 class="tech-list-title">Что это значит для вас:</h4>
+                            <p class="tech-desc"><strong>Что это такое:</strong> Классическая каркасная технология с деревянным каркасом, эффективным утеплителем и качественной внешней отделкой.</p>
+                            <h4 class="tech-list-title">Преимущества технологии:</h4>
                             <ul class="tech-features">
-                                <li><strong>Быстро.</strong> Строительство каркасного дома — от 3 месяцев.</li>
-                                <li><strong>Экономично.</strong> Одна из самых доступных технологий в ИЖС.</li>
-                                <li><strong>Гибко.</strong> Легко адаптируется под любой проект и участок.</li>
-                                <li><strong>Тепло.</strong> При правильном утеплении — отличные показатели энергоэффективности.</li>
+                                <li><strong>Быстрый монтаж.</strong> Возведение дома занимает от 3 месяцев.</li>
+                                <li><strong>Бюджетность.</strong> Одно из самых доступных решений в сегменте ИЖС.</li>
+                                <li><strong>Гибкость проекта.</strong> Легко реализуются любые архитектурные формы.</li>
+                                <li><strong>Энергоэффективность.</strong> Отличные показатели сохранения тепла при соблюдении стандартов монтажа.</li>
                             </ul>
                             <div class="tech-params">
-                                <div class="param-item">
-                                    <span>Фундамент:</span> По грунту (после геологии участка)
-                                </div>
-                                <div class="param-item">
-                                    <span>Срок строительства:</span> от 3 месяцев
-                                </div>
-                                <div class="param-item">
-                                    <span>Зимнее строительство:</span> Круглый год
-                                </div>
-                                <div class="param-item">
-                                    <span>Кому подходит:</span> Быстрый и бюджетный вариант, сложные рельефы
-                                </div>
+                                <div class="param-item"><span>Фундамент:</span> По грунту (с учётом особенностей участка)</div>
+                                <div class="param-item"><span>Срок строительства:</span> от 3 месяцев</div>
+                                <div class="param-item"><span>Зимнее строительство:</span> Круглый год</div>
+                                <div class="param-item"><span>Кому подходит:</span> Ценителям быстрого переезда и эффективного бюджета</div>
                             </div>
                         </div>
                     </div>
@@ -422,52 +418,87 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
             </div>
         </section>
 
-        <!-- Comparison Section -->
-        <section class="section comparison" data-neuron-section-transition="" data-neuron-story="" data-neuron-parallax="">
+        <!-- Interactive Calculator Section -->
+        <section class="section calculator" id="calculator" data-neuron-parallax="">
             <div class="container">
-                <div class="section-header text-center" data-neuron-story="">
-                    <span class="section-tag">Сравнение технологий</span>
-                    <h2>Какая технология подойдет вам?</h2>
+                <div class="section-header text-center">
+                    <span class="section-tag">Калькулятор стоимости</span>
+                    <h2>Рассчитайте примерную стоимость вашего дома</h2>
+                    <p>Выберите параметры и получите предварительный расчёт бюджета строительства.</p>
+                </div>
+                <div class="calc-wrapper">
+                    <div class="calc-controls">
+                        <div class="calc-group">
+                            <label for="calcTech">Технология строительства:</label>
+                            <select id="calcTech" class="calc-select" aria-label="Технология строительства">
+                                <option value="50000">Полистиролбетон (от 50 000 ₽/м²)</option>
+                                <option value="35000">Каркасный дом (от 35 000 ₽/м²)</option>
+                            </select>
+                        </div>
+                        <div class="calc-group">
+                            <label for="calcArea">Площадь дома: <span id="areaVal">120</span> м²</label>
+                            <input type="range" id="calcArea" min="60" max="350" step="10" value="120" class="calc-range" aria-label="Площадь дома в квадратных метрах">
+                        </div>
+                        <div class="calc-group">
+                            <label for="calcFinish">Комплектация:</label>
+                            <select id="calcFinish" class="calc-select" aria-label="Комплектация дома">
+                                <option value="0">Тёплый контур</option>
+                                <option value="12000">Предчистовая (White Box)</option>
+                                <option value="22000">Под ключ с отделкой</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="calc-result-box">
+                        <span class="calc-result-label">Предварительная стоимость:</span>
+                        <div class="calc-total" id="calcTotal">7 440 000 ₽</div>
+                        <p class="calc-note">Расчёт носит ознакомительный характер. Точная смета формируется после изучения геологии и детального проекта.</p>
+                        <button class="btn btn-primary" id="calcOrderBtn">Получить подробную смету</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Section -->
+        <section class="section comparison" data-neuron-parallax="">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Сравнение решений</span>
+                    <h2>Сравнение строительных технологий</h2>
                 </div>
                 <div class="comparison-table-wrapper">
                     <table class="comparison-table">
                         <thead>
                             <tr>
-                                <th>Параметр</th>
-                                <th>Каркасно-монолитный из полистиролбетона</th>
+                                <th>Характеристика</th>
+                                <th>Полистиролбетон (Каркасно-монолитный)</th>
                                 <th>Каркасный дом</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Стоимость</td>
+                                <td>Базовая стоимость</td>
                                 <td><strong>от 50 000 ₽/м²</strong></td>
                                 <td><strong>от 35 000 ₽/м²</strong></td>
                             </tr>
                             <tr>
-                                <td>Срок строительства</td>
-                                <td>3–4 мес. (тёплый контур)</td>
-                                <td>от 3 мес.</td>
+                                <td>Сроки возведения</td>
+                                <td>3–4 месяца (тёплый контур)</td>
+                                <td>от 3 месяцев</td>
                             </tr>
                             <tr>
                                 <td>Срок службы</td>
-                                <td>50+ лет</td>
+                                <td>Не менее 50 лет</td>
                                 <td>30–50 лет</td>
                             </tr>
                             <tr>
                                 <td>Теплоизоляция</td>
-                                <td>Высокая</td>
-                                <td>Высокая (при качественном утеплении)</td>
+                                <td>Высокая капитальная</td>
+                                <td>Высокая при качественном утеплении</td>
                             </tr>
                             <tr>
-                                <td>Зимнее строительство</td>
-                                <td>При +5 °C и выше (или мобильный контур)</td>
+                                <td>Возможность зимних работ</td>
+                                <td>При температуре от +5 °C (или тёплый контур)</td>
                                 <td>Круглый год</td>
-                            </tr>
-                            <tr>
-                                <td>Кому подходит</td>
-                                <td>Капитальный дом «на века»</td>
-                                <td>Быстрый и бюджетный вариант</td>
                             </tr>
                         </tbody>
                     </table>
@@ -476,77 +507,77 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         </section>
 
         <!-- Team Section -->
-        <section class="section team" id="team" data-neuron-section-transition="" data-neuron-story="" data-neuron-parallax="">
+        <section class="section team" id="team" data-neuron-parallax="">
             <div class="container">
-                <div class="section-header text-center" data-neuron-story="">
+                <div class="section-header text-center">
                     <span class="section-tag">Наша команда</span>
-                    <h2>Профильные специалисты на каждом этапе</h2>
-                    <p>Работу ведут профессионалы — каждый отвечает за своё направление:</p>
+                    <h2>Профильные эксперты на каждом этапе</h2>
+                    <p>Над вашим проектом работают специалисты с многолетним опытом в загородном строительстве и риелторском бизнесе:</p>
                 </div>
                 <div class="team-grid">
                     <div class="team-card">
                         <h3>Архитекторы</h3>
-                        <p>Проектируют дом под ваш участок, бюджет и образ жизни.</p>
+                        <p>Проектируют функциональные и эстетичные дома с учётом инсоляции и эргономики участка.</p>
                     </div>
                     <div class="team-card">
                         <h3>Строители</h3>
-                        <p>Возводят дома из полистиролбетона и каркасные. Работают по технологии, а не «на глаз».</p>
+                        <p>Возводят объекты строго по строительным регламентам и технологическим картам.</p>
                     </div>
                     <div class="team-card">
                         <h3>Технадзор</h3>
-                        <p>Контролирует качество на каждом этапе: от фундамента до кровли.</p>
+                        <p>Контролирует качество материалов, скрытых работ и соответствие проекту.</p>
                     </div>
                     <div class="team-card">
                         <h3>Риелторы</h3>
-                        <p>Подбирают объекты и участки, знают рынок Москвы и МО.</p>
+                        <p>Знают рынок недвижимости Москвы и МО, подбирают лучшие участки и объекты.</p>
                     </div>
                     <div class="team-card">
                         <h3>Юристы</h3>
-                        <p>Проверяют чистоту сделок и документов, ведут сопровождение до регистрации.</p>
+                        <p>Проводят глубокую юридическую проверку и сопровождают сделку до регистрации.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Real Estate Section -->
-        <section class="section realestate" id="realestate" data-neuron-section-transition="" data-neuron-parallax="" data-neuron-story="">
+        <section class="section realestate" id="realestate" data-neuron-parallax="">
             <div class="container">
-                <div class="section-header text-center" data-neuron-story="">
-                    <span class="section-tag">Операции с недвижимостью</span>
-                    <h2>Сопровождение сделок и подбор участков</h2>
+                <div class="section-header text-center">
+                    <span class="section-tag">Недвижимость и сопровождение</span>
+                    <h2>Профессиональные операции с недвижимостью</h2>
                 </div>
                 <div class="re-grid">
                     <div class="re-card">
                         <h3>Сопровождение сделок</h3>
                         <p class="re-price">Стоимость услуги: <strong>3%</strong></p>
-                        <p>С 2008 года проведено более 300 сделок — дома и земельные участки. Помогаем купить или продать объект без рисков: проверяем юридическую чистоту и ведём сделку до регистрации в Росреестре.</p>
+                        <p>Опыт более 300 проведенных сделок с 2008 года. Помогаем безопасно купить или продать дом, дачу или земельный участок в Москве и области.</p>
                     </div>
                     <div class="re-card">
-                        <h3>Подбор участка под строительство</h3>
+                        <h3>Подбор участка</h3>
                         <p class="re-price">Консультация эксперта</p>
-                        <p>Ищем участок глазами строителей: оцениваем грунт, уклон, подъездные пути, электричество и юридическую чистоту документов до покупки.</p>
+                        <p>Ищем участки глазами строителей: проверяем уклон, тип грунта, подъездные пути, электричество и юридическую чистоту перед покупкой.</p>
                     </div>
                     <div class="re-card">
                         <h3>Юридическое сопровождение</h3>
                         <p class="re-price">Стоимость: <strong>от 150 000 ₽</strong></p>
-                        <p>Комплексная защита ваших интересов при покупке недвижимости, проверка договоров и документов.</p>
+                        <p>Комплексный правовой анализ документов, составление и проверка договоров, защита интересов клиента на всех этапах.</p>
                     </div>
                 </div>
 
-                <div class="trust-section" data-neuron-story="">
-                    <h3>Почему нам доверяют в недвижимости</h3>
+                <div class="trust-section">
+                    <h3>Почему клиенты доверяют нам в сделках с недвижимостью</h3>
                     <div class="trust-grid">
                         <div class="trust-item">
-                            <h4>Смотрим глазами строителей</h4>
-                            <p>Оцениваем реальное состояние конструктива, коммуникаций и участка.</p>
+                            <h4>Экспертный взгляд строителей</h4>
+                            <p>Оцениваем техническое состояние конструктива и реальную пригодность участка для строительства.</p>
                         </div>
                         <div class="trust-item">
-                            <h4>Юристы в команде</h4>
-                            <p>Проверяем историю объекта и чистоту документов перед сделкой.</p>
+                            <h4>Сильные юристы</h4>
+                            <p>Исключаем риски признания сделки недействительной и проверяем историю объекта.</p>
                         </div>
                         <div class="trust-item">
-                            <h4>Оплата официально</h4>
-                            <p>Прозрачные расчеты и официальные договоры.</p>
+                            <h4>Прозрачные расчеты</h4>
+                            <p>Официальные договоры и понятные условия сотрудничества без скрытых комиссий.</p>
                         </div>
                     </div>
                 </div>
@@ -554,11 +585,11 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         </section>
 
         <!-- Work Steps Section -->
-        <section class="section steps" id="steps" data-neuron-section-transition="" data-neuron-parallax="" data-neuron-story="">
+        <section class="section steps" id="steps">
             <div class="container">
-                <div class="section-header text-center" data-neuron-story="">
-                    <span class="section-tag">Как мы работаем</span>
-                    <h2>Пошаговый процесс от заявки до результата</h2>
+                <div class="section-header text-center">
+                    <span class="section-tag">Этапы сотрудничества</span>
+                    <h2>Пошаговый процесс от первого звонка до результата</h2>
                 </div>
                 <div class="steps-grid">
                     <div class="step-card">
@@ -606,20 +637,20 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
         </section>
 
         <!-- FAQ Section -->
-        <section class="section faq" id="faq" data-neuron-section-transition="" data-neuron-story="">
+        <section class="section faq" id="faq">
             <div class="container">
-                <div class="section-header text-center" data-neuron-story="">
+                <div class="section-header text-center">
                     <span class="section-tag">Вопросы и ответы</span>
                     <h2>Часто задаваемые вопросы</h2>
                 </div>
                 <div class="faq-list">
                     <div class="faq-item">
                         <button class="faq-question" aria-expanded="false">
-                            <span>Какая стоимость сопровождения сделок с недвижимостью?</span>
+                            <span>Какова стоимость сопровождения сделок с недвижимостью?</span>
                             <span class="faq-icon">+</span>
                         </button>
                         <div class="faq-answer">
-                            <p>Стоимость сопровождения сделок составляет 3% от стоимости объекта. Включает проверку чистоты, подготовку документов и ведение сделки до регистрации.</p>
+                            <p>Стоимость сопровождения сделок составляет 3% от стоимости объекта. В услугу входит полная проверка юридической чистоты, подготовка документов и сопровождение до успешной регистрации в Росреестре.</p>
                         </div>
                     </div>
                     <div class="faq-item">
@@ -628,7 +659,7 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                             <span class="faq-icon">+</span>
                         </button>
                         <div class="faq-answer">
-                            <p>Стоимость юридического сопровождения начинается от 150 000 ₽ в зависимости от сложности объекта и объема проверки.</p>
+                            <p>Стоимость комплексного юридического сопровождения начинается от 150 000 ₽ в зависимости от сложности и специфики объекта.</p>
                         </div>
                     </div>
                     <div class="faq-item">
@@ -637,7 +668,7 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                             <span class="faq-icon">+</span>
                         </button>
                         <div class="faq-answer">
-                            <p>Возведение теплого контура дома из полистиролбетона занимает в среднем 3–4 месяца.</p>
+                            <p>Возведение теплого контура дома из полистиролбетона в среднем занимает от 3 до 4 месяцев.</p>
                         </div>
                     </div>
                     <div class="faq-item">
@@ -646,7 +677,7 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
                             <span class="faq-icon">+</span>
                         </button>
                         <div class="faq-answer">
-                            <p>Срок службы домов из полистиролбетона составляет не менее 50 лет.</p>
+                            <p>Срок службы капитальных домов из полистиролбетона составляет не менее 50 лет.</p>
                         </div>
                     </div>
                 </div>
@@ -658,20 +689,21 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
     <footer class="footer">
         <div class="container footer-container">
             <div class="footer-brand">
-                <a href="#header" class="logo">
+                <a href="#hero" class="logo">
                     <span class="logo-primary">VAVILOV</span> <span class="logo-secondary">GROUP</span>
                 </a>
-                <p>Дома из полистиролбетона, каркасные дома и операции с недвижимостью в Москве и Московской области.</p>
+                <p>Строительство загородных домов из полистиролбетона, каркасных домов и операции с недвижимостью в Москве и Московской области.</p>
             </div>
             <div class="footer-nav">
                 <h4>Навигация</h4>
                 <ul>
-                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#about">О компании</a></li>
                     <li><a href="#construction">Строительство</a></li>
-                    <li><a href="#team">Команда</a></li>
+                    <li><a href="#calculator">Калькулятор</a></li>
                     <li><a href="#realestate">Недвижимость</a></li>
+                    <li><a href="#team">Команда</a></li>
                     <li><a href="#steps">Этапы</a></li>
-                    <li><a href="#faq">Вопросы</a></li>
+                    <li><a href="#faq">FAQ</a></li>
                 </ul>
             </div>
             <div class="footer-contacts">
@@ -686,6 +718,43 @@ html.neuron-animation-ready [data-neuron-section-transition].neuron-motion-visib
             </div>
         </div>
     </footer>
+
+    <!-- Consultation Modal -->
+    <div class="modal-overlay" id="consultModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal" aria-label="Закрыть">
+                <span>&times;</span>
+            </button>
+            <h3>Заказать консультацию</h3>
+            <p>Оставьте контакты, и Вадим Вавилов или профильный эксперт свяжется с вами в течение 15 минут.</p>
+            <form class="modal-form" id="consultForm">
+                <div class="form-group">
+                    <label for="clientName">Ваше имя</label>
+                    <input type="text" id="clientName" required placeholder="Введите имя">
+                </div>
+                <div class="form-group">
+                    <label for="clientPhone">Номер телефона</label>
+                    <input type="tel" id="clientPhone" required placeholder="+7 (___) ___-__-__">
+                </div>
+                <div class="form-group">
+                    <label for="clientService">Интересующее направление</label>
+                    <select id="clientService">
+                        <option value="construction">Строительство дома</option>
+                        <option value="realestate">Недвижимость / Сопровождение</option>
+                        <option value="land">Подбор земельного участка</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку (Демо)</button>
+                <p class="form-disclaimer">Нажимая кнопку, вы соглашаетесь с условиями обработки персональных данных (Демо-режим без передачи данных на сервер).</p>
+            </form>
+            <div class="form-success" id="formSuccess" style="display: none;">
+                <div class="success-icon">✓</div>
+                <h4>Заявка успешно принята!</h4>
+                <p>Спасибо за обращение. В демо-режиме данные не передаются, но менеджер уже готов ответить по телефону.</p>
+                <button class="btn btn-outline" id="resetFormBtn" style="margin-top: 16px; width: 100%;">Отправить еще заявку</button>
+            </div>
+        </div>
+    </div>
 
     <script id="neuron-gsap-core" src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 
